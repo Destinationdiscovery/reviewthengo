@@ -1,0 +1,151 @@
+import { describe, expect, it } from "vitest";
+import { checkFlight, DEFAULT_INPUT, type CheckerInput } from "@/lib/checker";
+
+const TODAY = "2026-12-09";
+
+function input(over: Partial<CheckerInput>): CheckerInput {
+  return { ...DEFAULT_INPUT, flightDate: "2026-11-01", ...over };
+}
+
+describe("checker, exact result wording", () => {
+  it("Canada large airline, 3 to 6 hours late, is eligible for $400 with a 1 year deadline", () => {
+    const r = checkFlight(
+      input({ country: "ca", size: "large", delay: "3to6" }),
+      TODAY,
+    );
+    expect(r.eligible).toBe(true);
+    expect(r.sentence).toBe(
+      "Based on the information you entered, you may be eligible for $400 (large airline), with a deadline of November 1, 2027 (1 year from your flight date, the airline has 30 days to reply) to submit.",
+    );
+    expect(r.sentence).not.toContain("owed");
+    expect(r.sentence).not.toContain("will get");
+  });
+
+  it("Canada small airline, 9 hours or more late, is eligible for $500", () => {
+    const r = checkFlight(
+      input({ country: "ca", size: "small", delay: "9plus" }),
+      TODAY,
+    );
+    expect(r.eligible).toBe(true);
+    expect(r.sentence).toContain("$500 (small airline)");
+  });
+
+  it("Canada denied boarding, 6 to 9 hours late, is eligible for $1,800", () => {
+    const r = checkFlight(
+      input({ country: "ca", issue: "bumped", delay: "6to9" }),
+      TODAY,
+    );
+    expect(r.eligible).toBe(true);
+    expect(r.sentence).toContain("$1,800");
+  });
+
+  it("Canada under 3 hours late is not eligible, with a reason", () => {
+    const r = checkFlight(input({ country: "ca", delay: "under3" }), TODAY);
+    expect(r.eligible).toBe(false);
+    expect(r.sentence).toBe(
+      "Sorry, it appears you are not eligible based on the information you entered. Reason: Your flight arrived less than 3 hours late.",
+    );
+  });
+
+  it("Canada missed deadline is not eligible, with the passed date as the reason", () => {
+    const r = checkFlight(
+      input({ country: "ca", flightDate: "2025-06-01", delay: "9plus" }),
+      TODAY,
+    );
+    expect(r.eligible).toBe(false);
+    expect(r.sentence).toContain(
+      "The 1 year deadline to claim passed on June 1, 2026.",
+    );
+  });
+
+  it("Europe long haul, 9 hours or more late, is eligible for 600 euros, with no invented date", () => {
+    const r = checkFlight(
+      input({ country: "eu", distance: "long", delay: "9plus" }),
+      TODAY,
+    );
+    expect(r.eligible).toBe(true);
+    expect(r.sentence).toContain("600 euros");
+    expect(r.sentence).toContain("national limit");
+  });
+
+  it("Europe under 3 hours late is not eligible", () => {
+    const r = checkFlight(input({ country: "eu", delay: "under3" }), TODAY);
+    expect(r.eligible).toBe(false);
+    expect(r.sentence).toContain("Your flight arrived less than 3 hours late.");
+  });
+
+  it("UK medium distance is eligible for 350 pounds with a 6 year deadline", () => {
+    const r = checkFlight(
+      input({ country: "uk", distance: "medium", delay: "6to9" }),
+      TODAY,
+    );
+    expect(r.eligible).toBe(true);
+    expect(r.sentence).toContain("350 pounds");
+    expect(r.sentence).toContain("November 1, 2032");
+  });
+
+  it("UK cancellation with 14 days or more notice is not eligible", () => {
+    const r = checkFlight(
+      input({ country: "uk", issue: "cancel", notice: "over14" }),
+      TODAY,
+    );
+    expect(r.eligible).toBe(false);
+    expect(r.sentence).toContain(
+      "You were told 14 days or more before the cancellation.",
+    );
+  });
+
+  it("USA delay alone is not eligible, there is no fixed delay payment", () => {
+    const r = checkFlight(
+      input({ country: "us", issue: "delay", delay: "9plus" }),
+      TODAY,
+    );
+    expect(r.eligible).toBe(false);
+    expect(r.sentence).toContain("The USA has no fixed delay payment.");
+  });
+
+  it("USA cancellation with no rebooking accepted is eligible for a refund of the ticket price", () => {
+    const r = checkFlight(
+      input({
+        country: "us",
+        issue: "cancel",
+        acceptedRebooking: false,
+        ticketPrice: "412",
+      }),
+      TODAY,
+    );
+    expect(r.eligible).toBe(true);
+    expect(r.sentence).toContain("a refund of $412");
+    expect(r.sentence).toContain("no claim deadline");
+  });
+
+  it("USA cancellation with a rebooking accepted is not eligible", () => {
+    const r = checkFlight(
+      input({ country: "us", issue: "cancel", acceptedRebooking: true }),
+      TODAY,
+    );
+    expect(r.eligible).toBe(false);
+    expect(r.sentence).toContain(
+      "You accepted the rebooking, credit, or voucher.",
+    );
+  });
+
+  it("USA denied boarding uses the exact eligible template, with no invented submit date", () => {
+    const r = checkFlight(
+      input({ country: "us", issue: "bumped", delay: "9plus" }),
+      TODAY,
+    );
+    expect(r.eligible).toBe(true);
+    expect(r.sentence).toContain(
+      "Based on the information you entered, you may be eligible for",
+    );
+    expect(r.sentence).toContain("400% of your one-way fare, up to $2,150");
+    expect(r.sentence).toContain("no separate submit deadline");
+  });
+
+  it("missing flight date asks for more information instead of guessing a deadline", () => {
+    const r = checkFlight(input({ flightDate: "" }), TODAY);
+    expect(r.eligible).toBe("unclear");
+    expect(r.sentence).toContain("We cannot tell yet");
+  });
+});

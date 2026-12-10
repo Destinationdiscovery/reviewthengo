@@ -12,15 +12,12 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
-import { Route as ArticlesRouteImport } from './routes/articles'
-import { Route as BeforeYouFlyRouteImport } from './routes/before-you-fly'
-import { Route as ConnectionCheckRouteImport } from './routes/connection-check'
-import { Route as CorrectionsRouteImport } from './routes/corrections'
+import { Route as ClaimCheckerRouteImport } from './routes/claim-checker'
+import { Route as ClaimPackRouteImport } from './routes/claim-pack'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
+import { Route as FlightCancelledRouteImport } from './routes/flight-cancelled'
 import { Route as FlightClaimsRouteImport } from './routes/flight-claims'
-import { Route as InsuranceAppealRouteImport } from './routes/insurance-appeal'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
-import { Route as ArticlesSlugRouteImport } from './routes/articles_.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -37,24 +34,14 @@ const AdminRoute = AdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ArticlesRoute = ArticlesRouteImport.update({
-  id: '/articles',
-  path: '/articles',
+const ClaimCheckerRoute = ClaimCheckerRouteImport.update({
+  id: '/claim-checker',
+  path: '/claim-checker',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BeforeYouFlyRoute = BeforeYouFlyRouteImport.update({
-  id: '/before-you-fly',
-  path: '/before-you-fly',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ConnectionCheckRoute = ConnectionCheckRouteImport.update({
-  id: '/connection-check',
-  path: '/connection-check',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CorrectionsRoute = CorrectionsRouteImport.update({
-  id: '/corrections',
-  path: '/corrections',
+const ClaimPackRoute = ClaimPackRouteImport.update({
+  id: '/claim-pack',
+  path: '/claim-pack',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DisclaimerRoute = DisclaimerRouteImport.update({
@@ -62,14 +49,14 @@ const DisclaimerRoute = DisclaimerRouteImport.update({
   path: '/disclaimer',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FlightCancelledRoute = FlightCancelledRouteImport.update({
+  id: '/flight-cancelled',
+  path: '/flight-cancelled',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FlightClaimsRoute = FlightClaimsRouteImport.update({
   id: '/flight-claims',
   path: '/flight-claims',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const InsuranceAppealRoute = InsuranceAppealRouteImport.update({
-  id: '/insurance-appeal',
-  path: '/insurance-appeal',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
@@ -77,54 +64,40 @@ const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
   path: '/privacy-policy',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ArticlesSlugRoute = ArticlesSlugRouteImport.update({
-  id: '/articles_/$slug',
-  path: '/articles/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
-  '/articles': typeof ArticlesRoute
-  '/before-you-fly': typeof BeforeYouFlyRoute
-  '/connection-check': typeof ConnectionCheckRoute
-  '/corrections': typeof CorrectionsRoute
+  '/claim-checker': typeof ClaimCheckerRoute
+  '/claim-pack': typeof ClaimPackRoute
   '/disclaimer': typeof DisclaimerRoute
+  '/flight-cancelled': typeof FlightCancelledRoute
   '/flight-claims': typeof FlightClaimsRoute
-  '/insurance-appeal': typeof InsuranceAppealRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
-  '/articles/$slug': typeof ArticlesSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
-  '/articles': typeof ArticlesRoute
-  '/before-you-fly': typeof BeforeYouFlyRoute
-  '/connection-check': typeof ConnectionCheckRoute
-  '/corrections': typeof CorrectionsRoute
+  '/claim-checker': typeof ClaimCheckerRoute
+  '/claim-pack': typeof ClaimPackRoute
   '/disclaimer': typeof DisclaimerRoute
+  '/flight-cancelled': typeof FlightCancelledRoute
   '/flight-claims': typeof FlightClaimsRoute
-  '/insurance-appeal': typeof InsuranceAppealRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
-  '/articles/$slug': typeof ArticlesSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
-  '/articles': typeof ArticlesRoute
-  '/before-you-fly': typeof BeforeYouFlyRoute
-  '/connection-check': typeof ConnectionCheckRoute
-  '/corrections': typeof CorrectionsRoute
+  '/claim-checker': typeof ClaimCheckerRoute
+  '/claim-pack': typeof ClaimPackRoute
   '/disclaimer': typeof DisclaimerRoute
+  '/flight-cancelled': typeof FlightCancelledRoute
   '/flight-claims': typeof FlightClaimsRoute
-  '/insurance-appeal': typeof InsuranceAppealRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
-  '/articles_/$slug': typeof ArticlesSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -132,58 +105,46 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/admin'
-    | '/articles'
-    | '/before-you-fly'
-    | '/connection-check'
-    | '/corrections'
+    | '/claim-checker'
+    | '/claim-pack'
     | '/disclaimer'
+    | '/flight-cancelled'
     | '/flight-claims'
-    | '/insurance-appeal'
     | '/privacy-policy'
-    | '/articles/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/admin'
-    | '/articles'
-    | '/before-you-fly'
-    | '/connection-check'
-    | '/corrections'
+    | '/claim-checker'
+    | '/claim-pack'
     | '/disclaimer'
+    | '/flight-cancelled'
     | '/flight-claims'
-    | '/insurance-appeal'
     | '/privacy-policy'
-    | '/articles/$slug'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/admin'
-    | '/articles'
-    | '/before-you-fly'
-    | '/connection-check'
-    | '/corrections'
+    | '/claim-checker'
+    | '/claim-pack'
     | '/disclaimer'
+    | '/flight-cancelled'
     | '/flight-claims'
-    | '/insurance-appeal'
     | '/privacy-policy'
-    | '/articles_/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AdminRoute: typeof AdminRoute
-  ArticlesRoute: typeof ArticlesRoute
-  BeforeYouFlyRoute: typeof BeforeYouFlyRoute
-  ConnectionCheckRoute: typeof ConnectionCheckRoute
-  CorrectionsRoute: typeof CorrectionsRoute
+  ClaimCheckerRoute: typeof ClaimCheckerRoute
+  ClaimPackRoute: typeof ClaimPackRoute
   DisclaimerRoute: typeof DisclaimerRoute
+  FlightCancelledRoute: typeof FlightCancelledRoute
   FlightClaimsRoute: typeof FlightClaimsRoute
-  InsuranceAppealRoute: typeof InsuranceAppealRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
-  ArticlesSlugRoute: typeof ArticlesSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -209,32 +170,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/articles': {
-      id: '/articles'
-      path: '/articles'
-      fullPath: '/articles'
-      preLoaderRoute: typeof ArticlesRouteImport
+    '/claim-checker': {
+      id: '/claim-checker'
+      path: '/claim-checker'
+      fullPath: '/claim-checker'
+      preLoaderRoute: typeof ClaimCheckerRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/before-you-fly': {
-      id: '/before-you-fly'
-      path: '/before-you-fly'
-      fullPath: '/before-you-fly'
-      preLoaderRoute: typeof BeforeYouFlyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/connection-check': {
-      id: '/connection-check'
-      path: '/connection-check'
-      fullPath: '/connection-check'
-      preLoaderRoute: typeof ConnectionCheckRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/corrections': {
-      id: '/corrections'
-      path: '/corrections'
-      fullPath: '/corrections'
-      preLoaderRoute: typeof CorrectionsRouteImport
+    '/claim-pack': {
+      id: '/claim-pack'
+      path: '/claim-pack'
+      fullPath: '/claim-pack'
+      preLoaderRoute: typeof ClaimPackRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/disclaimer': {
@@ -244,18 +191,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DisclaimerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/flight-cancelled': {
+      id: '/flight-cancelled'
+      path: '/flight-cancelled'
+      fullPath: '/flight-cancelled'
+      preLoaderRoute: typeof FlightCancelledRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/flight-claims': {
       id: '/flight-claims'
       path: '/flight-claims'
       fullPath: '/flight-claims'
       preLoaderRoute: typeof FlightClaimsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/insurance-appeal': {
-      id: '/insurance-appeal'
-      path: '/insurance-appeal'
-      fullPath: '/insurance-appeal'
-      preLoaderRoute: typeof InsuranceAppealRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy-policy': {
@@ -265,13 +212,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyPolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/articles_/$slug': {
-      id: '/articles_/$slug'
-      path: '/articles/$slug'
-      fullPath: '/articles/$slug'
-      preLoaderRoute: typeof ArticlesSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
@@ -279,15 +219,12 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AdminRoute: AdminRoute,
-  ArticlesRoute: ArticlesRoute,
-  BeforeYouFlyRoute: BeforeYouFlyRoute,
-  ConnectionCheckRoute: ConnectionCheckRoute,
-  CorrectionsRoute: CorrectionsRoute,
+  ClaimCheckerRoute: ClaimCheckerRoute,
+  ClaimPackRoute: ClaimPackRoute,
   DisclaimerRoute: DisclaimerRoute,
+  FlightCancelledRoute: FlightCancelledRoute,
   FlightClaimsRoute: FlightClaimsRoute,
-  InsuranceAppealRoute: InsuranceAppealRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
-  ArticlesSlugRoute: ArticlesSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

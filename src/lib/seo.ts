@@ -6,7 +6,7 @@ import { CONTACT_EMAIL, SITE_URL } from "@/lib/site";
 export const SITE_NAME = "reviewthengo";
 export const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 export const OG_IMAGE_ALT =
-  "reviewthengo: travel rules, dated and sourced. Flight compensation, EES border queues and travel insurance appeals.";
+  "reviewthengo: flight delay and cancellation compensation checker for Canada, Europe, the UK and the USA.";
 
 export type Crumb = { name: string; path: string };
 export type FaqLike = { q: string; a: string };
@@ -37,7 +37,9 @@ export function pageHead(o: Options) {
       isPartOf: { "@id": `${SITE_URL}/#website` },
       publisher: { "@id": `${SITE_URL}/#organization` },
       primaryImageOfPage: { "@type": "ImageObject", url: OG_IMAGE },
-      ...(o.crumbs && o.crumbs.length > 1 ? { breadcrumb: { "@id": `${url}#breadcrumb` } } : {}),
+      ...(o.crumbs && o.crumbs.length > 1
+        ? { breadcrumb: { "@id": `${url}#breadcrumb` } }
+        : {}),
     },
   ];
 
@@ -81,10 +83,16 @@ export function pageHead(o: Options) {
       { title: o.title },
       { name: "description", content: o.description },
       { name: "robots", content: "index, follow, max-image-preview:large" },
-      { property: "og:type", content: o.type === "Article" ? "article" : "website" },
+      {
+        property: "og:type",
+        content: o.type === "Article" ? "article" : "website",
+      },
       ...(o.type === "Article"
         ? [
-            { property: "article:published_time", content: o.published ?? o.modified },
+            {
+              property: "article:published_time",
+              content: o.published ?? o.modified,
+            },
             { property: "article:modified_time", content: o.modified },
           ]
         : []),
@@ -110,7 +118,10 @@ export function pageHead(o: Options) {
     scripts: [
       {
         type: "application/ld+json",
-        children: JSON.stringify({ "@context": "https://schema.org", "@graph": graph }),
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": graph,
+        }),
       },
     ],
   };
@@ -127,8 +138,12 @@ export const siteGraph = {
       logo: `${SITE_URL}/favicon.png`,
       email: CONTACT_EMAIL,
       description:
-        "Worldwide travel rules, dated and sourced: flight delay compensation, EES border queues and travel insurance appeals, each with its source and the date we last checked it.",
-      contactPoint: { "@type": "ContactPoint", email: CONTACT_EMAIL, contactType: "corrections" },
+        "Independent flight rules checker for Canada, Europe, the UK and the USA: flight delay and cancellation compensation, each result with its source and the date it was last checked.",
+      contactPoint: {
+        "@type": "ContactPoint",
+        email: CONTACT_EMAIL,
+        contactType: "corrections",
+      },
       sameAs: ["https://www.instagram.com/reviewthengo"],
     },
     {
@@ -138,7 +153,7 @@ export const siteGraph = {
       name: SITE_NAME,
       inLanguage: "en",
       description:
-        "Worldwide travel rules, dated and sourced. Flight delay compensation rules for Canada, the EU, the UK and the US, EES border queues, and travel insurance claim appeals.",
+        "Independent flight rules checker for Canada, Europe, the UK and the USA. Flight delay and cancellation compensation rules for Canada APPR, EU261, UK261 and US DOT.",
       publisher: { "@id": `${SITE_URL}/#organization` },
     },
   ],

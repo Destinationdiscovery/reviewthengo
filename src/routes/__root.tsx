@@ -16,9 +16,9 @@ import SiteFooter from "@/components/site/SiteFooter";
 import PreferredSourceBadge from "@/components/site/PreferredSourceBadge";
 import appCss from "../styles.css?url";
 
-const SITE_TITLE = "Flight Compensation, EES and Insurance Rules | reviewthengo";
+const SITE_TITLE = "Flight Delayed or Cancelled? Check Your Compensation by Country | ReviewThenGo";
 const SITE_DESCRIPTION =
-  "Dated, sourced travel rules: flight delay compensation (Canada, EU, UK, US), EES border queues and travel insurance appeals. We label what we cannot confirm.";
+  "Flight delayed or cancelled? Check what you may be eligible for by country, Canada APPR, Europe EU261, UK UK261 and USA US DOT. Free check, no email, no account.";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
@@ -140,8 +140,7 @@ function NotFound() {
       <h1>Page not found</h1>
       <p>
         This page does not exist. <a href="/">Go back home</a>, or see the{" "}
-        <a href="/flight-claims">flight claim guide</a>, the <a href="/insurance-appeal">insurance appeal pack</a> and
-        the <a href="/connection-check">connection check</a>.
+        <a href="/claim-checker">free claim checker</a> and the <a href="/claim-pack">Claim Pack</a>.
       </p>
     </main>
   );

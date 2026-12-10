@@ -10,35 +10,63 @@ export default function SiteFooter() {
             review<span>then</span>go
           </a>
           <p>
-            Travel rules for people who cross borders. We are not lawyers. Information, not legal advice. Check
-            official sources before you travel.
+            ReviewThenGo is a rules guide, not legal advice and not a claims
+            company. We do not file, send or negotiate claims for you.
           </p>
         </div>
         <div>
-          <h4>Tools</h4>
+          <h4>Claim checkers</h4>
           <ul>
-            <li><a href="/before-you-fly">Before you fly from Canada</a></li>
-            <li><a href="/flight-claims">Flight claim guide</a></li>
-            <li><a href="/insurance-appeal">Insurance appeal pack</a></li>
-            <li><a href="/connection-check">Connection check</a></li>
-            <li><a href="/articles">Articles</a></li>
-            <li><a href="/#ledger">Rules ledger</a></li>
+            <li>
+              <a href="/claim-checker?country=ca">Canada, APPR checker</a>
+            </li>
+            <li>
+              <a href="/claim-checker?country=eu">Europe, EU261 checker</a>
+            </li>
+            <li>
+              <a href="/claim-checker?country=uk">UK, UK261 checker</a>
+            </li>
+            <li>
+              <a href="/claim-checker?country=us">USA, US DOT checker</a>
+            </li>
           </ul>
         </div>
         <div>
-          <h4>Trust</h4>
+          <h4>Claim it yourself</h4>
           <ul>
-            <li><a href="/about">About and how we check</a></li>
-            <li><a href="/corrections">Corrections</a></li>
-            <li><a href="/disclaimer">Disclaimer</a></li>
+            <li>
+              <a href="/claim-pack">The Money Guide, $9</a>
+            </li>
+            <li>
+              <a href="/claim-pack">Claim Pack, $29</a>
+            </li>
+            <li>
+              <a href="/claim-checker">Free claim check</a>
+            </li>
           </ul>
         </div>
         <div>
-          <h4>Site</h4>
+          <h4>About the rules here</h4>
           <ul>
-            <li><a href="/privacy-policy">Privacy</a></li>
+            <li>Rules last checked: 9 Dec 2026</li>
+            <li>Next full review: first week of Jan 2027</li>
+            <li>
+              Every checker result names its official source and the day it was
+              last checked.
+            </li>
+            <li>
+              <a href="/about">About and how we check</a>
+            </li>
+            <li>
+              <a href="/disclaimer">Disclaimer</a>
+            </li>
+            <li>
+              <a href="/privacy-policy">Privacy</a>
+            </li>
             {CONTACT_EMAIL ? (
-              <li><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
+              <li>
+                <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+              </li>
             ) : null}
           </ul>
         </div>
