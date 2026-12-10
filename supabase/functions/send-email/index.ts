@@ -38,7 +38,10 @@ Deno.serve(async (req) => {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        from: from || "info@mail.travelonly.com",
+        from:
+          from ||
+          Deno.env.get("EMAIL_FROM") ||
+          "support@reviewthengo.com",
         to: [to],
         subject,
         text,

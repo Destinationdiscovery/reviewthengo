@@ -206,17 +206,18 @@ h2.s { font-family: var(--display); font-weight: 800; font-size: clamp(32px, 4.6
 
 /* checker-only theme, from the Dec 2026 mockup */
 .hero-photo {
-  background: linear-gradient(102deg, rgba(5, 28, 48, 0.92), rgba(8, 42, 68, 0.72)), var(--navy);
-  color: #fff;
+  background: linear-gradient(rgba(242, 248, 252, 0.9), rgba(242, 248, 252, 0.86)), url(/hero-airport-sunset.jpg) center 62% / cover no-repeat;
+  color: var(--ink);
   border-bottom: 4px solid var(--sunset);
 }
-.hero-photo .eyebrow { color: var(--sunset-soft); }
-.hero-photo h1 { color: #fff; }
-.hero-photo .lede { color: #EAF6FD; }
-.hero-photo .hint { color: #A9CCDF; }
-.hero-photo .btn { border-color: #fff; color: #fff; }
+.hero-photo .eyebrow { color: var(--accent); }
+.hero-photo h1 { color: var(--ink); }
+.hero-photo .lede { color: var(--muted); }
+.hero-photo .hint { color: var(--muted); }
+.hero-photo .btn { border-color: var(--ink); color: var(--ink); }
 .hero-photo .btn.solid { background: linear-gradient(135deg, #E8641E, #C94F10); border-color: #FF8A3D; color: #fff; }
-.amount-highlight { color: var(--sunset-soft); }
+.amount-highlight { color: var(--sunset); }
+.photo-credit { font-family: var(--mono); font-size: 12px; color: var(--muted); margin: 0; padding: 0 clamp(20px, 4vw, 48px) 14px; text-align: right; }
 .trust-strip { background: #fff; border-bottom: 1px solid var(--rule); padding: 14px 0; }
 .trust-strip p { margin: 0; font-size: 15px; }
 .trust-strip .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #1E7A34; margin-right: 8px; }

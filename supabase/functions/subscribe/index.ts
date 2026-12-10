@@ -75,7 +75,7 @@ Deno.serve(async (req) => {
         },
         body: JSON.stringify({
           from: "onboarding@resend.dev",
-          to: ["tlaracy@travelonly.com"],
+          to: [Deno.env.get("ADMIN_EMAIL") ?? "support@reviewthengo.com"],
           subject: `📬 New Subscriber: ${normalizedEmail}`,
           html: `
             <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:500px;margin:0 auto;padding:30px 20px;">

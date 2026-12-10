@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
+import { goToCheckout, isCheckoutLive } from "@/lib/stripe";
 import toolsCss from "../tools.css?url";
 
 const TITLE =
@@ -33,7 +34,10 @@ function ClaimPackPage() {
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!agreed) return;
-    setSubmitted(true);
+    // Sends the buyer to the Stripe Payment Link. When no link is
+    // configured yet, goToCheckout returns false and we show the preview
+    // message instead, taking no payment.
+    if (!goToCheckout(product)) setSubmitted(true);
   }
 
   const price = product === "pack" ? "$29 CAD, one time" : "$9 CAD, one time";
@@ -142,10 +146,17 @@ function ClaimPackPage() {
       <section className="band" id="checkout">
         <div className="wrap">
           <h2 className="s">Get the pack or the guide.</h2>
-          <p className="sub">
-            Checkout is not live yet. This preview takes no payment and sends
-            nothing. The Claim Pack and the Money Guide are not for sale yet.
-          </p>
+          {isCheckoutLive() ? (
+            <p className="sub">
+              Payment is taken securely by Stripe. You are buying a do it
+              yourself guide. You file your own claim.
+            </p>
+          ) : (
+            <p className="sub">
+              Checkout is not live yet. This preview takes no payment and sends
+              nothing. The Claim Pack and the Money Guide are not for sale yet.
+            </p>
+          )}
           <form className="card tool-form" onSubmit={onSubmit} noValidate>
             <div className="field">
               <label htmlFor="cp-product">Choose a product</label>

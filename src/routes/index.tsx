@@ -100,6 +100,13 @@ function Home() {
             </p>
           </div>
         </div>
+        <p className="photo-credit">
+          Photo: airplane at the gate at sunset, via{" "}
+          <a href="https://www.pexels.com/photo/airplane-on-airport-at-sunset-13203013/">
+            Pexels
+          </a>
+          .
+        </p>
       </div>
 
       <div className="trust-strip">

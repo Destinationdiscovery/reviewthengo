@@ -60,9 +60,9 @@ function nameOverlap(a: string, b: string): boolean {
 }
 
 const AGENT_BRANDING = {
-  name: "Tom Laracy",
-  email: "tlaracy@travelonly.com",
-  agency: "TravelOnly",
+  name: Deno.env.get("AGENT_NAME") ?? "ReviewThenGo",
+  email: Deno.env.get("AGENT_EMAIL") ?? "support@reviewthengo.com",
+  agency: Deno.env.get("AGENCY_NAME") ?? "ReviewThenGo",
 };
 
 function stripExpiryLanguage(md: string): string {
