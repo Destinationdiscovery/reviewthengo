@@ -149,3 +149,80 @@ describe("checker, exact result wording", () => {
     expect(r.sentence).toContain("We cannot tell yet");
   });
 });
+
+describe("checker, numeric amount for party totals", () => {
+  it("Canada large airline carries a numeric CAD amount", () => {
+    const r = checkFlight(
+      input({ country: "ca", size: "large", delay: "3to6" }),
+      TODAY,
+    );
+    expect(r.amountValue).toBe(400);
+    expect(r.amountCurrency).toBe("CAD");
+  });
+
+  it("Canada unsure size carries no single numeric amount", () => {
+    const r = checkFlight(input({ country: "ca", size: "unsure" }), TODAY);
+    expect(r.amountValue).toBeNull();
+    expect(r.amountCurrency).toBeNull();
+  });
+
+  it("Canada denied boarding carries a numeric CAD amount", () => {
+    const r = checkFlight(
+      input({ country: "ca", issue: "bumped", delay: "6to9" }),
+      TODAY,
+    );
+    expect(r.amountValue).toBe(1800);
+    expect(r.amountCurrency).toBe("CAD");
+  });
+
+  it("Europe long haul half pay carries 300 euros", () => {
+    const r = checkFlight(
+      input({ country: "eu", distance: "long", delay: "3to6" }),
+      TODAY,
+    );
+    expect(r.amountValue).toBe(300);
+    expect(r.amountCurrency).toBe("EUR");
+  });
+
+  it("UK medium distance carries 350 pounds", () => {
+    const r = checkFlight(
+      input({ country: "uk", distance: "medium", delay: "6to9" }),
+      TODAY,
+    );
+    expect(r.amountValue).toBe(350);
+    expect(r.amountCurrency).toBe("GBP");
+  });
+
+  it("USA denied boarding percentage carries no numeric amount", () => {
+    const r = checkFlight(
+      input({ country: "us", issue: "bumped", delay: "9plus" }),
+      TODAY,
+    );
+    expect(r.amountValue).toBeNull();
+    expect(r.amountCurrency).toBeNull();
+  });
+
+  it("USA refund carries no numeric amount", () => {
+    const r = checkFlight(
+      input({
+        country: "us",
+        issue: "cancel",
+        acceptedRebooking: false,
+        ticketPrice: "412",
+      }),
+      TODAY,
+    );
+    expect(r.amountValue).toBeNull();
+    expect(r.amountCurrency).toBeNull();
+  });
+
+  it("not eligible results carry no numeric amount", () => {
+    const r = checkFlight(input({ country: "ca", delay: "under3" }), TODAY);
+    expect(r.amountValue).toBeNull();
+    expect(r.amountCurrency).toBeNull();
+  });
+
+  it("default passenger count is 1", () => {
+    expect(DEFAULT_INPUT.passengers).toBe(1);
+  });
+});
