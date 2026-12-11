@@ -17,7 +17,7 @@ function submit() {
 }
 
 describe("Checker component", () => {
-  it("Canada large airline, 3 to 6 hours late, shows the exact eligible sentence and the pack CTA", () => {
+  it("Canada large airline, 3 to 6 hours late, shows the exact eligible sentence and the free guide link", () => {
     render(<Checker />);
     setDate("2026-11-01");
     setSelect("How late did you arrive at your final destination?", "3to6");
@@ -28,7 +28,7 @@ describe("Checker component", () => {
         "Based on the information you entered, you may be eligible for $400 (large airline), with a deadline of November 1, 2027 (1 year from your flight date, the airline has 30 days to reply) to submit.",
       ),
     ).toBeTruthy();
-    expect(screen.getByText("Build my Claim Pack, $29")).toBeTruthy();
+    expect(screen.getByText("Read the free guide")).toBeTruthy();
     expect(
       screen.getByText(
         "General information only, not legal advice. The airline decides your claim.",
@@ -36,7 +36,7 @@ describe("Checker component", () => {
     ).toBeTruthy();
   });
 
-  it("Canada under 3 hours late shows the exact not eligible sentence and no pack CTA", () => {
+  it("Canada under 3 hours late shows the exact not eligible sentence and the free guide link", () => {
     render(<Checker />);
     setDate("2026-11-01");
     setSelect("How late did you arrive at your final destination?", "under3");
@@ -46,7 +46,7 @@ describe("Checker component", () => {
         "Sorry, it appears you are not eligible based on the information you entered. Reason: Your flight arrived less than 3 hours late.",
       ),
     ).toBeTruthy();
-    expect(screen.queryByText("Build my Claim Pack, $29")).toBeNull();
+    expect(screen.getByText("Read the free guide")).toBeTruthy();
   });
 
   it("USA denied boarding shows the exact eligible template, with no invented submit date", () => {
@@ -60,7 +60,7 @@ describe("Checker component", () => {
         "Based on the information you entered, you may be eligible for 200% of your one-way fare, up to $1,075, with a deadline of no separate submit deadline, the airline must pay denied boarding compensation at the airport to submit.",
       ),
     ).toBeTruthy();
-    expect(screen.getByText("Build my Claim Pack, $29")).toBeTruthy();
+    expect(screen.getByText("Read the free guide")).toBeTruthy();
   });
 
   it("USA delay alone shows the not eligible sentence about no fixed delay payment", () => {

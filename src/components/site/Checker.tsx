@@ -3,10 +3,9 @@
 // Four country tabs, six questions at most, instant result, no gate, no
 // email before the result, nothing typed is sent or saved. Result wording
 // comes from src/lib/checker.ts, which uses the exact templates Tommy
-// approved on 9 Dec 2026. Eligible results carry the Claim Pack call to
-// action. The Claim Pack and Money Guide are not for sale yet, so the
-// buttons go to the Claim Pack page, where checkout is a clearly marked
-// stub, not live.
+// approved on 9 Dec 2026. Eligible results link to the free guide on this
+// site. The Claim Pack and Money Guide are coming soon and are not for sale,
+// so nothing here sells anything or takes payment.
 
 import { useRef, useState, type FormEvent } from "react";
 import {
@@ -25,13 +24,6 @@ import {
 } from "@/lib/checker";
 
 const COUNTRIES: Country[] = ["ca", "eu", "uk", "us"];
-
-const PACK_NAME: Record<Country, string> = {
-  ca: "Canada Claim Pack",
-  eu: "Europe Claim Pack",
-  uk: "UK Claim Pack",
-  us: "USA Claim Pack",
-};
 
 const AMOUNT_PREVIEW: Record<Country, string> = {
   ca: "$400 / $700 / $1,000",
@@ -105,25 +97,28 @@ export function CheckerResultCard({ result }: { result: CheckerResult }) {
       </p>
       {result.eligible === true ? (
         <div className="pack-cta">
-          <h3>Ready to claim it? Get the Claim Pack, $29</h3>
+          <h3>Ready to claim it? Read the free guide</h3>
           <p>
-            The pack gives you the letter written for this exact flight, the
-            escalation letters, the regulator pack and your deadline sheet. You
-            send it and keep the whole amount, no percentage, ever.
+            The free guide shows you how to file the claim yourself, step by
+            step: what to gather, what to put in your letter, the amounts and
+            deadlines for your country, and what to do if the airline refuses
+            or does not reply.
           </p>
           <div className="btns">
-            <a className="btn solid" href="/claim-pack">
-              Build my Claim Pack, $29
-            </a>
-            <a className="btn" href="/claim-pack">
-              Get the guide, $9
+            <a className="btn solid" href={`/free-guide#${result.pack}`}>
+              Read the free guide
             </a>
           </div>
           <p className="hint">
-            Not ready for the pack? Start with the guide for this rule, $9,
-            credited in full toward the Claim Pack for 30 days.
+            A Claim Pack with a letter written for this exact flight is coming
+            soon.
           </p>
         </div>
+      ) : result.eligible === false ? (
+        <p className="hint">
+          Want to understand the rule and what would need to change?{" "}
+          <a href={`/free-guide#${result.pack}`}>Read the free guide</a>.
+        </p>
       ) : null}
       <p className="hint">{DISCLAIMER_LINE}</p>
     </div>
@@ -419,5 +414,3 @@ export function CountryCards() {
     </section>
   );
 }
-
-export { PACK_NAME };

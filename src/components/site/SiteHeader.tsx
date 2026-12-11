@@ -19,7 +19,7 @@ export default function SiteHeader() {
             <a href="/claim-checker?country=eu">Europe checker</a>
             <a href="/claim-checker?country=uk">UK checker</a>
             <a href="/claim-checker?country=us">USA checker</a>
-            <a href="/claim-pack">Claim Pack, $29</a>
+            <a href="/free-guide">Free guide</a>
           </nav>
         </div>
       </header>

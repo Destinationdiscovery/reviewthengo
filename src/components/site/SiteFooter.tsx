@@ -35,10 +35,10 @@ export default function SiteFooter() {
           <h4>Claim it yourself</h4>
           <ul>
             <li>
-              <a href="/claim-pack">The Money Guide, $9</a>
+              <a href="/free-guide">Free guide</a>
             </li>
             <li>
-              <a href="/claim-pack">Claim Pack, $29</a>
+              <a href="/claim-pack">Claim Pack, coming soon</a>
             </li>
             <li>
               <a href="/claim-checker">Free claim check</a>

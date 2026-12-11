@@ -194,7 +194,7 @@ function canada(input: CheckerInput, today: string): CheckerResult {
   const deadlineDate = addYears(input.flightDate, 1);
   const deadline = `${formatDate(deadlineDate)} (1 year from your flight date, the airline has 30 days to reply)`;
   const nextStep =
-    "Send a written claim to the airline that operated your flight. Use the Canada Claim Pack to file it yourself.";
+    "Send a written claim to the airline that operated your flight. Read the free guide to file it yourself.";
   const rerun =
     "Check your arrival time and the reason the airline gave. If that information changes, run the checker again.";
 
@@ -243,7 +243,7 @@ function europe(input: CheckerInput): CheckerResult {
   const deadline =
     "the national limit in your country, often 2 to 6 years from your flight date";
   const nextStep =
-    "Send a written claim to the airline. Use the Europe Claim Pack to file it yourself.";
+    "Send a written claim to the airline. Read the free guide to file it yourself.";
   const rerun =
     "Check your arrival time, notice period, and the reason the airline gave. If that information changes, run the checker again.";
 
@@ -279,7 +279,7 @@ function uk(input: CheckerInput, today: string): CheckerResult {
   const deadlineDate = addYears(input.flightDate, 6);
   const deadline = `${formatDate(deadlineDate)}, 6 years from your flight date in England, Wales, and Northern Ireland, 5 years in Scotland`;
   const nextStep =
-    "Send a written claim to the airline. If it refuses or does not reply within 8 weeks, use its dispute scheme or contact the Civil Aviation Authority. Use the UK Claim Pack to file it yourself.";
+    "Send a written claim to the airline. If it refuses or does not reply within 8 weeks, use its dispute scheme or contact the Civil Aviation Authority. Read the free guide to file it yourself.";
   const rerun =
     "Check your arrival time, notice period, and the reason the airline gave. If that information changes, run the checker again.";
 
@@ -337,7 +337,7 @@ function usa(input: CheckerInput): CheckerResult {
       amount,
       "no separate submit deadline, the airline must pay denied boarding compensation at the airport",
       "You were involuntarily denied boarding on an oversold flight leaving the USA, and you checked in on time.",
-      "Ask the airline in writing for the denied boarding compensation and the written statement of your rights. Use the USA Claim Pack to file it yourself.",
+      "Ask the airline in writing for the denied boarding compensation and the written statement of your rights. Read the free guide to file it yourself.",
     );
   }
 
@@ -373,7 +373,7 @@ function usa(input: CheckerInput): CheckerResult {
     amount,
     refundDeadline,
     "Your flight was cancelled for any reason, or it was changed by a lot, and you chose not to travel and did not accept a rebooking, credit, or voucher. A big change means 3 hours or more early or late on a domestic flight, 6 hours or more on an international flight, a different airport, an added connection, or a downgrade.",
-    "Tell the airline in writing that you do not accept the rebooking or voucher and want a refund to your original payment method. Use the USA Claim Pack to file it yourself.",
+    "Tell the airline in writing that you do not accept the rebooking or voucher and want a refund to your original payment method. Read the free guide to file it yourself.",
   );
 }
 

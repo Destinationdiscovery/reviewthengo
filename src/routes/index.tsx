@@ -43,16 +43,16 @@ function Home() {
             </p>
             <p className="lede">
               <strong>We do not file claims for you.</strong> We show you the
-              rule, the amount and the deadline, so you can claim it yourself or
-              use a Claim Pack.
+              rule, the amount and the deadline, so you can claim it yourself
+              with the free guide.
             </p>
             <p className="hint">Free no obligation check below.</p>
             <div className="cta">
               <a className="btn solid" href="#checker">
                 Check my flight
               </a>
-              <a className="btn" href="/claim-pack">
-                See the Claim Pack, $29
+              <a className="btn" href="/free-guide">
+                Read the free guide
               </a>
             </div>
           </div>
@@ -153,13 +153,12 @@ function Home() {
             <div className="tool">
               <h3>3. Claim it yourself</h3>
               <p>
-                File with the airline using the free steps in your result, or
-                use a Claim Pack for a letter written for your exact flight.
-                Either way the compensation is yours, we take no percentage,
-                ever.
+                File with the airline using the free steps in your result and
+                the free guide. Either way the compensation is yours, we take
+                no percentage, ever.
               </p>
-              <a className="btn solid" href="/claim-pack">
-                See the Claim Pack
+              <a className="btn solid" href="/free-guide">
+                Read the free guide
               </a>
             </div>
           </div>
@@ -173,54 +172,49 @@ function Home() {
           </h2>
           <p className="sub">
             Done-for-you claims services typically keep around 35% of your
-            payout because they do the chasing for you. We charge a flat price
-            because you do it yourself. If you will do 20 minutes of work, you
-            keep the rest.
+            payout because they do the chasing for you. We show you how to do
+            it yourself, so you keep the rest. If you will do 20 minutes of
+            work, you keep the rest.
           </p>
           <p className="sub">
-            No percentage, no success fee, ever. You pay the flat price once and
-            keep everything the airline pays you.
+            No percentage, no success fee, ever. You keep everything the
+            airline pays you.
           </p>
           <div className="tools pair">
             <div className="tool">
-              <span className="chip ok">The guide</span>
-              <h3>Was Your Flight Delayed? The Money Guide, $9</h3>
+              <span className="chip ok">Free</span>
+              <h3>The free guide: how to claim it yourself</h3>
               <p>
-                One PDF plus a web version. How to check any past flight, which
-                rule applies, the amounts and deadlines with worked calendar
-                dates, the filing steps, and what the airline will say. It tells
-                you what to file, the Claim Pack writes it for your flight.
+                The steps, the evidence to gather, what to put in your letter,
+                the amounts and deadlines by country, and what to do if the
+                airline refuses or does not reply. Free, on this site, no
+                email, no account.
               </p>
-              <p>
-                <strong>$9 CAD, one time.</strong> Credited in full toward the
-                Claim Pack for 30 days, so the pack is $20, not $29.
-              </p>
-              <a className="btn" href="/claim-pack">
-                Get the guide, $9
+              <a className="btn solid" href="/free-guide">
+                Read the free guide
               </a>
             </div>
             <div className="tool">
-              <span className="chip ok">The pack</span>
-              <h3>The Claim Pack, $29</h3>
+              <span className="chip ok">Coming soon</span>
+              <h3>The Claim Pack</h3>
               <p>
-                You answer 8 to 10 questions about your flight. You get a
-                personalised letter, the escalation letters, the regulator pack
-                and a deadline sheet. You send it. If the airline pays, the
-                whole amount is yours. We take no percentage, ever.
+                A letter written for your exact flight, the escalation letters,
+                the regulator pack and a deadline sheet. You send it. If the
+                airline pays, the whole amount is yours. We take no percentage,
+                ever.
               </p>
               <p>
-                <strong>$29 CAD, one time.</strong> Launch price $19 for the
-                first 100 buyers. One flight, up to 4 passengers on the same
-                booking.
+                <strong>Coming soon.</strong> Not for sale yet, and this site
+                takes no payment.
               </p>
-              <a className="btn solid" href="/claim-pack">
-                See the Claim Pack, $29
+              <a className="btn" href="/claim-pack">
+                See what is coming
               </a>
             </div>
           </div>
           <p className="hint">
-            The Claim Pack and the Money Guide are not for sale yet. The
-            checkout on this site is a preview only, it takes no payment.
+            The Claim Pack and the Money Guide are coming soon. They are not
+            for sale yet, and this site takes no payment.
           </p>
         </div>
       </section>

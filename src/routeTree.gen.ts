@@ -17,6 +17,7 @@ import { Route as ClaimPackRouteImport } from './routes/claim-pack'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as FlightCancelledRouteImport } from './routes/flight-cancelled'
 import { Route as FlightClaimsRouteImport } from './routes/flight-claims'
+import { Route as FreeGuideRouteImport } from './routes/free-guide'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 
 const IndexRoute = IndexRouteImport.update({
@@ -59,6 +60,11 @@ const FlightClaimsRoute = FlightClaimsRouteImport.update({
   path: '/flight-claims',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FreeGuideRoute = FreeGuideRouteImport.update({
+  id: '/free-guide',
+  path: '/free-guide',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
   id: '/privacy-policy',
   path: '/privacy-policy',
@@ -74,6 +80,7 @@ export interface FileRoutesByFullPath {
   '/disclaimer': typeof DisclaimerRoute
   '/flight-cancelled': typeof FlightCancelledRoute
   '/flight-claims': typeof FlightClaimsRoute
+  '/free-guide': typeof FreeGuideRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
 }
 export interface FileRoutesByTo {
@@ -85,6 +92,7 @@ export interface FileRoutesByTo {
   '/disclaimer': typeof DisclaimerRoute
   '/flight-cancelled': typeof FlightCancelledRoute
   '/flight-claims': typeof FlightClaimsRoute
+  '/free-guide': typeof FreeGuideRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
 }
 export interface FileRoutesById {
@@ -97,6 +105,7 @@ export interface FileRoutesById {
   '/disclaimer': typeof DisclaimerRoute
   '/flight-cancelled': typeof FlightCancelledRoute
   '/flight-claims': typeof FlightClaimsRoute
+  '/free-guide': typeof FreeGuideRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
 }
 export interface FileRouteTypes {
@@ -110,6 +119,7 @@ export interface FileRouteTypes {
     | '/disclaimer'
     | '/flight-cancelled'
     | '/flight-claims'
+    | '/free-guide'
     | '/privacy-policy'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -121,6 +131,7 @@ export interface FileRouteTypes {
     | '/disclaimer'
     | '/flight-cancelled'
     | '/flight-claims'
+    | '/free-guide'
     | '/privacy-policy'
   id:
     | '__root__'
@@ -132,6 +143,7 @@ export interface FileRouteTypes {
     | '/disclaimer'
     | '/flight-cancelled'
     | '/flight-claims'
+    | '/free-guide'
     | '/privacy-policy'
   fileRoutesById: FileRoutesById
 }
@@ -144,6 +156,7 @@ export interface RootRouteChildren {
   DisclaimerRoute: typeof DisclaimerRoute
   FlightCancelledRoute: typeof FlightCancelledRoute
   FlightClaimsRoute: typeof FlightClaimsRoute
+  FreeGuideRoute: typeof FreeGuideRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
 }
 
@@ -205,6 +218,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FlightClaimsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/free-guide': {
+      id: '/free-guide'
+      path: '/free-guide'
+      fullPath: '/free-guide'
+      preLoaderRoute: typeof FreeGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacy-policy': {
       id: '/privacy-policy'
       path: '/privacy-policy'
@@ -224,6 +244,7 @@ const rootRouteChildren: RootRouteChildren = {
   DisclaimerRoute: DisclaimerRoute,
   FlightCancelledRoute: FlightCancelledRoute,
   FlightClaimsRoute: FlightClaimsRoute,
+  FreeGuideRoute: FreeGuideRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
 }
 export const routeTree = rootRouteImport
