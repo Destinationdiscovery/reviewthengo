@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ClaimCheckerPage } from "./flight-claims";
+import { ClaimCheckerPage } from "./claim-checker";
 import { pageHead } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
 
