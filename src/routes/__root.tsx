@@ -20,8 +20,51 @@ const SITE_TITLE = "Flight Delayed or Cancelled? Check Your Compensation by Coun
 const SITE_DESCRIPTION =
   "Flight delayed or cancelled? Check what you may be eligible for by country, Canada APPR, Europe EU261, UK UK261 and USA US DOT. Free check, no email, no account.";
 
+const HEAD_LINKS = [
+  { rel: "stylesheet", href: appCss },
+  { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+  { rel: "icon", type: "image/png", href: "/favicon.png" },
+  { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+  { rel: "manifest", href: "/manifest.webmanifest" },
+  { rel: "preconnect", href: "https://fonts.googleapis.com" },
+  { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" as const },
+  {
+    rel: "stylesheet",
+    href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap",
+  },
+];
+
+// Head for a URL that matches no route. The root notFoundComponent renders
+// with a real 404 status; this gives it a distinct title, robots noindex,
+// and no homepage title, description, or social tags.
+const NOT_FOUND_HEAD = {
+  meta: [
+    { charSet: "UTF-8" },
+    {
+      name: "viewport",
+      content: "width=device-width, initial-scale=1.0, viewport-fit=cover",
+    },
+    { title: "Page not found | ReviewThenGo" },
+    {
+      name: "description",
+      content:
+        "This page does not exist on ReviewThenGo. Go back home or use the free flight compensation checker.",
+    },
+    { name: "robots", content: "noindex, follow" },
+    { name: "theme-color", content: "#E7EAE3" },
+  ],
+  links: HEAD_LINKS,
+};
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
+  head: ({ match }) =>
+    // Unmatched URLs set _notFound on the root match (the route itself
+    // loads fine, so status stays "success"); a loader-thrown notFound
+    // sets status "notFound". Either way the root notFoundComponent
+    // renders, so give it the noindex 404 head.
+    match._notFound || match.status === "notFound"
+      ? NOT_FOUND_HEAD
+      : ({
     meta: [
       { charSet: "UTF-8" },
       {
@@ -47,19 +90,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:image", content: OG_IMAGE },
       { name: "twitter:image:alt", content: OG_IMAGE_ALT },
     ],
-    links: [
-      { rel: "stylesheet", href: appCss },
-      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
-      { rel: "icon", type: "image/png", href: "/favicon.png" },
-      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
-      { rel: "manifest", href: "/manifest.webmanifest" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap",
-      },
-    ],
+    links: HEAD_LINKS,
     scripts: [
       // Google tag (gtag.js), unchanged from before
       { src: "https://www.googletagmanager.com/gtag/js?id=G-NX8EH57X1W", async: true },
@@ -85,7 +116,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         children: JSON.stringify(siteGraph),
       },
     ],
-  }),
+      }),
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFound,
