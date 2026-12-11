@@ -10,9 +10,7 @@ import { resolve, dirname } from "path";
 const SITE = "https://www.reviewthengo.com";
 const PAGES: { path: string; lastmod: string }[] = [
   { path: "/", lastmod: "2026-12-10" },
-  { path: "/flight-claims", lastmod: "2026-12-09" },
   { path: "/claim-checker", lastmod: "2026-12-09" },
-  { path: "/flight-cancelled", lastmod: "2026-12-09" },
   { path: "/free-guide", lastmod: "2026-12-10" },
   { path: "/claim-pack", lastmod: "2026-12-10" },
   { path: "/about", lastmod: "2026-12-09" },

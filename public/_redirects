@@ -1,0 +1,17 @@
+# Redirects for retired checker URLs. Cloudflare Workers Static Assets
+# applies this file at the edge, before the Worker runs, and redirects
+# are followed even when no static asset matches the request path.
+# 301 is explicit on every line: Cloudflare defaults to 302 if omitted.
+# Both slash and no-slash forms are listed because static rules match
+# exact paths. Query strings are preserved by Cloudflare. The same four
+# redirects are also handled inside the Worker in src/server.ts, so the
+# 301 holds even if this file is not picked up by the deploy.
+
+/flight-claims /claim-checker 301
+/flight-claims/ /claim-checker 301
+/flight-cancelled /claim-checker 301
+/flight-cancelled/ /claim-checker 301
+/checker /claim-checker 301
+/checker/ /claim-checker 301
+/check /claim-checker 301
+/check/ /claim-checker 301
