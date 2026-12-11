@@ -146,8 +146,9 @@ function Home() {
               <p>
                 The checker names the rule that covers your flight, the exact
                 amount it sets per passenger, and your claim deadline as a
-                calendar date, with the official source and the day it was last
-                checked.
+                calendar date where the rule sets one; for EU261 we show the
+                national time limit for the country you claim in, with the
+                official source and the day it was last checked.
               </p>
             </div>
             <div className="tool">
