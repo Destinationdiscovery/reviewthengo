@@ -12,13 +12,16 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AirCanadaCompensationRouteImport } from './routes/air-canada-compensation'
 import { Route as ClaimCheckerRouteImport } from './routes/claim-checker'
 import { Route as ClaimPackRouteImport } from './routes/claim-pack'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
-import { Route as FlightCancelledRouteImport } from './routes/flight-cancelled'
-import { Route as FlightClaimsRouteImport } from './routes/flight-claims'
+import { Route as DisruptionWatchRouteImport } from './routes/disruption-watch'
+import { Route as DiyVsClaimsCompanyRouteImport } from './routes/diy-vs-claims-company'
 import { Route as FreeGuideRouteImport } from './routes/free-guide'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
+import { Route as RefundVsCompensationRouteImport } from './routes/refund-vs-compensation'
+import { Route as TorontoPearsonCompensationRouteImport } from './routes/toronto-pearson-compensation'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -33,6 +36,11 @@ const AboutRoute = AboutRouteImport.update({
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AirCanadaCompensationRoute = AirCanadaCompensationRouteImport.update({
+  id: '/air-canada-compensation',
+  path: '/air-canada-compensation',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ClaimCheckerRoute = ClaimCheckerRouteImport.update({
@@ -50,14 +58,14 @@ const DisclaimerRoute = DisclaimerRouteImport.update({
   path: '/disclaimer',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FlightCancelledRoute = FlightCancelledRouteImport.update({
-  id: '/flight-cancelled',
-  path: '/flight-cancelled',
+const DisruptionWatchRoute = DisruptionWatchRouteImport.update({
+  id: '/disruption-watch',
+  path: '/disruption-watch',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FlightClaimsRoute = FlightClaimsRouteImport.update({
-  id: '/flight-claims',
-  path: '/flight-claims',
+const DiyVsClaimsCompanyRoute = DiyVsClaimsCompanyRouteImport.update({
+  id: '/diy-vs-claims-company',
+  path: '/diy-vs-claims-company',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FreeGuideRoute = FreeGuideRouteImport.update({
@@ -70,43 +78,63 @@ const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
   path: '/privacy-policy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RefundVsCompensationRoute = RefundVsCompensationRouteImport.update({
+  id: '/refund-vs-compensation',
+  path: '/refund-vs-compensation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TorontoPearsonCompensationRoute =
+  TorontoPearsonCompensationRouteImport.update({
+    id: '/toronto-pearson-compensation',
+    path: '/toronto-pearson-compensation',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
+  '/air-canada-compensation': typeof AirCanadaCompensationRoute
   '/claim-checker': typeof ClaimCheckerRoute
   '/claim-pack': typeof ClaimPackRoute
   '/disclaimer': typeof DisclaimerRoute
-  '/flight-cancelled': typeof FlightCancelledRoute
-  '/flight-claims': typeof FlightClaimsRoute
+  '/disruption-watch': typeof DisruptionWatchRoute
+  '/diy-vs-claims-company': typeof DiyVsClaimsCompanyRoute
   '/free-guide': typeof FreeGuideRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
+  '/refund-vs-compensation': typeof RefundVsCompensationRoute
+  '/toronto-pearson-compensation': typeof TorontoPearsonCompensationRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
+  '/air-canada-compensation': typeof AirCanadaCompensationRoute
   '/claim-checker': typeof ClaimCheckerRoute
   '/claim-pack': typeof ClaimPackRoute
   '/disclaimer': typeof DisclaimerRoute
-  '/flight-cancelled': typeof FlightCancelledRoute
-  '/flight-claims': typeof FlightClaimsRoute
+  '/disruption-watch': typeof DisruptionWatchRoute
+  '/diy-vs-claims-company': typeof DiyVsClaimsCompanyRoute
   '/free-guide': typeof FreeGuideRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
+  '/refund-vs-compensation': typeof RefundVsCompensationRoute
+  '/toronto-pearson-compensation': typeof TorontoPearsonCompensationRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
+  '/air-canada-compensation': typeof AirCanadaCompensationRoute
   '/claim-checker': typeof ClaimCheckerRoute
   '/claim-pack': typeof ClaimPackRoute
   '/disclaimer': typeof DisclaimerRoute
-  '/flight-cancelled': typeof FlightCancelledRoute
-  '/flight-claims': typeof FlightClaimsRoute
+  '/disruption-watch': typeof DisruptionWatchRoute
+  '/diy-vs-claims-company': typeof DiyVsClaimsCompanyRoute
   '/free-guide': typeof FreeGuideRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
+  '/refund-vs-compensation': typeof RefundVsCompensationRoute
+  '/toronto-pearson-compensation': typeof TorontoPearsonCompensationRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -114,50 +142,62 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/admin'
+    | '/air-canada-compensation'
     | '/claim-checker'
     | '/claim-pack'
     | '/disclaimer'
-    | '/flight-cancelled'
-    | '/flight-claims'
+    | '/disruption-watch'
+    | '/diy-vs-claims-company'
     | '/free-guide'
     | '/privacy-policy'
+    | '/refund-vs-compensation'
+    | '/toronto-pearson-compensation'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/admin'
+    | '/air-canada-compensation'
     | '/claim-checker'
     | '/claim-pack'
     | '/disclaimer'
-    | '/flight-cancelled'
-    | '/flight-claims'
+    | '/disruption-watch'
+    | '/diy-vs-claims-company'
     | '/free-guide'
     | '/privacy-policy'
+    | '/refund-vs-compensation'
+    | '/toronto-pearson-compensation'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/admin'
+    | '/air-canada-compensation'
     | '/claim-checker'
     | '/claim-pack'
     | '/disclaimer'
-    | '/flight-cancelled'
-    | '/flight-claims'
+    | '/disruption-watch'
+    | '/diy-vs-claims-company'
     | '/free-guide'
     | '/privacy-policy'
+    | '/refund-vs-compensation'
+    | '/toronto-pearson-compensation'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AdminRoute: typeof AdminRoute
+  AirCanadaCompensationRoute: typeof AirCanadaCompensationRoute
   ClaimCheckerRoute: typeof ClaimCheckerRoute
   ClaimPackRoute: typeof ClaimPackRoute
   DisclaimerRoute: typeof DisclaimerRoute
-  FlightCancelledRoute: typeof FlightCancelledRoute
-  FlightClaimsRoute: typeof FlightClaimsRoute
+  DisruptionWatchRoute: typeof DisruptionWatchRoute
+  DiyVsClaimsCompanyRoute: typeof DiyVsClaimsCompanyRoute
   FreeGuideRoute: typeof FreeGuideRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
+  RefundVsCompensationRoute: typeof RefundVsCompensationRoute
+  TorontoPearsonCompensationRoute: typeof TorontoPearsonCompensationRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -183,6 +223,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/air-canada-compensation': {
+      id: '/air-canada-compensation'
+      path: '/air-canada-compensation'
+      fullPath: '/air-canada-compensation'
+      preLoaderRoute: typeof AirCanadaCompensationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/claim-checker': {
       id: '/claim-checker'
       path: '/claim-checker'
@@ -204,18 +251,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DisclaimerRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/flight-cancelled': {
-      id: '/flight-cancelled'
-      path: '/flight-cancelled'
-      fullPath: '/flight-cancelled'
-      preLoaderRoute: typeof FlightCancelledRouteImport
+    '/disruption-watch': {
+      id: '/disruption-watch'
+      path: '/disruption-watch'
+      fullPath: '/disruption-watch'
+      preLoaderRoute: typeof DisruptionWatchRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/flight-claims': {
-      id: '/flight-claims'
-      path: '/flight-claims'
-      fullPath: '/flight-claims'
-      preLoaderRoute: typeof FlightClaimsRouteImport
+    '/diy-vs-claims-company': {
+      id: '/diy-vs-claims-company'
+      path: '/diy-vs-claims-company'
+      fullPath: '/diy-vs-claims-company'
+      preLoaderRoute: typeof DiyVsClaimsCompanyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/free-guide': {
@@ -232,6 +279,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyPolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/refund-vs-compensation': {
+      id: '/refund-vs-compensation'
+      path: '/refund-vs-compensation'
+      fullPath: '/refund-vs-compensation'
+      preLoaderRoute: typeof RefundVsCompensationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/toronto-pearson-compensation': {
+      id: '/toronto-pearson-compensation'
+      path: '/toronto-pearson-compensation'
+      fullPath: '/toronto-pearson-compensation'
+      preLoaderRoute: typeof TorontoPearsonCompensationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -239,13 +300,16 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AdminRoute: AdminRoute,
+  AirCanadaCompensationRoute: AirCanadaCompensationRoute,
   ClaimCheckerRoute: ClaimCheckerRoute,
   ClaimPackRoute: ClaimPackRoute,
   DisclaimerRoute: DisclaimerRoute,
-  FlightCancelledRoute: FlightCancelledRoute,
-  FlightClaimsRoute: FlightClaimsRoute,
+  DisruptionWatchRoute: DisruptionWatchRoute,
+  DiyVsClaimsCompanyRoute: DiyVsClaimsCompanyRoute,
   FreeGuideRoute: FreeGuideRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
+  RefundVsCompensationRoute: RefundVsCompensationRoute,
+  TorontoPearsonCompensationRoute: TorontoPearsonCompensationRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -82,6 +82,11 @@ export function ClaimCheckerPage() {
         <div className="wrap">
           <h2 className="s">What the rules pay.</h2>
           <p className="sub">
+            These are the amounts the rules set when the conditions are met.
+            Your checker result names the rule, amount, and deadline for your
+            flight. The airline decides your claim.
+          </p>
+          <p className="sub">
             Canada APPR: $400, $700 or $1,000 on a large airline, $125, $250 or
             $500 on a small airline, for arrival delays of 3, 6 and 9 hours.
             Denied boarding pays $900, $1,800 or $2,400. Europe EU261: 250, 400
@@ -143,7 +148,8 @@ export function ClaimCheckerPage() {
             to travel. Compensation is a separate fixed amount the rule sets
             for a delay, cancellation or denied boarding. In the USA there is
             no fixed cash payment for a delay alone. You may be eligible for a
-            refund only.
+            refund only. Read the <a href="/refund-vs-compensation">refund
+            versus compensation explainer</a>.
           </p>
         </div>
       </section>

@@ -388,7 +388,12 @@ function FreeGuide() {
         significantly changed and you did not accept a rebooking, credit or
         voucher, the airline must refund the price of the unused part of your
         ticket to your original payment method: within 7 business days if you
-        paid by card, within 20 calendar days if you paid another way.
+        paid by card, within 20 calendar days if you paid another way. A
+        refund and compensation are different rights; read the{" "}
+        <a href="/refund-vs-compensation">
+          refund versus compensation explainer
+        </a>
+        .
       </p>
       <p>
         <strong>Denied boarding.</strong> If you were involuntarily denied

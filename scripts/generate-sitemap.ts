@@ -10,12 +10,17 @@ import { resolve, dirname } from "path";
 const SITE = "https://www.reviewthengo.com";
 const PAGES: { path: string; lastmod: string }[] = [
   { path: "/", lastmod: "2026-12-10" },
-  { path: "/claim-checker", lastmod: "2026-12-09" },
+  { path: "/claim-checker", lastmod: "2026-12-10" },
   { path: "/free-guide", lastmod: "2026-12-10" },
   { path: "/claim-pack", lastmod: "2026-12-10" },
-  { path: "/about", lastmod: "2026-12-09" },
-  { path: "/disclaimer", lastmod: "2026-12-09" },
+  { path: "/about", lastmod: "2026-12-10" },
+  { path: "/disclaimer", lastmod: "2026-12-10" },
   { path: "/privacy-policy", lastmod: "2026-12-10" },
+  { path: "/refund-vs-compensation", lastmod: "2026-12-10" },
+  { path: "/air-canada-compensation", lastmod: "2026-12-10" },
+  { path: "/toronto-pearson-compensation", lastmod: "2026-12-10" },
+  { path: "/disruption-watch", lastmod: "2026-12-10" },
+  { path: "/diy-vs-claims-company", lastmod: "2026-12-10" },
 ];
 const OUT_PATH = resolve("public/sitemap.xml");
 
