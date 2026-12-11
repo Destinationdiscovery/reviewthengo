@@ -3,13 +3,19 @@
 
 import { CONTACT_EMAIL, SITE_URL } from "@/lib/site";
 
-export const SITE_NAME = "reviewthengo";
+export const SITE_NAME = "ReviewThenGo";
 export const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 export const OG_IMAGE_ALT =
-  "reviewthengo: flight delay and cancellation compensation checker for Canada, Europe, the UK and the USA.";
+  "ReviewThenGo: flight delay and cancellation compensation checker for Canada, Europe, the UK and the USA.";
 
 export type Crumb = { name: string; path: string };
 export type FaqLike = { q: string; a: string };
+export type HowToStepLike = { name: string; text: string };
+export type HowToLike = {
+  name: string;
+  description?: string;
+  steps: HowToStepLike[];
+};
 
 type Options = {
   title: string;
@@ -18,6 +24,7 @@ type Options = {
   modified: string; // ISO date, for example 2026-10-02
   crumbs?: Crumb[];
   faq?: FaqLike[];
+  howto?: HowToLike;
   css?: string;
   type?: "WebPage" | "AboutPage" | "Article";
   published?: string;
@@ -74,6 +81,20 @@ export function pageHead(o: Options) {
         "@type": "Question",
         name: f.q,
         acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    });
+  }
+
+  if (o.howto && o.howto.steps.length > 0) {
+    graph.push({
+      "@type": "HowTo",
+      "@id": `${url}#howto`,
+      name: o.howto.name,
+      ...(o.howto.description ? { description: o.howto.description } : {}),
+      step: o.howto.steps.map((s) => ({
+        "@type": "HowToStep",
+        name: s.name,
+        text: s.text,
       })),
     });
   }

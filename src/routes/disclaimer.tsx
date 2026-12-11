@@ -6,9 +6,9 @@ import { pageHead } from "@/lib/seo";
 // Have a licensed professional in your jurisdiction read it before you rely on it.
 // Draft disclaimer wording, Dec 9, 2026, prepared for Tommy to review.
 
-const TITLE = "Disclaimer: legal information, not legal advice | reviewthengo";
+const TITLE = "Disclaimer: Legal Information, Not Legal Advice";
 const DESCRIPTION =
-  "reviewthengo is not a law firm and gives legal information, not legal advice. We file nothing for you, promise no outcome, and are not liable for how you use it.";
+  "ReviewThenGo gives legal information, not legal advice. We file nothing for you, promise no outcome, and are not liable for how you use it.";
 
 export const Route = createFileRoute("/disclaimer")({
   head: () =>

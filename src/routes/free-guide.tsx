@@ -2,10 +2,72 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ComparisonTable } from "@/components/site/CheckerTables";
 import { pageHead } from "@/lib/seo";
 
-const TITLE =
-  "Free guide: how to claim flight compensation yourself | ReviewThenGo";
+const TITLE = "How to Claim Flight Compensation Yourself: Free Guide";
 const DESCRIPTION =
-  "A free guide to filing a flight compensation claim yourself under Canada APPR, Europe EU261, UK UK261 and US DOT rules. The steps, the evidence, the amounts, the deadlines, and what to do if the airline refuses.";
+  "File your flight compensation claim yourself under APPR, EU261, UK261 or US DOT. Steps, evidence, amounts, deadlines, and what to do if refused.";
+
+const FAQ = [
+  {
+    q: "How much compensation can I claim for a delayed flight?",
+    a: "It depends on the rule that covers your flight and how late you arrived. Canada APPR sets $400, $700 or $1,000 on a large airline for arrival delays of 3, 6 and 9 hours. EU261 sets 250, 400 or 600 euros by distance. UK261 sets 220, 350 or 520 pounds by distance. Any amount shown is only what the rule may allow. The airline decides your claim.",
+  },
+  {
+    q: "How long do I have to claim flight compensation?",
+    a: "It depends on the rule. Canada APPR gives 1 year from your flight date to claim in writing. EU261 has no single EU-wide deadline. The time limit is set by the national law of the country you claim in, often 2 to 6 years. UK261 sets no fixed deadline for writing to the airline, so file as soon as possible.",
+  },
+  {
+    q: "What if the airline refuses my claim?",
+    a: "Quote the airline's reason back to it in its own words and ask for the specific evidence behind that reason. If it offers less than the rule sets, or a voucher instead of money, say so in writing and restate the amount the rule sets. Then follow the escalation steps for your country in the free guide.",
+  },
+];
+
+const HOWTO = {
+  name: "How to claim flight compensation yourself",
+  description:
+    "File your flight compensation claim yourself under APPR, EU261, UK261 or US DOT. Steps, evidence, amounts, deadlines, and what to do if refused.",
+  steps: [
+    {
+      name: "The steps, in order",
+      text: "Work out which rule covers your flight, gather your evidence before you write anything, check your deadline and write it down, write to the airline, send it in writing and keep proof you sent it, log every reply and deadline, follow the escalation steps if the airline refuses, and keep copies of everything.",
+    },
+    {
+      name: "What to put in your letter",
+      text: "Keep it short and factual: what happened, when it happened, and what you are asking for. Include your details, the airline, flight number, date, route and booking reference, the rule that covers your flight and the amount you are claiming per passenger, and a list of the documents you are enclosing.",
+    },
+    {
+      name: "Evidence checklist",
+      text: "Gather your booking confirmation or e-ticket, ticket number, boarding pass, the airline's disruption notice, your record of the actual arrival time, the airline's stated reason, receipts for every out of pocket expense, and denied boarding confirmation where it applies, before you send the claim.",
+    },
+    {
+      name: "Canada, APPR",
+      text: "Delay or cancellation: $400, $700 or $1,000 on a large airline, $125, $250 or $500 on a small airline, for arrival delays of 3, 6 and 9 hours. Denied boarding: $900, $1,800 or $2,400. Claim in writing within 1 year of your flight date.",
+    },
+    {
+      name: "Europe, EU261",
+      text: "250, 400 or 600 euros by flight distance: up to 1,500 km, 1,500 to 3,500 km, over 3,500 km. There is no single EU wide deadline. The time limit is set by the national law of the country, often 2 to 6 years from your flight date.",
+    },
+    {
+      name: "UK, UK261",
+      text: "220, 350 or 520 pounds by flight distance: up to 1,500 km, 1,500 to 3,500 km, over 3,500 km. UK261 itself sets no fixed deadline for writing to the airline, so file as soon as possible. The court time limit is 6 years from the incident in England, Wales and Northern Ireland, and 5 years in Scotland.",
+    },
+    {
+      name: "USA, US DOT",
+      text: "The USA has no fixed cash payment for a delay alone. If your flight was cancelled or significantly changed and you chose not to travel, you may be eligible for a refund. Denied boarding compensation is 200% of your one way fare, up to $1,075, or 400% of your one way fare, up to $2,150.",
+    },
+    {
+      name: "If the airline refuses or does not reply",
+      text: "Always complain to the airline first, in writing, and keep the reference number. If the airline refuses, quote its reason back to it in its own words and ask for the specific evidence behind that reason. If it offers less than the rule sets, or a voucher instead of money, say so in writing. If it does not reply, check the reply time for your country, send a written follow up, then escalate to the regulator.",
+    },
+    {
+      name: "Common replies from airlines",
+      text: "Ask the airline to state the specific cause, the category it relies on, and the evidence for it. Delay is measured at your final destination, on arrival, not at departure. Care and compensation are separate. A meal or a hotel does not replace the compensation the rule sets, and a voucher is not the same as money.",
+    },
+    {
+      name: "What this guide is not",
+      text: "This guide is general information. It is not legal advice, and it does not create a lawyer client relationship. ReviewThenGo is not a law firm, not a claims company, and not a travel agency. We do not guarantee that you will get any payment, refund, or reply from an airline.",
+    },
+  ],
+};
 
 export const Route = createFileRoute("/free-guide")({
   head: () =>
@@ -18,6 +80,8 @@ export const Route = createFileRoute("/free-guide")({
         { name: "Home", path: "/" },
         { name: "Free guide", path: "/free-guide" },
       ],
+      faq: FAQ,
+      howto: HOWTO,
     }),
   component: FreeGuide,
 });

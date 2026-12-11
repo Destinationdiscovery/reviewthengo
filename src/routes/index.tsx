@@ -3,10 +3,24 @@ import Checker, { CountryCards } from "@/components/site/Checker";
 import { pageHead } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
 
-const TITLE =
-  "Flight Delayed or Cancelled? Check Your Compensation by Country | ReviewThenGo";
+const TITLE = "Flight Delay Compensation Checker | Canada, EU, UK, US";
 const DESCRIPTION =
-  "Flight delayed or cancelled? Check what you may be eligible for by country, Canada APPR, Europe EU261, UK UK261 and USA US DOT. Free check in about 2 minutes, no email, no account.";
+  "Flight delayed or cancelled? Check what you may be eligible for under Canada APPR, EU261, UK261 or US DOT. Free, 2 minutes, no email, no account.";
+
+const FAQ = [
+  {
+    q: "How much compensation can I claim for a delayed flight?",
+    a: "It depends on the rule that covers your flight and how late you arrived. Canada APPR sets $400, $700 or $1,000 on a large airline for arrival delays of 3, 6 and 9 hours. EU261 sets 250, 400 or 600 euros by distance. UK261 sets 220, 350 or 520 pounds by distance. Any amount shown is only what the rule may allow. The airline decides your claim.",
+  },
+  {
+    q: "How long do I have to claim flight compensation?",
+    a: "It depends on the rule. Canada APPR gives 1 year from your flight date to claim in writing. EU261 has no single EU-wide deadline. The time limit is set by the national law of the country you claim in, often 2 to 6 years. UK261 sets no fixed deadline for writing to the airline, so file as soon as possible.",
+  },
+  {
+    q: "What if the airline refuses my claim?",
+    a: "Quote the airline's reason back to it in its own words and ask for the specific evidence behind that reason. If it offers less than the rule sets, or a voucher instead of money, say so in writing and restate the amount the rule sets. Then follow the escalation steps for your country in the free guide.",
+  },
+];
 
 export const Route = createFileRoute("/")({
   head: () =>
@@ -16,6 +30,7 @@ export const Route = createFileRoute("/")({
       path: "/",
       modified: "2026-12-09",
       css: toolsCss,
+      faq: FAQ,
     }),
   component: Home,
 });
@@ -30,16 +45,12 @@ function Home() {
               ReviewThenGo, flight compensation checker, Canada, USA, Europe and
               the UK
             </p>
-            <h1>
-              Find out how you can get{" "}
-              <span className="amount-highlight">up to $1,000</span> for your
-              delayed or cancelled flights.
-            </h1>
+            <h1>Flight delayed or cancelled? Check your compensation.</h1>
             <p className="lede">
               Pick your country&apos;s checker below, or start here. Six
               questions check your flight against the rule that covers it,
               Canada APPR, EU261, UK261 or US DOT, free, in about 2 minutes. No
-              email, no account.
+              email, no account. You may be eligible for up to $1,000.
             </p>
             <p className="lede">
               <strong>We do not file claims for you.</strong> We show you the
