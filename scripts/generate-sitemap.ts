@@ -17,7 +17,7 @@ const PAGES: { path: string; lastmod: string }[] = [
   { path: "/claim-pack", lastmod: "2026-12-10" },
   { path: "/about", lastmod: "2026-12-09" },
   { path: "/disclaimer", lastmod: "2026-12-09" },
-  { path: "/privacy-policy", lastmod: "2026-10-02" },
+  { path: "/privacy-policy", lastmod: "2026-12-10" },
 ];
 const OUT_PATH = resolve("public/sitemap.xml");
 

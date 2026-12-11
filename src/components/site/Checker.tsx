@@ -190,7 +190,9 @@ export default function Checker({
               <p className="note">
                 Answer the questions, press Check my flight, and the checker
                 names the rule that covers your flight, the amount it sets per
-                passenger, and your claim deadline as a calendar date.
+                passenger, and your claim deadline as a calendar date where the
+                rule sets one; for EU261 we show the national time limit for
+                the country you claim in.
               </p>
               <p className="hint">{DISCLAIMER_LINE}</p>
             </div>
@@ -370,8 +372,9 @@ export function CountryCards() {
         <p className="sub">
           Each checker asks the same questions and applies that country&apos;s
           rule: the amount it sets per passenger, and your claim deadline as a
-          calendar date. Free, about 2 minutes, no email, no account, and
-          nothing you type is sent or saved.
+          calendar date where the rule sets one; for EU261 we show the national
+          time limit for the country you claim in. Free, about 2 minutes, no
+          email, no account, and nothing you type is sent or saved.
         </p>
         <div className="tools">
           {COUNTRIES.map((c) => (

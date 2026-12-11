@@ -79,8 +79,9 @@ function ClaimPackPage() {
             <div className="tool">
               <h3>Deadline sheet</h3>
               <p>
-                Your claim deadline as a calendar date, and what to do before
-                it.
+                Your claim deadline as a calendar date where the rule sets
+                one; for EU261, the national time limit for the country you
+                claim in, and what to do before it.
               </p>
             </div>
           </div>

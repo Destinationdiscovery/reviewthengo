@@ -12,7 +12,7 @@ export const Route = createFileRoute("/privacy-policy")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/privacy-policy",
-      modified: "2026-10-02",
+      modified: "2026-12-10",
       crumbs: [
         { name: "Home", path: "/" },
         { name: "Privacy policy", path: "/privacy-policy" },
@@ -25,35 +25,43 @@ function PrivacyPolicy() {
   return (
     <main className="plain">
       <h1>Privacy policy</h1>
-      <p className="when">Last updated: October 2026</p>
+      <p className="when">Last updated: December 2026</p>
 
       <h2>1. Information we collect</h2>
       <p>
-        We collect information you give us directly, such as your email address when you sign up for
-        alerts. We also automatically collect certain information when you visit the site, including
-        your IP address, browser type, and the pages you view.
+        We collect information automatically when you visit the site: the pages you view, your
+        browser type, and your IP address, through Google Analytics. We also record anonymous
+        counts of how the site is used: a random session ID stored in your browser for that
+        visit, the pages visited, and how long each page was viewed, plus anonymous measurements
+        of page loading speed. We do not ask for your name or email address, and there is no
+        account or email signup on this site. The only personal information we receive is what
+        you send us yourself if you email us.
       </p>
 
       <h2>2. Information you type into our tools</h2>
       <p>
-        The flight claim guide, insurance appeal pack and connection check run in your browser. What you type
-        into them, such as names, booking references, policy wording and expenses, is not sent to us and is not
-        saved. It is gone when you close or reload the page. We record only an anonymous count that a tool was used
-        and which options were chosen, such as the country or the type of problem, never what you typed. If you copy
-        or download your wording, it goes to your own device.
+        The free checker runs in your browser. What you type into it, such as flight dates,
+        airlines, and delay details, is not sent to us and is not saved. It is gone when you
+        close or reload the page. We record only an anonymous count that the checker was used,
+        never what you typed or which answers you chose. If you copy your result, it goes to
+        your own device.
       </p>
 
       <h2>3. How we use your information</h2>
       <p>
-        We use this information to run and improve the site, to send alerts and updates you asked
-        for, to respond to messages, and to understand how the site is used.
+        We use this information to run and improve the site, to respond to messages you send
+        us, and to understand how the site is used. We do not sell your information, and we do
+        not use it to send you marketing, because we do not collect your email address.
       </p>
 
       <h2>4. Cookies and tracking</h2>
       <p>
-        We use Google Analytics to understand how the site is used. The site may also load Google
-        AdSense, which can use cookies to serve and measure ads. If we add affiliate links, the
-        partner may set tracking cookies and we may earn a commission if you buy through them.
+        We use Google Analytics to understand how the site is used. Google Analytics uses
+        cookies. The site also loads Google AdSense, which can use cookies to serve and measure
+        ads. We also store a random session ID in your browser for the length of your visit, so
+        we can count visits and time on each page without identifying you. That ID is removed
+        when you close the tab. You can block cookies in your browser settings, but parts of
+        the site may not work as intended.
       </p>
 
       <h2>5. Third-party services</h2>
@@ -70,8 +78,7 @@ function PrivacyPolicy() {
 
       <h2>7. Your rights</h2>
       <p>
-        You can ask to see, correct, or delete your personal information at any time. If you
-        subscribed to alerts, you can unsubscribe at any time using the link in each email.
+        You can ask to see, correct, or delete your personal information at any time.
       </p>
 
       {CONTACT_EMAIL ? (

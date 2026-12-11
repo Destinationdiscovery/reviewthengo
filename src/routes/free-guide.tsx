@@ -37,7 +37,9 @@ function FreeGuide() {
       <p>
         Not sure which rule covers your flight?{" "}
         <a href="/claim-checker">Run the free checker first</a>, it names the
-        rule, the amount and your deadline.
+        rule, the amount and your deadline as a calendar date where the rule
+        sets one; for EU261 it shows the national time limit for the country
+        you claim in.
       </p>
 
       <h2>1. The steps, in order</h2>

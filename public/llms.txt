@@ -1,21 +1,21 @@
-# reviewthengo
+# ReviewThenGo
 
-> Worldwide travel rules, dated and sourced. Flight delay and cancellation compensation rules (Canada, EU, UK, US), EES border queues and Schengen connection times, and travel insurance claim appeals. Each answer names its source and the date we last checked it, and we label anything we cannot confirm. Legal information, not legal advice. We are not lawyers.
+> Free flight delay and cancellation compensation checker for Canada (APPR), Europe (EU261), the UK (UK261) and the USA (US DOT). Six questions, about 2 minutes, no email, no account. After a check, a free guide shows how to file the claim yourself. The Claim Pack is coming soon and is not for sale yet. Legal information, not legal advice.
 
-## Tools
+## Checker
 
-- [Flight claim guide](https://www.reviewthengo.com/flight-claims): which published rules may apply to a delayed, cancelled or overbooked flight, the amounts and deadlines, where to file, and wording to edit and send
-- [Insurance appeal pack](https://www.reviewthengo.com/insurance-appeal): build an appeal from your own policy wording after a travel insurer denies delay or cancellation costs, with the complaint route for Canada, the UK, the US and Australia
-- [Connection check](https://www.reviewthengo.com/connection-check): estimate how much time EES border checks may need on a Schengen connection, with sourced and assumed figures labelled
+- [Free flight compensation checker](https://www.reviewthengo.com/claim-checker): six questions check a delayed, cancelled or overbooked flight against the rule that covers it, Canada APPR, Europe EU261, UK UK261 or US DOT, and name the amount and the deadline
 
-## Articles
+## Free guide
 
-- [Articles](https://www.reviewthengo.com/articles): guides and dated updates on flight compensation (EU261, UK261, APPR), EES, ETIAS and travel insurance appeals, each with sources and the day we checked it
+- [Free guide: how to claim flight compensation yourself](https://www.reviewthengo.com/free-guide): the steps, the evidence, the amounts and deadlines by country, and what to do if the airline refuses
+
+## Coming soon
+
+- [Claim Pack](https://www.reviewthengo.com/claim-pack): a personalised claim letter, escalation letters, regulator pack and deadline sheet. Coming soon, not for sale yet.
 
 ## Reference
 
-- [Home and rules ledger](https://www.reviewthengo.com/): current entries on EES, ETIAS and UK guidance, each with status, sources and check date
-- [About and how we check](https://www.reviewthengo.com/about)
-- [Corrections](https://www.reviewthengo.com/corrections)
+- [About](https://www.reviewthengo.com/about)
 - [Disclaimer](https://www.reviewthengo.com/disclaimer)
 - [Privacy policy](https://www.reviewthengo.com/privacy-policy)
