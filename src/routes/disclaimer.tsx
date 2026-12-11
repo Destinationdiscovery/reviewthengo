@@ -31,7 +31,7 @@ function Disclaimer() {
       <h1>Disclaimer</h1>
       <p className="when">Last updated: 9 Dec 2026</p>
 
-      <h2>1. Please read this before you buy</h2>
+      <h2>1. Please read this before you use this site</h2>
       <p>
         A ReviewThenGo Claim Pack is a do it yourself guide. It gives general
         information about flight delay, cancellation, denied boarding, and

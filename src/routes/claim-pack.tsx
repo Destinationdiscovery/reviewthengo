@@ -36,10 +36,20 @@ function ClaimPackPage() {
           yours. We take no percentage, ever.
         </p>
         <p className="lede">
+          The pack asks 8 to 10 questions because it also collects the details
+          for your letter. The free checker asks 6.
+        </p>
+        <p className="lede">
           <strong>
             The Claim Pack and the Money Guide are not for sale yet.
           </strong>{" "}
           There is no checkout on this site right now, and no payment is taken.
+        </p>
+        <p className="lede">
+          The Money Guide is a shorter starting point: it explains the rule
+          behind the amount the checker showed, with the amounts, the
+          deadlines, and the filing steps. It is information, not personalised
+          letters.
         </p>
         <p className="hint">
           Not sure if you may be eligible for anything?{" "}
@@ -66,11 +76,18 @@ function ClaimPackPage() {
               </p>
             </div>
             <div className="tool">
+              <h3>Evidence checklist</h3>
+              <p>
+                What to attach, in what order, and what to do if a receipt or
+                boarding pass is missing.
+              </p>
+            </div>
+            <div className="tool">
               <h3>Escalation letters</h3>
               <p>What to send if the airline refuses or does not reply.</p>
             </div>
             <div className="tool">
-              <h3>Regulator pack</h3>
+              <h3>Regulator complaint pack</h3>
               <p>
                 The complaint route for your country, CTA, UK CAA, EU national
                 enforcement body, or US DOT.
@@ -82,6 +99,20 @@ function ClaimPackPage() {
                 Your claim deadline as a calendar date where the rule sets
                 one; for EU261, the national time limit for the country you
                 claim in, and what to do before it.
+              </p>
+            </div>
+            <div className="tool">
+              <h3>What the airline will say</h3>
+              <p>
+                The most common refusal wordings for your rule, and the
+                sourced reply to each.
+              </p>
+            </div>
+            <div className="tool">
+              <h3>The rule, in plain language</h3>
+              <p>
+                A one page summary of the rule your pack relies on, with its
+                official source and the date we last checked it.
               </p>
             </div>
           </div>

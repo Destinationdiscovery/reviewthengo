@@ -37,6 +37,14 @@ function About() {
             and US DOT, with the source and the date we last checked each one,
             and a plain label when we are not sure.
           </p>
+          <h2 className="s">Who runs this.</h2>
+          <p>
+            ReviewThenGo is run by an independent publisher. It is not a law
+            firm, not a claims company, and not a travel agency. The rules
+            here are checked against the official regulator text, with the
+            source and the date of each check shown, and the checker runs in
+            your browser, so nothing you type is sent or saved.
+          </p>
           <h2 className="s" id="method">
             How we check.
           </h2>

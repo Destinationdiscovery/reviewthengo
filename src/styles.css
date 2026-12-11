@@ -137,6 +137,10 @@ h2.s { font-family: var(--display); font-weight: 800; font-size: clamp(32px, 4.6
 
 /* footer */
 .foot { background: linear-gradient(118deg, #082A44, #0A4A6B); border-top: 4px solid var(--sunset); color: #DCEFF9; padding: 48px 0 56px; }
+.foot-cta { padding-bottom: 28px; }
+.foot-cta p { margin: 0; max-width: none; }
+.foot-cta .btn { border-color: #DCEFF9; color: #DCEFF9; }
+.foot-cta a:not(.btn) { align-self: center; }
 .foot .cols { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; font-size: 15px; }
 .foot .mark { font-size: 26px; }
 .foot h4 { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; margin: 0 0 12px; color: #9AA29C; }

@@ -4,6 +4,14 @@ import PreferredSourceButton from "@/components/site/PreferredSourceButton";
 export default function SiteFooter() {
   return (
     <footer className="foot">
+      <div className="wrap foot-cta">
+        <p className="cta">
+          <a className="btn" href="/claim-checker">
+            Check my flight, free, about 2 minutes
+          </a>
+          <a href="/free-guide">Read the free guide</a>
+        </p>
+      </div>
       <div className="wrap cols">
         <div>
           <a className="mark" href="/">
