@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ComparisonTable } from "@/components/site/CheckerTables";
 import { pageHead } from "@/lib/seo";
 
 const TITLE =
@@ -280,6 +281,13 @@ function FreeGuide() {
         check the airline&apos;s contract of carriage, which may set its own
         deadline.
       </p>
+
+      <h2>Claim it yourself, or use a claims company</h2>
+      <p>
+        A claims company takes a share of your compensation. Claim it yourself
+        and you keep the full amount the airline pays.
+      </p>
+      <ComparisonTable />
 
       <h2>8. If the airline refuses or does not reply</h2>
       <p>
