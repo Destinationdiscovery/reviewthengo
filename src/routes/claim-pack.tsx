@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
 
-const TITLE = "The Claim Pack, coming soon | ReviewThenGo";
+const TITLE = "Claim Pack: Flight Compensation Letters, Coming Soon";
 const DESCRIPTION =
-  "The ReviewThenGo Claim Pack is coming soon: a personalised claim letter, escalation letters, the regulator pack and a deadline sheet, so you can claim flight compensation yourself and keep the whole amount.";
+  "The Claim Pack is coming soon: a personalised claim letter, escalation letters, regulator pack and deadline sheet. Keep 100% of your payout.";
 
 export const Route = createFileRoute("/claim-pack")({
   head: () =>

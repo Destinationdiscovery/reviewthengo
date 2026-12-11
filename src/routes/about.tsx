@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { CONTACT_EMAIL } from "@/lib/site";
 import { pageHead } from "@/lib/seo";
 
-const TITLE = "About ReviewThenGo: how we check flight rules";
+const TITLE = "About ReviewThenGo | Flight Compensation Checker";
 const DESCRIPTION =
-  "About ReviewThenGo, the independent flight delay and cancellation checker for Canada, Europe, the UK and the USA: official sources first, always dated, and we say what we cannot confirm.";
+  "ReviewThenGo is an independent flight compensation checker for Canada, Europe, the UK and the USA. Official sources first, always dated, no account needed.";
 
 export const Route = createFileRoute("/about")({
   head: () =>

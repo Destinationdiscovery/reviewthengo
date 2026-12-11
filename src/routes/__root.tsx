@@ -10,15 +10,15 @@ import {
 } from "@tanstack/react-router";
 
 import { reportLovableError } from "@/lib/lovable-error-reporting";
-import { OG_IMAGE, OG_IMAGE_ALT, siteGraph } from "@/lib/seo";
+import { OG_IMAGE, OG_IMAGE_ALT, SITE_NAME, siteGraph } from "@/lib/seo";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
 import PreferredSourceBadge from "@/components/site/PreferredSourceBadge";
 import appCss from "../styles.css?url";
 
-const SITE_TITLE = "Flight Delayed or Cancelled? Check Your Compensation by Country | ReviewThenGo";
+const SITE_TITLE = "Flight Delay Compensation Checker | Canada, EU, UK, US";
 const SITE_DESCRIPTION =
-  "Flight delayed or cancelled? Check what you may be eligible for by country, Canada APPR, Europe EU261, UK UK261 and USA US DOT. Free check, no email, no account.";
+  "Flight delayed or cancelled? Check what you may be eligible for under Canada APPR, EU261, UK261 or US DOT. Free, 2 minutes, no email, no account.";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
@@ -33,7 +33,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "robots", content: "index, follow, max-image-preview:large" },
       { name: "theme-color", content: "#E7EAE3" },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "reviewthengo" },
+      { property: "og:site_name", content: SITE_NAME },
       { property: "og:locale", content: "en" },
       { property: "og:title", content: SITE_TITLE },
       { property: "og:description", content: SITE_DESCRIPTION },

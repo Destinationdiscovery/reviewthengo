@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { CONTACT_EMAIL } from "@/lib/site";
 import { pageHead } from "@/lib/seo";
 
-const TITLE = "Privacy policy | reviewthengo";
+const TITLE = "Privacy Policy | ReviewThenGo";
 const DESCRIPTION =
-  "How reviewthengo collects, uses, and protects visitor and subscriber information. What you type into our tools stays in your browser and is not saved.";
+  "How ReviewThenGo collects, uses, and protects visitor information. What you type into the checker stays in your browser and is not saved.";
 
 export const Route = createFileRoute("/privacy-policy")({
   head: () =>
