@@ -13,6 +13,7 @@ import {
   COUNTRY_LABEL,
   DEFAULT_INPUT,
   DISCLAIMER_LINE,
+  type AmountCurrency,
   type CheckerInput,
   type CheckerResult,
   type Country,
@@ -46,6 +47,60 @@ const DEADLINE_NOTE: Record<Country, string> = {
   us: "Denied boarding on an oversold flight does pay set amounts under DOT rules.",
 };
 
+// How far back the checker can look, per rule. The APPR 1 year line is the
+// claim deadline itself, stated separately from the lookback so the two are
+// not confused.
+const LOOKBACK: Record<Country, string> = {
+  ca: "You can check a flight from up to 1 year ago, the APPR claim deadline.",
+  eu: "You can check a flight from up to 2 to 6 years ago, depending on the country.",
+  uk: "You can check a flight from up to 6 years ago.",
+  us: "There is no claim deadline for refunds, so you can check an older flight.",
+};
+
+// Currency conversion for result amounts, Bank of Canada daily rates,
+// Dec 10, 2026: 1 EUR = 1.5526 CAD, 1 GBP = 1.8618 CAD.
+// Source: https://www.bankofcanada.ca/rates/exchange/daily-exchange-rates/
+// Rates are dated and sourced here, never hardcoded without a date.
+const CAD_RATE: Record<"EUR" | "GBP", { rate: number; date: string }> = {
+  EUR: { rate: 1.5526, date: "Dec 10, 2026" },
+  GBP: { rate: 1.8618, date: "Dec 10, 2026" },
+};
+
+function formatMoney(value: number, currency: AmountCurrency): string {
+  const n = value.toLocaleString("en-CA");
+  if (currency === "EUR") return `€${n}`;
+  if (currency === "GBP") return `£${n}`;
+  if (currency === "USD") return `$${n} USD`;
+  return `$${n}`;
+}
+
+// CAD approximate for EUR and GBP amounts, with rate source and date.
+function cadApprox(value: number, currency: AmountCurrency): string {
+  if (currency !== "EUR" && currency !== "GBP") return "";
+  const { rate, date } = CAD_RATE[currency];
+  const cad = Math.round(value * rate).toLocaleString("en-CA");
+  return `, about CAD $${cad} at the Bank of Canada rate of ${date}`;
+}
+
+// Result link: the current inputs encoded in the URL, so a result can be
+// shared or reopened. Nothing is sent or saved; the answers live only in
+// the address the user copies.
+function resultLink(input: CheckerInput): string {
+  const params = new URLSearchParams();
+  params.set("country", input.country);
+  params.set("issue", input.issue);
+  if (input.flightDate) params.set("date", input.flightDate);
+  params.set("delay", input.delay);
+  params.set("distance", input.distance);
+  params.set("size", input.size);
+  params.set("notice", input.notice);
+  if (input.ticketPrice.trim()) params.set("price", input.ticketPrice.trim());
+  if (input.acceptedRebooking !== null)
+    params.set("rebook", input.acceptedRebooking ? "yes" : "no");
+  params.set("passengers", String(input.passengers));
+  return `${window.location.origin}/claim-checker?${params.toString()}`;
+}
+
 function Select<T extends string>({
   id,
   label,
@@ -53,6 +108,7 @@ function Select<T extends string>({
   onChange,
   options,
   hint,
+  onFocus,
 }: {
   id: string;
   label: string;
@@ -60,6 +116,7 @@ function Select<T extends string>({
   onChange: (v: T) => void;
   options: { value: T; label: string }[];
   hint?: string;
+  onFocus?: () => void;
 }) {
   return (
     <div className="field">
@@ -68,6 +125,7 @@ function Select<T extends string>({
         id={id}
         value={value}
         onChange={(e) => onChange(e.target.value as T)}
+        onFocus={onFocus}
       >
         {options.map((o) => (
           <option key={o.value} value={o.value}>
@@ -80,13 +138,69 @@ function Select<T extends string>({
   );
 }
 
-export function CheckerResultCard({ result }: { result: CheckerResult }) {
+export function CheckerResultCard({
+  result,
+  input,
+}: {
+  result: CheckerResult;
+  input: CheckerInput;
+}) {
+  const [copied, setCopied] = useState(false);
+
+  async function copyLink() {
+    const link = resultLink(input);
+    try {
+      await navigator.clipboard.writeText(link);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 3000);
+    } catch {
+      window.prompt("Copy this link", link);
+    }
+  }
+
+  const showTotals =
+    result.eligible === true &&
+    result.amountValue !== null &&
+    result.amountCurrency !== null;
+  const perPassenger = showTotals
+    ? formatMoney(result.amountValue as number, result.amountCurrency as AmountCurrency)
+    : "";
+  const partyTotal = showTotals
+    ? formatMoney(
+        (result.amountValue as number) * input.passengers,
+        result.amountCurrency as AmountCurrency,
+      )
+    : "";
+
   return (
     <div className="card" aria-live="polite">
       <h2>{result.headline}</h2>
       <p className="sumline">
         <strong>{result.sentence}</strong>
       </p>
+      {showTotals ? (
+        <div>
+          <p className="note">
+            <strong>Per passenger:</strong> {perPassenger}
+            {cadApprox(
+              result.amountValue as number,
+              result.amountCurrency as AmountCurrency,
+            )}
+            .
+          </p>
+          {input.passengers > 1 ? (
+            <p className="note">
+              <strong>For your party of {input.passengers}:</strong>{" "}
+              {partyTotal}
+              {cadApprox(
+                (result.amountValue as number) * input.passengers,
+                result.amountCurrency as AmountCurrency,
+              )}
+              .
+            </p>
+          ) : null}
+        </div>
+      ) : null}
       <p className="note">Rule: {result.rule}</p>
       <p className="note">What still has to be true: {result.condition}</p>
       <p className="note">
@@ -94,6 +208,22 @@ export function CheckerResultCard({ result }: { result: CheckerResult }) {
       </p>
       <p className="note">
         <strong>Next step.</strong> {result.nextStep}
+      </p>
+      <div className="btns">
+        <button className="btn" type="button" onClick={copyLink}>
+          {copied ? "Link copied" : "Copy result link"}
+        </button>
+        <button
+          className="btn"
+          type="button"
+          onClick={() => window.print()}
+        >
+          Print result
+        </button>
+      </div>
+      <p className="hint">
+        Nothing you type is sent or saved. The result link only carries the
+        answers you typed, in the address itself.
       </p>
       {result.eligible === true ? (
         <div className="pack-cta">
@@ -120,15 +250,61 @@ export function CheckerResultCard({ result }: { result: CheckerResult }) {
           <a href={`/free-guide#${result.pack}`}>Read the free guide</a>.
         </p>
       ) : null}
+      <p className="hint">
+        Nothing you type is sent or saved. It runs in your browser.
+      </p>
       <p className="hint">{DISCLAIMER_LINE}</p>
     </div>
   );
 }
 
-function countryFromUrl(fallback: Country): Country {
-  if (typeof window === "undefined") return fallback;
-  const c = new URLSearchParams(window.location.search).get("country");
-  return c === "ca" || c === "eu" || c === "uk" || c === "us" ? c : fallback;
+// Read the checker inputs from the URL, so a shared result link pre-fills
+// the form. Invalid values are ignored and the default is kept.
+function inputFromUrl(fallbackCountry: Country): CheckerInput {
+  const input: CheckerInput = { ...DEFAULT_INPUT, country: fallbackCountry };
+  if (typeof window === "undefined") return input;
+  const p = new URLSearchParams(window.location.search);
+  const country = p.get("country");
+  if (country === "ca" || country === "eu" || country === "uk" || country === "us")
+    input.country = country;
+  const issue = p.get("issue");
+  if (issue === "delay" || issue === "cancel" || issue === "bumped")
+    input.issue = issue;
+  const date = p.get("date");
+  if (date && /^\d{4}-\d{2}-\d{2}$/.test(date)) input.flightDate = date;
+  const delay = p.get("delay");
+  if (
+    delay === "under3" ||
+    delay === "3to6" ||
+    delay === "6to9" ||
+    delay === "9plus"
+  )
+    input.delay = delay;
+  const distance = p.get("distance");
+  if (distance === "short" || distance === "medium" || distance === "long")
+    input.distance = distance;
+  const size = p.get("size");
+  if (size === "large" || size === "small" || size === "unsure")
+    input.size = size;
+  const notice = p.get("notice");
+  if (
+    notice === "under7" ||
+    notice === "7to14" ||
+    notice === "over14" ||
+    notice === "unsure"
+  )
+    input.notice = notice;
+  const price = p.get("price");
+  if (price && /^\d+(\.\d{1,2})?$/.test(price)) input.ticketPrice = price;
+  const rebook = p.get("rebook");
+  if (rebook === "yes") input.acceptedRebooking = true;
+  else if (rebook === "no") input.acceptedRebooking = false;
+  const passengers = p.get("passengers");
+  if (passengers) {
+    const n = Number.parseInt(passengers, 10);
+    if (Number.isInteger(n) && n >= 1 && n <= 9) input.passengers = n;
+  }
+  return input;
 }
 
 export default function Checker({
@@ -136,11 +312,15 @@ export default function Checker({
 }: {
   initialCountry?: Country;
 }) {
-  const [input, setInput] = useState<CheckerInput>(() => ({
-    ...DEFAULT_INPUT,
-    country: countryFromUrl(initialCountry),
-  }));
-  const [result, setResult] = useState<CheckerResult | null>(null);
+  const [input, setInput] = useState<CheckerInput>(() =>
+    inputFromUrl(initialCountry),
+  );
+  // If a shared result link carried a flight date, run the check on mount
+  // so the result shows straight away.
+  const [result, setResult] = useState<CheckerResult | null>(() =>
+    input.flightDate ? checkFlight(input) : null,
+  );
+  const [step, setStep] = useState(1);
   const resultRef = useRef<HTMLDivElement>(null);
 
   function set<K extends keyof CheckerInput>(key: K, value: CheckerInput[K]) {
@@ -183,7 +363,7 @@ export default function Checker({
       <div className="wrap tool-grid stacked" id="tool">
         <div className="result" ref={resultRef}>
           {result ? (
-            <CheckerResultCard result={result} />
+            <CheckerResultCard result={result} input={input} />
           ) : (
             <div className="card">
               <h2>Your result will show here</h2>
@@ -194,6 +374,18 @@ export default function Checker({
                 rule sets one; for EU261 we show the national time limit for
                 the country you claim in.
               </p>
+              <p className="note">
+                After your result, read the free guide for your country and
+                send your claim yourself.
+              </p>
+              <p className="hint">
+                Not sure whether you want a refund or compensation? They are
+                different rights.{" "}
+                <a href="/refund-vs-compensation">
+                  Refund vs compensation
+                </a>
+                .
+              </p>
               <p className="hint">{DISCLAIMER_LINE}</p>
             </div>
           )}
@@ -201,6 +393,7 @@ export default function Checker({
 
         <form className="card tool-form" onSubmit={onSubmit} noValidate>
           <h2>Check my flight</h2>
+          <p className="hint">Question {step} of 6</p>
           <p className="hint">
             Free, about 2 minutes, no email, no account, and nothing you type is
             sent or saved.
@@ -211,6 +404,7 @@ export default function Checker({
               label="What happened to your flight?"
               value={input.issue}
               onChange={(v) => set("issue", v)}
+              onFocus={() => setStep(1)}
               options={[
                 { value: "delay", label: "Delayed, I arrived late" },
                 { value: "cancel", label: "Cancelled" },
@@ -227,11 +421,13 @@ export default function Checker({
                 type="date"
                 value={input.flightDate}
                 onChange={(e) => set("flightDate", e.target.value)}
+                onFocus={() => setStep(2)}
                 required
               />
               <p className="hint">
                 We need the date to work out your claim deadline.
               </p>
+              <p className="hint">{LOOKBACK[input.country]}</p>
             </div>
             {input.issue !== "bumped" ? (
               <Select<DelayBand>
@@ -239,6 +435,7 @@ export default function Checker({
                 label="How late did you arrive at your final destination?"
                 value={input.delay}
                 onChange={(v) => set("delay", v)}
+                onFocus={() => setStep(3)}
                 options={[
                   { value: "under3", label: "Under 3 hours late" },
                   { value: "3to6", label: "3 to under 6 hours late" },
@@ -253,6 +450,7 @@ export default function Checker({
                 label="How late did you reach your destination?"
                 value={input.delay}
                 onChange={(v) => set("delay", v)}
+                onFocus={() => setStep(3)}
                 options={[
                   { value: "under3", label: "Under 6 hours late" },
                   { value: "6to9", label: "6 to 9 hours late" },
@@ -260,12 +458,38 @@ export default function Checker({
                 ]}
               />
             )}
+            <div className="field">
+              <label htmlFor="ck-passengers">
+                How many passengers are claiming?
+              </label>
+              <input
+                id="ck-passengers"
+                type="number"
+                min={1}
+                max={9}
+                step={1}
+                value={input.passengers}
+                onChange={(e) => {
+                  const n = Number.parseInt(e.target.value, 10);
+                  set(
+                    "passengers",
+                    Number.isInteger(n) ? Math.min(9, Math.max(1, n)) : 1,
+                  );
+                }}
+                onFocus={() => setStep(4)}
+              />
+              <p className="hint">
+                1 to 9. The result shows the amount per passenger and the
+                total for your party.
+              </p>
+            </div>
             {showDistance ? (
               <Select<Distance>
                 id="ck-distance"
                 label="Flight distance"
                 value={input.distance}
                 onChange={(v) => set("distance", v)}
+                onFocus={() => setStep(4)}
                 options={[
                   { value: "short", label: "Up to 1,500 km" },
                   { value: "medium", label: "1,500 to 3,500 km" },
@@ -280,8 +504,9 @@ export default function Checker({
                 label="Airline size in Canada"
                 value={input.size}
                 onChange={(v) => set("size", v)}
+                onFocus={() => setStep(4)}
                 options={[
-                  { value: "unsure", label: "Not sure, show both" },
+                  { value: "unsure", label: "Not sure, show both amounts" },
                   { value: "large", label: "Large airline" },
                   { value: "small", label: "Small airline" },
                 ]}
@@ -294,6 +519,7 @@ export default function Checker({
                 label="How much notice did the airline give you?"
                 value={input.notice}
                 onChange={(v) => set("notice", v)}
+                onFocus={() => setStep(4)}
                 options={[
                   { value: "unsure", label: "Not sure" },
                   { value: "under7", label: "Under 7 days" },
@@ -316,6 +542,7 @@ export default function Checker({
                     value={input.ticketPrice}
                     placeholder="for example 412"
                     onChange={(e) => set("ticketPrice", e.target.value)}
+                    onFocus={() => setStep(5)}
                   />
                 </div>
                 <Select<string>
@@ -331,6 +558,7 @@ export default function Checker({
                   onChange={(v) =>
                     set("acceptedRebooking", v === "" ? null : v === "yes")
                   }
+                  onFocus={() => setStep(6)}
                   options={[
                     { value: "", label: "Not sure yet" },
                     { value: "no", label: "No, I chose not to travel" },

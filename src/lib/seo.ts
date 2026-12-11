@@ -144,7 +144,10 @@ export const siteGraph = {
         email: CONTACT_EMAIL,
         contactType: "corrections",
       },
-      sameAs: ["https://www.instagram.com/reviewthengo"],
+      // No sameAs: the Instagram handle @reviewthengo could not be
+      // confirmed to exist and belong to this site (Dec 10, 2026).
+      // Instagram returns 200 for nonexistent profiles, so a 200 proves
+      // nothing. Do not re-add it without positive confirmation.
     },
     {
       "@type": "WebSite",
