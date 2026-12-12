@@ -5,7 +5,7 @@ export default function SiteHeader() {
     <>
       <div className="strip">
         <div className="wrap">
-          <span>Independent flight rules checker, Canada, USA and Europe.</span>
+          <span>Independent flight and travel insurance help, Canada, USA, Europe and the UK.</span>
         </div>
       </div>
       <header className="top">
@@ -15,10 +15,9 @@ export default function SiteHeader() {
           </a>
           <AdminLogoTrigger />
           <nav aria-label="Primary">
-            <a href="/claim-checker?country=ca">Canada checker</a>
-            <a href="/claim-checker?country=eu">Europe checker</a>
-            <a href="/claim-checker?country=uk">UK checker</a>
-            <a href="/claim-checker?country=us">USA checker</a>
+            <a href="/claim-checker">Flight checker</a>
+            <a href="/travel-insurance-help">Travel insurance</a>
+            <a href="/videos">Videos</a>
             <a href="/free-guide">Free guide</a>
           </nav>
         </div>

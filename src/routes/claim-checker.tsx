@@ -38,9 +38,10 @@ export function ClaimCheckerPage() {
           minutes.
         </h1>
         <p className="lede">
-          This flight delay compensation calculator works as an APPR calculator,
-          an EU261 checker, a UK261 checker, and a US DOT refund checker in one
-          place. Six questions check your flight against the rule that covers
+          This flight delay compensation calculator is one checker for Canada
+          APPR, EU261, UK261, and US DOT refunds. Pick your country first, then
+          answer only that rule&apos;s questions. Six questions check your
+          flight against the rule that covers
           it. It shows the amount the rule sets per passenger and for your
           party, and your deadline, in the form: based on the information you
           entered, you may be eligible for that amount, with a deadline to

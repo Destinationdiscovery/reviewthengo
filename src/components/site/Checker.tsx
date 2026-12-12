@@ -1,6 +1,7 @@
 // Free claim checker for ReviewThenGo.
 //
-// Four country tabs, six questions at most, instant result, no gate, no
+// One country-first checker: pick the country or region first, then only
+// that rule's questions appear. Six questions at most, instant result, no gate, no
 // email before the result, nothing typed is sent or saved. Result wording
 // comes from src/lib/checker.ts, which uses the exact templates Tommy
 // approved on 9 Dec 2026. Eligible results link to the free guide on this
@@ -34,18 +35,13 @@ const AMOUNT_PREVIEW: Record<Country, string> = {
   us: "Refunds, not delay cash",
 };
 
-const AMOUNT_NOTE: Record<Country, string> = {
-  ca: "On a large airline for arrival delays of 3, 6 and 9 hours, if the conditions are met. Small airline amounts are $125 / $250 / $500. Denied boarding amounts go up to $2,400.",
-  eu: "By flight distance, for arrival delays of 3 hours or more and most cancellations, on flights covered by EU261.",
-  uk: "By flight distance, for arrival delays of 3 hours or more and most cancellations, on flights covered by UK261.",
-  us: "No automatic cash for domestic delays. If the airline cancels or significantly changes your flight and you choose not to travel, your refund is automatic.",
-};
-
-const DEADLINE_NOTE: Record<Country, string> = {
-  ca: "Claim within 1 year of the flight, in writing.",
-  eu: "No single EU-wide deadline, national law sets it, and the checker says so rather than inventing one.",
-  uk: "Claim with the airline first, escalate 8 weeks after you claim if they have not settled it.",
-  us: "If you were denied boarding on an oversold flight, you may be eligible for a set amount under DOT rules.",
+// Plain scope lines, matching the free guide country sections checked
+// Dec 12, 2026. These help a traveller pick the right rule first.
+const COUNTRY_SCOPE: Record<Country, string> = {
+  ca: "Flights to, from, and within Canada, including connecting flights.",
+  eu: "Flights departing from the EU, and flights to the EU on an EU airline.",
+  uk: "Flights departing from the UK, and flights arriving in the UK on a UK or EU airline.",
+  us: "Mainly automatic refunds if you choose not to travel, plus set denied boarding amounts. No fixed payment for a delay alone.",
 };
 
 // How far back the checker can look, per rule. The APPR 1 year line is the
@@ -142,9 +138,11 @@ function Select<T extends string>({
 export function CheckerResultCard({
   result,
   input,
+  onChangeCountry,
 }: {
   result: CheckerResult;
   input: CheckerInput;
+  onChangeCountry?: () => void;
 }) {
   const [copied, setCopied] = useState(false);
 
@@ -169,6 +167,21 @@ export function CheckerResultCard({
         result.amountCurrency as AmountCurrency,
       )
     : "";
+  const videoPage =
+    input.issue === "cancel"
+      ? {
+          href: "/my-flight-was-cancelled",
+          label: "Watch: my flight was cancelled, what happens now",
+        }
+      : input.issue === "delay"
+        ? {
+            href: "/do-i-get-money-back-delayed-flight",
+            label: "Watch: do I get money back for a delayed flight?",
+          }
+        : {
+            href: "/videos",
+            label: "Watch the short explainer videos",
+          };
   const partyTotal = showTotals
     ? formatMoney(
         (result.amountValue as number) * input.passengers,
@@ -220,6 +233,11 @@ export function CheckerResultCard({
         <button className="btn" type="button" onClick={() => window.print()}>
           Print result
         </button>
+        {onChangeCountry ? (
+          <button className="btn" type="button" onClick={onChangeCountry}>
+            Change country
+          </button>
+        ) : null}
       </div>
       <p className="hint">
         Nothing you type is sent or saved. The result link only carries the
@@ -280,6 +298,22 @@ export function CheckerResultCard({
           your country while you gather it.
         </p>
       )}
+      <div className="pack-cta">
+        <h3>More free help</h3>
+        <p>
+          A flight problem can also be a travel insurance problem, for prepaid
+          costs the airline does not pay. The two claims are different, and you
+          cannot be paid twice for the same loss.
+        </p>
+        <div className="btns">
+          <a className="btn" href="/travel-insurance-help">
+            Travel insurance help
+          </a>
+          <a className="btn" href={videoPage.href}>
+            {videoPage.label}
+          </a>
+        </div>
+      </div>
       <WaitlistForm source="checker-result" deadline={result.deadline} />
       <p className="hint">
         Nothing you type is sent or saved. It runs in your browser.
@@ -291,9 +325,16 @@ export function CheckerResultCard({
 
 // Read the checker inputs from the URL, so a shared result link pre-fills
 // the form. Invalid values are ignored and the default is kept.
-function inputFromUrl(fallbackCountry: Country): CheckerInput {
-  const input: CheckerInput = { ...DEFAULT_INPUT, country: fallbackCountry };
-  if (typeof window === "undefined") return input;
+function inputFromUrl(fallbackCountry?: Country): {
+  input: CheckerInput;
+  selectedCountry: Country | null;
+} {
+  const input: CheckerInput = {
+    ...DEFAULT_INPUT,
+    country: fallbackCountry ?? DEFAULT_INPUT.country,
+  };
+  let selectedCountry: Country | null = fallbackCountry ?? null;
+  if (typeof window === "undefined") return { input, selectedCountry };
   const p = new URLSearchParams(window.location.search);
   const country = p.get("country");
   if (
@@ -301,8 +342,10 @@ function inputFromUrl(fallbackCountry: Country): CheckerInput {
     country === "eu" ||
     country === "uk" ||
     country === "us"
-  )
+  ) {
     input.country = country;
+    selectedCountry = country;
+  }
   const issue = p.get("issue");
   if (issue === "delay" || issue === "cancel" || issue === "bumped")
     input.issue = issue;
@@ -342,24 +385,30 @@ function inputFromUrl(fallbackCountry: Country): CheckerInput {
     const n = Number.parseInt(passengers, 10);
     if (Number.isInteger(n) && n >= 1 && n <= 9) input.passengers = n;
   }
-  return input;
+  return { input, selectedCountry };
 }
 
 export default function Checker({
-  initialCountry = "ca",
+  initialCountry,
 }: {
   initialCountry?: Country;
 }) {
-  const [input, setInput] = useState<CheckerInput>(() =>
-    inputFromUrl(initialCountry),
+  const [initial] = useState(() => inputFromUrl(initialCountry));
+  const [input, setInput] = useState<CheckerInput>(initial.input);
+  const [selectedCountry, setSelectedCountry] = useState<Country | null>(
+    initial.selectedCountry,
   );
   // If a shared result link carried a flight date, run the check on mount
   // so the result shows straight away.
   const [result, setResult] = useState<CheckerResult | null>(() =>
-    input.flightDate ? checkFlight(input) : null,
+    initial.selectedCountry && initial.input.flightDate
+      ? checkFlight(initial.input)
+      : null,
   );
   const [step, setStep] = useState(1);
   const resultRef = useRef<HTMLDivElement>(null);
+  const pickerRef = useRef<HTMLDivElement>(null);
+  const countrySelectRef = useRef<HTMLSelectElement>(null);
 
   function set<K extends keyof CheckerInput>(key: K, value: CheckerInput[K]) {
     setInput((f) => ({ ...f, [key]: value }));
@@ -372,8 +421,15 @@ export default function Checker({
   }
 
   function onCountry(country: Country) {
+    setSelectedCountry(country);
     setInput((f) => ({ ...f, country }));
     setResult(null);
+    setStep(1);
+  }
+
+  function changeCountry() {
+    pickerRef.current?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+    countrySelectRef.current?.focus();
   }
 
   const showDistance = input.country === "eu" || input.country === "uk";
@@ -383,25 +439,81 @@ export default function Checker({
 
   return (
     <div id="checker">
-      <div className="tabs" role="tablist" aria-label="Check by country">
-        {COUNTRIES.map((c) => (
-          <button
-            key={c}
-            type="button"
-            role="tab"
-            aria-selected={input.country === c}
-            className={input.country === c ? "tab active" : "tab"}
-            onClick={() => onCountry(c)}
+      <div className="card country-picker" ref={pickerRef}>
+        <p className="hint">
+          Step 1 of 2: pick your country. Step 2: answer that rule&apos;s
+          questions.
+        </p>
+        <h2>One checker. Start with your country.</h2>
+        <div className="field">
+          <label htmlFor="ck-country">
+            Where did your flight start, or which rules apply?
+          </label>
+          <select
+            id="ck-country"
+            ref={countrySelectRef}
+            value={selectedCountry ?? ""}
+            onChange={(e) => {
+              const v = e.target.value as Country | "";
+              if (v) onCountry(v);
+            }}
           >
-            {COUNTRY_LABEL[c]}
-          </button>
-        ))}
+            <option value="">Choose your country or region</option>
+            {COUNTRIES.map((c) => (
+              <option key={c} value={c}>
+                {COUNTRY_LABEL[c]}
+              </option>
+            ))}
+          </select>
+          <p className="hint">
+            Not sure? Pick the rule for where your flight started, then read the
+            short scope line under it. A flight can touch more than one country,
+            but you claim under one rule for the same delay, not two.
+          </p>
+        </div>
+        <div className="country-options" role="group" aria-label="Choose your country or region">
+          {COUNTRIES.map((c) => (
+            <button
+              key={c}
+              type="button"
+              aria-pressed={selectedCountry === c}
+              className={
+                selectedCountry === c
+                  ? "country-option active"
+                  : "country-option"
+              }
+              onClick={() => onCountry(c)}
+            >
+              <strong>{COUNTRY_LABEL[c]}</strong>
+              <span>{COUNTRY_SCOPE[c]}</span>
+              <span className="country-amount">{AMOUNT_PREVIEW[c]}</span>
+            </button>
+          ))}
+        </div>
+        {selectedCountry ? (
+          <div className="selected-country">
+            <p>
+              Checking under <strong>{COUNTRY_LABEL[selectedCountry]}</strong>.
+              Only that rule&apos;s questions are shown below.
+            </p>
+            <button className="btn" type="button" onClick={changeCountry}>
+              Change country
+            </button>
+          </div>
+        ) : (
+          <p className="note">
+            Pick a country above and the questions for that rule will appear
+            here. Free, about 2 minutes, no email, no account, and nothing you
+            type is sent or saved.
+          </p>
+        )}
       </div>
 
+      {selectedCountry ? (
       <div className="wrap tool-grid stacked" id="tool">
         <div className="result" ref={resultRef}>
           {result ? (
-            <CheckerResultCard result={result} input={input} />
+            <CheckerResultCard result={result} input={input} onChangeCountry={changeCountry} />
           ) : (
             <div className="card">
               <h2>Your result will show here</h2>
@@ -427,8 +539,10 @@ export default function Checker({
         </div>
 
         <form className="card tool-form" onSubmit={onSubmit} noValidate>
-          <h2>Check my flight</h2>
-          <p className="hint">Question {step} of 6</p>
+          <h2>Step 2: check my flight</h2>
+          <p className="hint">
+            {COUNTRY_LABEL[input.country]} questions. Question {step} of 6.
+          </p>
           <p className="hint">
             Free, about 2 minutes, no email, no account, and nothing you type is
             sent or saved.
@@ -624,60 +738,7 @@ export default function Checker({
           </p>
         </form>
       </div>
+      ) : null}
     </div>
-  );
-}
-
-export function CountryCards() {
-  return (
-    <section className="band" id="check-by-country">
-      <div className="wrap">
-        <h2 className="s">Flight delayed or cancelled? Check by country.</h2>
-        <p className="sub">
-          Each checker asks the same questions and applies that country&apos;s
-          rule: the amount it sets per passenger, and your claim deadline as a
-          calendar date where the rule sets one; for EU261 we show the national
-          time limit for the country you claim in. Free, about 2 minutes, no
-          email, no account, and nothing you type is sent or saved.
-        </p>
-        <div className="tools">
-          {COUNTRIES.map((c) => (
-            <div className="tool" key={c}>
-              <h3>
-                {c === "ca"
-                  ? "Canada flight delay compensation checker, APPR"
-                  : c === "eu"
-                    ? "Europe flight delay compensation checker, EU261"
-                    : c === "uk"
-                      ? "UK flight delay compensation checker, UK261"
-                      : "USA flight delay and refund checker, US DOT"}
-              </h3>
-              <p className="amount">{AMOUNT_PREVIEW[c]}</p>
-              <p>{AMOUNT_NOTE[c]}</p>
-              <p className="fine">{DEADLINE_NOTE[c]}</p>
-              <p className="fine">Checked 9 Dec 2026.</p>
-              <a
-                className="btn solid"
-                href={`/claim-checker?country=${c}#checker`}
-              >
-                Check a{" "}
-                {c === "ca"
-                  ? "Canada"
-                  : c === "eu"
-                    ? "Europe"
-                    : c === "uk"
-                      ? "UK"
-                      : "USA"}{" "}
-                flight
-              </a>
-            </div>
-          ))}
-        </div>
-        <p className="hint">
-          Flight touches more than one country? Start with any of them. You
-          claim under one rule for the same delay, not two.
-        </p>
-      </div>
-    </section>
   );
 }

@@ -29,6 +29,14 @@ const PAGES: { path: string; lastmod: string }[] = [
   { path: "/travel-insurance-help", lastmod: "2026-12-12" },
   { path: "/travel-insurance-not-working", lastmod: "2026-12-12" },
   { path: "/travel-insurance-claim-denied", lastmod: "2026-12-12" },
+  { path: "/travel-insurance-claim-documents", lastmod: "2026-12-12" },
+  {
+    path: "/travel-insurance-pre-existing-condition-denied",
+    lastmod: "2026-12-12",
+  },
+  { path: "/travel-insurance-claim-taking-too-long", lastmod: "2026-12-12" },
+  { path: "/missed-flight-travel-insurance", lastmod: "2026-12-12" },
+  { path: "/videos", lastmod: "2026-12-12" },
 ];
 const OUT_PATH = resolve("public/sitemap.xml");
 

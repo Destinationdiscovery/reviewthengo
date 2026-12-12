@@ -12,6 +12,10 @@ function setDate(value: string) {
   fireEvent.change(el, { target: { value } });
 }
 
+function pickCountry(label: string) {
+  fireEvent.click(screen.getByRole("button", { name: new RegExp(label) }));
+}
+
 function submit() {
   fireEvent.click(screen.getByRole("button", { name: "Check my flight" }));
 }
@@ -19,6 +23,7 @@ function submit() {
 describe("Checker component", () => {
   it("Canada large airline, 4 to 6 hours late, shows the exact eligible sentence and the free guide link", () => {
     render(<Checker />);
+    pickCountry("Canada, APPR");
     setDate("2026-11-01");
     setSelect("How late did you arrive at your final destination?", "4to6");
     setSelect("Airline size in Canada", "large");
@@ -38,6 +43,7 @@ describe("Checker component", () => {
 
   it("Canada under 3 hours late shows the exact not eligible sentence and the free guide link", () => {
     render(<Checker />);
+    pickCountry("Canada, APPR");
     setDate("2026-11-01");
     setSelect("How late did you arrive at your final destination?", "under3");
     submit();
@@ -51,7 +57,7 @@ describe("Checker component", () => {
 
   it("USA denied boarding shows the exact eligible template, with no invented submit date", () => {
     render(<Checker />);
-    fireEvent.click(screen.getByRole("tab", { name: "USA, US DOT" }));
+    pickCountry("USA, US DOT");
     setDate("2026-11-01");
     setSelect("What happened to your flight?", "bumped");
     submit();
@@ -65,7 +71,7 @@ describe("Checker component", () => {
 
   it("USA delay alone shows the not eligible sentence about no fixed delay payment", () => {
     render(<Checker />);
-    fireEvent.click(screen.getByRole("tab", { name: "USA, US DOT" }));
+    pickCountry("USA, US DOT");
     setDate("2026-11-01");
     submit();
     expect(
@@ -77,7 +83,9 @@ describe("Checker component", () => {
 
   it("shows the progress cue, the relabelled size option, and the lookback line", () => {
     render(<Checker />);
-    expect(screen.getByText("Question 1 of 6")).toBeTruthy();
+    pickCountry("Canada, APPR");
+    expect(screen.getByText(/Step 1 of 2: pick your country/)).toBeTruthy();
+    expect(screen.getByText(/Canada, APPR questions. Question 1 of 6/)).toBeTruthy();
     expect(screen.getByText("Not sure, show both amounts")).toBeTruthy();
     expect(
       screen.getByText(
@@ -93,7 +101,7 @@ describe("Checker component", () => {
 
   it("Europe result for 2 passengers shows the party total and the CAD approximate", () => {
     render(<Checker />);
-    fireEvent.click(screen.getByRole("tab", { name: "Europe, EU261" }));
+    pickCountry("Europe, EU261");
     setDate("2026-11-01");
     setSelect("How late did you arrive at your final destination?", "9plus");
     setSelect("Flight distance", "long");
@@ -136,5 +144,80 @@ describe("Checker component", () => {
     } finally {
       window.history.pushState({}, "", "/");
     }
+  });
+
+  it("asks for country first and shows no flight questions until one is picked", () => {
+    render(<Checker />);
+    expect(
+      screen.getByLabelText("Where did your flight start, or which rules apply?"),
+    ).toBeTruthy();
+    expect(
+      screen.getByText(
+        "Flights to, from, and within Canada, including connecting flights.",
+      ),
+    ).toBeTruthy();
+    expect(
+      screen.getByText(
+        "Flights departing from the EU, and flights to the EU on an EU airline.",
+      ),
+    ).toBeTruthy();
+    expect(screen.queryByLabelText("Flight date")).toBeNull();
+    expect(
+      screen.queryByRole("button", { name: "Check my flight" }),
+    ).toBeNull();
+  });
+
+  it("dropdown selection shows only that regime's questions, and change country switches regime", () => {
+    render(<Checker />);
+    setSelect("Where did your flight start, or which rules apply?", "ca");
+    expect(screen.getByLabelText("Airline size in Canada")).toBeTruthy();
+    expect(screen.queryByLabelText("Flight distance")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Change country" }));
+    setSelect("Where did your flight start, or which rules apply?", "eu");
+    expect(screen.getByLabelText("Flight distance")).toBeTruthy();
+    expect(screen.queryByLabelText("Airline size in Canada")).toBeNull();
+  });
+
+  it("country query parameter preselects the regime for deep links", () => {
+    window.history.pushState({}, "", "/claim-checker?country=uk");
+    try {
+      render(<Checker />);
+      expect(screen.getByText(/Checking under/)).toBeTruthy();
+      expect(screen.getByLabelText("Flight distance")).toBeTruthy();
+      expect(screen.queryByLabelText("Airline size in Canada")).toBeNull();
+    } finally {
+      window.history.pushState({}, "", "/");
+    }
+  });
+
+  it("USA cancellation shows refund questions only, no distance, size, or notice", () => {
+    render(<Checker />);
+    pickCountry("USA, US DOT");
+    setSelect("What happened to your flight?", "cancel");
+    expect(
+      screen.getByLabelText(
+        "Did you accept a rebooking, credit, or voucher?",
+      ),
+    ).toBeTruthy();
+    expect(screen.queryByLabelText("Flight distance")).toBeNull();
+    expect(screen.queryByLabelText("Airline size in Canada")).toBeNull();
+    expect(
+      screen.queryByLabelText("How much notice did the airline give you?"),
+    ).toBeNull();
+  });
+
+  it("result links to travel insurance help and the matching video page", () => {
+    render(<Checker />);
+    pickCountry("Canada, APPR");
+    setSelect("What happened to your flight?", "cancel");
+    setDate("2026-11-01");
+    submit();
+    expect(screen.getByText("Travel insurance help")).toBeTruthy();
+    expect(
+      screen.getByText(
+        "Watch: my flight was cancelled, what happens now",
+      ),
+    ).toBeTruthy();
+    expect(screen.getAllByRole("button", { name: "Change country" })).toHaveLength(2);
   });
 });

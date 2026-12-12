@@ -21,14 +21,19 @@ import { Route as DisruptionWatchRouteImport } from './routes/disruption-watch'
 import { Route as DiyVsClaimsCompanyRouteImport } from './routes/diy-vs-claims-company'
 import { Route as DoIGetMoneyBackDelayedFlightRouteImport } from './routes/do-i-get-money-back-delayed-flight'
 import { Route as FreeGuideRouteImport } from './routes/free-guide'
+import { Route as MissedFlightTravelInsuranceRouteImport } from './routes/missed-flight-travel-insurance'
 import { Route as MyFlightWasCancelledRouteImport } from './routes/my-flight-was-cancelled'
 import { Route as PorterFlightCompensationRouteImport } from './routes/porter-flight-compensation'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as RefundVsCompensationRouteImport } from './routes/refund-vs-compensation'
 import { Route as TorontoPearsonCompensationRouteImport } from './routes/toronto-pearson-compensation'
 import { Route as TravelInsuranceClaimDeniedRouteImport } from './routes/travel-insurance-claim-denied'
+import { Route as TravelInsuranceClaimDocumentsRouteImport } from './routes/travel-insurance-claim-documents'
+import { Route as TravelInsuranceClaimTakingTooLongRouteImport } from './routes/travel-insurance-claim-taking-too-long'
 import { Route as TravelInsuranceHelpRouteImport } from './routes/travel-insurance-help'
 import { Route as TravelInsuranceNotWorkingRouteImport } from './routes/travel-insurance-not-working'
+import { Route as TravelInsurancePreExistingConditionDeniedRouteImport } from './routes/travel-insurance-pre-existing-condition-denied'
+import { Route as VideosRouteImport } from './routes/videos'
 import { Route as WestjetFlightCompensationRouteImport } from './routes/westjet-flight-compensation'
 
 const IndexRoute = IndexRouteImport.update({
@@ -93,6 +98,12 @@ const FreeGuideRoute = FreeGuideRouteImport.update({
   path: '/free-guide',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MissedFlightTravelInsuranceRoute =
+  MissedFlightTravelInsuranceRouteImport.update({
+    id: '/missed-flight-travel-insurance',
+    path: '/missed-flight-travel-insurance',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const MyFlightWasCancelledRoute = MyFlightWasCancelledRouteImport.update({
   id: '/my-flight-was-cancelled',
   path: '/my-flight-was-cancelled',
@@ -126,6 +137,18 @@ const TravelInsuranceClaimDeniedRoute =
     path: '/travel-insurance-claim-denied',
     getParentRoute: () => rootRouteImport,
   } as any)
+const TravelInsuranceClaimDocumentsRoute =
+  TravelInsuranceClaimDocumentsRouteImport.update({
+    id: '/travel-insurance-claim-documents',
+    path: '/travel-insurance-claim-documents',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const TravelInsuranceClaimTakingTooLongRoute =
+  TravelInsuranceClaimTakingTooLongRouteImport.update({
+    id: '/travel-insurance-claim-taking-too-long',
+    path: '/travel-insurance-claim-taking-too-long',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const TravelInsuranceHelpRoute = TravelInsuranceHelpRouteImport.update({
   id: '/travel-insurance-help',
   path: '/travel-insurance-help',
@@ -137,6 +160,17 @@ const TravelInsuranceNotWorkingRoute =
     path: '/travel-insurance-not-working',
     getParentRoute: () => rootRouteImport,
   } as any)
+const TravelInsurancePreExistingConditionDeniedRoute =
+  TravelInsurancePreExistingConditionDeniedRouteImport.update({
+    id: '/travel-insurance-pre-existing-condition-denied',
+    path: '/travel-insurance-pre-existing-condition-denied',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const VideosRoute = VideosRouteImport.update({
+  id: '/videos',
+  path: '/videos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WestjetFlightCompensationRoute =
   WestjetFlightCompensationRouteImport.update({
     id: '/westjet-flight-compensation',
@@ -157,14 +191,19 @@ export interface FileRoutesByFullPath {
   '/diy-vs-claims-company': typeof DiyVsClaimsCompanyRoute
   '/do-i-get-money-back-delayed-flight': typeof DoIGetMoneyBackDelayedFlightRoute
   '/free-guide': typeof FreeGuideRoute
+  '/missed-flight-travel-insurance': typeof MissedFlightTravelInsuranceRoute
   '/my-flight-was-cancelled': typeof MyFlightWasCancelledRoute
   '/porter-flight-compensation': typeof PorterFlightCompensationRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/refund-vs-compensation': typeof RefundVsCompensationRoute
   '/toronto-pearson-compensation': typeof TorontoPearsonCompensationRoute
   '/travel-insurance-claim-denied': typeof TravelInsuranceClaimDeniedRoute
+  '/travel-insurance-claim-documents': typeof TravelInsuranceClaimDocumentsRoute
+  '/travel-insurance-claim-taking-too-long': typeof TravelInsuranceClaimTakingTooLongRoute
   '/travel-insurance-help': typeof TravelInsuranceHelpRoute
   '/travel-insurance-not-working': typeof TravelInsuranceNotWorkingRoute
+  '/travel-insurance-pre-existing-condition-denied': typeof TravelInsurancePreExistingConditionDeniedRoute
+  '/videos': typeof VideosRoute
   '/westjet-flight-compensation': typeof WestjetFlightCompensationRoute
 }
 export interface FileRoutesByTo {
@@ -180,14 +219,19 @@ export interface FileRoutesByTo {
   '/diy-vs-claims-company': typeof DiyVsClaimsCompanyRoute
   '/do-i-get-money-back-delayed-flight': typeof DoIGetMoneyBackDelayedFlightRoute
   '/free-guide': typeof FreeGuideRoute
+  '/missed-flight-travel-insurance': typeof MissedFlightTravelInsuranceRoute
   '/my-flight-was-cancelled': typeof MyFlightWasCancelledRoute
   '/porter-flight-compensation': typeof PorterFlightCompensationRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/refund-vs-compensation': typeof RefundVsCompensationRoute
   '/toronto-pearson-compensation': typeof TorontoPearsonCompensationRoute
   '/travel-insurance-claim-denied': typeof TravelInsuranceClaimDeniedRoute
+  '/travel-insurance-claim-documents': typeof TravelInsuranceClaimDocumentsRoute
+  '/travel-insurance-claim-taking-too-long': typeof TravelInsuranceClaimTakingTooLongRoute
   '/travel-insurance-help': typeof TravelInsuranceHelpRoute
   '/travel-insurance-not-working': typeof TravelInsuranceNotWorkingRoute
+  '/travel-insurance-pre-existing-condition-denied': typeof TravelInsurancePreExistingConditionDeniedRoute
+  '/videos': typeof VideosRoute
   '/westjet-flight-compensation': typeof WestjetFlightCompensationRoute
 }
 export interface FileRoutesById {
@@ -204,14 +248,19 @@ export interface FileRoutesById {
   '/diy-vs-claims-company': typeof DiyVsClaimsCompanyRoute
   '/do-i-get-money-back-delayed-flight': typeof DoIGetMoneyBackDelayedFlightRoute
   '/free-guide': typeof FreeGuideRoute
+  '/missed-flight-travel-insurance': typeof MissedFlightTravelInsuranceRoute
   '/my-flight-was-cancelled': typeof MyFlightWasCancelledRoute
   '/porter-flight-compensation': typeof PorterFlightCompensationRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/refund-vs-compensation': typeof RefundVsCompensationRoute
   '/toronto-pearson-compensation': typeof TorontoPearsonCompensationRoute
   '/travel-insurance-claim-denied': typeof TravelInsuranceClaimDeniedRoute
+  '/travel-insurance-claim-documents': typeof TravelInsuranceClaimDocumentsRoute
+  '/travel-insurance-claim-taking-too-long': typeof TravelInsuranceClaimTakingTooLongRoute
   '/travel-insurance-help': typeof TravelInsuranceHelpRoute
   '/travel-insurance-not-working': typeof TravelInsuranceNotWorkingRoute
+  '/travel-insurance-pre-existing-condition-denied': typeof TravelInsurancePreExistingConditionDeniedRoute
+  '/videos': typeof VideosRoute
   '/westjet-flight-compensation': typeof WestjetFlightCompensationRoute
 }
 export interface FileRouteTypes {
@@ -229,14 +278,19 @@ export interface FileRouteTypes {
     | '/diy-vs-claims-company'
     | '/do-i-get-money-back-delayed-flight'
     | '/free-guide'
+    | '/missed-flight-travel-insurance'
     | '/my-flight-was-cancelled'
     | '/porter-flight-compensation'
     | '/privacy-policy'
     | '/refund-vs-compensation'
     | '/toronto-pearson-compensation'
     | '/travel-insurance-claim-denied'
+    | '/travel-insurance-claim-documents'
+    | '/travel-insurance-claim-taking-too-long'
     | '/travel-insurance-help'
     | '/travel-insurance-not-working'
+    | '/travel-insurance-pre-existing-condition-denied'
+    | '/videos'
     | '/westjet-flight-compensation'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -252,14 +306,19 @@ export interface FileRouteTypes {
     | '/diy-vs-claims-company'
     | '/do-i-get-money-back-delayed-flight'
     | '/free-guide'
+    | '/missed-flight-travel-insurance'
     | '/my-flight-was-cancelled'
     | '/porter-flight-compensation'
     | '/privacy-policy'
     | '/refund-vs-compensation'
     | '/toronto-pearson-compensation'
     | '/travel-insurance-claim-denied'
+    | '/travel-insurance-claim-documents'
+    | '/travel-insurance-claim-taking-too-long'
     | '/travel-insurance-help'
     | '/travel-insurance-not-working'
+    | '/travel-insurance-pre-existing-condition-denied'
+    | '/videos'
     | '/westjet-flight-compensation'
   id:
     | '__root__'
@@ -275,14 +334,19 @@ export interface FileRouteTypes {
     | '/diy-vs-claims-company'
     | '/do-i-get-money-back-delayed-flight'
     | '/free-guide'
+    | '/missed-flight-travel-insurance'
     | '/my-flight-was-cancelled'
     | '/porter-flight-compensation'
     | '/privacy-policy'
     | '/refund-vs-compensation'
     | '/toronto-pearson-compensation'
     | '/travel-insurance-claim-denied'
+    | '/travel-insurance-claim-documents'
+    | '/travel-insurance-claim-taking-too-long'
     | '/travel-insurance-help'
     | '/travel-insurance-not-working'
+    | '/travel-insurance-pre-existing-condition-denied'
+    | '/videos'
     | '/westjet-flight-compensation'
   fileRoutesById: FileRoutesById
 }
@@ -299,14 +363,19 @@ export interface RootRouteChildren {
   DiyVsClaimsCompanyRoute: typeof DiyVsClaimsCompanyRoute
   DoIGetMoneyBackDelayedFlightRoute: typeof DoIGetMoneyBackDelayedFlightRoute
   FreeGuideRoute: typeof FreeGuideRoute
+  MissedFlightTravelInsuranceRoute: typeof MissedFlightTravelInsuranceRoute
   MyFlightWasCancelledRoute: typeof MyFlightWasCancelledRoute
   PorterFlightCompensationRoute: typeof PorterFlightCompensationRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   RefundVsCompensationRoute: typeof RefundVsCompensationRoute
   TorontoPearsonCompensationRoute: typeof TorontoPearsonCompensationRoute
   TravelInsuranceClaimDeniedRoute: typeof TravelInsuranceClaimDeniedRoute
+  TravelInsuranceClaimDocumentsRoute: typeof TravelInsuranceClaimDocumentsRoute
+  TravelInsuranceClaimTakingTooLongRoute: typeof TravelInsuranceClaimTakingTooLongRoute
   TravelInsuranceHelpRoute: typeof TravelInsuranceHelpRoute
   TravelInsuranceNotWorkingRoute: typeof TravelInsuranceNotWorkingRoute
+  TravelInsurancePreExistingConditionDeniedRoute: typeof TravelInsurancePreExistingConditionDeniedRoute
+  VideosRoute: typeof VideosRoute
   WestjetFlightCompensationRoute: typeof WestjetFlightCompensationRoute
 }
 
@@ -396,6 +465,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FreeGuideRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/missed-flight-travel-insurance': {
+      id: '/missed-flight-travel-insurance'
+      path: '/missed-flight-travel-insurance'
+      fullPath: '/missed-flight-travel-insurance'
+      preLoaderRoute: typeof MissedFlightTravelInsuranceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/my-flight-was-cancelled': {
       id: '/my-flight-was-cancelled'
       path: '/my-flight-was-cancelled'
@@ -438,6 +514,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TravelInsuranceClaimDeniedRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/travel-insurance-claim-documents': {
+      id: '/travel-insurance-claim-documents'
+      path: '/travel-insurance-claim-documents'
+      fullPath: '/travel-insurance-claim-documents'
+      preLoaderRoute: typeof TravelInsuranceClaimDocumentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/travel-insurance-claim-taking-too-long': {
+      id: '/travel-insurance-claim-taking-too-long'
+      path: '/travel-insurance-claim-taking-too-long'
+      fullPath: '/travel-insurance-claim-taking-too-long'
+      preLoaderRoute: typeof TravelInsuranceClaimTakingTooLongRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/travel-insurance-help': {
       id: '/travel-insurance-help'
       path: '/travel-insurance-help'
@@ -450,6 +540,20 @@ declare module '@tanstack/react-router' {
       path: '/travel-insurance-not-working'
       fullPath: '/travel-insurance-not-working'
       preLoaderRoute: typeof TravelInsuranceNotWorkingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/travel-insurance-pre-existing-condition-denied': {
+      id: '/travel-insurance-pre-existing-condition-denied'
+      path: '/travel-insurance-pre-existing-condition-denied'
+      fullPath: '/travel-insurance-pre-existing-condition-denied'
+      preLoaderRoute: typeof TravelInsurancePreExistingConditionDeniedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/videos': {
+      id: '/videos'
+      path: '/videos'
+      fullPath: '/videos'
+      preLoaderRoute: typeof VideosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/westjet-flight-compensation': {
@@ -475,14 +579,21 @@ const rootRouteChildren: RootRouteChildren = {
   DiyVsClaimsCompanyRoute: DiyVsClaimsCompanyRoute,
   DoIGetMoneyBackDelayedFlightRoute: DoIGetMoneyBackDelayedFlightRoute,
   FreeGuideRoute: FreeGuideRoute,
+  MissedFlightTravelInsuranceRoute: MissedFlightTravelInsuranceRoute,
   MyFlightWasCancelledRoute: MyFlightWasCancelledRoute,
   PorterFlightCompensationRoute: PorterFlightCompensationRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   RefundVsCompensationRoute: RefundVsCompensationRoute,
   TorontoPearsonCompensationRoute: TorontoPearsonCompensationRoute,
   TravelInsuranceClaimDeniedRoute: TravelInsuranceClaimDeniedRoute,
+  TravelInsuranceClaimDocumentsRoute: TravelInsuranceClaimDocumentsRoute,
+  TravelInsuranceClaimTakingTooLongRoute:
+    TravelInsuranceClaimTakingTooLongRoute,
   TravelInsuranceHelpRoute: TravelInsuranceHelpRoute,
   TravelInsuranceNotWorkingRoute: TravelInsuranceNotWorkingRoute,
+  TravelInsurancePreExistingConditionDeniedRoute:
+    TravelInsurancePreExistingConditionDeniedRoute,
+  VideosRoute: VideosRoute,
   WestjetFlightCompensationRoute: WestjetFlightCompensationRoute,
 }
 export const routeTree = rootRouteImport

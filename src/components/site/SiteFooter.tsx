@@ -23,19 +23,19 @@ export default function SiteFooter() {
           </p>
         </div>
         <div>
-          <h4>Claim checkers</h4>
+          <h4>Start here</h4>
           <ul>
             <li>
-              <a href="/claim-checker?country=ca">Canada, APPR checker</a>
+              <a href="/claim-checker">Flight checker, pick your country</a>
             </li>
             <li>
-              <a href="/claim-checker?country=eu">Europe, EU261 checker</a>
+              <a href="/travel-insurance-help">Travel insurance help</a>
             </li>
             <li>
-              <a href="/claim-checker?country=uk">UK, UK261 checker</a>
+              <a href="/videos">Watch the short videos</a>
             </li>
             <li>
-              <a href="/claim-checker?country=us">USA, US DOT checker</a>
+              <a href="/free-guide">Free guide</a>
             </li>
           </ul>
         </div>
@@ -90,6 +90,29 @@ export default function SiteFooter() {
               <a href="/travel-insurance-claim-denied">
                 Travel insurance claim denied?
               </a>
+            </li>
+            <li>
+              <a href="/travel-insurance-claim-taking-too-long">
+                Claim taking too long?
+              </a>
+            </li>
+            <li>
+              <a href="/travel-insurance-claim-documents">
+                Claim documents checklist
+              </a>
+            </li>
+            <li>
+              <a href="/travel-insurance-pre-existing-condition-denied">
+                Pre-existing condition denied?
+              </a>
+            </li>
+            <li>
+              <a href="/missed-flight-travel-insurance">
+                Missed flight, airline or insurance?
+              </a>
+            </li>
+            <li>
+              <a href="/videos">Watch the short videos</a>
             </li>
           </ul>
         </div>

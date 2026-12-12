@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
 
-const TITLE = "Travel Insurance Help: Not Working or Claim Denied? | ReviewThenGo";
+const TITLE = "Travel Insurance Help: Denied, Delayed, Documents, Missed Flight | ReviewThenGo";
 const DESCRIPTION =
-  "Travel insurance not working, or a claim denied? Free plain steps to fix the problem, appeal a denial, and escalate to the ombudsman or regulator in Canada, the USA, Europe and the UK.";
+  "Travel insurance help in plain language: not working, claim denied, claim taking too long, documents checklist, pre-existing condition denied, and missed flight or trip interruption steps.";
 
 const FAQ = [
   {
@@ -18,6 +18,14 @@ const FAQ = [
   {
     q: "Does travel insurance cover a cancelled flight?",
     a: "It may, depending on your policy. Trip cancellation and interruption cover can pay costs the airline does not, such as prepaid hotels or tours, when the reason is one your policy lists. Separately, the airline itself may owe you a refund, rebooking, care or compensation under flight rules such as Canada's APPR, EU261, UK261 or US DOT rules. The two claims are different, and you may be able to make both for different losses.",
+  },
+  {
+    q: "My travel insurance claim is taking too long. What can I do?",
+    a: "Build a dated record, ask in writing what was received, what is missing, who is waiting, and the next decision date, then complain formally and ask for a final position. Escalate on your clock: Canada OLHI after the final position or 90 days of silence, UK Financial Ombudsman Service after the final response or 8 weeks, USA state department of insurance, Europe national dispute body or FIN-NET.",
+  },
+  {
+    q: "What documents do I need for a travel insurance claim?",
+    a: "Policy, claim form, itinerary, proof of payment, refund or credit records, and then the documents for your claim type: medical report and invoices, supplier cancellation statement, airline baggage or delay confirmation, receipts, and copies of everything you send. Our documents checklist breaks it down by claim type.",
   },
 ];
 
@@ -45,11 +53,10 @@ function TravelInsuranceHelp() {
         <p className="eyebrow">Travel insurance help</p>
         <h1>Travel insurance not working, or a claim denied?</h1>
         <p className="lede">
-          Two different problems, two different fixes. If your policy, app or
-          claim portal is not working, or the insurer has gone quiet, start
-          with the fix page. If the insurer has already denied your claim,
-          start with the appeal page. Both are free, and neither takes a
-          percentage of anything you recover.
+          Pick the problem you actually have. Policy or portal not working,
+          claim denied, insurer gone quiet, documents missing, pre-existing
+          condition dispute, or a missed flight. Each page is free, plain
+          language, and takes no percentage of anything you recover.
         </p>
       </div>
       <div className="wrap">
@@ -75,6 +82,51 @@ function TravelInsuranceHelp() {
             </p>
             <a className="btn" href="/travel-insurance-claim-denied">
               Appeal the denial
+            </a>
+          </div>
+          <div className="tool">
+            <h3>Claim taking too long, or no response?</h3>
+            <p>
+              What to ask the insurer in writing, how to complain formally,
+              and the escalation clocks in Canada, the USA, Europe and the UK.
+            </p>
+            <a className="btn" href="/travel-insurance-claim-taking-too-long">
+              Chase the claim
+            </a>
+          </div>
+          <div className="tool">
+            <h3>What documents do I need?</h3>
+            <p>
+              Checklist by claim type: medical, cancellation, interruption,
+              baggage, delay and missed connection. Gather proof before it
+              disappears.
+            </p>
+            <a className="btn" href="/travel-insurance-claim-documents">
+              Documents checklist
+            </a>
+          </div>
+          <div className="tool">
+            <h3>Pre-existing condition denied?</h3>
+            <p>
+              Stability clause, declaration disputes, what stable usually
+              means, and the dated evidence that helps an appeal.
+            </p>
+            <a
+              className="btn"
+              href="/travel-insurance-pre-existing-condition-denied"
+            >
+              Appeal that denial
+            </a>
+          </div>
+          <div className="tool">
+            <h3>Missed flight or trip interrupted?</h3>
+            <p>
+              Airline first or travel insurance? Missed departure, missed
+              connection, abandonment, cancellation and interruption, in the
+              right order.
+            </p>
+            <a className="btn" href="/missed-flight-travel-insurance">
+              Missed flight steps
             </a>
           </div>
         </div>

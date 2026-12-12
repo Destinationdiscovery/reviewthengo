@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import Checker, { CountryCards } from "@/components/site/Checker";
+import Checker from "@/components/site/Checker";
 import { pageHead } from "@/lib/seo";
 import ExplainerVideo from "@/components/site/ExplainerVideo";
 import toolsCss from "../tools.css?url";
@@ -56,8 +56,9 @@ function Home() {
             </p>
             <h1>Flight delayed or cancelled? Check your compensation.</h1>
             <p className="lede">
-              Pick your country&apos;s checker below, or start here. Six
-              questions check your flight against the rule that covers it,
+              One checker for every country. Pick your country first below,
+              then answer only that rule&apos;s questions. Six questions check
+              your flight against the rule that covers it,
               Canada APPR, EU261, UK261 or US DOT, free, in about 2 minutes. No
               email, no account. You may be eligible for up to $1,000.
             </p>
@@ -144,8 +145,6 @@ function Home() {
         <Checker />
       </div>
 
-      <CountryCards />
-
       <section className="band" id="how-it-works">
         <div className="wrap">
           <h2 className="s">How it works.</h2>
@@ -153,8 +152,9 @@ function Home() {
             <div className="tool">
               <h3>1. Check free</h3>
               <p>
-                Answer six questions about your flight, route, date, what
-                happened, how late you arrived. About 2 minutes, no email, no
+                Pick your country first, then answer that rule&apos;s questions
+                about your flight, date, what happened, and how late you
+                arrived. About 2 minutes, no email, no
                 account, and nothing you type is sent or saved.
               </p>
               <a className="btn solid" href="#checker">
@@ -257,7 +257,8 @@ function Home() {
             transcript="My flight was cancelled. What happens now? First, do not just walk away, and do not rebook yourself before you ask. In Canada, the airline usually has to offer you a choice. Rebooking on the next available flight, even on another airline in some cases, or a refund if you no longer want to travel. Do not accept a voucher before you know your options, because a voucher can be worth less than cash. Ask about meals, a hotel, and transport if you are stuck overnight. Compensation may also apply, depending on why it was cancelled and how late you finally arrive. Keep your boarding pass, receipts, screenshots, and every message from the airline. Then check your flight free at ReviewThenGo.com. It takes about a minute, and it tells you your deadline."
           />
           <p className="hint" style={{ textAlign: "center" }}>
-            More short videos:{" "}
+            More short videos in the{" "}
+            <a href="/videos">video section</a>:{" "}
             <a href="/do-i-get-money-back-delayed-flight">
               do I get money back for a delayed flight
             </a>{" "}

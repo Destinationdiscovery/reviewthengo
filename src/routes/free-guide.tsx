@@ -170,7 +170,7 @@ function FreeGuide() {
       </p>
       <p>
         Not sure which rule covers your flight?{" "}
-        <a href="/claim-checker">Run the free checker first</a>, it names the
+        <a href="/claim-checker">Run the free checker first</a>, pick your country, and it names the
         rule, the amount and your deadline as a calendar date where the rule
         sets one; for EU261 it shows the national time limit for the country you
         claim in.
@@ -372,6 +372,7 @@ function FreeGuide() {
       </ul>
 
       <h2 id="ca">4. Canada, APPR</h2>
+      <p><a className="btn solid" href="/claim-checker?country=ca">Check a Canada flight</a></p>
       <p>
         Flight compensation in Canada is set by the Air Passenger Protection
         Regulations (APPR). It covers flights to, from and within Canada,
@@ -429,6 +430,7 @@ function FreeGuide() {
       </p>
 
       <h2 id="eu">5. Europe, EU261</h2>
+      <p><a className="btn solid" href="/claim-checker?country=eu">Check a Europe flight</a></p>
       <p>
         Flight compensation in Europe is set by EU Regulation 261/2004 (EU261).
         It covers flights departing from the EU, and flights to the EU on an EU
@@ -464,6 +466,7 @@ function FreeGuide() {
       </p>
 
       <h2 id="uk">6. UK, UK261</h2>
+      <p><a className="btn solid" href="/claim-checker?country=uk">Check a UK flight</a></p>
       <p>
         Flight compensation in the UK is set by UK Regulation 261/2004 as
         retained in UK law (UK261). It covers flights departing from the UK, and
@@ -513,6 +516,7 @@ function FreeGuide() {
       </p>
 
       <h2 id="us">7. USA, US DOT</h2>
+      <p><a className="btn solid" href="/claim-checker?country=us">Check a USA flight</a></p>
       <p>
         Flight compensation in the USA is set by US Department of Transportation
         (DOT) rules. They work differently from the other three rules: there is
