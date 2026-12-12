@@ -3,7 +3,26 @@ import { pageHead } from "@/lib/seo";
 
 const TITLE = "Toronto Pearson Flight Compensation | ReviewThenGo";
 const DESCRIPTION =
-  "Delayed or cancelled at Toronto Pearson? Check the APPR amounts, when they apply, and recent disrupted flights from Pearson you can check free.";
+  "My flight from Toronto Pearson was cancelled or delayed, what do I do? APPR amounts, when they apply, how long you have to claim, free checker. Checked Dec 12, 2026.";
+
+const FAQ = [
+  {
+    q: "My flight from Toronto Pearson was cancelled, what do I do?",
+    a: "Keep your booking confirmation, boarding pass, and the cancellation notice, and note when you actually arrived at your final destination, including on any rebooked flight. If you arrived 3 hours or more late and the cancellation was within the airline's control and not needed for safety, you may be eligible for $400, $700, or $1,000 on a large airline under the APPR, depending on how late you arrived. Claim in writing within 1 year of your flight date. The airline decides your claim.",
+  },
+  {
+    q: "My Pearson flight was delayed by weather. Can I still claim?",
+    a: "Weather is normally outside the airline's control, so cash compensation may not apply even for a long weather delay. Rebooking, care such as meals and a hotel, and in some cases a refund may still apply. If the airline gives weather as the reason, ask it to state the specific cause and the evidence for it in writing. A general statement is not evidence.",
+  },
+  {
+    q: "How long do I have to claim for a Pearson flight?",
+    a: "Under the APPR, claim in writing within 1 year of your flight date, and the airline has 30 days to pay or give you a written explanation. Flights disrupted in December 2025 hit their deadline in December 2026. EU261 and UK261 flights have different deadlines, which the checker names for your flight.",
+  },
+  {
+    q: "Which rule covers my flight through Toronto Pearson?",
+    a: "Most flights to, from, and within Canada fall under Canada's APPR. Flights departing Europe for Pearson may fall under EU261, and flights departing the UK may fall under UK261. You claim under one rule for the same disruption, not two. The checker covers all four rules, including US DOT refunds.",
+  },
+];
 
 const CTA_URL =
   "https://protection-passager-passenger.otc-cta.gc.ca/en/refunds-and-compensation/flight-delays-cancellations-rebooking-refunds-compensation";
@@ -14,7 +33,7 @@ export const Route = createFileRoute("/toronto-pearson-compensation")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/toronto-pearson-compensation",
-      modified: "2026-12-10",
+      modified: "2026-12-12",
       crumbs: [
         { name: "Home", path: "/" },
         {
@@ -22,6 +41,7 @@ export const Route = createFileRoute("/toronto-pearson-compensation")({
           path: "/toronto-pearson-compensation",
         },
       ],
+      faq: FAQ,
     }),
   component: TorontoPearsonCompensation,
 });
@@ -35,13 +55,19 @@ function TorontoPearsonCompensation() {
         <p className="lede">
           Toronto Pearson is Canada&apos;s busiest airport, and most flights
           through it fall under Canada&apos;s Air Passenger Protection
-          Regulations (APPR). Flights to Europe may also fall under EU261,
-          and flights to the UK under UK261. Check your flight against the
-          rule, then send the claim yourself.
+          Regulations (APPR). Flights to Europe may also fall under EU261, and
+          flights to the UK under UK261. Check your flight against the rule,
+          then send the claim yourself.
+        </p>
+        <p className="hint">
+          Page checked Dec 12, 2026. Amounts last verified Dec 10, 2026 at the
+          Canadian Transportation Agency.
         </p>
       </div>
       <div className="wrap">
-        <h2 className="s">What the APPR pays on flights through Pearson.</h2>
+        <h2 className="s">
+          How much may I be eligible for on a Pearson flight?
+        </h2>
         <div style={{ overflowX: "auto" }}>
           <table>
             <thead>
@@ -91,97 +117,59 @@ function TorontoPearsonCompensation() {
         </div>
         <p className="hint">
           Amounts checked Dec 10, 2026 at the{" "}
-          <a href={CTA_URL}>Canadian Transportation Agency</a>.
+          <a href={CTA_URL}>Canadian Transportation Agency</a>. These are the
+          amounts the rule sets when the conditions are met, not promised
+          payouts.
         </p>
-        <h2 className="s">When the amounts apply.</h2>
+        <h2 className="s">
+          My flight from Toronto Pearson was cancelled, what do I do?
+        </h2>
         <p>
-          Compensation is paid when the delay or cancellation was within the
-          airline&apos;s control and not needed for safety. Weather, air
-          traffic control, and other factors outside the airline&apos;s
-          control do not pay compensation, though rebooking, care, and in some
-          cases a refund still apply.
+          Keep your booking confirmation, boarding pass, and the cancellation
+          notice, and note when you actually arrived at your final destination,
+          including on any rebooked flight. Delay is measured on arrival, not
+          departure. Then check the flight, gather your evidence, and claim in
+          writing before your deadline. The{" "}
+          <a href="/free-guide#model-letter">free guide model letter</a> shows
+          you what to write.
+        </p>
+        <h2 className="s">
+          My Pearson flight was delayed 3 hours or more, can I claim?
+        </h2>
+        <p>
+          You may be eligible when the delay or cancellation was within the
+          airline&apos;s control and not needed for safety. Weather, air traffic
+          control, and other factors outside the airline&apos;s control do not
+          pay cash compensation, though rebooking, care, and in some cases a
+          refund may still apply. If the airline blames weather, ask it for the
+          specific cause and the evidence in writing.
         </p>
         <p>
-          You must claim in writing within 1 year of your flight date. The
-          airline has 30 days to reply. Air Canada, WestJet, and most
-          international carriers at Pearson are large airlines under the
-          APPR, so the large-airline amounts apply to them.
+          How long do you have? Claim in writing within 1 year of your flight
+          date. The airline has 30 days to pay or give you a written
+          explanation. Flights disrupted in December 2025 hit their deadline in
+          December 2026, so do not wait. Air Canada, WestJet, and most
+          international carriers at Pearson are large airlines under the APPR,
+          so the large-airline amounts apply to them.
         </p>
-        <h2 className="s">Recent disrupted flights at Toronto Pearson.</h2>
+        <h2 className="s">What about specific disrupted Pearson flights?</h2>
         <p>
-          These flights were delayed or cancelled on the dates shown. A
-          disrupted flight does not always mean compensation is due. Check
-          the flight in the checker to see what the rule sets for it.
+          This page no longer lists individual recent flights. A dated list goes
+          stale within days, and a disrupted flight does not always mean
+          compensation is due. Current disruptions we have verified, with their
+          check dates, are on the{" "}
+          <a href="/disruption-watch">disruption watch page</a>, checked Dec 12,
+          2026. For your own flight, whatever the date, run the checker with
+          your flight date and arrival delay. It names the rule, the amount you
+          may be eligible for, and your deadline.
         </p>
-        <div style={{ overflowX: "auto" }}>
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Date</th>
-                <th scope="col">Flight</th>
-                <th scope="col">Route</th>
-                <th scope="col">What happened</th>
-                <th scope="col">Check it</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Dec 9, 2026</td>
-                <td>AC166</td>
-                <td>Edmonton to Toronto Pearson</td>
-                <td>Cancelled</td>
-                <td>
-                  <a href="/claim-checker?country=ca&date=2026-12-09">
-                    Check this flight
-                  </a>
-                </td>
-              </tr>
-              <tr>
-                <td>Dec 6, 2026</td>
-                <td>AC7303</td>
-                <td>Toronto Pearson to Dallas</td>
-                <td>Cancelled, 9:15 a.m. departure</td>
-                <td>
-                  <a href="/claim-checker?country=ca&date=2026-12-06">
-                    Check this flight
-                  </a>
-                </td>
-              </tr>
-              <tr>
-                <td>Dec 6, 2026</td>
-                <td>AC80</td>
-                <td>Toronto Pearson to Tel Aviv</td>
-                <td>Delayed 65 minutes</td>
-                <td>
-                  <a href="/claim-checker?country=ca&date=2026-12-06">
-                    Check this flight
-                  </a>
-                </td>
-              </tr>
-              <tr>
-                <td>Dec 6 to 7, 2026</td>
-                <td>Several flights</td>
-                <td>Through Toronto Pearson</td>
-                <td>
-                  Strong winds, NavCanada ground delay program, delays up to
-                  3 hours, flexible rebooking offered by Air Canada and
-                  WestJet
-                </td>
-                <td>
-                  <a href="/claim-checker?country=ca&date=2026-12-06">
-                    Check this flight
-                  </a>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p className="hint">
-          Flights checked Dec 10, 2026 from Toronto Pearson flight status,
-          Airportia, Flight Status, and Open Jaw. This list is updated as
-          disruptions are confirmed. We do not detect flights automatically;
-          check your own flight in the checker.
-        </p>
+        <h2 className="s">Frequently asked questions.</h2>
+        {FAQ.map((f) => (
+          <div key={f.q}>
+            <h3>{f.q}</h3>
+            <p>{f.a}</p>
+          </div>
+        ))}
         <div className="btns">
           <a className="btn solid" href="/claim-checker?country=ca">
             Check a Pearson flight

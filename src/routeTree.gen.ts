@@ -13,15 +13,20 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AirCanadaCompensationRouteImport } from './routes/air-canada-compensation'
+import { Route as ChristmasFlightDisruptionRouteImport } from './routes/christmas-flight-disruption'
 import { Route as ClaimCheckerRouteImport } from './routes/claim-checker'
 import { Route as ClaimPackRouteImport } from './routes/claim-pack'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as DisruptionWatchRouteImport } from './routes/disruption-watch'
 import { Route as DiyVsClaimsCompanyRouteImport } from './routes/diy-vs-claims-company'
+import { Route as DoIGetMoneyBackDelayedFlightRouteImport } from './routes/do-i-get-money-back-delayed-flight'
 import { Route as FreeGuideRouteImport } from './routes/free-guide'
+import { Route as MyFlightWasCancelledRouteImport } from './routes/my-flight-was-cancelled'
+import { Route as PorterFlightCompensationRouteImport } from './routes/porter-flight-compensation'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as RefundVsCompensationRouteImport } from './routes/refund-vs-compensation'
 import { Route as TorontoPearsonCompensationRouteImport } from './routes/toronto-pearson-compensation'
+import { Route as WestjetFlightCompensationRouteImport } from './routes/westjet-flight-compensation'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -43,6 +48,12 @@ const AirCanadaCompensationRoute = AirCanadaCompensationRouteImport.update({
   path: '/air-canada-compensation',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ChristmasFlightDisruptionRoute =
+  ChristmasFlightDisruptionRouteImport.update({
+    id: '/christmas-flight-disruption',
+    path: '/christmas-flight-disruption',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ClaimCheckerRoute = ClaimCheckerRouteImport.update({
   id: '/claim-checker',
   path: '/claim-checker',
@@ -68,11 +79,28 @@ const DiyVsClaimsCompanyRoute = DiyVsClaimsCompanyRouteImport.update({
   path: '/diy-vs-claims-company',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DoIGetMoneyBackDelayedFlightRoute =
+  DoIGetMoneyBackDelayedFlightRouteImport.update({
+    id: '/do-i-get-money-back-delayed-flight',
+    path: '/do-i-get-money-back-delayed-flight',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const FreeGuideRoute = FreeGuideRouteImport.update({
   id: '/free-guide',
   path: '/free-guide',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MyFlightWasCancelledRoute = MyFlightWasCancelledRouteImport.update({
+  id: '/my-flight-was-cancelled',
+  path: '/my-flight-was-cancelled',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PorterFlightCompensationRoute =
+  PorterFlightCompensationRouteImport.update({
+    id: '/porter-flight-compensation',
+    path: '/porter-flight-compensation',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
   id: '/privacy-policy',
   path: '/privacy-policy',
@@ -89,36 +117,52 @@ const TorontoPearsonCompensationRoute =
     path: '/toronto-pearson-compensation',
     getParentRoute: () => rootRouteImport,
   } as any)
+const WestjetFlightCompensationRoute =
+  WestjetFlightCompensationRouteImport.update({
+    id: '/westjet-flight-compensation',
+    path: '/westjet-flight-compensation',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
   '/air-canada-compensation': typeof AirCanadaCompensationRoute
+  '/christmas-flight-disruption': typeof ChristmasFlightDisruptionRoute
   '/claim-checker': typeof ClaimCheckerRoute
   '/claim-pack': typeof ClaimPackRoute
   '/disclaimer': typeof DisclaimerRoute
   '/disruption-watch': typeof DisruptionWatchRoute
   '/diy-vs-claims-company': typeof DiyVsClaimsCompanyRoute
+  '/do-i-get-money-back-delayed-flight': typeof DoIGetMoneyBackDelayedFlightRoute
   '/free-guide': typeof FreeGuideRoute
+  '/my-flight-was-cancelled': typeof MyFlightWasCancelledRoute
+  '/porter-flight-compensation': typeof PorterFlightCompensationRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/refund-vs-compensation': typeof RefundVsCompensationRoute
   '/toronto-pearson-compensation': typeof TorontoPearsonCompensationRoute
+  '/westjet-flight-compensation': typeof WestjetFlightCompensationRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
   '/air-canada-compensation': typeof AirCanadaCompensationRoute
+  '/christmas-flight-disruption': typeof ChristmasFlightDisruptionRoute
   '/claim-checker': typeof ClaimCheckerRoute
   '/claim-pack': typeof ClaimPackRoute
   '/disclaimer': typeof DisclaimerRoute
   '/disruption-watch': typeof DisruptionWatchRoute
   '/diy-vs-claims-company': typeof DiyVsClaimsCompanyRoute
+  '/do-i-get-money-back-delayed-flight': typeof DoIGetMoneyBackDelayedFlightRoute
   '/free-guide': typeof FreeGuideRoute
+  '/my-flight-was-cancelled': typeof MyFlightWasCancelledRoute
+  '/porter-flight-compensation': typeof PorterFlightCompensationRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/refund-vs-compensation': typeof RefundVsCompensationRoute
   '/toronto-pearson-compensation': typeof TorontoPearsonCompensationRoute
+  '/westjet-flight-compensation': typeof WestjetFlightCompensationRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -126,15 +170,20 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
   '/air-canada-compensation': typeof AirCanadaCompensationRoute
+  '/christmas-flight-disruption': typeof ChristmasFlightDisruptionRoute
   '/claim-checker': typeof ClaimCheckerRoute
   '/claim-pack': typeof ClaimPackRoute
   '/disclaimer': typeof DisclaimerRoute
   '/disruption-watch': typeof DisruptionWatchRoute
   '/diy-vs-claims-company': typeof DiyVsClaimsCompanyRoute
+  '/do-i-get-money-back-delayed-flight': typeof DoIGetMoneyBackDelayedFlightRoute
   '/free-guide': typeof FreeGuideRoute
+  '/my-flight-was-cancelled': typeof MyFlightWasCancelledRoute
+  '/porter-flight-compensation': typeof PorterFlightCompensationRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/refund-vs-compensation': typeof RefundVsCompensationRoute
   '/toronto-pearson-compensation': typeof TorontoPearsonCompensationRoute
+  '/westjet-flight-compensation': typeof WestjetFlightCompensationRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -143,45 +192,60 @@ export interface FileRouteTypes {
     | '/about'
     | '/admin'
     | '/air-canada-compensation'
+    | '/christmas-flight-disruption'
     | '/claim-checker'
     | '/claim-pack'
     | '/disclaimer'
     | '/disruption-watch'
     | '/diy-vs-claims-company'
+    | '/do-i-get-money-back-delayed-flight'
     | '/free-guide'
+    | '/my-flight-was-cancelled'
+    | '/porter-flight-compensation'
     | '/privacy-policy'
     | '/refund-vs-compensation'
     | '/toronto-pearson-compensation'
+    | '/westjet-flight-compensation'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/admin'
     | '/air-canada-compensation'
+    | '/christmas-flight-disruption'
     | '/claim-checker'
     | '/claim-pack'
     | '/disclaimer'
     | '/disruption-watch'
     | '/diy-vs-claims-company'
+    | '/do-i-get-money-back-delayed-flight'
     | '/free-guide'
+    | '/my-flight-was-cancelled'
+    | '/porter-flight-compensation'
     | '/privacy-policy'
     | '/refund-vs-compensation'
     | '/toronto-pearson-compensation'
+    | '/westjet-flight-compensation'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/admin'
     | '/air-canada-compensation'
+    | '/christmas-flight-disruption'
     | '/claim-checker'
     | '/claim-pack'
     | '/disclaimer'
     | '/disruption-watch'
     | '/diy-vs-claims-company'
+    | '/do-i-get-money-back-delayed-flight'
     | '/free-guide'
+    | '/my-flight-was-cancelled'
+    | '/porter-flight-compensation'
     | '/privacy-policy'
     | '/refund-vs-compensation'
     | '/toronto-pearson-compensation'
+    | '/westjet-flight-compensation'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -189,15 +253,20 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AdminRoute: typeof AdminRoute
   AirCanadaCompensationRoute: typeof AirCanadaCompensationRoute
+  ChristmasFlightDisruptionRoute: typeof ChristmasFlightDisruptionRoute
   ClaimCheckerRoute: typeof ClaimCheckerRoute
   ClaimPackRoute: typeof ClaimPackRoute
   DisclaimerRoute: typeof DisclaimerRoute
   DisruptionWatchRoute: typeof DisruptionWatchRoute
   DiyVsClaimsCompanyRoute: typeof DiyVsClaimsCompanyRoute
+  DoIGetMoneyBackDelayedFlightRoute: typeof DoIGetMoneyBackDelayedFlightRoute
   FreeGuideRoute: typeof FreeGuideRoute
+  MyFlightWasCancelledRoute: typeof MyFlightWasCancelledRoute
+  PorterFlightCompensationRoute: typeof PorterFlightCompensationRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   RefundVsCompensationRoute: typeof RefundVsCompensationRoute
   TorontoPearsonCompensationRoute: typeof TorontoPearsonCompensationRoute
+  WestjetFlightCompensationRoute: typeof WestjetFlightCompensationRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -228,6 +297,13 @@ declare module '@tanstack/react-router' {
       path: '/air-canada-compensation'
       fullPath: '/air-canada-compensation'
       preLoaderRoute: typeof AirCanadaCompensationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/christmas-flight-disruption': {
+      id: '/christmas-flight-disruption'
+      path: '/christmas-flight-disruption'
+      fullPath: '/christmas-flight-disruption'
+      preLoaderRoute: typeof ChristmasFlightDisruptionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/claim-checker': {
@@ -265,11 +341,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DiyVsClaimsCompanyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/do-i-get-money-back-delayed-flight': {
+      id: '/do-i-get-money-back-delayed-flight'
+      path: '/do-i-get-money-back-delayed-flight'
+      fullPath: '/do-i-get-money-back-delayed-flight'
+      preLoaderRoute: typeof DoIGetMoneyBackDelayedFlightRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/free-guide': {
       id: '/free-guide'
       path: '/free-guide'
       fullPath: '/free-guide'
       preLoaderRoute: typeof FreeGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/my-flight-was-cancelled': {
+      id: '/my-flight-was-cancelled'
+      path: '/my-flight-was-cancelled'
+      fullPath: '/my-flight-was-cancelled'
+      preLoaderRoute: typeof MyFlightWasCancelledRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/porter-flight-compensation': {
+      id: '/porter-flight-compensation'
+      path: '/porter-flight-compensation'
+      fullPath: '/porter-flight-compensation'
+      preLoaderRoute: typeof PorterFlightCompensationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy-policy': {
@@ -293,6 +390,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TorontoPearsonCompensationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/westjet-flight-compensation': {
+      id: '/westjet-flight-compensation'
+      path: '/westjet-flight-compensation'
+      fullPath: '/westjet-flight-compensation'
+      preLoaderRoute: typeof WestjetFlightCompensationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -301,15 +405,20 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AdminRoute: AdminRoute,
   AirCanadaCompensationRoute: AirCanadaCompensationRoute,
+  ChristmasFlightDisruptionRoute: ChristmasFlightDisruptionRoute,
   ClaimCheckerRoute: ClaimCheckerRoute,
   ClaimPackRoute: ClaimPackRoute,
   DisclaimerRoute: DisclaimerRoute,
   DisruptionWatchRoute: DisruptionWatchRoute,
   DiyVsClaimsCompanyRoute: DiyVsClaimsCompanyRoute,
+  DoIGetMoneyBackDelayedFlightRoute: DoIGetMoneyBackDelayedFlightRoute,
   FreeGuideRoute: FreeGuideRoute,
+  MyFlightWasCancelledRoute: MyFlightWasCancelledRoute,
+  PorterFlightCompensationRoute: PorterFlightCompensationRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   RefundVsCompensationRoute: RefundVsCompensationRoute,
   TorontoPearsonCompensationRoute: TorontoPearsonCompensationRoute,
+  WestjetFlightCompensationRoute: WestjetFlightCompensationRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -24,7 +24,12 @@
 
 export type Country = "ca" | "eu" | "uk" | "us";
 export type Issue = "delay" | "cancel" | "bumped";
-export type DelayBand = "under3" | "3to6" | "6to9" | "9plus";
+// "3to6" is a legacy band from older shared links. The form now asks
+// "3to4" and "4to6" separately, because EU261 and UK261 half-pay on a
+// flight over 3,500 km applies only when you arrived 3 to 4 hours late.
+// Arriving 4 hours or more late on that distance may be eligible for the
+// full amount, so the two cases must not share one band.
+export type DelayBand = "under3" | "3to4" | "4to6" | "3to6" | "6to9" | "9plus";
 export type Distance = "short" | "medium" | "long";
 export type AirlineSize = "large" | "small" | "unsure";
 export type Notice = "under7" | "7to14" | "over14" | "unsure";
@@ -46,7 +51,7 @@ export const DEFAULT_INPUT: CheckerInput = {
   country: "ca",
   issue: "delay",
   flightDate: "",
-  delay: "3to6",
+  delay: "4to6",
   distance: "long",
   size: "unsure",
   notice: "unsure",
@@ -185,21 +190,26 @@ function unclearResult(
 }
 
 const CA_AMOUNTS: Record<Exclude<DelayBand, "under3">, [string, string]> = {
+  "3to4": ["$400", "$125"],
+  "4to6": ["$400", "$125"],
   "3to6": ["$400", "$125"],
   "6to9": ["$700", "$250"],
   "9plus": ["$1,000", "$500"],
 };
 
 // Numeric mirrors of the string amounts above, for party totals only.
-const CA_AMOUNTS_NUM: Record<Exclude<DelayBand, "under3">, [number, number]> =
-  {
-    "3to6": [400, 125],
-    "6to9": [700, 250],
-    "9plus": [1000, 500],
-  };
+const CA_AMOUNTS_NUM: Record<Exclude<DelayBand, "under3">, [number, number]> = {
+  "3to4": [400, 125],
+  "4to6": [400, 125],
+  "3to6": [400, 125],
+  "6to9": [700, 250],
+  "9plus": [1000, 500],
+};
 
 const CA_DENIED: Record<DelayBand, string> = {
   under3: "$900",
+  "3to4": "$900",
+  "4to6": "$900",
   "3to6": "$900",
   "6to9": "$1,800",
   "9plus": "$2,400",
@@ -207,6 +217,8 @@ const CA_DENIED: Record<DelayBand, string> = {
 
 const CA_DENIED_NUM: Record<DelayBand, number> = {
   under3: 900,
+  "3to4": 900,
+  "4to6": 900,
   "3to6": 900,
   "6to9": 1800,
   "9plus": 2400,
@@ -276,7 +288,11 @@ function canada(input: CheckerInput, today: string): CheckerResult {
         : `${large} for a large airline, ${small} for a small airline`;
   // "Unsure" size gives two amounts, so there is no single numeric value.
   const amountValue =
-    input.size === "large" ? largeNum : input.size === "small" ? smallNum : null;
+    input.size === "large"
+      ? largeNum
+      : input.size === "small"
+        ? smallNum
+        : null;
   return eligibleResult(
     input,
     amount,
@@ -313,7 +329,9 @@ function europe(input: CheckerInput): CheckerResult {
     );
   }
   // Over 3,500 km, arriving 3 to 4 hours late may pay 300 euros, not 600.
-  const halfPay = input.distance === "long" && input.delay === "3to6";
+  const halfPay =
+    input.distance === "long" &&
+    (input.delay === "3to4" || input.delay === "3to6");
   const amount = halfPay ? "300 euros" : EU_AMOUNTS[input.distance];
   const amountValue = halfPay ? 300 : EU_AMOUNTS_NUM[input.distance];
   return eligibleResult(
@@ -357,7 +375,9 @@ function uk(input: CheckerInput, today: string): CheckerResult {
     );
   }
   // Over 3,500 km, arriving 3 to 4 hours late may pay 260 pounds, not 520.
-  const halfPay = input.distance === "long" && input.delay === "3to6";
+  const halfPay =
+    input.distance === "long" &&
+    (input.delay === "3to4" || input.delay === "3to6");
   const amount = halfPay ? "260 pounds" : UK_AMOUNTS[input.distance];
   const amountValue = halfPay ? 260 : UK_AMOUNTS_NUM[input.distance];
   return eligibleResult(

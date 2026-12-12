@@ -8,6 +8,7 @@
 // so nothing here sells anything or takes payment.
 
 import { useRef, useState, type FormEvent } from "react";
+import WaitlistForm from "@/components/site/WaitlistForm";
 import {
   checkFlight,
   COUNTRY_LABEL,
@@ -34,7 +35,7 @@ const AMOUNT_PREVIEW: Record<Country, string> = {
 };
 
 const AMOUNT_NOTE: Record<Country, string> = {
-  ca: "On a large airline for arrival delays of 3, 6 and 9 hours. Small airlines pay $125 / $250 / $500. Denied boarding pays up to $2,400.",
+  ca: "On a large airline for arrival delays of 3, 6 and 9 hours, if the conditions are met. Small airline amounts are $125 / $250 / $500. Denied boarding amounts go up to $2,400.",
   eu: "By flight distance, for arrival delays of 3 hours or more and most cancellations, on flights covered by EU261.",
   uk: "By flight distance, for arrival delays of 3 hours or more and most cancellations, on flights covered by UK261.",
   us: "No automatic cash for domestic delays. If the airline cancels or significantly changes your flight and you choose not to travel, your refund is automatic.",
@@ -44,7 +45,7 @@ const DEADLINE_NOTE: Record<Country, string> = {
   ca: "Claim within 1 year of the flight, in writing.",
   eu: "No single EU-wide deadline, national law sets it, and the checker says so rather than inventing one.",
   uk: "Claim with the airline first, escalate 8 weeks after you claim if they have not settled it.",
-  us: "Denied boarding on an oversold flight does pay set amounts under DOT rules.",
+  us: "If you were denied boarding on an oversold flight, you may be eligible for a set amount under DOT rules.",
 };
 
 // How far back the checker can look, per rule. The APPR 1 year line is the
@@ -163,7 +164,10 @@ export function CheckerResultCard({
     result.amountValue !== null &&
     result.amountCurrency !== null;
   const perPassenger = showTotals
-    ? formatMoney(result.amountValue as number, result.amountCurrency as AmountCurrency)
+    ? formatMoney(
+        result.amountValue as number,
+        result.amountCurrency as AmountCurrency,
+      )
     : "";
   const partyTotal = showTotals
     ? formatMoney(
@@ -213,11 +217,7 @@ export function CheckerResultCard({
         <button className="btn" type="button" onClick={copyLink}>
           {copied ? "Link copied" : "Copy result link"}
         </button>
-        <button
-          className="btn"
-          type="button"
-          onClick={() => window.print()}
-        >
+        <button className="btn" type="button" onClick={() => window.print()}>
           Print result
         </button>
       </div>
@@ -227,29 +227,60 @@ export function CheckerResultCard({
       </p>
       {result.eligible === true ? (
         <div className="pack-cta">
-          <h3>Ready to claim it? Read the free guide</h3>
+          <h3>Ready to claim it? Read the free guide filing steps</h3>
           <p>
             The free guide shows you how to file the claim yourself, step by
-            step: what to gather, what to put in your letter, the amounts and
-            deadlines for your country, and what to do if the airline refuses
-            or does not reply.
+            step: what to gather, what to put in your letter, a model claim
+            letter you can copy, where to file with Air Canada, WestJet, and
+            Porter, the amounts and deadlines for your country, and what to do
+            if the airline refuses or does not reply. File before your deadline
+            above.
           </p>
           <div className="btns">
             <a className="btn solid" href={`/free-guide#${result.pack}`}>
               Read the free guide
             </a>
+            <a className="btn" href="/free-guide#model-letter">
+              Model claim letter
+            </a>
           </div>
           <p className="hint">
             A Claim Pack with a letter written for this exact flight is coming
-            soon.
+            soon. It is not for sale yet.
           </p>
         </div>
       ) : result.eligible === false ? (
+        <div className="pack-cta">
+          <h3>Compensation may not apply, but other rights might</h3>
+          <p>
+            Based on the information you entered, compensation does not appear
+            to apply for the reason above. That is not the end of it. If your
+            flight was cancelled or significantly changed and you chose not to
+            travel, you may be eligible for a refund. Care such as meals, a
+            hotel, and rebooking may also apply, depending on the cause and how
+            long you waited.
+          </p>
+          <div className="btns">
+            <a className="btn solid" href="/refund-vs-compensation">
+              Refund vs compensation
+            </a>
+            <a className="btn" href={`/free-guide#${result.pack}`}>
+              Read the free guide
+            </a>
+          </div>
+          <p className="hint">
+            If any detail above is wrong, such as your arrival time or the
+            reason the airline gave, change it and run the checker again.
+          </p>
+        </div>
+      ) : (
         <p className="hint">
-          Want to understand the rule and what would need to change?{" "}
-          <a href={`/free-guide#${result.pack}`}>Read the free guide</a>.
+          Add the missing information above and run the checker again, or{" "}
+          <a href={`/free-guide#${result.pack}`}>read the free guide</a> for
+          your country while you gather it.
         </p>
-      ) : null}
+      )}
+      <WaitlistForm source="checker-result" deadline={result.deadline} />
       <p className="hint">
         Nothing you type is sent or saved. It runs in your browser.
       </p>
@@ -265,7 +296,12 @@ function inputFromUrl(fallbackCountry: Country): CheckerInput {
   if (typeof window === "undefined") return input;
   const p = new URLSearchParams(window.location.search);
   const country = p.get("country");
-  if (country === "ca" || country === "eu" || country === "uk" || country === "us")
+  if (
+    country === "ca" ||
+    country === "eu" ||
+    country === "uk" ||
+    country === "us"
+  )
     input.country = country;
   const issue = p.get("issue");
   if (issue === "delay" || issue === "cancel" || issue === "bumped")
@@ -275,6 +311,8 @@ function inputFromUrl(fallbackCountry: Country): CheckerInput {
   const delay = p.get("delay");
   if (
     delay === "under3" ||
+    delay === "3to4" ||
+    delay === "4to6" ||
     delay === "3to6" ||
     delay === "6to9" ||
     delay === "9plus"
@@ -371,20 +409,17 @@ export default function Checker({
                 Answer the questions, press Check my flight, and the checker
                 names the rule that covers your flight, the amount it sets per
                 passenger, and your claim deadline as a calendar date where the
-                rule sets one; for EU261 we show the national time limit for
-                the country you claim in.
+                rule sets one; for EU261 we show the national time limit for the
+                country you claim in.
               </p>
               <p className="note">
-                After your result, read the free guide for your country and
-                send your claim yourself.
+                After your result, read the free guide for your country and send
+                your claim yourself.
               </p>
               <p className="hint">
                 Not sure whether you want a refund or compensation? They are
                 different rights.{" "}
-                <a href="/refund-vs-compensation">
-                  Refund vs compensation
-                </a>
-                .
+                <a href="/refund-vs-compensation">Refund vs compensation</a>.
               </p>
               <p className="hint">{DISCLAIMER_LINE}</p>
             </div>
@@ -438,7 +473,8 @@ export default function Checker({
                 onFocus={() => setStep(3)}
                 options={[
                   { value: "under3", label: "Under 3 hours late" },
-                  { value: "3to6", label: "3 to under 6 hours late" },
+                  { value: "3to4", label: "3 to under 4 hours late" },
+                  { value: "4to6", label: "4 to under 6 hours late" },
                   { value: "6to9", label: "6 to under 9 hours late" },
                   { value: "9plus", label: "9 hours or more late" },
                 ]}
@@ -479,8 +515,8 @@ export default function Checker({
                 onFocus={() => setStep(4)}
               />
               <p className="hint">
-                1 to 9. The result shows the amount per passenger and the
-                total for your party.
+                1 to 9. The result shows the amount per passenger and the total
+                for your party.
               </p>
             </div>
             {showDistance ? (

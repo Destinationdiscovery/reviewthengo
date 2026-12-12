@@ -127,13 +127,17 @@ export function AmountTable() {
             </tr>
             <tr>
               <td>US DOT, denied boarding</td>
-              <td>Shorter arrival delay, 1 to 2 hours late on a domestic flight</td>
+              <td>
+                Shorter arrival delay, 1 to 2 hours late on a domestic flight
+              </td>
               <td>200% of your one-way fare, up to USD 1,075</td>
               <td>Depends on your fare</td>
             </tr>
             <tr>
               <td>US DOT, denied boarding</td>
-              <td>Longer arrival delay, over 2 hours late on a domestic flight</td>
+              <td>
+                Longer arrival delay, over 2 hours late on a domestic flight
+              </td>
               <td>400% of your one-way fare, up to USD 2,150</td>
               <td>Depends on your fare</td>
             </tr>
@@ -142,8 +146,8 @@ export function AmountTable() {
       </ScrollTable>
       <p className="note">
         The half-pay rows: on a flight over 3,500 km where you arrived 3 to 4
-        hours late, the amount may be half the full amount, EUR 300 not EUR
-        600, and GBP 260 not GBP 520.
+        hours late, the amount may be half the full amount, EUR 300 not EUR 600,
+        and GBP 260 not GBP 520.
       </p>
       <p className="note">
         USA: there is no fixed payment for a delay alone. You may be eligible
@@ -154,8 +158,8 @@ export function AmountTable() {
       </p>
       <p className="note">
         These are the amounts the rules set when the conditions are met. Your
-        checker result names the rule, amount, and deadline for your flight.
-        The airline decides your claim.
+        checker result names the rule, amount, and deadline for your flight. The
+        airline decides your claim.
       </p>
       <p className="note">
         Amounts checked Dec 10, 2026 at:{" "}
@@ -190,9 +194,9 @@ export function ComparisonTable() {
               <th scope="col">Company</th>
               <th scope="col">Standard fee</th>
               <th scope="col">Fee if it goes to court</th>
-              <th scope="col">You keep of EUR 250</th>
-              <th scope="col">You keep of EUR 400</th>
-              <th scope="col">You keep of EUR 600</th>
+              <th scope="col">You would keep of EUR 250, if paid</th>
+              <th scope="col">You would keep of EUR 400, if paid</th>
+              <th scope="col">You would keep of EUR 600, if paid</th>
               <th scope="col">Fee source, checked Dec 10, 2026</th>
             </tr>
           </thead>
@@ -269,25 +273,23 @@ export function ComparisonTable() {
               <td>EUR 243</td>
               <td>EUR 381</td>
               <td>
-                <a href="https://www.euclaim.com/pricing">
-                  EUclaim price list
-                </a>
+                <a href="https://www.euclaim.com/pricing">EUclaim price list</a>
               </td>
             </tr>
           </tbody>
         </table>
       </ScrollTable>
       <p className="note">
-        Fees checked Dec 10, 2026. Each fee link goes to the company&apos;s
-        own price page, or to the comparison that quotes its fee.
+        Fees checked Dec 10, 2026. Each fee link goes to the company&apos;s own
+        price page, or to the comparison that quotes its fee.
       </p>
       <p className="note">
-        Flightright worked example from its costs page, a family of 4, London
-        to Abu Dhabi: EUR 2,400 compensation, EUR 720 fee, EUR 136.80 VAT,
-        EUR 1,543.20 payout. The &ldquo;you keep&rdquo; figures above use the
-        same maths, a 20 to 30% fee plus 19% VAT on the fee, before any
-        solicitor surcharge. If a Flightright case goes to court, the all-in
-        fee is about 49 to 52% at the top end, so you would keep roughly half.
+        Flightright worked example from its costs page, a family of 4, London to
+        Abu Dhabi: EUR 2,400 compensation, EUR 720 fee, EUR 136.80 VAT, EUR
+        1,543.20 payout. The &ldquo;you keep&rdquo; figures above use the same
+        maths, a 20 to 30% fee plus 19% VAT on the fee, before any solicitor
+        surcharge. If a Flightright case goes to court, the all-in fee is about
+        49 to 52% at the top end, so you would keep roughly half.
       </p>
       <p className="note">
         EUclaim B.V. was declared bankrupt Aug 24, 2026; Yource B.V. took over
@@ -295,9 +297,12 @@ export function ComparisonTable() {
         <a href="https://www.euclaim.com/about-us">EUclaim about page</a>.
       </p>
       <p className="note">
-        In Canada, the same maths applies in dollars. On a CAD 1,000 APPR
-        claim, claim it yourself and you keep CAD 1,000. At a 35% fee you keep
-        CAD 650. On CAD 700 you keep CAD 455, and on CAD 400 you keep CAD 260.
+        In Canada, the same maths applies in dollars, if the airline pays. On a
+        CAD 1,000 APPR amount, claiming it yourself would leave you the full CAD
+        1,000 before your own costs, while a 35% fee would leave CAD 650. On CAD
+        700 you would keep CAD 455 after a 35% fee, and on CAD 400 you would
+        keep CAD 260. None of these amounts is promised. The airline decides
+        your claim.
       </p>
       <p className="note">
         No amount here is a promise you will get it. The airline decides your
@@ -324,29 +329,39 @@ export function WorkedExamplesTable() {
           </thead>
           <tbody>
             <tr>
-              <td>Paris to New York, arrived 5 hours late</td>
+              <td>Paris to New York, Nov 15, 2026, arrived 5 hours late</td>
               <td>EU261</td>
-              <td>You may be eligible for EUR 300</td>
               <td>
-                Long-haul flight over 3,500 km, arrived 3 to 4 hours late, so
-                the half-pay rule applies: EUR 300, not EUR 600.
+                Based on the information you entered, you may be eligible for
+                EUR 600, with a deadline of the national limit in your country,
+                often 2 to 6 years from your flight date, to submit.
               </td>
               <td>
-                <a href="/claim-checker?country=eu&issue=delay&date=2026-11-15&delay=3to6&distance=long&size=unsure&notice=unsure&price=&rebook=&passengers=1">
+                Long-haul flight over 3,500 km. The half-pay amount of EUR 300
+                applies only when you arrived 3 to 4 hours late on that
+                distance. At 5 hours late, the full EUR 600 amount is the one
+                that may apply.
+              </td>
+              <td>
+                <a href="/claim-checker?country=eu&issue=delay&date=2026-11-15&delay=4to6&distance=long&size=unsure&notice=unsure&price=&rebook=&passengers=1">
                   Run this check
                 </a>
               </td>
             </tr>
             <tr>
               <td>
-                Toronto to Calgary, cancelled, rebooked flight arrived 9 or
-                more hours late, large airline
+                Toronto to Calgary, Nov 12, 2026, cancelled, rebooked flight
+                arrived 9 or more hours late, large airline
               </td>
               <td>APPR</td>
-              <td>You may be eligible for $1,000</td>
+              <td>
+                Based on the information you entered, you may be eligible for
+                $1,000, with a deadline of November 12, 2027 to submit.
+              </td>
               <td>
                 Delay is measured at your final destination, on the rebooked
-                flight.
+                flight. The APPR deadline is 1 year from your flight date, in
+                writing.
               </td>
               <td>
                 <a href="/claim-checker?country=ca&issue=cancel&date=2026-11-12&delay=9plus&distance=medium&size=large&notice=under7&price=&rebook=&passengers=1">
@@ -356,14 +371,19 @@ export function WorkedExamplesTable() {
             </tr>
             <tr>
               <td>
-                New York to Chicago, involuntarily bumped, arrived 6 to 9
-                hours late
+                New York to Chicago, Nov 18, 2026, involuntarily bumped, arrived
+                6 to 9 hours late
               </td>
               <td>US DOT</td>
-              <td>400% of your one-way fare, up to $2,150</td>
               <td>
-                The airline must pay denied boarding compensation at the
-                airport.
+                Based on the information you entered, you may be eligible for
+                400% of your one-way fare, up to $2,150 USD, with no separate
+                submit deadline, because the airline must pay denied boarding
+                compensation at the airport.
+              </td>
+              <td>
+                Denied boarding is the main USA case with a set cash amount. A
+                delay alone has no fixed USA payment.
               </td>
               <td>
                 <a href="/claim-checker?country=us&issue=bumped&date=2026-11-18&delay=6to9&distance=short&size=unsure&notice=unsure&price=&rebook=&passengers=1">
@@ -373,13 +393,19 @@ export function WorkedExamplesTable() {
             </tr>
             <tr>
               <td>
-                London to Boston, missed connection, arrived 6 to 9 hours late
+                London to Boston, Nov 10, 2026, missed connection, arrived 6 to
+                9 hours late
               </td>
               <td>UK261</td>
-              <td>You may be eligible for GBP 520</td>
               <td>
-                A missed connection counts as a delay at your final
-                destination.
+                Based on the information you entered, you may be eligible for
+                GBP 520, with a deadline of November 10, 2032 to submit.
+              </td>
+              <td>
+                A missed connection counts as a delay at your final destination.
+                The date shown is 6 years from the flight date in England,
+                Wales, and Northern Ireland, and 5 years in Scotland, so file
+                with the airline well before either date.
               </td>
               <td>
                 <a href="/claim-checker?country=uk&issue=delay&date=2026-11-10&delay=6to9&distance=long&size=unsure&notice=unsure&price=&rebook=&passengers=1">
@@ -389,11 +415,19 @@ export function WorkedExamplesTable() {
             </tr>
             <tr>
               <td>
-                Toronto to Montreal, arrived under 3 hours late, large airline
+                Toronto to Montreal, Nov 20, 2026, arrived under 3 hours late,
+                large airline
               </td>
               <td>APPR</td>
-              <td>Not eligible</td>
-              <td>Your flight arrived less than 3 hours late.</td>
+              <td>
+                Sorry, it appears you are not eligible based on the information
+                you entered. Reason: your flight arrived less than 3 hours late.
+              </td>
+              <td>
+                No deadline applies if you do not appear to be eligible. Care,
+                rebooking, or a refund may still apply in some cases, even when
+                compensation does not.
+              </td>
               <td>
                 <a href="/claim-checker?country=ca&issue=delay&date=2026-11-20&delay=under3&distance=short&size=large&notice=unsure&price=&rebook=&passengers=1">
                   Run this check
@@ -404,16 +438,19 @@ export function WorkedExamplesTable() {
         </table>
       </ScrollTable>
       <p className="note">
-        Each &ldquo;Run this check&rdquo; link opens the checker with that
-        trip already filled in. Every result above was worked out from the
-        checker&apos;s own rules.
+        Each &ldquo;Run this check&rdquo; link opens the checker with that trip
+        already filled in, including the arrival-delay band that matches the
+        trip. Every result above was worked out from the checker&apos;s own
+        rules, and each one uses the same wording as the checker: may be
+        eligible, with a deadline, or sorry, not eligible based on the
+        information entered, with the reason.
       </p>
       <p className="note">
         Extraordinary circumstances, such as severe weather or an air traffic
         control strike, can mean no compensation even for a long delay, because
         the checker result assumes the delay was within the airline&apos;s
         control. If the cause was outside the airline&apos;s control, the
-        airline may not have to pay.
+        airline may not have to pay. The airline decides your claim.
       </p>
     </div>
   );

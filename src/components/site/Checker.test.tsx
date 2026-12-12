@@ -17,10 +17,10 @@ function submit() {
 }
 
 describe("Checker component", () => {
-  it("Canada large airline, 3 to 6 hours late, shows the exact eligible sentence and the free guide link", () => {
+  it("Canada large airline, 4 to 6 hours late, shows the exact eligible sentence and the free guide link", () => {
     render(<Checker />);
     setDate("2026-11-01");
-    setSelect("How late did you arrive at your final destination?", "3to6");
+    setSelect("How late did you arrive at your final destination?", "4to6");
     setSelect("Airline size in Canada", "large");
     submit();
     expect(
@@ -78,9 +78,7 @@ describe("Checker component", () => {
   it("shows the progress cue, the relabelled size option, and the lookback line", () => {
     render(<Checker />);
     expect(screen.getByText("Question 1 of 6")).toBeTruthy();
-    expect(
-      screen.getByText("Not sure, show both amounts"),
-    ).toBeTruthy();
+    expect(screen.getByText("Not sure, show both amounts")).toBeTruthy();
     expect(
       screen.getByText(
         "You can check a flight from up to 1 year ago, the APPR claim deadline.",
@@ -115,7 +113,9 @@ describe("Checker component", () => {
     expect(screen.getByText("Copy result link")).toBeTruthy();
     expect(screen.getByText("Print result")).toBeTruthy();
     expect(
-      screen.getAllByText("Nothing you type is sent or saved. It runs in your browser."),
+      screen.getAllByText(
+        "Nothing you type is sent or saved. It runs in your browser.",
+      ),
     ).toBeTruthy();
   });
 

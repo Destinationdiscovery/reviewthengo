@@ -51,12 +51,39 @@ export default function SiteFooter() {
             <li>
               <a href="/claim-checker">Free claim check</a>
             </li>
+            <li>
+              <a href="/my-flight-was-cancelled">
+                My flight was cancelled, what now?
+              </a>
+            </li>
+            <li>
+              <a href="/do-i-get-money-back-delayed-flight">
+                Money back for a delayed flight?
+              </a>
+            </li>
+            <li>
+              <a href="/air-canada-compensation">Air Canada compensation</a>
+            </li>
+            <li>
+              <a href="/westjet-flight-compensation">WestJet compensation</a>
+            </li>
+            <li>
+              <a href="/porter-flight-compensation">Porter compensation</a>
+            </li>
+            <li>
+              <a href="/christmas-flight-disruption">
+                Christmas flight disruption
+              </a>
+            </li>
+            <li>
+              <a href="/disruption-watch">Disruption watch</a>
+            </li>
           </ul>
         </div>
         <div>
           <h4>About the rules here</h4>
           <ul>
-            <li>Rules last checked: 9 Dec 2026</li>
+            <li>Rules last checked: 12 Dec 2026</li>
             <li>Next full review: first week of Jan 2027</li>
             <li>
               Every checker result names its official source and the day it was

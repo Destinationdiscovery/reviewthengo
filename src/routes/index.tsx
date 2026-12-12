@@ -17,6 +17,14 @@ const FAQ = [
     a: "It depends on the rule. Canada APPR gives 1 year from your flight date to claim in writing. EU261 has no single EU-wide deadline. The time limit is set by the national law of the country you claim in, often 2 to 6 years. UK261 sets no fixed deadline for writing to the airline, so file as soon as possible.",
   },
   {
+    q: "My flight was cancelled. What happens now?",
+    a: "In Canada, the airline must rebook you on the next available flight, or refund you if it cannot get you there within the time the rules set. Cash compensation on top depends on why the flight was cancelled. Cancellations within the airline control, like crew or maintenance, may qualify under Canada APPR. Weather and labour disruption usually do not pay cash, but rebooking and refund rights still apply. Run the free checker to see which rule covers your flight.",
+  },
+  {
+    q: "Do I get money back for a delayed flight?",
+    a: "Maybe. In Canada, arrival delays of 3 hours or more on a large airline may qualify for $400, $700 or $1,000 per passenger under APPR, depending on how late you arrived and why. In Europe, EU261 sets 250, 400 or 600 euros for arrival delays of 3 hours or more, by distance. The reason for the delay matters as much as the length. The free checker works through both.",
+  },
+  {
     q: "What if the airline refuses my claim?",
     a: "Quote the airline's reason back to it in its own words and ask for the specific evidence behind that reason. If it offers less than the rule sets, or a voucher instead of money, say so in writing and restate the amount the rule sets. Then follow the escalation steps for your country in the free guide.",
   },
@@ -28,7 +36,7 @@ export const Route = createFileRoute("/")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/",
-      modified: "2026-12-09",
+      modified: "2026-12-12",
       css: toolsCss,
       faq: FAQ,
     }),
@@ -124,7 +132,7 @@ function Home() {
         <div className="wrap">
           <p>
             <span className="dot" aria-hidden="true" />
-            <strong>Rules last checked 9 Dec 2026.</strong> Next full review:
+            <strong>Rules last checked 12 Dec 2026.</strong> Next full review:
             first week of Jan 2027. Sources: APPR (SOR/2019-150), EU Regulation
             261/2004, UK261, US DOT refund and denied boarding rules.
           </p>
@@ -166,14 +174,64 @@ function Home() {
               <h3>3. Claim it yourself</h3>
               <p>
                 File with the airline using the free steps in your result and
-                the free guide. Either way the compensation is yours, we take
-                no percentage, ever.
+                the free guide. Either way the compensation is yours, we take no
+                percentage, ever.
               </p>
               <a className="btn solid" href="/free-guide">
                 Read the free guide
               </a>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="band" id="your-questions">
+        <div className="wrap">
+          <h2 className="s">
+            Your flight was cancelled or delayed. Start here.
+          </h2>
+          <p className="sub">
+            Plain answers to the questions people actually ask, with the rule
+            behind each one.
+          </p>
+          <div className="tools">
+            <div className="tool">
+              <h3>My flight was cancelled. What do I do?</h3>
+              <p>
+                Rebooking or a refund first, cash compensation second. What you
+                are owed depends on why the airline cancelled.
+              </p>
+              <a className="btn" href="/my-flight-was-cancelled">
+                What happens now
+              </a>
+            </div>
+            <div className="tool">
+              <h3>Do I get money back for a delayed flight?</h3>
+              <p>
+                Delays of 3 hours or more may qualify in Canada and Europe. See
+                the amounts by rule, and what can disqualify a claim.
+              </p>
+              <a className="btn" href="/do-i-get-money-back-delayed-flight">
+                See the amounts
+              </a>
+            </div>
+            <div className="tool">
+              <h3>Flying at Christmas?</h3>
+              <p>
+                What to do at the airport when a holiday flight goes wrong, and
+                why December 2025 claims expire this month.
+              </p>
+              <a className="btn" href="/christmas-flight-disruption">
+                Christmas playbook
+              </a>
+            </div>
+          </div>
+          <p className="hint">
+            Had a delayed or cancelled flight last Christmas? Canada APPR gives
+            you 1 year from the flight date to claim in writing, so December
+            2025 flights hit their deadline this month.{" "}
+            <a href="#checker">Check yours before it expires.</a>
+          </p>
         </div>
       </section>
 
@@ -184,13 +242,12 @@ function Home() {
           </h2>
           <p className="sub">
             Done-for-you claims services typically keep around 35% of your
-            payout because they do the chasing for you. We show you how to do
-            it yourself, so you keep the rest. If you will do 20 minutes of
-            work, you keep the rest.
+            payout because they do the chasing for you. We show you how to do it
+            yourself, so you keep the rest.
           </p>
           <p className="sub">
-            No percentage, no success fee, ever. You keep everything the
-            airline pays you.
+            No percentage, no success fee, ever. You keep everything the airline
+            pays you.
           </p>
           <div className="tools pair">
             <div className="tool">
@@ -199,8 +256,8 @@ function Home() {
               <p>
                 The steps, the evidence to gather, what to put in your letter,
                 the amounts and deadlines by country, and what to do if the
-                airline refuses or does not reply. Free, on this site, no
-                email, no account.
+                airline refuses or does not reply. Free, on this site, no email,
+                no account.
               </p>
               <a className="btn solid" href="/free-guide">
                 Read the free guide
@@ -225,8 +282,8 @@ function Home() {
             </div>
           </div>
           <p className="hint">
-            The Claim Pack and the Money Guide are coming soon. They are not
-            for sale yet, and this site takes no payment.
+            The Claim Pack and the Money Guide are coming soon. They are not for
+            sale yet, and this site takes no payment.
           </p>
         </div>
       </section>

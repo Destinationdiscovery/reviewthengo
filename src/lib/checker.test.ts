@@ -184,6 +184,34 @@ describe("checker, numeric amount for party totals", () => {
     expect(r.amountCurrency).toBe("EUR");
   });
 
+  it("Europe long haul, 3 to 4 hours late, may be eligible for half pay", () => {
+    const r = checkFlight(
+      input({ country: "eu", distance: "long", delay: "3to4" }),
+      TODAY,
+    );
+    expect(r.amountValue).toBe(300);
+    expect(r.amountCurrency).toBe("EUR");
+  });
+
+  it("Europe long haul, 4 to 6 hours late, may be eligible for the full amount", () => {
+    const r = checkFlight(
+      input({ country: "eu", distance: "long", delay: "4to6" }),
+      TODAY,
+    );
+    expect(r.amountValue).toBe(600);
+    expect(r.amountCurrency).toBe("EUR");
+    expect(r.sentence).toContain("you may be eligible for 600 euros");
+  });
+
+  it("UK long haul, 4 to 6 hours late, may be eligible for the full amount", () => {
+    const r = checkFlight(
+      input({ country: "uk", distance: "long", delay: "4to6" }),
+      TODAY,
+    );
+    expect(r.amountValue).toBe(520);
+    expect(r.amountCurrency).toBe("GBP");
+  });
+
   it("UK medium distance carries 350 pounds", () => {
     const r = checkFlight(
       input({ country: "uk", distance: "medium", delay: "6to9" }),

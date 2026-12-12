@@ -1,10 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
+import WaitlistForm from "@/components/site/WaitlistForm";
 import { pageHead } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
 
 const TITLE = "Claim Pack: Flight Compensation Letters, Coming Soon";
 const DESCRIPTION =
-  "The Claim Pack is coming soon: a personalised claim letter, escalation letters, regulator pack and deadline sheet. Keep 100% of your payout.";
+  "The Claim Pack is coming soon: a personalised claim letter, escalation letters, regulator pack and deadline sheet. No percentage taken if the airline pays. Join the optional waitlist.";
 
 export const Route = createFileRoute("/claim-pack")({
   head: () =>
@@ -12,7 +13,7 @@ export const Route = createFileRoute("/claim-pack")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/claim-pack",
-      modified: "2026-12-10",
+      modified: "2026-12-12",
       css: toolsCss,
       crumbs: [
         { name: "Home", path: "/" },
@@ -47,17 +48,16 @@ function ClaimPackPage() {
         </p>
         <p className="lede">
           The Money Guide is a shorter starting point: it explains the rule
-          behind the amount the checker showed, with the amounts, the
-          deadlines, and the filing steps. It is information, not personalised
-          letters.
+          behind the amount the checker showed, with the amounts, the deadlines,
+          and the filing steps. It is information, not personalised letters.
         </p>
         <p className="hint">
           Not sure if you may be eligible for anything?{" "}
           <a href="/claim-checker">Check first, free, 2 minutes.</a> Ready to
-          file now?{" "}
-          <a href="/free-guide">Read the free guide</a>, it shows you how to
-          file a claim yourself, step by step.
+          file now? <a href="/free-guide">Read the free guide</a>, it shows you
+          how to file a claim yourself, step by step.
         </p>
+        <WaitlistForm source="claim-pack" />
       </div>
 
       <section className="band">
@@ -96,16 +96,16 @@ function ClaimPackPage() {
             <div className="tool">
               <h3>Deadline sheet</h3>
               <p>
-                Your claim deadline as a calendar date where the rule sets
-                one; for EU261, the national time limit for the country you
-                claim in, and what to do before it.
+                Your claim deadline as a calendar date where the rule sets one;
+                for EU261, the national time limit for the country you claim in,
+                and what to do before it.
               </p>
             </div>
             <div className="tool">
               <h3>What the airline will say</h3>
               <p>
-                The most common refusal wordings for your rule, and the
-                sourced reply to each.
+                The most common refusal wordings for your rule, and the sourced
+                reply to each.
               </p>
             </div>
             <div className="tool">
@@ -142,12 +142,16 @@ function ClaimPackPage() {
                 </tr>
                 <tr>
                   <td>ReviewThenGo Claim Pack</td>
-                  <td>Coming soon, flat price to be confirmed. No percentage, ever.</td>
+                  <td>
+                    Coming soon, flat price to be confirmed. No percentage,
+                    ever.
+                  </td>
                 </tr>
               </tbody>
             </table>
             <p className="note">
-              On a $1,000 CAD APPR claim, a 35% fee is $350.
+              If the airline pays a $1,000 CAD APPR amount, a 35% fee would be
+              $350 of it. No amount is promised. The airline decides your claim.
             </p>
           </div>
         </div>
@@ -165,14 +169,14 @@ function ClaimPackPage() {
             </p>
             <p>
               ReviewThenGo is not a law firm. We are not a claims company. We
-              are not a travel agency. We do not file your claim for you. We
-              do not review your specific case.
+              are not a travel agency. We do not file your claim for you. We do
+              not review your specific case.
             </p>
             <p>
               We do not guarantee that you will get any payment, refund, or
-              reply from an airline. Any amount shown is only what the rule
-              may allow for the details you entered. It is not a promise you
-              will get that amount.
+              reply from an airline. Any amount shown is only what the rule may
+              allow for the details you entered. It is not a promise you will
+              get that amount.
             </p>
             <p>
               Rules change. Check the official regulation and your airline
@@ -192,9 +196,9 @@ function ClaimPackPage() {
             for anything. It is not legal advice. It cannot promise payment.
           </p>
           <p className="sub">
-            Meanwhile, the <a href="/free-guide">free guide</a> shows you how
-            to file a claim yourself, with the steps, the evidence to gather,
-            the amounts and deadlines by country, and what to do if the airline
+            Meanwhile, the <a href="/free-guide">free guide</a> shows you how to
+            file a claim yourself, with the steps, the evidence to gather, the
+            amounts and deadlines by country, and what to do if the airline
             refuses or does not reply.
           </p>
         </div>

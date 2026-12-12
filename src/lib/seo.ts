@@ -39,7 +39,7 @@ export function pageHead(o: Options) {
       url,
       name: o.title,
       description: o.description,
-      inLanguage: "en",
+      inLanguage: "en-CA",
       dateModified: o.modified,
       isPartOf: { "@id": `${SITE_URL}/#website` },
       publisher: { "@id": `${SITE_URL}/#organization` },
@@ -118,7 +118,7 @@ export function pageHead(o: Options) {
           ]
         : []),
       { property: "og:site_name", content: SITE_NAME },
-      { property: "og:locale", content: "en" },
+      { property: "og:locale", content: "en_CA" },
       { property: "og:title", content: o.title },
       { property: "og:description", content: o.description },
       { property: "og:url", content: url },
@@ -175,7 +175,7 @@ export const siteGraph = {
       "@id": `${SITE_URL}/#website`,
       url: SITE_URL,
       name: SITE_NAME,
-      inLanguage: "en",
+      inLanguage: "en-CA",
       description:
         "Independent flight rules checker for Canada, Europe, the UK and the USA. Flight delay and cancellation compensation rules for Canada APPR, EU261, UK261 and US DOT.",
       publisher: { "@id": `${SITE_URL}/#organization` },
