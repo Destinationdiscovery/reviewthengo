@@ -627,6 +627,21 @@ function FreeGuide() {
         voucher is not the same as money.
       </p>
 
+      <h2>Travel insurance problem too?</h2>
+      <p>
+        A disrupted trip can mean two claims: the airline claim in this guide,
+        and a travel insurance claim for costs the airline does not pay. If
+        your policy or claim portal is not working, see{" "}
+        <a href="/travel-insurance-not-working">
+          how to fix travel insurance not working
+        </a>
+        . If your insurer denied the claim, see{" "}
+        <a href="/travel-insurance-claim-denied">
+          what to do if your travel insurance claim is denied
+        </a>
+        , with a model appeal letter and free escalation routes.
+      </p>
+
       <h2>10. What this guide is not</h2>
       <p>
         This guide is general information. It is not legal advice, and it does

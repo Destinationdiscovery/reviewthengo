@@ -26,6 +26,9 @@ import { Route as PorterFlightCompensationRouteImport } from './routes/porter-fl
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as RefundVsCompensationRouteImport } from './routes/refund-vs-compensation'
 import { Route as TorontoPearsonCompensationRouteImport } from './routes/toronto-pearson-compensation'
+import { Route as TravelInsuranceClaimDeniedRouteImport } from './routes/travel-insurance-claim-denied'
+import { Route as TravelInsuranceHelpRouteImport } from './routes/travel-insurance-help'
+import { Route as TravelInsuranceNotWorkingRouteImport } from './routes/travel-insurance-not-working'
 import { Route as WestjetFlightCompensationRouteImport } from './routes/westjet-flight-compensation'
 
 const IndexRoute = IndexRouteImport.update({
@@ -117,6 +120,23 @@ const TorontoPearsonCompensationRoute =
     path: '/toronto-pearson-compensation',
     getParentRoute: () => rootRouteImport,
   } as any)
+const TravelInsuranceClaimDeniedRoute =
+  TravelInsuranceClaimDeniedRouteImport.update({
+    id: '/travel-insurance-claim-denied',
+    path: '/travel-insurance-claim-denied',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const TravelInsuranceHelpRoute = TravelInsuranceHelpRouteImport.update({
+  id: '/travel-insurance-help',
+  path: '/travel-insurance-help',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TravelInsuranceNotWorkingRoute =
+  TravelInsuranceNotWorkingRouteImport.update({
+    id: '/travel-insurance-not-working',
+    path: '/travel-insurance-not-working',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const WestjetFlightCompensationRoute =
   WestjetFlightCompensationRouteImport.update({
     id: '/westjet-flight-compensation',
@@ -142,6 +162,9 @@ export interface FileRoutesByFullPath {
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/refund-vs-compensation': typeof RefundVsCompensationRoute
   '/toronto-pearson-compensation': typeof TorontoPearsonCompensationRoute
+  '/travel-insurance-claim-denied': typeof TravelInsuranceClaimDeniedRoute
+  '/travel-insurance-help': typeof TravelInsuranceHelpRoute
+  '/travel-insurance-not-working': typeof TravelInsuranceNotWorkingRoute
   '/westjet-flight-compensation': typeof WestjetFlightCompensationRoute
 }
 export interface FileRoutesByTo {
@@ -162,6 +185,9 @@ export interface FileRoutesByTo {
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/refund-vs-compensation': typeof RefundVsCompensationRoute
   '/toronto-pearson-compensation': typeof TorontoPearsonCompensationRoute
+  '/travel-insurance-claim-denied': typeof TravelInsuranceClaimDeniedRoute
+  '/travel-insurance-help': typeof TravelInsuranceHelpRoute
+  '/travel-insurance-not-working': typeof TravelInsuranceNotWorkingRoute
   '/westjet-flight-compensation': typeof WestjetFlightCompensationRoute
 }
 export interface FileRoutesById {
@@ -183,6 +209,9 @@ export interface FileRoutesById {
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/refund-vs-compensation': typeof RefundVsCompensationRoute
   '/toronto-pearson-compensation': typeof TorontoPearsonCompensationRoute
+  '/travel-insurance-claim-denied': typeof TravelInsuranceClaimDeniedRoute
+  '/travel-insurance-help': typeof TravelInsuranceHelpRoute
+  '/travel-insurance-not-working': typeof TravelInsuranceNotWorkingRoute
   '/westjet-flight-compensation': typeof WestjetFlightCompensationRoute
 }
 export interface FileRouteTypes {
@@ -205,6 +234,9 @@ export interface FileRouteTypes {
     | '/privacy-policy'
     | '/refund-vs-compensation'
     | '/toronto-pearson-compensation'
+    | '/travel-insurance-claim-denied'
+    | '/travel-insurance-help'
+    | '/travel-insurance-not-working'
     | '/westjet-flight-compensation'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -225,6 +257,9 @@ export interface FileRouteTypes {
     | '/privacy-policy'
     | '/refund-vs-compensation'
     | '/toronto-pearson-compensation'
+    | '/travel-insurance-claim-denied'
+    | '/travel-insurance-help'
+    | '/travel-insurance-not-working'
     | '/westjet-flight-compensation'
   id:
     | '__root__'
@@ -245,6 +280,9 @@ export interface FileRouteTypes {
     | '/privacy-policy'
     | '/refund-vs-compensation'
     | '/toronto-pearson-compensation'
+    | '/travel-insurance-claim-denied'
+    | '/travel-insurance-help'
+    | '/travel-insurance-not-working'
     | '/westjet-flight-compensation'
   fileRoutesById: FileRoutesById
 }
@@ -266,6 +304,9 @@ export interface RootRouteChildren {
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   RefundVsCompensationRoute: typeof RefundVsCompensationRoute
   TorontoPearsonCompensationRoute: typeof TorontoPearsonCompensationRoute
+  TravelInsuranceClaimDeniedRoute: typeof TravelInsuranceClaimDeniedRoute
+  TravelInsuranceHelpRoute: typeof TravelInsuranceHelpRoute
+  TravelInsuranceNotWorkingRoute: typeof TravelInsuranceNotWorkingRoute
   WestjetFlightCompensationRoute: typeof WestjetFlightCompensationRoute
 }
 
@@ -390,6 +431,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TorontoPearsonCompensationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/travel-insurance-claim-denied': {
+      id: '/travel-insurance-claim-denied'
+      path: '/travel-insurance-claim-denied'
+      fullPath: '/travel-insurance-claim-denied'
+      preLoaderRoute: typeof TravelInsuranceClaimDeniedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/travel-insurance-help': {
+      id: '/travel-insurance-help'
+      path: '/travel-insurance-help'
+      fullPath: '/travel-insurance-help'
+      preLoaderRoute: typeof TravelInsuranceHelpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/travel-insurance-not-working': {
+      id: '/travel-insurance-not-working'
+      path: '/travel-insurance-not-working'
+      fullPath: '/travel-insurance-not-working'
+      preLoaderRoute: typeof TravelInsuranceNotWorkingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/westjet-flight-compensation': {
       id: '/westjet-flight-compensation'
       path: '/westjet-flight-compensation'
@@ -418,6 +480,9 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   RefundVsCompensationRoute: RefundVsCompensationRoute,
   TorontoPearsonCompensationRoute: TorontoPearsonCompensationRoute,
+  TravelInsuranceClaimDeniedRoute: TravelInsuranceClaimDeniedRoute,
+  TravelInsuranceHelpRoute: TravelInsuranceHelpRoute,
+  TravelInsuranceNotWorkingRoute: TravelInsuranceNotWorkingRoute,
   WestjetFlightCompensationRoute: WestjetFlightCompensationRoute,
 }
 export const routeTree = rootRouteImport

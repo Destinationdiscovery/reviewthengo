@@ -216,6 +216,16 @@ function Home() {
               </a>
             </div>
             <div className="tool">
+              <h3>Travel insurance not working, or claim denied?</h3>
+              <p>
+                Fix a policy, portal or silent insurer, or appeal a denied
+                claim with a model letter and free escalation routes.
+              </p>
+              <a className="btn" href="/travel-insurance-help">
+                Travel insurance help
+              </a>
+            </div>
+            <div className="tool">
               <h3>Flying at Christmas?</h3>
               <p>
                 What to do at the airport when a holiday flight goes wrong, and

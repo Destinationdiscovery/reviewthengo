@@ -78,6 +78,19 @@ export default function SiteFooter() {
             <li>
               <a href="/disruption-watch">Disruption watch</a>
             </li>
+            <li>
+              <a href="/travel-insurance-help">Travel insurance help</a>
+            </li>
+            <li>
+              <a href="/travel-insurance-not-working">
+                Travel insurance not working?
+              </a>
+            </li>
+            <li>
+              <a href="/travel-insurance-claim-denied">
+                Travel insurance claim denied?
+              </a>
+            </li>
           </ul>
         </div>
         <div>

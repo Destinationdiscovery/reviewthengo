@@ -26,6 +26,9 @@ const PAGES: { path: string; lastmod: string }[] = [
   { path: "/porter-flight-compensation", lastmod: "2026-12-12" },
   { path: "/westjet-flight-compensation", lastmod: "2026-12-12" },
   { path: "/christmas-flight-disruption", lastmod: "2026-12-12" },
+  { path: "/travel-insurance-help", lastmod: "2026-12-12" },
+  { path: "/travel-insurance-not-working", lastmod: "2026-12-12" },
+  { path: "/travel-insurance-claim-denied", lastmod: "2026-12-12" },
 ];
 const OUT_PATH = resolve("public/sitemap.xml");
 
