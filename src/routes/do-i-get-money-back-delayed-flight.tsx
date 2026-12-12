@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
+import ExplainerVideo from "@/components/site/ExplainerVideo";
 import toolsCss from "../tools.css?url";
 
 const TITLE = "Do I Get Money Back for a Delayed Flight? | ReviewThenGo";
@@ -45,6 +46,15 @@ export const Route = createFileRoute("/do-i-get-money-back-delayed-flight")({
         },
       ],
       faq: FAQ,
+      video: {
+        name: "Do I get money back for a delayed flight?",
+        description:
+          "A 46 second explainer: compensation depends on how late you arrive, in Canada it may apply at three hours or more when the cause was within the airline control, weather and safety can change the answer, and what proof to keep.",
+        uploadDate: "2026-12-12",
+        duration: "PT46S",
+        contentPath: "/videos/do-i-get-money-back-delayed-flight.mp4",
+        thumbnailPath: "/videos/do-i-get-money-back-delayed-flight-poster.jpg",
+      },
     }),
   component: MoneyBackDelayedFlight,
 });
@@ -64,6 +74,14 @@ function MoneyBackDelayedFlight() {
         </p>
       </div>
       <div className="wrap">
+        <ExplainerVideo
+          heading="Watch: do I get money back for a delayed flight?"
+          src="/videos/do-i-get-money-back-delayed-flight.mp4"
+          poster="/videos/do-i-get-money-back-delayed-flight-poster.jpg"
+          label="Video: do I get money back for a delayed flight"
+          durationText="46 seconds"
+          transcript="Do I get money back for a delayed flight? Sometimes, yes, and the amount can be more than your ticket. It depends on how late you arrive at your final destination, not just when you took off. In Canada, compensation may apply when you arrive three hours late or more, and the reason was within the airline's control. The longer the delay, the higher it can go. Weather and safety issues can change the answer, so the details matter. You may also be owed meals, a hotel, or a refund if you choose not to travel after a long delay. Keep proof of your actual arrival time, your boarding pass, and every receipt. Then check your delay free at ReviewThenGo.com, before the deadline passes."
+        />
         <h2 className="s">Three things decide it.</h2>
         <ol>
           <li>

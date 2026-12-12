@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import Checker, { CountryCards } from "@/components/site/Checker";
 import { pageHead } from "@/lib/seo";
+import ExplainerVideo from "@/components/site/ExplainerVideo";
 import toolsCss from "../tools.css?url";
 
 const TITLE = "Flight Delay Compensation Checker | Canada, EU, UK, US";
@@ -241,6 +242,30 @@ function Home() {
             you 1 year from the flight date to claim in writing, so December
             2025 flights hit their deadline this month.{" "}
             <a href="#checker">Check yours before it expires.</a>
+          </p>
+        </div>
+      </section>
+
+      <section className="band" id="watch">
+        <div className="wrap">
+          <ExplainerVideo
+            heading="Watch: my flight was cancelled, what happens now"
+            src="/videos/my-flight-was-cancelled.mp4"
+            poster="/videos/my-flight-was-cancelled-poster.jpg"
+            label="Video: my flight was cancelled, what happens now"
+            durationText="48 seconds"
+            transcript="My flight was cancelled. What happens now? First, do not just walk away, and do not rebook yourself before you ask. In Canada, the airline usually has to offer you a choice. Rebooking on the next available flight, even on another airline in some cases, or a refund if you no longer want to travel. Do not accept a voucher before you know your options, because a voucher can be worth less than cash. Ask about meals, a hotel, and transport if you are stuck overnight. Compensation may also apply, depending on why it was cancelled and how late you finally arrive. Keep your boarding pass, receipts, screenshots, and every message from the airline. Then check your flight free at ReviewThenGo.com. It takes about a minute, and it tells you your deadline."
+          />
+          <p className="hint" style={{ textAlign: "center" }}>
+            More short videos:{" "}
+            <a href="/do-i-get-money-back-delayed-flight">
+              do I get money back for a delayed flight
+            </a>{" "}
+            and{" "}
+            <a href="/travel-insurance-claim-denied">
+              travel insurance claim denied, how to appeal
+            </a>
+            .
           </p>
         </div>
       </section>

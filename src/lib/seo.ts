@@ -16,6 +16,14 @@ export type HowToLike = {
   description?: string;
   steps: HowToStepLike[];
 };
+export type VideoLike = {
+  name: string;
+  description: string;
+  uploadDate: string; // ISO date, for example 2026-12-12
+  duration: string; // ISO 8601 duration, for example PT48S
+  contentPath: string; // site path to the video file, for example /videos/x.mp4
+  thumbnailPath: string; // site path to the poster image
+};
 
 type Options = {
   title: string;
@@ -25,6 +33,7 @@ type Options = {
   crumbs?: Crumb[];
   faq?: FaqLike[];
   howto?: HowToLike;
+  video?: VideoLike;
   css?: string;
   type?: "WebPage" | "AboutPage" | "Article";
   published?: string;
@@ -96,6 +105,22 @@ export function pageHead(o: Options) {
         name: s.name,
         text: s.text,
       })),
+    });
+  }
+
+  if (o.video) {
+    graph.push({
+      "@type": "VideoObject",
+      "@id": `${url}#video`,
+      name: o.video.name,
+      description: o.video.description,
+      uploadDate: o.video.uploadDate,
+      duration: o.video.duration,
+      contentUrl: `${SITE_URL}${o.video.contentPath}`,
+      embedUrl: url,
+      thumbnailUrl: `${SITE_URL}${o.video.thumbnailPath}`,
+      inLanguage: "en-CA",
+      publisher: { "@id": `${SITE_URL}/#organization` },
     });
   }
 

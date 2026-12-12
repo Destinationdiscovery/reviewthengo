@@ -320,3 +320,21 @@ details p { margin-top: 10px; }
 .tools.pair { grid-template-columns: 1fr 1fr; gap: 24px; border: none; }
 .tools.pair .tool { border: 2px solid var(--ink); }
 @media (max-width: 860px) { .tools.pair { grid-template-columns: 1fr; } }
+
+/* stickman explainer videos: portrait player, centred, never wider than the page */
+.video-block { margin: 0 0 36px; }
+.video-embed { margin: 0; }
+.video-embed video {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  margin: 0 auto;
+  background: #0b1f3a;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+}
+.video-embed figcaption { text-align: center; margin-top: 10px; }
+.video-transcript { max-width: 60em; margin: 14px auto 0; }
+.video-transcript p { line-height: 1.6; }

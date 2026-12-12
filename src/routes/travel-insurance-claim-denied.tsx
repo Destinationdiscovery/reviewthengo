@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
+import ExplainerVideo from "@/components/site/ExplainerVideo";
 import toolsCss from "../tools.css?url";
 
 const TITLE = "Travel Insurance Claim Denied: What to Do and How to Appeal | ReviewThenGo";
@@ -140,6 +141,15 @@ export const Route = createFileRoute("/travel-insurance-claim-denied")({
       ],
       faq: FAQ,
       howto: HOWTO,
+      video: {
+        name: "Travel insurance claim denied, how to appeal",
+        description:
+          "A 48 second explainer: read the exact denial reason and policy section, gather proof, write a calm point by point appeal, ask for the final decision in writing, then escalate to the ombudsman or regulator for your country.",
+        uploadDate: "2026-12-12",
+        duration: "PT48S",
+        contentPath: "/videos/travel-insurance-claim-denied.mp4",
+        thumbnailPath: "/videos/travel-insurance-claim-denied-poster.jpg",
+      },
     }),
   component: TravelInsuranceClaimDenied,
 });
@@ -159,6 +169,14 @@ function TravelInsuranceClaimDenied() {
         </p>
       </div>
       <div className="wrap">
+        <ExplainerVideo
+          heading="Watch: travel insurance claim denied, how to appeal"
+          src="/videos/travel-insurance-claim-denied.mp4"
+          poster="/videos/travel-insurance-claim-denied-poster.jpg"
+          label="Video: travel insurance claim denied, how to appeal"
+          durationText="48 seconds"
+          transcript="Travel insurance claim denied? Do not stop at the first no. Many denials come down to missing paperwork, a deadline, or a policy section that does not fit your facts. Read the denial letter, and find the exact reason and the policy section they used. Then gather your proof: receipts, medical notes, airline messages, booking confirmations, and a simple timeline of what happened. Write a short, calm appeal that answers that reason point by point, and attach the missing documents. Keep copies of everything you send. If the insurer still says no, ask for the final decision in writing. Then you can escalate to the ombudsman or regulator for your country. Start with the free guide at ReviewThenGo.com."
+        />
         <h2 className="s">Step 1: read the denial reason properly.</h2>
         <p>
           Get the denial in writing if you do not have it. Note three things:
