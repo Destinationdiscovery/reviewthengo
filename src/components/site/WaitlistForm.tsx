@@ -9,7 +9,7 @@
 // No em dashes in any copy on this site.
 
 import { useState, type FormEvent } from "react";
-import { CONTACT_EMAIL } from "@/lib/site";
+import { CONTACT_EMAIL, trackSiteEvent } from "@/lib/site";
 
 export default function WaitlistForm({
   source,
@@ -66,6 +66,8 @@ export default function WaitlistForm({
       return;
     }
     setError("");
+    // Fixed source label only, never the email address typed above.
+    trackSiteEvent("waitlist_click", { source });
     setOpened(true);
     window.location.href = buildMailto();
   }

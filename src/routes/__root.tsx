@@ -92,11 +92,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: HEAD_LINKS,
     scripts: [
-      // Google tag (gtag.js), unchanged from before
-      { src: "https://www.googletagmanager.com/gtag/js?id=G-NX8EH57X1W", async: true },
+      // Google tag (gtag.js), ReviewThenGo property
+      { src: "https://www.googletagmanager.com/gtag/js?id=G-SX0173GTZS", async: true },
       {
         children:
-          "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-NX8EH57X1W');",
+          "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-SX0173GTZS');",
       },
       // Google AdSense, unchanged from before
       {

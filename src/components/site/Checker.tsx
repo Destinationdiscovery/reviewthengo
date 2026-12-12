@@ -10,6 +10,7 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import WaitlistForm from "@/components/site/WaitlistForm";
+import { trackSiteEvent } from "@/lib/site";
 import {
   checkFlight,
   COUNTRY_LABEL,
@@ -417,6 +418,8 @@ export default function Checker({
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setResult(checkFlight(input));
+    // Bare completion event only. No checker inputs are ever sent.
+    trackSiteEvent("checker_result_shown");
     resultRef.current?.scrollIntoView?.({ behavior: "smooth", block: "start" });
   }
 
