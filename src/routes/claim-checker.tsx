@@ -20,6 +20,15 @@ export const Route = createFileRoute("/claim-checker")({
       path: "/claim-checker",
       modified: "2026-12-12",
       css: toolsCss,
+      application: true,
+      faq: [
+        { q: "How much compensation can I claim for a delayed flight?", a: "It depends on the rule that covers your flight and how late you arrived. Canada APPR sets $400, $700 or $1,000 on a large airline for arrival delays of 3, 6 and 9 hours. EU261 sets 250, 400 or 600 euros by distance. UK261 sets 220, 350 or 520 pounds by distance. Any amount shown is only what the rule may allow. The airline decides your claim." },
+        { q: "Can I claim compensation for a cancelled flight?", a: "You may be eligible if the airline cancelled your flight and the rule that covers it sets compensation. Under EU261 and UK261, compensation is generally not payable if the airline told you 14 days or more before the cancellation. The checker names the rule, the amount and the deadline for your flight. The airline decides your claim." },
+        { q: "Can I claim compensation for denied boarding?", a: "You may be eligible if you were involuntarily denied boarding. Canada APPR sets $900, $1,800 or $2,400 for denied boarding. US DOT sets 200% or 400% of your one-way fare, up to $1,075 or $2,150. The airline decides your claim." },
+        { q: "Can I claim compensation for a missed connection?", a: "It depends on the rule that covers your flight and how late you arrived at your final destination. Delay is measured at your final destination, on arrival, not at departure. Run the checker with your final arrival time." },
+        { q: "What are extraordinary circumstances?", a: "Some disruptions are outside the airline's control, such as severe weather or a safety issue. Ask the airline to state the specific cause, the category it relies on, and the evidence for it. A general statement is not evidence." },
+        { q: "What is the difference between a refund and compensation?", a: "A refund returns the price of the unused part of your ticket when your flight was cancelled or significantly changed and you chose not to travel. Compensation is a separate fixed amount the rule sets for a delay, cancellation or denied boarding. In the USA there is no fixed cash payment for a delay alone. You may be eligible for a refund only." },
+      ],
       crumbs: [
         { name: "Home", path: "/" },
         { name: "Claim checker", path: "/claim-checker" },

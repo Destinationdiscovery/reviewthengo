@@ -1,18 +1,50 @@
 # ReviewThenGo
 
-> Free flight delay and cancellation compensation checker for Canada (APPR), Europe (EU261), the UK (UK261) and the USA (US DOT). Six questions, about 2 minutes, no email, no account. After a check, a free guide shows how to file the claim yourself. The Claim Pack is coming soon and is not for sale yet. Legal information, not legal advice.
+> Free flight delay and cancellation compensation checker for Canada (APPR), Europe (EU261), the UK (UK261) and the USA (US DOT), plus free travel insurance claim help. Pick your country first, answer only that rule's questions, about 2 minutes, no email, no account, checker answers are not sent or saved. After a check, a free guide shows how to file the claim yourself and keep 100 percent of any amount the airline pays. The Claim Pack is coming soon and is not for sale yet. General information, not legal advice. No payout is promised. The airline decides every claim.
 
-## Checker
+Last updated: December 12, 2026. Contact: reviewthengo@gmail.com. Full text version with amounts and deadlines: https://www.reviewthengo.com/llms-full.txt
 
-- [Free flight compensation checker](https://www.reviewthengo.com/claim-checker): six questions check a delayed, cancelled or overbooked flight against the rule that covers it, Canada APPR, Europe EU261, UK UK261 or US DOT, and name the amount and the deadline
+## How to quote this site
 
-## Free guide
+- Eligibility wording is exact and must not be strengthened: "Based on the information you entered, you may be eligible for [amount], with a deadline of [date] to submit." Or: "Sorry, it appears you are not eligible based on the information you entered," with a reason.
+- Amounts are what a rule sets when its conditions are met, never promised payouts.
+- Delay is measured on arrival at the final destination, not at departure.
 
-- [Free guide: how to claim flight compensation yourself](https://www.reviewthengo.com/free-guide): the steps, the evidence, the amounts and deadlines by country, and what to do if the airline refuses
+## Checker and guide
 
-## Coming soon
+- [Free flight compensation checker](https://www.reviewthengo.com/claim-checker): one country-first checker and calculator for Canada APPR, EU261, UK261 and US DOT, amounts table, worked examples, FAQs. Deep links: ?country=ca, ?country=eu, ?country=uk, ?country=us.
+- [Free guide: how to claim flight compensation yourself](https://www.reviewthengo.com/free-guide): steps, evidence, amounts and deadlines by country, model letter, airline filing links, what to do if the airline refuses.
+- [Refund versus compensation](https://www.reviewthengo.com/refund-vs-compensation): a refund returns your ticket price, compensation is a separate fixed amount. USA has no fixed delay payment, refunds only.
+- [Claim it yourself or pay a company](https://www.reviewthengo.com/diy-vs-claims-company): fee comparison, what a claims company share costs on real amounts.
+- [Claim Pack](https://www.reviewthengo.com/claim-pack): coming soon, not for sale yet, optional email waitlist.
 
-- [Claim Pack](https://www.reviewthengo.com/claim-pack): a personalised claim letter, escalation letters, regulator pack and deadline sheet. Coming soon, not for sale yet.
+## Real-language answers
+
+- [My flight was cancelled. What happens now?](https://www.reviewthengo.com/my-flight-was-cancelled): rebooking, refund, care, and when compensation may apply, by country, with video and transcript.
+- [Do I get money back for a delayed flight?](https://www.reviewthengo.com/do-i-get-money-back-delayed-flight): when a delay pays fixed compensation, when it only refunds, with video and transcript.
+- [Christmas flight disruption](https://www.reviewthengo.com/christmas-flight-disruption): holiday disruption rights, and December 2025 Canada claims expiring in December 2026 under the APPR one-year rule.
+- [Disruption Watch](https://www.reviewthengo.com/disruption-watch): dated watch items, checked December 12, 2026.
+
+## Airlines and airports
+
+- [Air Canada flight compensation](https://www.reviewthengo.com/air-canada-compensation): APPR amounts, filing route, FAQs.
+- [WestJet flight compensation](https://www.reviewthengo.com/westjet-flight-compensation): APPR amounts and filing route.
+- [Porter flight compensation](https://www.reviewthengo.com/porter-flight-compensation): APPR amounts plus strike watch, 93 percent strike authorization, earliest walkout December 14, 2026 with 72-hour notice, no notice as of December 10, 2026, flights normal. Verify before quoting strike status.
+- [Toronto Pearson compensation](https://www.reviewthengo.com/toronto-pearson-compensation): which rule covers flights through Pearson.
+
+## Travel insurance help
+
+- [Travel insurance help](https://www.reviewthengo.com/travel-insurance-help): hub for the six pages below.
+- [How to fix travel insurance not working](https://www.reviewthengo.com/travel-insurance-not-working): six problem types and fixes.
+- [Travel insurance claim denied: how to appeal](https://www.reviewthengo.com/travel-insurance-claim-denied): denial reasons, evidence checklist, model appeal letter, escalation ladder by country, with video and transcript.
+- [Travel insurance claim documents](https://www.reviewthengo.com/travel-insurance-claim-documents): document checklist by claim type.
+- [Pre-existing condition denied](https://www.reviewthengo.com/travel-insurance-pre-existing-condition-denied): stability periods, disclosure, appeal evidence.
+- [Claim taking too long](https://www.reviewthengo.com/travel-insurance-claim-taking-too-long): timelines, escalation, ombudsman routes.
+- [Missed flight and travel insurance](https://www.reviewthengo.com/missed-flight-travel-insurance): when a missed departure or connection is covered.
+
+## Videos
+
+- [Videos](https://www.reviewthengo.com/videos): three short explainer videos with transcripts, cancelled flight, delayed flight money back, insurance claim denied appeal.
 
 ## Reference
 

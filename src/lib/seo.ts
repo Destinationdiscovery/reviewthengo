@@ -34,6 +34,7 @@ type Options = {
   faq?: FaqLike[];
   howto?: HowToLike;
   video?: VideoLike;
+  application?: boolean;
   css?: string;
   type?: "WebPage" | "AboutPage" | "Article";
   published?: string;
@@ -105,6 +106,21 @@ export function pageHead(o: Options) {
         name: s.name,
         text: s.text,
       })),
+    });
+  }
+
+  if (o.application) {
+    graph.push({
+      "@type": "WebApplication",
+      "@id": `${url}#application`,
+      name: SITE_NAME + " flight compensation checker",
+      url,
+      applicationCategory: "FinanceApplication",
+      operatingSystem: "Any web browser",
+      inLanguage: "en-CA",
+      description: o.description,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "CAD" },
+      publisher: { "@id": `${SITE_URL}/#organization` },
     });
   }
 
