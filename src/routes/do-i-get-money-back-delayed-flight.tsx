@@ -50,7 +50,7 @@ export const Route = createFileRoute("/do-i-get-money-back-delayed-flight")({
         name: "Do I get money back for a delayed flight?",
         description:
           "A 46 second explainer: compensation depends on how late you arrive, in Canada it may apply at three hours or more when the cause was within the airline control, weather and safety can change the answer, and what proof to keep.",
-        uploadDate: "2026-12-12",
+        uploadDate: "2026-12-12T12:00:00-05:00",
         duration: "PT46S",
         contentPath: "/videos/do-i-get-money-back-delayed-flight.mp4",
         thumbnailPath: "/videos/do-i-get-money-back-delayed-flight-poster.jpg",

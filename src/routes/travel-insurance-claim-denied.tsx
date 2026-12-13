@@ -145,7 +145,7 @@ export const Route = createFileRoute("/travel-insurance-claim-denied")({
         name: "Travel insurance claim denied, how to appeal",
         description:
           "A 48 second explainer: read the exact denial reason and policy section, gather proof, write a calm point by point appeal, ask for the final decision in writing, then escalate to the ombudsman or regulator for your country.",
-        uploadDate: "2026-12-12",
+        uploadDate: "2026-12-12T12:00:00-05:00",
         duration: "PT48S",
         contentPath: "/videos/travel-insurance-claim-denied.mp4",
         thumbnailPath: "/videos/travel-insurance-claim-denied-poster.jpg",
