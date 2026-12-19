@@ -1,0 +1,62 @@
+import { describe, expect, it } from "vitest";
+
+import {
+  airportDescription,
+  airportPath,
+  airportSlug,
+  airportTitle,
+  findAirport,
+  shortAirportName,
+} from "@/lib/airport-pages";
+import { LAUNCH_AIRPORTS, LATEST_DAY, flightsForAirport } from "@/lib/board";
+
+const byCode = (code: string) => LAUNCH_AIRPORTS.find((a) => a.iata === code)!;
+
+describe("airport pages", () => {
+  it("covers all 54 launch airports with unique canonical paths", () => {
+    expect(LAUNCH_AIRPORTS).toHaveLength(54);
+    const paths = LAUNCH_AIRPORTS.map(airportPath);
+    expect(new Set(paths).size).toBe(54);
+    for (const path of paths) expect(path).toMatch(/^\/flights\/[a-z0-9-]+$/);
+  });
+
+  it("builds keyword slugs from the airport name and code", () => {
+    expect(airportPath(byCode("YYZ"))).toBe("/flights/toronto-pearson-yyz");
+    expect(airportPath(byCode("LHR"))).toBe("/flights/london-heathrow-lhr");
+    expect(airportPath(byCode("JFK"))).toBe("/flights/john-f-kennedy-jfk");
+    expect(airportPath(byCode("ORD"))).toBe("/flights/chicago-ohare-ord");
+    expect(shortAirportName(byCode("AMS"))).toBe("Amsterdam Schiphol");
+  });
+
+  it("resolves canonical slugs and bare codes, rejects unknown airports", () => {
+    expect(findAirport("toronto-pearson-yyz", LAUNCH_AIRPORTS)?.iata).toBe(
+      "YYZ",
+    );
+    expect(findAirport("yyz", LAUNCH_AIRPORTS)?.iata).toBe("YYZ");
+    expect(findAirport("pearson-yyz", LAUNCH_AIRPORTS)?.iata).toBe("YYZ");
+    expect(findAirport("not-an-airport-zzz", LAUNCH_AIRPORTS)).toBeUndefined();
+    expect(airportSlug(byCode("YYZ"))).toBe("toronto-pearson-yyz");
+  });
+
+  it("titles and descriptions target delayed and cancelled searches", () => {
+    expect(airportTitle(byCode("LHR"))).toBe(
+      "London Heathrow (LHR) Delayed & Cancelled Flights Today | ReviewThenGo",
+    );
+    const description = airportDescription(byCode("YYZ"));
+    expect(description).toContain("Toronto Pearson (YYZ)");
+    expect(description).toContain("may apply");
+    expect(description).toContain("No payout is promised");
+  });
+
+  it("filters board rows to the departure airport, cancelled first", () => {
+    for (const airport of LAUNCH_AIRPORTS) {
+      const rows = flightsForAirport(LATEST_DAY, airport.iata);
+      expect(rows.every((f) => f.origin === airport.iata)).toBe(true);
+      const firstDelayed = rows.findIndex((f) => f.status === "delayed");
+      const lastCancelled = rows.map((f) => f.status).lastIndexOf("cancelled");
+      if (firstDelayed >= 0 && lastCancelled >= 0) {
+        expect(lastCancelled).toBeLessThan(firstDelayed);
+      }
+    }
+  });
+});

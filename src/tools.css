@@ -420,3 +420,10 @@ details p { margin-top: 10px; }
   .flight-board .board-list li { align-items: flex-start; }
   .flight-board .board-check { padding: 8px; font-size: 14px; }
 }
+
+/* airport pages (/flights/...): code links in board rows, airport link lists */
+.flight-board .board-airport-link { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.airport-links { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 4px 24px; }
+.airport-links li { padding: 8px 0; border-bottom: 1px solid var(--rule); line-height: 1.45; }
+.airport-links a { font-weight: 700; }
+.airport-links-name { color: var(--muted); font-size: 14px; }

@@ -32,6 +32,15 @@ evidence: ReviewThenGo Daily Mechanism Dec 18 2026 report.
   evidence: FLL 33 cancellations, BOS/MSP/DTW verified rows):
   FLL BOS MSP DTW LGA. Rows from watchlist airports are bonus
   coverage; the picker does not list them until promoted.
+- Each launch airport also has a page under /flights/ (for example
+  /flights/toronto-pearson-yyz, /flights/london-heathrow-lhr), plus the
+  /flights index. They read the same bundled latest day and
+  public/data/board/ files as the homepage board, filtered to that
+  departure airport, and the sitemap picks them up from index.json at
+  build time. No per-airport step in the daily run: archive the day,
+  commit, publish, and the airport pages move with the board. Promoting
+  a watchlist airport to launch in index.json creates its page and
+  sitemap entry automatically.
 
 ## Timing (America/Toronto)
 

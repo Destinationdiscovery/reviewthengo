@@ -38,6 +38,8 @@ import { Route as TravelInsuranceNotWorkingRouteImport } from './routes/travel-i
 import { Route as TravelInsurancePreExistingConditionDeniedRouteImport } from './routes/travel-insurance-pre-existing-condition-denied'
 import { Route as VideosRouteImport } from './routes/videos'
 import { Route as WestjetFlightCompensationRouteImport } from './routes/westjet-flight-compensation'
+import { Route as FlightsIndexRouteImport } from './routes/flights.index'
+import { Route as FlightsAirportRouteImport } from './routes/flights.$airport'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -195,6 +197,16 @@ const WestjetFlightCompensationRoute =
     path: '/westjet-flight-compensation',
     getParentRoute: () => rootRouteImport,
   } as any)
+const FlightsIndexRoute = FlightsIndexRouteImport.update({
+  id: '/flights/',
+  path: '/flights/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FlightsAirportRoute = FlightsAirportRouteImport.update({
+  id: '/flights/$airport',
+  path: '/flights/$airport',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -226,6 +238,8 @@ export interface FileRoutesByFullPath {
   '/travel-insurance-pre-existing-condition-denied': typeof TravelInsurancePreExistingConditionDeniedRoute
   '/videos': typeof VideosRoute
   '/westjet-flight-compensation': typeof WestjetFlightCompensationRoute
+  '/flights/$airport': typeof FlightsAirportRoute
+  '/flights/': typeof FlightsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -257,6 +271,8 @@ export interface FileRoutesByTo {
   '/travel-insurance-pre-existing-condition-denied': typeof TravelInsurancePreExistingConditionDeniedRoute
   '/videos': typeof VideosRoute
   '/westjet-flight-compensation': typeof WestjetFlightCompensationRoute
+  '/flights/$airport': typeof FlightsAirportRoute
+  '/flights': typeof FlightsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -289,6 +305,8 @@ export interface FileRoutesById {
   '/travel-insurance-pre-existing-condition-denied': typeof TravelInsurancePreExistingConditionDeniedRoute
   '/videos': typeof VideosRoute
   '/westjet-flight-compensation': typeof WestjetFlightCompensationRoute
+  '/flights/$airport': typeof FlightsAirportRoute
+  '/flights/': typeof FlightsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -322,6 +340,8 @@ export interface FileRouteTypes {
     | '/travel-insurance-pre-existing-condition-denied'
     | '/videos'
     | '/westjet-flight-compensation'
+    | '/flights/$airport'
+    | '/flights/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -353,6 +373,8 @@ export interface FileRouteTypes {
     | '/travel-insurance-pre-existing-condition-denied'
     | '/videos'
     | '/westjet-flight-compensation'
+    | '/flights/$airport'
+    | '/flights'
   id:
     | '__root__'
     | '/'
@@ -384,6 +406,8 @@ export interface FileRouteTypes {
     | '/travel-insurance-pre-existing-condition-denied'
     | '/videos'
     | '/westjet-flight-compensation'
+    | '/flights/$airport'
+    | '/flights/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -416,6 +440,8 @@ export interface RootRouteChildren {
   TravelInsurancePreExistingConditionDeniedRoute: typeof TravelInsurancePreExistingConditionDeniedRoute
   VideosRoute: typeof VideosRoute
   WestjetFlightCompensationRoute: typeof WestjetFlightCompensationRoute
+  FlightsAirportRoute: typeof FlightsAirportRoute
+  FlightsIndexRoute: typeof FlightsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -623,6 +649,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WestjetFlightCompensationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/flights/': {
+      id: '/flights/'
+      path: '/flights'
+      fullPath: '/flights/'
+      preLoaderRoute: typeof FlightsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/flights/$airport': {
+      id: '/flights/$airport'
+      path: '/flights/$airport'
+      fullPath: '/flights/$airport'
+      preLoaderRoute: typeof FlightsAirportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -658,6 +698,8 @@ const rootRouteChildren: RootRouteChildren = {
     TravelInsurancePreExistingConditionDeniedRoute,
   VideosRoute: VideosRoute,
   WestjetFlightCompensationRoute: WestjetFlightCompensationRoute,
+  FlightsAirportRoute: FlightsAirportRoute,
+  FlightsIndexRoute: FlightsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
