@@ -3,8 +3,11 @@
 GA4 measurement ID: G-SX0173GTZS, loaded as static tags in the root
 shell head on every page (not route head scripts, which TanStack manages
 per route and can unload/reorder; that left realtime empty Dec 19, 2026).
-Config uses send_page_view: false; trackPageView in src/lib/site.ts sends
-the initial and SPA pageviews exactly once per URL. Page titles come from
+Config uses send_page_view: true, so the gtag config hit sends the
+initial pageview immediately with no dependence on React hydration
+(the manual initial pageview left GA4 Realtime at zero Dec 19, 2026).
+trackPageView in src/lib/site.ts sends SPA navigations only, skipping
+the initial URL so it is never double-counted. Page titles come from
 each route's pageHead title, so GA4 Pages reports show the proper heading
 text per page.
 

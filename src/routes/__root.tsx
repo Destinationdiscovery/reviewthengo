@@ -135,18 +135,21 @@ function RootShell({ children }: { children: React.ReactNode }) {
         {/* Google tag (gtag.js), ReviewThenGo property G-SX0173GTZS.
             Static shell tags so the tag is never unloaded or reordered
             by route head management. Inline queue first, library
-            deferred so config is queued before gtag.js runs.
-            send_page_view is false: trackPageView sends the initial
-            and SPA pageviews exactly once. Add ?ga_debug=1 to a URL
-            to see the session in GA4 DebugView. */}
+            async so config is queued before gtag.js runs.
+            send_page_view is true (the GA4 default): the config hit
+            itself sends the initial pageview with no dependence on
+            React hydration, which is what GA4 Realtime needs.
+            trackPageView then sends SPA navigations only, skipping
+            the initial URL so it is never double-counted. Add
+            ?ga_debug=1 to a URL to see the session in GA4 DebugView. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-SX0173GTZS', { send_page_view: false, debug_mode: window.location.search.indexOf('ga_debug=1') !== -1 });",
+              "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} window.gtag = gtag; gtag('js', new Date()); gtag('config', 'G-SX0173GTZS', { send_page_view: true, debug_mode: window.location.search.indexOf('ga_debug=1') !== -1 });",
           }}
         />
         <script
-          defer
+          async
           src="https://www.googletagmanager.com/gtag/js?id=G-SX0173GTZS"
         />
         <HeadContent />
@@ -163,7 +166,8 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const location = useLocation();
 
-  // GA4 pageview for the initial page and every SPA navigation.
+  // GA4 pageview for SPA navigations; the initial pageview is sent
+  // by the gtag config hit in RootShell (send_page_view: true).
   useEffect(() => {
     trackPageView();
   }, [location.pathname, location.searchStr]);

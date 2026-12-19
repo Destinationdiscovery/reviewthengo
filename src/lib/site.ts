@@ -19,16 +19,22 @@ export function trackSiteEvent(
   if (typeof gtag === "function") gtag("event", name, params ?? {});
 }
 
-let lastPageView = "";
+let lastPageView: string | null = null;
 
-// The Google tag is configured with send_page_view: false in the root
-// shell, so pageviews are sent here exactly once per URL: the initial
-// page on hydration and every SPA route change after it. Relying on
-// the config hit plus GA4 enhanced-measurement history events missed
-// realtime users and could double-count SPA navigations.
+// The Google tag is configured with send_page_view: true in the root
+// shell, so the config hit sends the initial pageview immediately,
+// before/independent of React hydration. That is the hit GA4
+// Realtime counts. Sending the initial pageview manually from a
+// hydration effect left Realtime at zero (Dec 19, 2026), so here we
+// only send SPA navigations: the first call records the initial URL
+// and sends nothing, later distinct URLs send one page_view each.
 export function trackPageView() {
   if (typeof window === "undefined") return;
   const page = window.location.pathname + window.location.search;
+  if (lastPageView === null) {
+    lastPageView = page;
+    return;
+  }
   if (page === lastPageView) return;
   lastPageView = page;
   const gtag = (
