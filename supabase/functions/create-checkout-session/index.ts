@@ -17,6 +17,8 @@ import {
   isCheckoutEnabled,
   isCheckoutTier,
 } from "../_shared/checkout.ts";
+// @deno-types="../_shared/claimPackBundle.d.ts"
+import { checkPackInputs } from "../_shared/claimPackBundle.js";
 import {
   corsHeaders,
   json,
@@ -56,6 +58,11 @@ Deno.serve(async (req) => {
   if (new TextEncoder().encode(JSON.stringify(packInputs)).length > MAX_PACK_INPUTS_BYTES) {
     return json({ error: "pack_inputs_too_large" }, 400);
   }
+  // Fail closed before any payment: the pack must be generable from these
+  // answers, and the checker must show the flight as possibly eligible.
+  const packCheck = checkPackInputs(spec.tier, packInputs);
+  if (!packCheck.ok) return json({ error: packCheck.reason }, 400);
+
   const email =
     typeof body.email === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email.trim())
       ? body.email.trim().toLowerCase()

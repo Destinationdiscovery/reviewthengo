@@ -1,4 +1,7 @@
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import PackDetailsForm from "@/components/site/PackDetailsForm";
+import { isCheckoutEnabled } from "@/lib/stripe";
 import WaitlistForm from "@/components/site/WaitlistForm";
 import PricingTiers from "@/components/site/PricingTiers";
 import { pageHead } from "@/lib/seo";
@@ -26,6 +29,9 @@ export const Route = createFileRoute("/claim-pack")({
 });
 
 function ClaimPackPage() {
+  // Buy buttons and the details form only exist when checkout is enabled.
+  const checkoutEnabled = isCheckoutEnabled();
+  const [packInputs, setPackInputs] = useState<Record<string, unknown>>({});
   return (
     <main>
       <div className="wrap toolhead">
@@ -125,7 +131,8 @@ function ClaimPackPage() {
         </div>
       </section>
 
-      <PricingTiers />
+      {checkoutEnabled ? <PackDetailsForm onChange={setPackInputs} /> : null}
+      <PricingTiers checkoutEnabled={checkoutEnabled} packInputs={packInputs} />
 
       <section className="band">
         <div className="wrap">

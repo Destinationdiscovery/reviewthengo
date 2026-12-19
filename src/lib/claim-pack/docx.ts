@@ -26,12 +26,12 @@ function crc32(bytes: Uint8Array): number {
   return (crc ^ 0xffffffff) >>> 0;
 }
 
-interface ZipEntry {
+export interface ZipEntry {
   name: string;
   data: Uint8Array;
 }
 
-function zipStored(entries: ZipEntry[]): Uint8Array {
+export function zipStored(entries: ZipEntry[]): Uint8Array {
   const encoder = new TextEncoder();
   const chunks: Uint8Array[] = [];
   const central: Uint8Array[] = [];

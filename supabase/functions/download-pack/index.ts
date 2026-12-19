@@ -19,6 +19,7 @@ import {
   hashDownloadToken,
   sha256Hex,
 } from "../_shared/checkout.ts";
+import { ensurePackFile, PACK_FILE_NAME } from "../_shared/packFiles.ts";
 import { corsHeaders, json, serviceClient } from "../_shared/stripeEdge.ts";
 
 const SIGNED_URL_SECONDS = 600;
@@ -50,12 +51,15 @@ async function handleDownload(req: Request, token: string): Promise<Response> {
   });
   if (!decision.ok) return json({ error: decision.reason }, 403);
 
-  if (!order.pack_storage_path) {
+  // If the webhook could not generate the pack, try once more here.
+  const packPath =
+    order.pack_storage_path ?? (await ensurePackFile(supabase, row.order_id));
+  if (!packPath) {
     return json({ error: "pack_not_ready" }, 409);
   }
   const { data: signed, error: signError } = await supabase.storage
     .from("claim-packs")
-    .createSignedUrl(order.pack_storage_path, SIGNED_URL_SECONDS);
+    .createSignedUrl(packPath, SIGNED_URL_SECONDS, { download: PACK_FILE_NAME });
   if (signError || !signed?.signedUrl) {
     return json({ error: "pack_not_ready" }, 409);
   }

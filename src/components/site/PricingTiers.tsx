@@ -10,6 +10,13 @@ import {
   startCheckout,
   type CheckoutTier,
 } from "@/lib/stripe";
+const CHECKOUT_ERROR_COPY: Record<string, string> = {
+  pack_details_invalid:
+    "Fill in the required flight details above first, so your pack can be written for your flight. Nothing was charged.",
+  pack_not_eligible:
+    "Based on your answers, the checker does not show this flight as possibly eligible, so we have not started checkout. Nothing was charged. The free guide explains the rule.",
+};
+
 export const PRICING_TIERS = [
   {
     id: "free-guide",
@@ -74,10 +81,12 @@ export default function PricingTiers({
     setError("");
     try {
       await startCheckout(tier, packInputs);
-    } catch {
+    } catch (err) {
       setBusyTier(null);
+      const code = err instanceof Error ? err.message : "";
       setError(
-        "Checkout could not start. Nothing was charged. Please try again, or join the waitlist below.",
+        CHECKOUT_ERROR_COPY[code] ??
+          "Checkout could not start. Nothing was charged. Please try again, or join the waitlist below.",
       );
     }
   }

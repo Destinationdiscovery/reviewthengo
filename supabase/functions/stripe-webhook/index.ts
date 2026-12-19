@@ -23,6 +23,7 @@ import {
   siteUrl,
   stripeClient,
 } from "../_shared/stripeEdge.ts";
+import { ensurePackFile } from "../_shared/packFiles.ts";
 import Stripe from "https://esm.sh/stripe@14.21.0?target=deno";
 
 type Supabase = ReturnType<typeof serviceClient>;
@@ -92,6 +93,12 @@ async function fulfilOrder(
     orderId = data.id;
     if (data.fulfilment_email_sent_at) return;
   }
+
+  // Generate the buyer's pack (PDF and DOCX in one zip) into private
+  // storage. A failure here is logged and does not block the email:
+  // download-pack retries generation, and until the file exists a download
+  // answers pack_not_ready without using one of the 5 downloads.
+  await ensurePackFile(supabase, orderId);
 
   if (!email) return; // no address to send to; success page token still works
 

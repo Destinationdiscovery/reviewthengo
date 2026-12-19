@@ -13,6 +13,7 @@
     "preview": "vite preview",
     "format": "prettier --write .",
     "test": "vitest run",
+    "build:pack-bundle": "bun build src/lib/claim-pack/edge.ts --format=esm --target=browser --outfile=supabase/functions/_shared/claimPackBundle.js",
     "test:watch": "vitest"
   },
   "overrides": {

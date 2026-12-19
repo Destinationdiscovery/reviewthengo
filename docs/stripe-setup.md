@@ -166,10 +166,24 @@ Set `CHECKOUT_ENABLED=true` in Supabase secrets and
    Check `download_tokens`: hash only, no readable token.
 10. Mobile check on a phone, including Apple Pay / Google Pay if enabled.
 
-Pack file note: downloads serve `orders.pack_storage_path` from the
-private `claim-packs` bucket. Until pack generation writes that file and
-path, a paid order answers `pack_not_ready` and does not burn a download.
-Do not go live before a test purchase downloads a real pack.
+Pack file note: after payment the webhook generates the buyer's pack from
+the answers stored on the order and saves one zip (complete pack as PDF and
+DOCX, plus each document in both formats) to the private `claim-packs`
+bucket, then sets `orders.pack_storage_path`. If that fails, `download-pack`
+retries generation; until the file exists a download answers
+`pack_not_ready` and does not burn a download. Checkout refuses to start
+(`pack_details_invalid` / `pack_not_eligible`) unless the pack can be
+generated from the buyer's answers, so nobody pays for a pack that cannot
+be written.
+
+The edge functions use `supabase/functions/_shared/claimPackBundle.js`, a
+generated copy of `src/lib/claim-pack`. After changing the generator or
+`src/lib/checker.ts`, run `bun run build:pack-bundle` and redeploy the three
+functions. `claim-pack-bundle.test.ts` fails when the bundle is stale.
+
+Bucket note: on Lovable Cloud the `claim-packs` bucket is created with the
+storage tool, not by the migration, so the applied migration is the same
+SQL without the bucket row.
 
 ## Step 8: Go-live checklist
 
