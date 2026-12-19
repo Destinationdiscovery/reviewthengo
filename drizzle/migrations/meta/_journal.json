@@ -29,6 +29,13 @@
       "when": 1797699415922,
       "tag": "0003_restrict_review_reactions_and_travel_intel_cache",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797699527017,
+      "tag": "0004_restrict_tool_search_cache",
+      "breakpoints": true
     }
   ]
 }
