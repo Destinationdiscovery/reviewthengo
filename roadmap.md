@@ -11,8 +11,11 @@
 - [x] Owner approved USD 29 Claim Pack launch only; Premium stays Coming Soon
 - [x] Owner approved the 14-day error/delivery refund policy
 - [x] Owner approved live USD 29 sales; live switch enabled, test switch disabled, production buying visibility on
-- [ ] Publish and check the public buying page
+- [x] Published buying page verified in browser: real Stripe form loads, no test banner, Premium disabled; no live card charged
 - [ ] One real USD 29 purchase, download and refund, waits on owner using their own card
 - [ ] Refund email receipt, waits on that refund
 - [x] Stripe go-live completed; live endpoint subscribed to refund and dispute events
-- [ ] After publish: delete unused create-checkout-session and stripe-webhook edge functions
+- [ ] Delete unused create-checkout-session and stripe-webhook edge functions in a later turn; platform retained them as rollback coverage because new GitHub changes are not yet published
+
+## Checks outside this launch
+- [ ] Existing app-routing test harness has 2 failures (React document rendering leaves the container empty); not changed in this sales-only request. All 92 purchase, pack and checker tests passed.
