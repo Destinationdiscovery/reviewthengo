@@ -1,6 +1,6 @@
 # ReviewThenGo analytics
 
-GA4 measurement ID: G-SX0173GTZS, loaded as static tags in the root
+GA4 measurement ID: G-2RYDPCSKCL, loaded as static tags in the root
 shell head on every page (not route head scripts, which TanStack manages
 per route and can unload/reorder; that left realtime empty Dec 19, 2026).
 Config uses send_page_view: true, so the gtag config hit sends the
@@ -15,7 +15,7 @@ Realtime check after Publish: open https://www.reviewthengo.com/?ga_debug=1
 on a phone and desktop, then GA4 Realtime (and Admin > DebugView) should
 show the devices within a minute. If still empty, check GA4 Admin for the
 reviewthengo.com property (not Trip Reviews): data stream measurement ID
-G-SX0173GTZS and no active internal-traffic/data filter excluding you.
+G-2RYDPCSKCL and no active internal-traffic/data filter excluding you.
 In enhanced measurement settings, turn OFF "Page changes based on browser
 history events" (pageviews are sent manually; leaving it on double-counts
 SPA navigations), keep scrolls/outbound clicks/file downloads on.

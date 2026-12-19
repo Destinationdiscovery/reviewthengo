@@ -132,7 +132,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        {/* Google tag (gtag.js), ReviewThenGo property G-SX0173GTZS.
+        {/* Google tag (gtag.js), ReviewThenGo property G-2RYDPCSKCL.
             Static shell tags so the tag is never unloaded or reordered
             by route head management. Inline queue first, library
             async so config is queued before gtag.js runs.
@@ -145,12 +145,12 @@ function RootShell({ children }: { children: React.ReactNode }) {
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} window.gtag = gtag; gtag('js', new Date()); gtag('config', 'G-SX0173GTZS', { send_page_view: true, debug_mode: window.location.search.indexOf('ga_debug=1') !== -1 });",
+              "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} window.gtag = gtag; gtag('js', new Date()); gtag('config', 'G-2RYDPCSKCL', { send_page_view: true, debug_mode: window.location.search.indexOf('ga_debug=1') !== -1 });",
           }}
         />
         <script
           async
-          src="https://www.googletagmanager.com/gtag/js?id=G-SX0173GTZS"
+          src="https://www.googletagmanager.com/gtag/js?id=G-2RYDPCSKCL"
         />
         <HeadContent />
       </head>
