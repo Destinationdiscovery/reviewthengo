@@ -36,6 +36,18 @@ import {
 
 const COUNTRIES: Country[] = ["eu", "uk", "ca", "us"];
 
+// Same region picture cards as the main page board (FlightBoard REGIONS):
+// same background photo, dark gradient and white name treatment.
+const COUNTRY_CARD: Record<
+  Country,
+  { name: string; rule: string; img: string; alt: string }
+> = {
+  eu: { name: "Europe", rule: "EU261", img: "/img/board/europe.jpg", alt: "Amsterdam Schiphol airport" },
+  uk: { name: "UK", rule: "UK261", img: "/img/board/uk.jpg", alt: "London Heathrow airport" },
+  ca: { name: "Canada", rule: "APPR", img: "/img/board/canada.jpg", alt: "Toronto Pearson airport" },
+  us: { name: "USA", rule: "US DOT", img: "/img/board/usa.jpg", alt: "New York JFK airport" },
+};
+
 const AMOUNT_PREVIEW: Record<Country, string> = {
   eu: "EUR 250 / 400 / 600 by distance",
   uk: "GBP 220 / 350 / 520 by distance",
@@ -498,16 +510,27 @@ export default function Checker({
               key={c}
               type="button"
               aria-pressed={selectedCountry === c}
+              aria-label={`${COUNTRY_LABEL[c]}. ${COUNTRY_SCOPE[c]} ${AMOUNT_PREVIEW[c]}`}
               className={
                 selectedCountry === c
-                  ? "country-option active"
-                  : "country-option"
+                  ? "country-option country-option-photo active"
+                  : "country-option country-option-photo"
               }
               onClick={() => onCountry(c)}
             >
-              <strong>{COUNTRY_LABEL[c]}</strong>
-              <span>{COUNTRY_SCOPE[c]}</span>
-              <span className="country-amount">{AMOUNT_PREVIEW[c]}</span>
+              <img src={COUNTRY_CARD[c].img} alt="" aria-hidden="true" />
+              <span className="country-option-shade" aria-hidden="true" />
+              {selectedCountry === c ? (
+                <span className="country-option-selected">Selected</span>
+              ) : null}
+              <span className="country-option-body">
+                <strong>
+                  {COUNTRY_CARD[c].name}
+                  <span className="country-rule">{COUNTRY_CARD[c].rule}</span>
+                </strong>
+                <span className="country-scope">{COUNTRY_SCOPE[c]}</span>
+                <span className="country-amount">{AMOUNT_PREVIEW[c]}</span>
+              </span>
             </button>
           ))}
         </div>
