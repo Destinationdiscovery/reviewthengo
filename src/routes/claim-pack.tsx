@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import WaitlistForm from "@/components/site/WaitlistForm";
+import PricingTiers from "@/components/site/PricingTiers";
 import { pageHead } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
 
@@ -62,7 +63,7 @@ function ClaimPackPage() {
           file now? <a href="/free-guide">Read the free guide</a>, it shows you
           how to file a claim yourself, step by step.
         </p>
-        <WaitlistForm source="claim-pack" />
+        <div id="waitlist"><WaitlistForm source="claim-pack" /></div>
       </div>
 
       <section className="band">
@@ -124,6 +125,8 @@ function ClaimPackPage() {
         </div>
       </section>
 
+      <PricingTiers />
+
       <section className="band">
         <div className="wrap">
           <h2 className="s">What a done-for-you service keeps.</h2>
@@ -148,7 +151,7 @@ function ClaimPackPage() {
                 <tr>
                   <td>ReviewThenGo Claim Pack</td>
                   <td>
-                    Coming soon, flat price to be confirmed. No percentage,
+                    USD 29 flat, coming soon. No percentage,
                     ever.
                   </td>
                 </tr>
