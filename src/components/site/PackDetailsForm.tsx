@@ -95,10 +95,21 @@ const pick = (v: string | null, allowed: string[], aliases: Record<string, strin
   return allowed.includes(value) ? value : "";
 };
 const text = (v: string | null) => (v ?? "").trim().slice(0, 80);
-const AIRLINES: Record<string,string> = {BA:"British Airways",AC:"Air Canada",WS:"WestJet",PD:"Porter Airlines",AF:"Air France",KL:"KLM",LH:"Lufthansa",LX:"SWISS",OS:"Austrian Airlines",IB:"Iberia",VY:"Vueling",U2:"easyJet",FR:"Ryanair",EI:"Aer Lingus",TP:"TAP Air Portugal",SK:"SAS",AY:"Finnair",TK:"Turkish Airlines",EK:"Emirates",QR:"Qatar Airways",AA:"American Airlines",DL:"Delta Air Lines",UA:"United Airlines",WN:"Southwest Airlines",B6:"JetBlue",AS:"Alaska Airlines",F9:"Frontier Airlines",NK:"Spirit Airlines",TS:"Air Transat",WG:"Sunwing Airlines",F8:"Flair Airlines","8P":"Pacific Coastal Airlines",QK:"Air Canada Express",E6:"Eurowings",EW:"Eurowings",SN:"Brussels Airlines",AZ:"ITA Airways",LO:"LOT Polish Airlines",OK:"Czech Airlines",A3:"Aegean Airlines",VS:"Virgin Atlantic",TOM:"TUI Airways",BY:"TUI Airways",LS:"Jet2",MT:"Thomas Cook Airlines"};
+const AIRLINES: Record<string,string> = {AM:"Aeromexico",CM:"Copa Airlines",AV:"Avianca",LA:"LATAM Airlines",AD:"Azul",G3:"Gol",AR:"Aerolineas Argentinas",BA:"British Airways",AC:"Air Canada",WS:"WestJet",PD:"Porter Airlines",AF:"Air France",KL:"KLM",LH:"Lufthansa",LX:"SWISS",OS:"Austrian Airlines",IB:"Iberia",VY:"Vueling",U2:"easyJet",FR:"Ryanair",EI:"Aer Lingus",TP:"TAP Air Portugal",SK:"SAS",AY:"Finnair",TK:"Turkish Airlines",EK:"Emirates",QR:"Qatar Airways",AA:"American Airlines",DL:"Delta Air Lines",UA:"United Airlines",WN:"Southwest Airlines",B6:"JetBlue",AS:"Alaska Airlines",F9:"Frontier Airlines",NK:"Spirit Airlines",TS:"Air Transat",WG:"Sunwing Airlines",F8:"Flair Airlines","8P":"Pacific Coastal Airlines",QK:"Air Canada Express",E6:"Eurowings",EW:"Eurowings",SN:"Brussels Airlines",AZ:"ITA Airways",LO:"LOT Polish Airlines",OK:"Czech Airlines",A3:"Aegean Airlines",VS:"Virgin Atlantic",TOM:"TUI Airways",BY:"TUI Airways",LS:"Jet2",MT:"Thomas Cook Airlines"};
 export function airlineFromFlight(flight: string): string {
-  const code = flight.trim().toUpperCase().match(/^[A-Z0-9]{2,3}/)?.[0] ?? "";
-  return AIRLINES[code] ?? (code ? code : "");
+  const clean = flight.trim().toUpperCase().replace(/[\s-]/g, "");
+  // Parse the leading letters only: AM4 is Aeromexico flight 4, so the
+  // designator is "AM", never "AM4". IATA designators are 2 characters
+  // (BA811, U2123, 8P456); a 3-letter prefix is only a code when it is
+  // all letters before a digit (TOM123), never BA8.
+  const letters = clean.match(/^[A-Z]+/)?.[0] ?? "";
+  const byLetters = letters.length >= 2 && /^\d/.test(clean.slice(2)) ? AIRLINES[letters.slice(0, 2)] : undefined;
+  if (byLetters) return byLetters;
+  const two = clean.slice(0, 2);
+  if (AIRLINES[two]) return AIRLINES[two];
+  const three = clean.match(/^[A-Z]{3}(?=\d)/)?.[0] ?? "";
+  if (three && AIRLINES[three]) return AIRLINES[three];
+  return /^[A-Z0-9]{2}$/.test(two) ? two : "";
 }
 
 export function detailsFromSearch(search: string): Details {

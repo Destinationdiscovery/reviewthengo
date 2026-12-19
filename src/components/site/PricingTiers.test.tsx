@@ -105,4 +105,11 @@ describe("pack form checker prefill", () => {
     });
     expect(detailsFromSearch("?country=xx&delay=banana&date=nope").country).toBe("");
   });
+  it("prefills airline name from the 2-character flight code, not BA8", () => {
+    expect(detailsFromSearch("?flight=BA811").airline).toBe("British Airways");
+    expect(detailsFromSearch("?flight=AM4").airline).toBe("Aeromexico");
+    expect(detailsFromSearch("?flight=AC119").airline).toBe("Air Canada");
+    expect(detailsFromSearch("?flight=U2123").airline).toBe("easyJet");
+    expect(detailsFromSearch("?flight=EX123").airline).toBe("EX");
+  });
 });

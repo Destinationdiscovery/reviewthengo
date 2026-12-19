@@ -8,7 +8,7 @@ function setSelect(label: string, value: string) {
 }
 
 function setDate(value: string) {
-  const el = screen.getByLabelText("Flight date") as HTMLInputElement;
+  const el = screen.getByLabelText("Flight date (required)") as HTMLInputElement;
   fireEvent.change(el, { target: { value } });
 }
 
@@ -26,10 +26,10 @@ describe("Checker component", () => {
     render(<Checker />);
     pickCountry("Canada, APPR");
     setDate("2026-11-01");
-    setSelect("How late did you arrive at your final destination?", "4to6");
+    setSelect("How late did you arrive at your final destination? (required)", "4to6");
     setSelect("Airline size in Canada", "large");
     setSelect("What cause category did the airline give?", "within");
-    setSelect("How much notice did the airline give you? (required)", "under7");
+    setSelect("How much notice did the airline give you?", "under7");
     submit();
     expect(
       screen.getByText(
@@ -48,7 +48,7 @@ describe("Checker component", () => {
     render(<Checker />);
     pickCountry("Canada, APPR");
     setDate("2026-11-01");
-    setSelect("How late did you arrive at your final destination?", "under3");
+    setSelect("How late did you arrive at your final destination? (required)", "under3");
     submit();
     expect(
       screen.getByText(
@@ -94,7 +94,7 @@ describe("Checker component", () => {
     expect(screen.queryByText("Your result will show here")).toBeNull();
     expect(screen.getByText(/Canada, APPR questions\./)).toBeTruthy();
     expect(screen.queryByText(/Question \d+ of \d+/)).toBeNull();
-    expect(screen.getAllByText("Choose / Not sure").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Choose how late you arrived").length).toBeGreaterThan(0);
     expect(screen.getByText("Not sure, show both amounts")).toBeTruthy();
     expect(
       screen.getByText(
@@ -108,8 +108,8 @@ describe("Checker component", () => {
     render(<Checker />);
     pickCountry("Europe, EU261");
     setDate("2026-11-01");
-    setSelect("How late did you arrive at your final destination?", "9plus");
-    setSelect("Flight distance", "long");
+    setSelect("How late did you arrive at your final destination? (required)", "9plus");
+    setSelect("Flight distance (required)", "long");
     setSelect("Were both airports inside the EU?", "no");
     const passengers = screen.getByLabelText(
       "How many passengers are claiming?",
@@ -169,7 +169,7 @@ describe("Checker component", () => {
         "Flights departing from the EU, and flights to the EU on an EU airline.",
       ),
     ).toBeTruthy();
-    expect(screen.queryByLabelText("Flight date")).toBeNull();
+    expect(screen.queryByLabelText("Flight date (required)")).toBeNull();
     expect(
       screen.queryByRole("button", { name: "Check my flight" }),
     ).toBeNull();
@@ -179,10 +179,10 @@ describe("Checker component", () => {
     render(<Checker />);
     setSelect("Where did your flight start?", "ca");
     expect(screen.getByLabelText("Airline size in Canada")).toBeTruthy();
-    expect(screen.queryByLabelText("Flight distance")).toBeNull();
+    expect(screen.queryByLabelText("Flight distance (required)")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Change country" }));
     setSelect("Where did your flight start?", "eu");
-    expect(screen.getByLabelText("Flight distance")).toBeTruthy();
+    expect(screen.getByLabelText("Flight distance (required)")).toBeTruthy();
     expect(screen.queryByLabelText("Airline size in Canada")).toBeNull();
   });
 
@@ -191,7 +191,7 @@ describe("Checker component", () => {
     try {
       render(<Checker />);
       expect(screen.getByText(/Checking under/)).toBeTruthy();
-      expect(screen.getByLabelText("Flight distance")).toBeTruthy();
+      expect(screen.getByLabelText("Flight distance (required)")).toBeTruthy();
       expect(screen.queryByLabelText("Airline size in Canada")).toBeNull();
     } finally {
       window.history.pushState({}, "", "/");
@@ -207,7 +207,7 @@ describe("Checker component", () => {
         "Did you accept a rebooking, credit, or voucher?",
       ),
     ).toBeTruthy();
-    expect(screen.queryByLabelText("Flight distance")).toBeNull();
+    expect(screen.queryByLabelText("Flight distance (required)")).toBeNull();
     expect(screen.queryByLabelText("Airline size in Canada")).toBeNull();
     expect(
       screen.queryByLabelText("How much notice did the airline give you? (required)"),
@@ -219,6 +219,8 @@ describe("Checker component", () => {
     pickCountry("Canada, APPR");
     setSelect("What happened to your flight? (required)", "cancel");
     setDate("2026-11-01");
+    setSelect("How late did you arrive at your final destination? (required)", "4to6");
+    setSelect("How much notice did the airline give you? (required)", "under7");
     submit();
     expect(screen.queryByText("Travel insurance help")).toBeNull();
     expect(
@@ -233,13 +235,13 @@ describe("Checker component", () => {
     render(<Checker />);
     pickCountry("Canada, APPR");
     setDate("2026-11-01");
-    setSelect("How late did you arrive at your final destination?", "4to6");
+    setSelect("How late did you arrive at your final destination? (required)", "4to6");
     setSelect("Airline size in Canada", "large");
     setSelect("What cause category did the airline give?", "within");
-    setSelect("How much notice did the airline give you? (required)", "under7");
+    setSelect("How much notice did the airline give you?", "under7");
     submit();
     expect(screen.getByText(/you may be eligible for \$400/)).toBeTruthy();
-    setSelect("How late did you arrive at your final destination?", "under3");
+    setSelect("How late did you arrive at your final destination? (required)", "under3");
     expect(screen.queryByText(/you may be eligible for \$400/)).toBeNull();
     submit();
     expect(screen.getByText(/usually no fixed compensation/)).toBeTruthy();
@@ -249,6 +251,8 @@ describe("Checker component", () => {
     const { container } = render(<Checker />);
     pickCountry("Europe, EU261");
     setDate("2026-11-01");
+    setSelect("How late did you arrive at your final destination? (required)", "unsure");
+    setSelect("Flight distance (required)", "unsure");
     submit();
     expect(screen.getByText("Need more information")).toBeTruthy();
     const badge = container.querySelector(".board-legend .board-badge");
@@ -264,13 +268,13 @@ describe("Checker component", () => {
     );
     try {
       const { container } = render(<Checker />);
-      expect(screen.getAllByText(/Checking/).length).toBeGreaterThan(0);
+      expect(screen.getAllByText(/Your flight from the board/).length).toBeGreaterThan(0);
       expect(screen.getByText("AC123")).toBeTruthy();
       expect(screen.getByText(/YYZ to YVR/)).toBeTruthy();
       expect(screen.queryByText(/you may be eligible/)).toBeNull();
       setSelect("Airline size in Canada", "large");
       setSelect("What cause category did the airline give?", "within");
-      setSelect("How much notice did the airline give you? (required)", "under7");
+      setSelect("How much notice did the airline give you?", "under7");
       submit();
       expect(screen.getByText(/you may be eligible for \$700/)).toBeTruthy();
       const pack = container.querySelector('a[href^="/claim-pack?"]');

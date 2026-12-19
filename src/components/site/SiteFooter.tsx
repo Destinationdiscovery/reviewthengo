@@ -49,13 +49,7 @@ export default function SiteFooter() {
           <h4>Claim it yourself</h4>
           <ul>
             <li>
-              {onGuide ? <a href="#steps">Guide Step 1</a> : <a href="/free-guide">Free guide</a>}
-            </li>
-            <li>
               <a href="/claim-pack">{isClaimPackCheckoutVisible() ? "Claim Pack, USD 29" : "Claim Pack, coming soon"}</a>
-            </li>
-            <li>
-              <a href="/claim-checker">Free claim check</a>
             </li>
             <li>
               <a href="/my-flight-was-cancelled">
@@ -68,7 +62,7 @@ export default function SiteFooter() {
               </a>
             </li>
             <li>
-              <a href="/flight-status">Delayed and cancelled flights today</a>
+              <a href="/refund-vs-compensation">Refund vs compensation</a>
             </li>
             <li>
               <a href="/christmas-flight-disruption">
@@ -77,9 +71,6 @@ export default function SiteFooter() {
             </li>
             <li>
               <a href="/disruption-watch">Disruption watch</a>
-            </li>
-            <li>
-              <a href="/videos">Watch the short videos</a>
             </li>
           </ul>
         </div>

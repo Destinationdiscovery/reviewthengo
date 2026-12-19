@@ -171,6 +171,7 @@ function Select<T extends string>({
   options,
   hint,
   onFocus,
+  error,
 }: {
   id: string;
   label: string;
@@ -179,6 +180,7 @@ function Select<T extends string>({
   options: { value: T; label: string }[];
   hint?: string;
   onFocus?: () => void;
+  error?: string | undefined;
 }) {
   return (
     <div className="field">
@@ -186,6 +188,8 @@ function Select<T extends string>({
       <select
         id={id}
         value={value}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? `${id}-error` : undefined}
         onChange={(e) => onChange(e.target.value as T)}
         onFocus={onFocus}
       >
@@ -195,6 +199,7 @@ function Select<T extends string>({
           </option>
         ))}
       </select>
+      {error ? <p className="field-error" id={`${id}-error`} role="alert">{error}</p> : null}
       {hint ? <p className="hint">{hint}</p> : null}
     </div>
   );
@@ -507,6 +512,8 @@ export default function Checker({
   // from a shared link or the board: links only pre-fill the answers.
   const [result, setResult] = useState<CheckerResult | null>(null);
   const [staleNotice, setStaleNotice] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState<Record<string,string>>({});
+  const [chosenUnsure, setChosenUnsure] = useState<Record<string,boolean>>({});
   const [issueChosen, setIssueChosen] = useState(() => typeof window !== 'undefined' && ['delay','cancel','bumped'].includes(new URLSearchParams(window.location.search).get('issue') ?? ''));
   const [identity] = useState<FlightIdentity>(initial.identity);
   const resultRef = useRef<HTMLDivElement>(null);
@@ -515,6 +522,8 @@ export default function Checker({
 
   function set<K extends keyof CheckerInput>(key: K, value: CheckerInput[K]) {
     setInput((f) => ({ ...f, [key]: value }));
+    setFieldErrors((e) => { const n = { ...e }; delete n[key as string]; return n; });
+    setChosenUnsure((c) => ({ ...c, [key as string]: value === "unsure" }));
     if (key === "issue") setIssueChosen(true);
     // A stale result must never sit under changed answers.
     if (result) setStaleNotice(true);
@@ -523,7 +532,20 @@ export default function Checker({
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (!issueChosen) { document.getElementById('ck-issue')?.focus(); return; }
+    const errs: Record<string,string> = {};
+    if (!issueChosen) errs['issue'] = "Choose what happened to your flight.";
+    if (!input.flightDate) errs['flightDate'] = "Enter your flight date so we can work out your deadline.";
+    if (input.issue !== "bumped" && input.country !== "us" && input.delay === "unsure") errs['delay'] = "Choose how late you arrived, or choose Not sure.";
+    if ((input.country === "eu" || input.country === "uk") && input.issue !== "bumped" && input.distance === "unsure") errs['distance'] = "Choose the flight distance, or choose Not sure.";
+    if (input.issue === "cancel" && input.country !== "us" && input.notice === "unsure") errs['notice'] = "Choose how much notice you got, or choose Not sure.";
+    if ((input.country === "eu" || input.country === "uk") && input.issue === "cancel" && input.notice !== "over14" && (input.reroute ?? "unsure") === "unsure") errs['reroute'] = "Choose whether rerouting met the exception times, or choose Not sure.";
+    // "unsure" is only an error when it is the untouched default: the
+    // selects below show a blank Choose option until the visitor picks,
+    // including an explicit Not sure (tracked in chosenUnsure).
+    for (const k of Object.keys(errs)) if (chosenUnsure[k]) delete errs[k];
+    setFieldErrors(errs);
+    const firstId = errs['issue'] ? "ck-issue" : errs['flightDate'] ? "ck-date" : errs['delay'] ? "ck-delay" : errs['distance'] ? "ck-distance" : errs['notice'] ? "ck-notice" : errs['reroute'] ? "ck-reroute" : null;
+    if (firstId) { document.getElementById(firstId)?.focus(); return; }
     setStaleNotice(false);
     setResult(checkFlight(input));
     // Bare completion event only. No checker inputs are ever sent.
@@ -551,12 +573,12 @@ export default function Checker({
   return (
     <div id="checker">
       {identity.flight || identity.origin || identity.destination ? (
-        <p className="identity-banner" role="status">
-          Checking flight <strong>{identity.flight ?? "from the board"}</strong>
+        <div className="identity-banner" role="status" aria-label="Flight being checked">
+          Your flight from the board: <strong>{identity.flight ?? "flight"}</strong>
           {identity.origin || identity.destination ? <>, <strong>{identity.origin ?? "?"} to {identity.destination ?? "?"}</strong></> : null}
           {input.flightDate ? <>, <strong>{input.flightDate}</strong></> : null}
           . Confirm below, then press Check my flight.
-        </p>
+        </div>
       ) : null}
       <div className="card country-picker" ref={pickerRef}>
         <p className="checker-step">Step 1 of 2</p>
@@ -650,6 +672,7 @@ export default function Checker({
             <Select<Issue | "">
               id="ck-issue"
               label="What happened to your flight? (required)"
+              error={fieldErrors['issue']}
               value={issueChosen ? input.issue : ""}
               onChange={(v) => { if (v) set("issue", v); }}
               options={[
@@ -663,27 +686,31 @@ export default function Checker({
               ]}
             />
             <div className="field">
-              <label htmlFor="ck-date">Flight date</label>
+              <label htmlFor="ck-date">Flight date (required)</label>
               <input
                 id="ck-date"
                 type="date"
                 value={input.flightDate}
                 onChange={(e) => set("flightDate", e.target.value)}
+                aria-invalid={fieldErrors['flightDate'] ? true : undefined}
                 required
               />
+              {fieldErrors['flightDate'] ? <p className="field-error" role="alert">{fieldErrors['flightDate']}</p> : null}
               <p className="hint">
                 We need the date to work out your claim deadline.
               </p>
               <p className="hint">{LOOKBACK[input.country]}</p>
             </div>
             {input.issue !== "bumped" ? (
-              <Select<DelayBand>
+              <Select<DelayBand | "">
                 id="ck-delay"
-                label="How late did you arrive at your final destination?"
-                value={input.delay}
-                onChange={(v) => set("delay", v)}
+                label="How late did you arrive at your final destination? (required)"
+                value={chosenUnsure['delay'] || input.delay !== "unsure" ? input.delay : ""}
+                error={fieldErrors['delay']}
+                onChange={(v) => { if (v) set("delay", v); }}
                 options={[
-                  { value: "unsure", label: "Choose / Not sure" },
+                  { value: "", label: "Choose how late you arrived" },
+                  { value: "unsure", label: "Not sure" },
                   { value: "under3", label: "Under 3 hours late" },
                   { value: "3to4", label: "3 to under 4 hours late" },
                   { value: "4to6", label: "4 to under 6 hours late" },
@@ -693,13 +720,15 @@ export default function Checker({
                 hint="Delay is measured at your final destination, not at departure."
               />
             ) : (
-              <Select<DelayBand>
+              <Select<DelayBand | "">
                 id="ck-delay"
-                label="How late did you reach your destination?"
-                value={input.delay}
-                onChange={(v) => set("delay", v)}
+                label="How late did you reach your destination? (required)"
+                value={chosenUnsure['delay'] || input.delay !== "unsure" ? input.delay : ""}
+                error={fieldErrors['delay']}
+                onChange={(v) => { if (v) set("delay", v); }}
                 options={[
-                  { value: "unsure", label: "Choose / Not sure" },
+                  { value: "", label: "Choose how late you arrived" },
+                  { value: "unsure", label: "Not sure" },
                   { value: "under3", label: "Under 3 hours late" },
                   { value: "3to6", label: "3 to under 6 hours late" },
                   { value: "6to9", label: "6 to under 9 hours late" },
@@ -732,13 +761,15 @@ export default function Checker({
               </p>
             </div>
             {showDistance ? (
-              <Select<Distance>
+              <Select<Distance | "">
                 id="ck-distance"
-                label="Flight distance"
-                value={input.distance}
-                onChange={(v) => set("distance", v)}
+                label="Flight distance (required)"
+                value={chosenUnsure['distance'] || input.distance !== "unsure" ? input.distance : ""}
+                error={fieldErrors['distance']}
+                onChange={(v) => { if (v) set("distance", v); }}
                 options={[
-                  { value: "unsure", label: "Choose / Not sure" },
+                  { value: "", label: "Choose the flight distance" },
+                  { value: "unsure", label: "Not sure" },
                   { value: "short", label: "Up to 1,500 km" },
                   { value: "medium", label: "1,500 to 3,500 km" },
                   { value: "long", label: "Over 3,500 km" },
@@ -761,12 +792,14 @@ export default function Checker({
               />
             ) : null}
             {showNotice ? (
-              <Select<Notice>
+              <Select<Notice | "">
                 id="ck-notice"
-                label="How much notice did the airline give you? (required)"
-                value={input.notice}
-                onChange={(v) => set("notice", v)}
+                label={input.issue === "cancel" ? "How much notice did the airline give you? (required)" : "How much notice did the airline give you?"}
+                value={chosenUnsure['notice'] || input.notice !== "unsure" ? input.notice : ""}
+                error={fieldErrors['notice']}
+                onChange={(v) => { if (v) set("notice", v); }}
                 options={[
+                  { value: "", label: "Choose how much notice you got" },
                   { value: "unsure", label: "Not sure" },
                   { value: "under7", label: "Under 7 days" },
                   { value: "7to14", label: "7 to 14 days" },
@@ -793,7 +826,8 @@ export default function Checker({
               ]} hint="Over 3,500 km wholly inside pays the middle amount, not the top amount." />
             ) : null}
             {(input.country === "eu" || input.country === "uk") && input.issue === "cancel" && input.notice !== "over14" ? (
-              <Select<Reroute> id="ck-reroute" label="Did rerouting meet the exception times? (required)" value={input.reroute ?? "unsure"} onChange={(v) => set("reroute", v)} options={[
+              <Select<Reroute | ""> id="ck-reroute" label="Did rerouting meet the exception times? (required)" value={chosenUnsure['reroute'] || (input.reroute ?? "unsure") !== "unsure" ? (input.reroute ?? "unsure") : ""} error={fieldErrors['reroute']} onChange={(v) => { if (v) set("reroute", v); }} options={[
+                { value: "", label: "Choose one" },
                 { value: "unsure", label: "Not sure / no rerouting offered" },
                 { value: "exception", label: "Yes: 7 to 14 days notice, left no more than 2h early and arrived under 4h late; or under 7 days, left no more than 1h early and arrived under 2h late" },
                 { value: "none", label: "No, rerouting was outside those times or none was offered" },
@@ -856,7 +890,7 @@ export default function Checker({
               type="button"
               onClick={() => {
                 setInput({ ...DEFAULT_INPUT, country: input.country });
-                setIssueChosen(false); setStaleNotice(false);
+                setIssueChosen(false); setStaleNotice(false); setFieldErrors({}); setChosenUnsure({});
                 setResult(null);
               }}
             >

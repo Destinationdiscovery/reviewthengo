@@ -59,9 +59,12 @@ replace that parameter with `automatic_tax: { enabled: true }`.
 ## Tommy settings in Lovable / Stripe (currency and seller name)
 
 Session creation in `src/lib/claim-pack-orders.server.ts` now sets
-`adaptive_pricing: { enabled: false }` to force USD 29 presentment.
-If Lovable managed payments overrides that, dashboard setting below is
-the fallback. The embedded payment
+NO `adaptive_pricing` parameter: Stripe Managed Payments rejects
+that field outright and session creation fails (verified Dec 19,
+2026 live retest: "Checkout could not start"). Managed Payments
+forces adaptive pricing on; the price is USD 29 and checkout copy
+tells buyers to choose US$29.00. Dashboard setting below is the
+only way to change presentment currency. The embedded payment
 form, including the Pay button and the amount and currency it shows, is
 rendered and controlled by Stripe. Nothing in this repo can change the
 Pay button amount, the currency offered, or the seller name shown.

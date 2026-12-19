@@ -133,9 +133,11 @@ export async function startClaimPackCheckout(args: {
       return_url: `${args.origin}/checkout-success?session_id={CHECKOUT_SESSION_ID}`,
       // Tax is calculated, collected, filed and remitted for the seller.
       managed_payments: { enabled: true },
-      // Force USD 29 presentment: local-currency adaptive pricing was
-      // observed adding about 4% conversion fee on top of the USD price.
-      adaptive_pricing: { enabled: false },
+      // Do NOT send adaptive_pricing here: Stripe Managed Payments
+      // rejects that field outright (session creation fails), and
+      // forces adaptive pricing on regardless. The price itself is
+      // USD 29; checkout copy tells buyers to choose US$29.00 and
+      // not local currency (which may add a conversion fee).
       metadata,
       payment_intent_data: { description: product.name, metadata },
     } as Stripe.Checkout.SessionCreateParams);
