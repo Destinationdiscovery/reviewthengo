@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AirCanadaCompensationRouteImport } from './routes/air-canada-compensation'
+import { Route as CheckoutSuccessRouteImport } from './routes/checkout-success'
 import { Route as ChristmasFlightDisruptionRouteImport } from './routes/christmas-flight-disruption'
 import { Route as ClaimCheckerRouteImport } from './routes/claim-checker'
 import { Route as ClaimPackRouteImport } from './routes/claim-pack'
@@ -24,6 +25,7 @@ import { Route as FlightStatusRouteImport } from './routes/flight-status'
 import { Route as FreeGuideRouteImport } from './routes/free-guide'
 import { Route as MissedFlightTravelInsuranceRouteImport } from './routes/missed-flight-travel-insurance'
 import { Route as MyFlightWasCancelledRouteImport } from './routes/my-flight-was-cancelled'
+import { Route as PackDownloadRouteImport } from './routes/pack-download'
 import { Route as PorterFlightCompensationRouteImport } from './routes/porter-flight-compensation'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as RefundVsCompensationRouteImport } from './routes/refund-vs-compensation'
@@ -55,6 +57,11 @@ const AdminRoute = AdminRouteImport.update({
 const AirCanadaCompensationRoute = AirCanadaCompensationRouteImport.update({
   id: '/air-canada-compensation',
   path: '/air-canada-compensation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckoutSuccessRoute = CheckoutSuccessRouteImport.update({
+  id: '/checkout-success',
+  path: '/checkout-success',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ChristmasFlightDisruptionRoute =
@@ -113,6 +120,11 @@ const MissedFlightTravelInsuranceRoute =
 const MyFlightWasCancelledRoute = MyFlightWasCancelledRouteImport.update({
   id: '/my-flight-was-cancelled',
   path: '/my-flight-was-cancelled',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PackDownloadRoute = PackDownloadRouteImport.update({
+  id: '/pack-download',
+  path: '/pack-download',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PorterFlightCompensationRoute =
@@ -189,6 +201,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
   '/air-canada-compensation': typeof AirCanadaCompensationRoute
+  '/checkout-success': typeof CheckoutSuccessRoute
   '/christmas-flight-disruption': typeof ChristmasFlightDisruptionRoute
   '/claim-checker': typeof ClaimCheckerRoute
   '/claim-pack': typeof ClaimPackRoute
@@ -200,6 +213,7 @@ export interface FileRoutesByFullPath {
   '/free-guide': typeof FreeGuideRoute
   '/missed-flight-travel-insurance': typeof MissedFlightTravelInsuranceRoute
   '/my-flight-was-cancelled': typeof MyFlightWasCancelledRoute
+  '/pack-download': typeof PackDownloadRoute
   '/porter-flight-compensation': typeof PorterFlightCompensationRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/refund-vs-compensation': typeof RefundVsCompensationRoute
@@ -218,6 +232,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
   '/air-canada-compensation': typeof AirCanadaCompensationRoute
+  '/checkout-success': typeof CheckoutSuccessRoute
   '/christmas-flight-disruption': typeof ChristmasFlightDisruptionRoute
   '/claim-checker': typeof ClaimCheckerRoute
   '/claim-pack': typeof ClaimPackRoute
@@ -229,6 +244,7 @@ export interface FileRoutesByTo {
   '/free-guide': typeof FreeGuideRoute
   '/missed-flight-travel-insurance': typeof MissedFlightTravelInsuranceRoute
   '/my-flight-was-cancelled': typeof MyFlightWasCancelledRoute
+  '/pack-download': typeof PackDownloadRoute
   '/porter-flight-compensation': typeof PorterFlightCompensationRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/refund-vs-compensation': typeof RefundVsCompensationRoute
@@ -248,6 +264,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
   '/air-canada-compensation': typeof AirCanadaCompensationRoute
+  '/checkout-success': typeof CheckoutSuccessRoute
   '/christmas-flight-disruption': typeof ChristmasFlightDisruptionRoute
   '/claim-checker': typeof ClaimCheckerRoute
   '/claim-pack': typeof ClaimPackRoute
@@ -259,6 +276,7 @@ export interface FileRoutesById {
   '/free-guide': typeof FreeGuideRoute
   '/missed-flight-travel-insurance': typeof MissedFlightTravelInsuranceRoute
   '/my-flight-was-cancelled': typeof MyFlightWasCancelledRoute
+  '/pack-download': typeof PackDownloadRoute
   '/porter-flight-compensation': typeof PorterFlightCompensationRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/refund-vs-compensation': typeof RefundVsCompensationRoute
@@ -279,6 +297,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/admin'
     | '/air-canada-compensation'
+    | '/checkout-success'
     | '/christmas-flight-disruption'
     | '/claim-checker'
     | '/claim-pack'
@@ -290,6 +309,7 @@ export interface FileRouteTypes {
     | '/free-guide'
     | '/missed-flight-travel-insurance'
     | '/my-flight-was-cancelled'
+    | '/pack-download'
     | '/porter-flight-compensation'
     | '/privacy-policy'
     | '/refund-vs-compensation'
@@ -308,6 +328,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/admin'
     | '/air-canada-compensation'
+    | '/checkout-success'
     | '/christmas-flight-disruption'
     | '/claim-checker'
     | '/claim-pack'
@@ -319,6 +340,7 @@ export interface FileRouteTypes {
     | '/free-guide'
     | '/missed-flight-travel-insurance'
     | '/my-flight-was-cancelled'
+    | '/pack-download'
     | '/porter-flight-compensation'
     | '/privacy-policy'
     | '/refund-vs-compensation'
@@ -337,6 +359,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/admin'
     | '/air-canada-compensation'
+    | '/checkout-success'
     | '/christmas-flight-disruption'
     | '/claim-checker'
     | '/claim-pack'
@@ -348,6 +371,7 @@ export interface FileRouteTypes {
     | '/free-guide'
     | '/missed-flight-travel-insurance'
     | '/my-flight-was-cancelled'
+    | '/pack-download'
     | '/porter-flight-compensation'
     | '/privacy-policy'
     | '/refund-vs-compensation'
@@ -367,6 +391,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AdminRoute: typeof AdminRoute
   AirCanadaCompensationRoute: typeof AirCanadaCompensationRoute
+  CheckoutSuccessRoute: typeof CheckoutSuccessRoute
   ChristmasFlightDisruptionRoute: typeof ChristmasFlightDisruptionRoute
   ClaimCheckerRoute: typeof ClaimCheckerRoute
   ClaimPackRoute: typeof ClaimPackRoute
@@ -378,6 +403,7 @@ export interface RootRouteChildren {
   FreeGuideRoute: typeof FreeGuideRoute
   MissedFlightTravelInsuranceRoute: typeof MissedFlightTravelInsuranceRoute
   MyFlightWasCancelledRoute: typeof MyFlightWasCancelledRoute
+  PackDownloadRoute: typeof PackDownloadRoute
   PorterFlightCompensationRoute: typeof PorterFlightCompensationRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   RefundVsCompensationRoute: typeof RefundVsCompensationRoute
@@ -420,6 +446,13 @@ declare module '@tanstack/react-router' {
       path: '/air-canada-compensation'
       fullPath: '/air-canada-compensation'
       preLoaderRoute: typeof AirCanadaCompensationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkout-success': {
+      id: '/checkout-success'
+      path: '/checkout-success'
+      fullPath: '/checkout-success'
+      preLoaderRoute: typeof CheckoutSuccessRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/christmas-flight-disruption': {
@@ -497,6 +530,13 @@ declare module '@tanstack/react-router' {
       path: '/my-flight-was-cancelled'
       fullPath: '/my-flight-was-cancelled'
       preLoaderRoute: typeof MyFlightWasCancelledRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pack-download': {
+      id: '/pack-download'
+      path: '/pack-download'
+      fullPath: '/pack-download'
+      preLoaderRoute: typeof PackDownloadRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/porter-flight-compensation': {
@@ -591,6 +631,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AdminRoute: AdminRoute,
   AirCanadaCompensationRoute: AirCanadaCompensationRoute,
+  CheckoutSuccessRoute: CheckoutSuccessRoute,
   ChristmasFlightDisruptionRoute: ChristmasFlightDisruptionRoute,
   ClaimCheckerRoute: ClaimCheckerRoute,
   ClaimPackRoute: ClaimPackRoute,
@@ -602,6 +643,7 @@ const rootRouteChildren: RootRouteChildren = {
   FreeGuideRoute: FreeGuideRoute,
   MissedFlightTravelInsuranceRoute: MissedFlightTravelInsuranceRoute,
   MyFlightWasCancelledRoute: MyFlightWasCancelledRoute,
+  PackDownloadRoute: PackDownloadRoute,
   PorterFlightCompensationRoute: PorterFlightCompensationRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   RefundVsCompensationRoute: RefundVsCompensationRoute,

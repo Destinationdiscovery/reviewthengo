@@ -1,6 +1,15 @@
-// Claim Pack pricing tiers. Coming soon: nothing here is for sale, there is
-// no checkout, and no payment is taken. Prices are the launch spec approved
-// for display only until payment and download delivery pass test mode.
+// Claim Pack pricing tiers. Coming soon by default: buy buttons only appear
+// when VITE_CHECKOUT_ENABLED=true at build time, and the
+// create-checkout-session edge function refuses unless its own
+// CHECKOUT_ENABLED secret is also "true". Until both are on, nothing here
+// is for sale, there is no checkout, and no payment is taken.
+
+import { useState } from "react";
+import {
+  isCheckoutEnabled,
+  startCheckout,
+  type CheckoutTier,
+} from "@/lib/stripe";
 export const PRICING_TIERS = [
   {
     id: "free-guide",
@@ -48,16 +57,47 @@ export const PRICING_TIERS = [
   },
 ] as const;
 
-export default function PricingTiers() {
+export default function PricingTiers({
+  checkoutEnabled = isCheckoutEnabled(),
+  packInputs = {},
+}: {
+  /** Override for tests; defaults to the VITE_CHECKOUT_ENABLED build flag. */
+  checkoutEnabled?: boolean;
+  /** Pack answers collected before checkout, sent to our edge function only. */
+  packInputs?: Record<string, unknown>;
+} = {}) {
+  const [busyTier, setBusyTier] = useState<CheckoutTier | null>(null);
+  const [error, setError] = useState("");
+
+  async function buy(tier: CheckoutTier) {
+    setBusyTier(tier);
+    setError("");
+    try {
+      await startCheckout(tier, packInputs);
+    } catch {
+      setBusyTier(null);
+      setError(
+        "Checkout could not start. Nothing was charged. Please try again, or join the waitlist below.",
+      );
+    }
+  }
+
   return (
-    <section className="band" aria-label="Claim Pack pricing, coming soon">
+    <section
+      className="band"
+      aria-label={
+        checkoutEnabled
+          ? "Claim Pack pricing"
+          : "Claim Pack pricing, coming soon"
+      }
+    >
       <div className="wrap">
         <h2 className="s">Flat price. No percentage.</h2>
         <p className="sub">
-          Claims companies keep about 35%: EUR 210 of EUR 600, GBP 182 of
-          GBP 520, CAD 350 of CAD 1,000, USD 752.50 of USD 2,150. The Claim
-          Pack is one flat price. You keep everything the airline pays. No
-          amount is promised. The airline decides your claim.
+          Claims companies keep about 35%: EUR 210 of EUR 600, GBP 182 of GBP
+          520, CAD 350 of CAD 1,000, USD 752.50 of USD 2,150. The Claim Pack is
+          one flat price. You keep everything the airline pays. No amount is
+          promised. The airline decides your claim.
         </p>
         <div className="tools">
           {PRICING_TIERS.map((tier) => (
@@ -73,17 +113,44 @@ export default function PricingTiers() {
                   <li key={feature}>{feature}</li>
                 ))}
               </ul>
-              <p>
-                <a href={tier.href}>{tier.cta}</a>
-              </p>
+              {checkoutEnabled && tier.id !== "free-guide" ? (
+                <p>
+                  <button
+                    type="button"
+                    disabled={busyTier !== null}
+                    onClick={() => buy(tier.id as CheckoutTier)}
+                  >
+                    {busyTier === tier.id
+                      ? "Opening secure checkout..."
+                      : `Buy the ${tier.name}: ${tier.price}`}
+                  </button>
+                </p>
+              ) : (
+                <p>
+                  <a href={tier.href}>{tier.cta}</a>
+                </p>
+              )}
             </div>
           ))}
         </div>
-        <p className="note">
-          Coming soon. Not for sale yet, no checkout on this site, and no
-          payment is taken. Prices in USD; local currency and any tax shown
-          at checkout when sales open.
-        </p>
+        {error ? (
+          <p className="note" role="alert">
+            {error}
+          </p>
+        ) : null}
+        {checkoutEnabled ? (
+          <p className="note">
+            Prices in USD; local currency and any tax are shown at checkout
+            before you pay. No amount is promised. The airline decides your
+            claim.
+          </p>
+        ) : (
+          <p className="note">
+            Coming soon. Not for sale yet, no checkout on this site, and no
+            payment is taken. Prices in USD; local currency and any tax shown at
+            checkout when sales open.
+          </p>
+        )}
       </div>
     </section>
   );

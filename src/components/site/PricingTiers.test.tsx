@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { PRICING_TIERS } from "./PricingTiers";
+import { render, screen } from "@testing-library/react";
+import PricingTiers, { PRICING_TIERS } from "./PricingTiers";
 
 describe("Claim Pack pricing tiers", () => {
   it("has free, target, and decoy premium in order", () => {
@@ -15,5 +16,23 @@ describe("Claim Pack pricing tiers", () => {
     expect(520 * 0.35).toBe(182);
     expect(1000 * 0.35).toBe(350);
     expect(2150 * 0.35).toBe(752.5);
+  });
+  it("shows coming soon and no buy buttons by default", () => {
+    render(<PricingTiers />);
+    expect(screen.getByText(/Coming soon\. Not for sale yet/)).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /Buy the/ })).toBeNull();
+    expect(screen.getAllByText("Join the waitlist")).toHaveLength(2);
+  });
+  it("shows USD 29 and USD 99 buy buttons only when checkout is enabled", () => {
+    render(<PricingTiers checkoutEnabled />);
+    expect(
+      screen.getByRole("button", { name: "Buy the Claim Pack: USD 29" }),
+    ).toBeTruthy();
+    expect(
+      screen.getByRole("button", {
+        name: "Buy the Claim Pack Premium: USD 99",
+      }),
+    ).toBeTruthy();
+    expect(screen.queryByText(/Coming soon\. Not for sale yet/)).toBeNull();
   });
 });
