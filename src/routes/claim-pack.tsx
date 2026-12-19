@@ -1,16 +1,15 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import PackDetailsForm from "@/components/site/PackDetailsForm";
-import { isCheckoutEnabled, paymentsEnvironment } from "@/lib/stripe";
+import { isClaimPackCheckoutVisible } from "@/lib/stripe";
 import WaitlistForm from "@/components/site/WaitlistForm";
 import PricingTiers from "@/components/site/PricingTiers";
 import { pageHead } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
 
-const TITLE =
-  "Flight Delayed Compensation Claim Pack: Coming Soon | ReviewThenGo";
+const TITLE = "Flight Delayed Compensation Claim Pack: USD 29 | ReviewThenGo";
 const DESCRIPTION =
-  "The Claim Pack is coming soon and not for sale yet: a personalised flight delayed compensation letter for Europe, the UK, Canada or the USA, plus escalation letters and a deadline sheet. Join the optional waitlist.";
+  "Prepare a personalised flight compensation claim letter, escalation letters and deadline sheet in PDF and editable DOCX. USD 29 one time. Premium is coming soon.";
 
 export const Route = createFileRoute("/claim-pack")({
   head: () =>
@@ -18,7 +17,7 @@ export const Route = createFileRoute("/claim-pack")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/claim-pack",
-      modified: "2026-12-18",
+      modified: "2026-12-19",
       css: toolsCss,
       crumbs: [
         { name: "Home", path: "/" },
@@ -31,18 +30,18 @@ export const Route = createFileRoute("/claim-pack")({
 function ClaimPackPage() {
   // Buy buttons and the details form only exist when checkout is enabled.
   // Closed as well when this build has no payments token.
-  const checkoutEnabled = isCheckoutEnabled() && paymentsEnvironment() !== null;
+  const checkoutEnabled = isClaimPackCheckoutVisible();
   const [packInputs, setPackInputs] = useState<Record<string, unknown>>({});
   return (
     <main>
       <div className="wrap toolhead">
         <p className="eyebrow">The pack</p>
-        <h1>The Claim Pack. Coming soon.</h1>
+        <h1>The Claim Pack. USD 29.</h1>
         <p className="lede">
-          The Claim Pack will help you claim flight delayed compensation
+          The Claim Pack helps you prepare a flight delayed compensation claim
           yourself, wherever your flight started: Europe, the UK, Canada or
           the USA. You
-          will answer 8 to 10 questions about your flight. You will get a
+          answer questions about your flight. You get a
           personalised letter, the escalation letters, the regulator pack and a
           deadline sheet. You send it. If the airline pays, the whole amount is
           yours. We take no percentage, ever.
@@ -53,9 +52,13 @@ function ClaimPackPage() {
         </p>
         <p className="lede">
           <strong>
-            The Claim Pack is not for sale yet, and Premium is coming soon.
+            {checkoutEnabled
+              ? "Claim Pack: USD 29 one time. Premium is coming soon and not for sale."
+              : "Claim Pack sales are opening soon. Premium is coming soon and not for sale."}
           </strong>{" "}
-          There is no checkout on this site right now, and no payment is taken.
+          {checkoutEnabled
+            ? "Download your personalised PDF and editable DOCX after payment. General information templates only. The airline decides your claim."
+            : "Public checkout stays closed until our delivery checks are complete. No payment is taken."}
         </p>
         <p className="hint">
           Checking flight status today? See{" "}
@@ -65,12 +68,12 @@ function ClaimPackPage() {
           file now? <a href="/free-guide">Read the free guide</a>, it shows you
           how to file a claim yourself, step by step.
         </p>
-        <div id="waitlist"><WaitlistForm source="claim-pack" /></div>
+        {!checkoutEnabled ? <div id="waitlist"><WaitlistForm source="claim-pack" /></div> : null}
       </div>
 
       <section className="band">
         <div className="wrap">
-          <h2 className="s">What will be in the pack.</h2>
+          <h2 className="s">What is in the pack.</h2>
           <p className="sub">
             1 pack, 8 documents, 3 letters, 1 deadline sheet, PDF and editable
             DOCX, no account, no password, no subscription.
@@ -154,7 +157,7 @@ function ClaimPackPage() {
                 <tr>
                   <td>ReviewThenGo Claim Pack</td>
                   <td>
-                    USD 29 flat, coming soon. No percentage,
+                    USD 29 flat. No percentage,
                     ever.
                   </td>
                 </tr>
@@ -194,7 +197,7 @@ function ClaimPackPage() {
               Rules change. Check the official regulation and your airline
               tariff before you file. The version date on your pack shows when
               it was last checked. Read the full{" "}
-              <a href="/disclaimer">disclaimer</a> and the draft{" "}
+              <a href="/disclaimer">disclaimer</a> and the{" "}
               <a href="/terms-of-sale">terms of sale and refund policy</a>.
             </p>
           </div>

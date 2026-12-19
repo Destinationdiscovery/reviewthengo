@@ -1,5 +1,6 @@
 import { CONTACT_EMAIL } from "@/lib/site";
 import PreferredSourceButton from "@/components/site/PreferredSourceButton";
+import { isClaimPackCheckoutVisible } from "@/lib/stripe";
 
 export default function SiteFooter() {
   return (
@@ -51,7 +52,7 @@ export default function SiteFooter() {
               <a href="/free-guide">Free guide</a>
             </li>
             <li>
-              <a href="/claim-pack">Claim Pack, coming soon</a>
+              <a href="/claim-pack">{isClaimPackCheckoutVisible() ? "Claim Pack, USD 29" : "Claim Pack, coming soon"}</a>
             </li>
             <li>
               <a href="/claim-checker">Free claim check</a>

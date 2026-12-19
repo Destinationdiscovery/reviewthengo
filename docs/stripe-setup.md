@@ -32,9 +32,8 @@ Nothing is for sale until both enable flags are turned on deliberately.
 
 Events used: `checkout.session.completed`,
 `checkout.session.async_payment_succeeded`, `checkout.session.expired`,
-`charge.refunded`, `charge.dispute.created`. The last two were added to the
-test notification endpoint with the payments tool and must be added to the
-live endpoint after go-live.
+`charge.refunded`, `charge.dispute.created`. Both test and live endpoints
+are subscribed to these events. Stripe go-live completed on 19 Dec 2026.
 
 ## Products
 
@@ -89,12 +88,22 @@ Lovable. Without a token for the build, buying stays closed.
 
 ## Go-live checklist
 
+Owner approved launching only the USD 29 Claim Pack on 19 Dec 2026.
+Premium stays Coming Soon and is rejected by the client and server.
+The owner approved the refund policy in /terms-of-sale: 14 days for failed
+generation/download or our material errors, not airline refusals or change
+of mind after successful download; non-waivable consumer rights remain.
+Preview checkout is enabled in `.env.development.local`. Public sales remain
+disabled until email delivery and real notification delivery are checked.
+The owner requested help setting up purchase emails. No Lovable email
+sender domain is configured yet; continue after sender-domain setup.
+
 - [ ] Sending domain verified so order and refund emails deliver; repeat
       the test purchase and confirm the email link downloads.
 - [ ] Real notification delivery confirmed on the preview endpoint.
-- [x] Terms of sale and refund policy draft page at /terms-of-sale, linked from /claim-pack. Tommy approves final refund stance before sales.
+- [x] Terms of sale and refund policy approved by Tommy, linked from /claim-pack.
 - [ ] Resend: verify reviewthengo.com sending domain in Resend (add DKIM/SPF DNS records Resend shows), set RESEND_API_KEY and EMAIL_FROM secrets, send test order email, confirm download link works. Until then buyers rely on success page only, do not go live.
-- [ ] Tommy claims the payments account and finishes go-live in the
+- [x] Tommy claims the payments account and finishes go-live in the
       Payments tab; add `charge.refunded` and `charge.dispute.created` to
       the live notification endpoint.
 - [ ] Only with Tommy's confirmation: `CHECKOUT_ENABLED=true`,

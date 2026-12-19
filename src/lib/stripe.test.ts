@@ -2,7 +2,7 @@
 // logic is imported directly so the tested code is the code that runs in
 // Supabase, not a copy.
 
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   CHECKOUT_TIERS,
   DOWNLOAD_TOKEN_MAX_DOWNLOADS,
@@ -15,7 +15,17 @@ import {
   isCheckoutEnabled as isServerCheckoutEnabled,
   planWebhookEvent,
 } from "../../supabase/functions/_shared/checkout";
-import { CHECKOUT_PRICE_SPEC, isCheckoutEnabled } from "./stripe";
+import { CHECKOUT_PRICE_SPEC, isCheckoutEnabled, startCheckout } from "./stripe";
+import { createClaimPackCheckout } from "./payments.functions";
+
+vi.mock("./payments.functions", () => ({ createClaimPackCheckout: vi.fn() }));
+
+describe("Premium stays coming soon", () => {
+  it("refuses Premium before requesting any payment", async () => {
+    await expect(startCheckout("claim-pack-premium")).rejects.toThrow("premium_coming_soon");
+    expect(createClaimPackCheckout).not.toHaveBeenCalled();
+  });
+});
 
 describe("price spec", () => {
   it("is USD 29 Claim Pack and USD 99 Premium everywhere", () => {
@@ -45,7 +55,7 @@ describe("checkout disabled by default", () => {
       expect(isCheckoutEnabled(value)).toBe(false);
       expect(isServerCheckoutEnabled(value)).toBe(false);
     }
-    expect(isCheckoutEnabled()).toBe(false); // no VITE_CHECKOUT_ENABLED set
+    expect(isCheckoutEnabled()).toBe(false); // no test-mode build flag set
   });
 
   it("is on only for exactly true", () => {

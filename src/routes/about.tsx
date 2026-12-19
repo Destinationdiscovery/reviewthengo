@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CONTACT_EMAIL } from "@/lib/site";
 import { pageHead } from "@/lib/seo";
+import { isClaimPackCheckoutVisible } from "@/lib/stripe";
 
 const TITLE =
   "About ReviewThenGo | Flight Status Board and Compensation Checker";
@@ -81,7 +82,9 @@ function About() {
             We are not lawyers, and nothing here is legal advice. We are not a
             claims company and not a travel agency. We do not file or send
             anything for you. This site does not sell trips or take bookings.
-            The Claim Pack is coming soon and is not for sale yet.
+            {isClaimPackCheckoutVisible()
+              ? "The Claim Pack costs USD 29 one time. Premium is coming soon and not for sale. "
+              : "The Claim Pack is coming soon and is not for sale yet. "}
             Read the <a href="/disclaimer">disclaimer</a>.
           </p>
           <h2 className="s">Contact.</h2>

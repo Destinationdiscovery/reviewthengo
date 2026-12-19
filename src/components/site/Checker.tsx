@@ -13,6 +13,7 @@
 import { useRef, useState, type FormEvent } from "react";
 import WaitlistForm from "@/components/site/WaitlistForm";
 import { trackSiteEvent } from "@/lib/site";
+import { isClaimPackCheckoutVisible } from "@/lib/stripe";
 import {
   checkFlight,
   COUNTRY_LABEL,
@@ -279,7 +280,7 @@ export function CheckerResultCard({
             </a>
           </div>
           <p className="hint">
-            <a href="/claim-pack">Claim Pack (USD 29, coming soon)</a> with a letter written for this exact flight. It is not for sale yet. Premium is coming soon too.
+            <a href="/claim-pack">{isClaimPackCheckoutVisible() ? "Claim Pack (USD 29)" : "Claim Pack (USD 29, coming soon)"}</a> with a letter written for this exact flight. Premium is coming soon and not for sale.
           </p>
         </div>
       ) : result.eligible === false ? (

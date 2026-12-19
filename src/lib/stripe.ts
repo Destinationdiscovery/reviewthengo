@@ -77,6 +77,11 @@ export function paymentsEnvironment(): PaymentsEnvironment | null {
   return null;
 }
 
+/** Only advertise buying when this build has enabled, configured checkout. */
+export function isClaimPackCheckoutVisible(): boolean {
+  return isCheckoutEnabled() && paymentsEnvironment() !== null;
+}
+
 let stripePromise: Promise<Stripe | null> | null = null;
 
 export function getStripe(): Promise<Stripe | null> {

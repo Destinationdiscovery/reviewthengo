@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { CONTACT_EMAIL } from "@/lib/site";
 import { pageHead } from "@/lib/seo";
 
-const TITLE = "Terms of Sale and Refund Policy (Draft) | ReviewThenGo";
+const TITLE = "Terms of Sale and Refund Policy | ReviewThenGo";
 const DESCRIPTION =
-  "Draft terms for the ReviewThenGo Claim Pack, USD 29, coming soon and not for sale yet. General information templates, not legal advice, no payout promised.";
+  "Terms for the USD 29 ReviewThenGo Claim Pack, digital delivery and the 14-day error or failed-delivery refund policy. General information, no payout promised.";
 
 export const Route = createFileRoute("/terms-of-sale")({
   head: () =>
@@ -25,11 +25,10 @@ function TermsOfSale() {
   return (
     <main className="plain">
       <h1>Terms of sale and refund policy</h1>
-      <p className="when">Draft, December 19, 2026. Not in force. Nothing is for sale yet.</p>
+      <p className="when">Updated December 19, 2026. Applies to Claim Pack purchases when checkout is open.</p>
       <p>
-        The Claim Pack is coming soon at USD 29. Claim Pack Premium is coming
-        soon and is not for sale. No checkout is open and no payment is taken
-        until these terms are final and sales are switched on deliberately.
+        The Claim Pack costs USD 29 one time when checkout is open. Claim Pack
+        Premium is coming soon and is not for sale.
       </p>
       <h2>What you buy</h2>
       <p>
@@ -53,7 +52,7 @@ function TermsOfSale() {
       </p>
       <h2>Refunds</h2>
       <p>
-        Draft stance for final approval before sales open: if the pack cannot
+        If the pack cannot
         be generated or downloaded, or the details in it are materially wrong
         because of our error, email {CONTACT_EMAIL} within 14 days for a full
         refund and the download link is revoked. Because the pack is a

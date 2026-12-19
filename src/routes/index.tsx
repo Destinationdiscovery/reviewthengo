@@ -4,6 +4,7 @@ import FlightBoard from "@/components/site/FlightBoard";
 import { pageHead } from "@/lib/seo";
 import ExplainerVideo from "@/components/site/ExplainerVideo";
 import toolsCss from "../tools.css?url";
+import { isClaimPackCheckoutVisible } from "@/lib/stripe";
 
 const TITLE =
   "Flight Status: Delayed Flights Today, Cancelled Flights Today | ReviewThenGo";
@@ -334,7 +335,7 @@ function Home() {
               </a>
             </div>
             <div className="tool">
-              <span className="chip ok">Coming soon</span>
+              <span className="chip ok">{isClaimPackCheckoutVisible() ? "USD 29" : "Coming soon"}</span>
               <h3>The Claim Pack</h3>
               <p>
                 A letter written for your exact flight, the escalation letters,
@@ -343,17 +344,19 @@ function Home() {
                 ever.
               </p>
               <p>
-                <strong>Coming soon.</strong> Not for sale yet, and this site
-                takes no payment.
+                {isClaimPackCheckoutVisible()
+                  ? "USD 29 one time. PDF and editable DOCX. No payout is promised. Premium is coming soon."
+                  : "Coming soon. Public sales stay closed while delivery checks are completed."}
               </p>
               <a className="btn" href="/claim-pack">
-                See what is coming
+                {isClaimPackCheckoutVisible() ? "Get the Claim Pack" : "See what is coming"}
               </a>
             </div>
           </div>
           <p className="hint">
-            The Claim Pack and the Money Guide are coming soon. They are not for
-            sale yet, and this site takes no payment.
+            {isClaimPackCheckoutVisible()
+              ? "Claim Pack: USD 29 one time. Premium and the Money Guide are coming soon and not for sale."
+              : "The Claim Pack and the Money Guide are coming soon. Public sales are not open yet."}
           </p>
         </div>
       </section>

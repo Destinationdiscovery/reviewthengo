@@ -15,6 +15,10 @@ import {
 const ClaimPackCheckout = lazy(() => import("./ClaimPackCheckout"));
 
 const CHECKOUT_ERROR_COPY: Record<string, string> = {
+  checkout_disabled:
+    "Public sales are not open yet while we finish delivery checks. Nothing was charged.",
+  premium_coming_soon:
+    "Premium is coming soon and cannot be purchased. Nothing was charged.",
   pack_details_invalid:
     "Fill in the required flight details above first, so your pack can be written for your flight. Nothing was charged.",
   pack_not_eligible:
@@ -151,6 +155,8 @@ export default function PricingTiers({
                       : `Buy the ${tier.name}: ${tier.price}`}
                   </button>
                 </p>
+              ) : tier.id === "claim-pack-premium" ? (
+                <p><button type="button" disabled>Coming soon</button></p>
               ) : (
                 <p>
                   <a href={tier.href}>{tier.cta}</a>
