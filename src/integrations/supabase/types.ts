@@ -2286,6 +2286,13 @@ export type Database = {
           valid_until: string
         }[]
       }
+      get_review_reaction_summary: {
+        Args: { _session_id: string; _slug: string }
+        Returns: {
+          helpful_count: number
+          own_reaction: string
+        }[]
+      }
       get_shared_trip: { Args: { _token: string }; Returns: Json }
       has_role: {
         Args: {

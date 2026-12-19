@@ -44,26 +44,14 @@ const ReviewEngagement = ({ slug, pageType }: ReviewEngagementProps) => {
         if (data) setViewCount(data.view_count);
       });
 
-    // Fetch reactions summary
+    // Fetch helpful total and this visitor's own reaction (no raw rows are readable)
     supabase
-      .from("review_reactions")
-      .select("reaction")
-      .eq("slug", slug)
+      .rpc("get_review_reaction_summary", { _slug: slug, _session_id: sessionId })
       .then(({ data }) => {
-        if (data) {
-          setHelpfulCount(data.filter((r: any) => r.reaction === "helpful").length);
-        }
-      });
-
-    // Check if user already reacted
-    supabase
-      .from("review_reactions")
-      .select("reaction")
-      .eq("slug", slug)
-      .eq("session_id", sessionId)
-      .maybeSingle()
-      .then(({ data }) => {
-        if (data) setUserReaction(data.reaction);
+        const row = Array.isArray(data) ? data[0] : data;
+        if (!row) return;
+        setHelpfulCount(Number(row.helpful_count ?? 0));
+        if (row.own_reaction) setUserReaction(row.own_reaction as "helpful" | "not_helpful");
       });
   }, [slug, sessionId]);
 
