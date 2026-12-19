@@ -1,0 +1,274 @@
+{
+ "date": "2026-12-19",
+ "label": "Delayed and cancelled flights tracked daily",
+ "stats": {
+  "Europe": {
+   "delayed": 8,
+   "cancelled": 0
+  },
+  "UK": {
+   "delayed": 0,
+   "cancelled": 0
+  },
+  "Canada": {
+   "delayed": 2,
+   "cancelled": 0
+  },
+  "US": {
+   "delayed": 12,
+   "cancelled": 3
+  }
+ },
+ "flights": [
+  {
+   "region": "US",
+   "flight": "AA1875",
+   "origin": "ORD",
+   "destination": "MIA",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware scheduled-departures residue Dec 19 morning sweep"
+  },
+  {
+   "region": "US",
+   "flight": "B62181",
+   "origin": "JFK",
+   "destination": "RNO",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware scheduled-departures residue Dec 19 morning sweep"
+  },
+  {
+   "region": "US",
+   "flight": "AA1692",
+   "origin": "MIA",
+   "destination": "EWR",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware scheduled-departures residue Dec 19 morning sweep"
+  },
+  {
+   "region": "Europe",
+   "flight": "AH2071",
+   "origin": "FRA",
+   "destination": "ALG",
+   "date": "2026-12-19",
+   "status": "delayed",
+   "delayMinutes": 120,
+   "source": "FlightAware scheduled-departures residue Dec 19 morning sweep"
+  },
+  {
+   "region": "US",
+   "flight": "C4801",
+   "origin": "MIA",
+   "destination": "HAV",
+   "date": "2026-12-19",
+   "status": "delayed",
+   "delayMinutes": 107,
+   "source": "FlightAware scheduled-departures residue Dec 19 morning sweep"
+  },
+  {
+   "region": "US",
+   "flight": "AA2282",
+   "origin": "DFW",
+   "destination": "DJT",
+   "date": "2026-12-19",
+   "status": "delayed",
+   "delayMinutes": 104,
+   "source": "FlightAware scheduled-departures residue Dec 19 morning sweep"
+  },
+  {
+   "region": "US",
+   "flight": "OO4633",
+   "origin": "ORD",
+   "destination": "BUF",
+   "date": "2026-12-19",
+   "status": "delayed",
+   "delayMinutes": 103,
+   "source": "FlightAware scheduled-departures residue Dec 19 morning sweep"
+  },
+  {
+   "region": "US",
+   "flight": "YX5703",
+   "origin": "ORD",
+   "destination": "LGA",
+   "date": "2026-12-19",
+   "status": "delayed",
+   "delayMinutes": 101,
+   "source": "FlightAware scheduled-departures residue Dec 19 morning sweep"
+  },
+  {
+   "region": "Europe",
+   "flight": "KL1157",
+   "origin": "AMS",
+   "destination": "AES",
+   "date": "2026-12-19",
+   "status": "delayed",
+   "delayMinutes": 100,
+   "source": "FlightAware scheduled-departures residue Dec 19 morning sweep"
+  },
+  {
+   "region": "US",
+   "flight": "B6149",
+   "origin": "JFK",
+   "destination": "GND",
+   "date": "2026-12-19",
+   "status": "delayed",
+   "delayMinutes": 95,
+   "source": "FlightAware scheduled-departures residue Dec 19 morning sweep"
+  },
+  {
+   "region": "US",
+   "flight": "B61691",
+   "origin": "JFK",
+   "destination": "LIR",
+   "date": "2026-12-19",
+   "status": "delayed",
+   "delayMinutes": 93,
+   "source": "FlightAware scheduled-departures residue Dec 19 morning sweep"
+  },
+  {
+   "region": "US",
+   "flight": "FI720",
+   "origin": "JFK",
+   "destination": "KEF",
+   "date": "2026-12-19",
+   "status": "delayed",
+   "delayMinutes": 82,
+   "source": "FlightAware scheduled-departures residue Dec 19 morning sweep"
+  },
+  {
+   "region": "US",
+   "flight": "LXJ305",
+   "origin": "MIA",
+   "destination": "MHH",
+   "date": "2026-12-19",
+   "status": "delayed",
+   "delayMinutes": 80,
+   "source": "FlightAware scheduled-departures residue Dec 19 morning sweep"
+  },
+  {
+   "region": "Europe",
+   "flight": "U27889",
+   "origin": "AMS",
+   "destination": "AGP",
+   "date": "2026-12-19",
+   "status": "delayed",
+   "delayMinutes": 64,
+   "source": "FlightAware scheduled-departures residue Dec 19 morning sweep"
+  },
+  {
+   "region": "US",
+   "flight": "HVY8615",
+   "origin": "MIA",
+   "destination": "PAP",
+   "date": "2026-12-19",
+   "status": "delayed",
+   "delayMinutes": 60,
+   "source": "FlightAware scheduled-departures residue Dec 19 morning sweep"
+  },
+  {
+   "region": "Europe",
+   "flight": "AF1654",
+   "origin": "CDG",
+   "destination": "ALG",
+   "date": "2026-12-19",
+   "status": "delayed",
+   "delayMinutes": 59,
+   "source": "FlightAware scheduled-departures residue Dec 19 morning sweep"
+  },
+  {
+   "region": "US",
+   "flight": "L72519",
+   "origin": "MIA",
+   "destination": "CLO",
+   "date": "2026-12-19",
+   "status": "delayed",
+   "delayMinutes": 52,
+   "source": "FlightAware scheduled-departures residue Dec 19 morning sweep"
+  },
+  {
+   "region": "US",
+   "flight": "F941",
+   "origin": "ATL",
+   "destination": "GUA",
+   "date": "2026-12-19",
+   "status": "delayed",
+   "delayMinutes": 50,
+   "source": "FlightAware scheduled-departures residue Dec 19 morning sweep"
+  },
+  {
+   "region": "Europe",
+   "flight": "AF1196",
+   "origin": "CDG",
+   "destination": "CMN",
+   "date": "2026-12-19",
+   "status": "delayed",
+   "delayMinutes": 49,
+   "source": "FlightAware scheduled-departures residue Dec 19 morning sweep"
+  },
+  {
+   "region": "Canada",
+   "flight": "F82634",
+   "origin": "YYZ",
+   "destination": "PUJ",
+   "date": "2026-12-19",
+   "status": "delayed",
+   "delayMinutes": 49,
+   "source": "FlightAware scheduled-departures residue Dec 19 morning sweep"
+  },
+  {
+   "region": "Europe",
+   "flight": "TP1015",
+   "origin": "MAD",
+   "destination": "LIS",
+   "date": "2026-12-19",
+   "status": "delayed",
+   "delayMinutes": 47,
+   "source": "FlightAware scheduled-departures residue Dec 19 morning sweep"
+  },
+  {
+   "region": "Europe",
+   "flight": "MS758",
+   "origin": "AMS",
+   "destination": "CAI",
+   "date": "2026-12-19",
+   "status": "delayed",
+   "delayMinutes": 45,
+   "source": "FlightAware scheduled-departures residue Dec 19 morning sweep"
+  },
+  {
+   "region": "Europe",
+   "flight": "E9805",
+   "origin": "MAD",
+   "destination": "XPL",
+   "date": "2026-12-19",
+   "status": "delayed",
+   "delayMinutes": 45,
+   "source": "FlightAware scheduled-departures residue Dec 19 morning sweep"
+  },
+  {
+   "region": "Canada",
+   "flight": "ASP531",
+   "origin": "YUL",
+   "destination": "MIA",
+   "date": "2026-12-19",
+   "status": "delayed",
+   "delayMinutes": 45,
+   "source": "FlightAware scheduled-departures residue Dec 19 morning sweep"
+  },
+  {
+   "region": "US",
+   "flight": "5A1876",
+   "origin": "DEN",
+   "destination": "EGE",
+   "date": "2026-12-19",
+   "status": "delayed",
+   "delayMinutes": 45,
+   "source": "FlightAware scheduled-departures residue Dec 19 morning sweep"
+  }
+ ]
+}
