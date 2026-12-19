@@ -15,3 +15,8 @@
 /checker/ /claim-checker 301
 /check /claim-checker 301
 /check/ /claim-checker 301
+
+# Old-style home addresses that crawlers and ad tools still probe.
+/index.html / 301
+/index.htm / 301
+/index.php / 301

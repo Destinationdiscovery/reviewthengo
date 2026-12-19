@@ -22,6 +22,10 @@ const REDIRECTS: Record<string, string> = {
   "/flight-cancelled": "/claim-checker",
   "/checker": "/claim-checker",
   "/check": "/claim-checker",
+  // Old-style home addresses that crawlers and ad tools still probe.
+  "/index.html": "/",
+  "/index.htm": "/",
+  "/index.php": "/",
 };
 
 function redirectResponse(request: Request): Response | undefined {

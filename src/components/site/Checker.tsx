@@ -344,13 +344,14 @@ export function CheckerResultCard({
 function inputFromUrl(fallbackCountry?: Country): {
   input: CheckerInput;
   selectedCountry: Country | null;
+  fromBoard: boolean;
 } {
   const input: CheckerInput = {
     ...DEFAULT_INPUT,
     country: fallbackCountry ?? DEFAULT_INPUT.country,
   };
   let selectedCountry: Country | null = fallbackCountry ?? null;
-  if (typeof window === "undefined") return { input, selectedCountry, fromBoard: p.get("from") === "board" };
+  if (typeof window === "undefined") return { input, selectedCountry, fromBoard: false };
   const p = new URLSearchParams(window.location.search);
   const country = p.get("country");
   if (

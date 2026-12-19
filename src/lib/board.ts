@@ -120,9 +120,11 @@ export const WEEK_DATES = (weekData.dates ?? []) as string[];
 export const WEEK_FLIGHTS: Flight[] = WEEK_DAYS.flatMap((d) => d.flights);
 export const WEEK_IS_FULL = WEEK_DATES.length >= 7;
 export function weekRangeLabel(): string {
-  if (!WEEK_DATES.length) return "";
-  const first = formatBoardDate(WEEK_DATES[0]);
-  const last = formatBoardDate(WEEK_DATES[WEEK_DATES.length - 1]);
+  const firstDate = WEEK_DATES[0];
+  const lastDate = WEEK_DATES[WEEK_DATES.length - 1];
+  if (!firstDate || !lastDate) return "";
+  const first = formatBoardDate(firstDate);
+  const last = formatBoardDate(lastDate);
   return WEEK_IS_FULL ? `This week, ${first} to ${last}` : `Since ${first}, so far`;
 }
 export function weeklyRegionStats() {
