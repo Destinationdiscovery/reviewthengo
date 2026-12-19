@@ -30,4 +30,12 @@ index = json.loads((board / "index.json").read_text())
 if date not in index["dates"]:
     index["dates"] = sorted(index["dates"] + [date])
     (board / "index.json").write_text(json.dumps(index, indent=1))
+# Refresh the bundled first-screen data so the homepage renders the latest
+# day with real numbers immediately, before any fetch.
+bundled = root / "src/data/board"
+latest = {"date": date, "label": "Delayed and cancelled flights tracked daily",
+          "stats": stats,
+          "flights": [{k: v for k, v in f.items() if k != "source"} for f in flights]}
+(bundled / "latest.json").write_text(json.dumps(latest, separators=(",", ":")))
+(bundled / "latest-index.json").write_text(json.dumps(index, separators=(",", ":")))
 print(date, len(flights), stats)

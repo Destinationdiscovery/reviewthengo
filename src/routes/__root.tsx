@@ -13,7 +13,6 @@ import { reportLovableError } from "@/lib/lovable-error-reporting";
 import { OG_IMAGE, OG_IMAGE_ALT, SITE_NAME, siteGraph } from "@/lib/seo";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
-import PreferredSourceBadge from "@/components/site/PreferredSourceBadge";
 import appCss from "../styles.css?url";
 
 const SITE_TITLE =
@@ -105,8 +104,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         async: true,
         crossOrigin: "anonymous",
       },
-      // Google Preferred Sources library in manual mode. Our own footer button and
-      // floating badge trigger the flow through src/lib/preferred-source.ts.
+      // Google Preferred Sources library in manual mode. Our footer button
+      // triggers the flow through src/lib/preferred-source.ts.
       {
         src: "https://news.google.com/swg/js/v1/publisher.js",
         async: true,
@@ -161,7 +160,6 @@ function RootComponent() {
         <Outlet />
       </div>
       <SiteFooter />
-      <PreferredSourceBadge />
     </QueryClientProvider>
   );
 }

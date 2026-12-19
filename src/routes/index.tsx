@@ -53,42 +53,40 @@ export const Route = createFileRoute("/")({
 function Home() {
   return (
     <main>
-      <div className="hero-photo">
-        <div className="wrap hero">
-          <div>
-            <p className="eyebrow">
-              ReviewThenGo, Europe, the UK, Canada and the USA
-            </p>
-            <h1>Daily cancelled and delayed flight tracking</h1>
-            <p className="lede">
-              Find your flight. Check flight times and flight status for
-              delayed flights today and cancelled flights today, then check if
-              compensation applies.
-            </p>
-            <p className="lede">
-              Delayed 3 hours or more, cancelled, or bumped? The airline may
-              owe you more than a meal voucher. Most passengers never claim it
-              because nobody tells them it exists. Depending on where your
-              flight started, the rule may set EUR 600, GBP 520, CAD 1,000, or
-              up to USD 2,150 per passenger.
-            </p>
-            <p className="lede">
-              <strong>We do not file claims for you</strong> and we take no
-              percentage. We show you the rule, the amount and the deadline,
-              so you can claim it yourself with the free guide. The airline
-              decides your claim.
-            </p>
-            <p className="hint">Free, about 2 minutes. No email, no account.</p>
-            <div className="cta">
-              <a className="btn solid" href="#flight-board">
-                See delayed and cancelled flights today
-              </a>
-              <a className="btn" href="#checker">
-                Check my flight free
-              </a>
-            </div>
-          </div>
+      <section className="wrap board-first" id="flight-board">
+        <h1>Daily cancelled and delayed flight tracking</h1>
+        <p className="board-first-sub">
+          Find your flight. Check flight times and flight status for delayed
+          flights today and cancelled flights today in Europe, the UK, Canada
+          and the USA.
+        </p>
+        <FlightBoard />
+        <p className="hint">
+          Looking for an older flight, or the full board?{" "}
+          <a href="/flight-status">
+            Open flight status: delayed and cancelled flights
+          </a>
+          . Your flight may still qualify even if it is not on the board.{" "}
+          <a href="#checker">Check it free.</a> Free, about 2 minutes. No
+          email, no account.
+        </p>
+      </section>
 
+      <section className="band" id="meal-voucher">
+        <div className="wrap">
+          <h2 className="s">More than a meal voucher.</h2>
+          <p className="sub">
+            Delayed 3 hours or more, cancelled, or bumped? Most passengers
+            never claim compensation because nobody tells them it exists.
+            Depending on where your flight started, the rule may set EUR 600,
+            GBP 520, CAD 1,000, or up to USD 2,150 per passenger.
+          </p>
+          <p className="sub">
+            <strong>We do not file claims for you</strong> and we take no
+            percentage. We show you the rule, the amount and the deadline, so
+            you can claim it yourself with the free guide. The airline decides
+            your claim.
+          </p>
           <div className="card boarding-pass" aria-label="Example claims">
             <p className="bp-head">
               <span>MEAL VOUCHER</span>
@@ -122,44 +120,11 @@ function Home() {
               The airline decides your claim.
             </p>
           </div>
-        </div>
-        <p className="photo-credit">
-          Photo: airplane at the gate at sunset, via{" "}
-          <a href="https://www.pexels.com/photo/airplane-on-airport-at-sunset-13203013/">
-            Pexels
-          </a>
-          .
-        </p>
-      </div>
-
-      <div className="trust-strip">
-        <div className="wrap">
-          <p>
-            <span className="dot" aria-hidden="true" />
+          <p className="hint" style={{ marginTop: 16 }}>
             <strong>Rules last checked 12 Dec 2026.</strong> Next full review:
             first week of Jan 2027. Sources: EU Regulation 261/2004, UK261,
             Canada APPR (SOR/2019-150), US DOT refund and denied boarding
             rules.
-          </p>
-        </div>
-      </div>
-
-      <section className="band" id="flight-board">
-        <div className="wrap">
-          <h2 className="s">Delayed and cancelled flights today.</h2>
-          <p className="sub">
-            Check flight times on today&apos;s board for Europe, the UK, Canada
-            and the USA. Spot your flight, then check if compensation applies.
-            Times can change, so confirm with your airline.
-          </p>
-          <FlightBoard />
-          <p className="hint">
-            Looking for an older flight, or the full board?{" "}
-            <a href="/flight-status">
-              Open flight status: delayed and cancelled flights
-            </a>
-            . Your flight may still qualify even if it is not on the board.{" "}
-            <a href="#checker">Check it free.</a>
           </p>
         </div>
       </section>

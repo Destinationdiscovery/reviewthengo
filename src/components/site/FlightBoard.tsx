@@ -1,12 +1,17 @@
 import { useEffect, useMemo, useState } from "react";
+import latestDay from "@/data/board/latest.json";
+import latestIndex from "@/data/board/latest-index.json";
 
 /* Daily cancelled and delayed flight tracking board.
    Archive model (no paid API): one JSON file per day in
    public/data/board/YYYY-MM-DD.json, listed in public/data/board/index.json
-   with the launch airport list. Tomorrow's update = add the new day file
-   and add its date to index.json. Search back grows one archived day at a
-   time, toward compensation deadlines (Canada 1 year, UK up to 6 years,
-   Europe national limits, USA refund rules). */
+   with the launch airport list. The latest day is also bundled from
+   src/data/board/latest.json so the first screen renders with real numbers
+   and flights immediately, before any fetch. Tomorrow's update = add the
+   new day file, add its date to index.json, and refresh the bundled latest
+   files (scripts/archive-board-day.py does all three). Search back grows
+   one archived day at a time, toward compensation deadlines (Canada 1 year,
+   UK up to 6 years, Europe national limits, USA refund rules). */
 
 type Flight = {
   region: string; flight: string; origin: string; destination: string;
@@ -22,24 +27,29 @@ const REGIONS = [
   { key: "US", label: "USA", img: "/img/board/usa.jpg", alt: "New York JFK airport" },
 ];
 
+const INITIAL_DAY = latestDay as Day;
+const INITIAL_DATES = (latestIndex.dates?.length ? latestIndex.dates : [INITIAL_DAY.date]) as string[];
+const INITIAL_AIRPORTS = (latestIndex.airports ?? []) as Airport[];
+
 const fmt = (m: number | null) => (m == null ? "Cancelled" : `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, "0")}m late`);
 
 export default function FlightBoard() {
-  const [dates, setDates] = useState<string[]>(["2026-12-18"]);
-  const [airports, setAirports] = useState<Airport[]>([]);
-  const [date, setDate] = useState("2026-12-18");
+  const [dates, setDates] = useState<string[]>(INITIAL_DATES);
+  const [airports, setAirports] = useState<Airport[]>(INITIAL_AIRPORTS);
+  const [date, setDate] = useState(INITIAL_DATES[INITIAL_DATES.length - 1]);
   const [airport, setAirport] = useState("");
-  const [day, setDay] = useState<Day | null>(null);
+  const [day, setDay] = useState<Day | null>(INITIAL_DAY);
   const [error, setError] = useState("");
 
   useEffect(() => {
     fetch("/data/board/index.json").then((r) => r.json()).then((j) => {
       if (j.dates?.length) { setDates(j.dates); setDate(j.dates[j.dates.length - 1]); }
-      setAirports(j.airports ?? []);
+      if (j.airports?.length) setAirports(j.airports);
     }).catch(() => {});
   }, []);
 
   useEffect(() => {
+    if (date === INITIAL_DAY.date) { setDay(INITIAL_DAY); setError(""); return; }
     setError("");
     fetch(`/data/board/${date}.json`).then((r) => {
       if (!r.ok) throw new Error("none");
@@ -54,23 +64,23 @@ export default function FlightBoard() {
   }, [day, airport]);
 
   return (
-    <section aria-label="Daily cancelled and delayed flight tracking">
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(150px,1fr))", gap: 12 }}>
+    <section className="flight-board" aria-label="Daily cancelled and delayed flight tracking">
+      <div className="board-stats">
         {REGIONS.map((r) => (
-          <div key={r.key} style={{ position: "relative", borderRadius: 10, overflow: "hidden", minHeight: 120, color: "#fff" }}>
-            <img src={r.img} alt={r.alt} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
-            <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(0,0,0,.78), rgba(0,0,0,.15))" }} />
-            <div style={{ position: "relative", padding: 14 }}>
-              <strong style={{ fontSize: 18 }}>{r.label}</strong>
-              <div style={{ fontSize: 28, fontWeight: 700 }}>{day?.stats?.[r.key]?.delayed ?? 0} delayed</div>
+          <div key={r.key} className="board-stat">
+            <img src={r.img} alt={r.alt} />
+            <div className="board-stat-shade" />
+            <div className="board-stat-body">
+              <strong>{r.label}</strong>
+              <div className="board-stat-num">{day?.stats?.[r.key]?.delayed ?? 0} delayed</div>
               <div>{day?.stats?.[r.key]?.cancelled ?? 0} cancelled</div>
             </div>
           </div>
         ))}
       </div>
 
-      <div style={{ display: "flex", gap: 12, flexWrap: "wrap", margin: "16px 0" }}>
-        <label>Departure airport{" "}
+      <div className="board-controls">
+        <label>Departure airport
           <select value={airport} onChange={(e) => setAirport(e.target.value)}>
             <option value="">All departure airports</option>
             {airports.map((a) => (
@@ -78,28 +88,28 @@ export default function FlightBoard() {
             ))}
           </select>
         </label>
-        <label>Date{" "}
+        <label>Date
           <input type="date" value={date} min={dates[0]} max={dates[dates.length - 1]}
             onChange={(e) => setDate(e.target.value)} />
         </label>
       </div>
 
-      {day && <p style={{ color: "#555", fontSize: 14 }}>{day.label}. Cancelled flights first, then longest delays. Search back as the archive grows, as far as compensation deadlines allow.</p>}
+      {day && <p className="board-note">{day.label}. Cancelled flights first, then longest delays. Search back as the archive grows, as far as compensation deadlines allow. Times can change, so confirm with your airline.</p>}
       {error && <p>{error}</p>}
 
-      <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
+      <ul className="board-list">
         {flights.slice(0, 60).map((f, i) => (
-          <li key={`${f.flight}-${f.origin}-${i}`} style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "center", padding: "10px 0", borderBottom: "1px solid #e5e5e5" }}>
+          <li key={`${f.flight}-${f.origin}-${i}`}>
             <span><strong>{f.flight}</strong> {f.origin} to {f.destination}<br />
-              <span style={{ color: f.status === "cancelled" ? "#b00020" : "#8a5a00", fontWeight: 600 }}>{fmt(f.delayMinutes)}</span>
-              <span style={{ color: "#666" }}> · {f.region} · {f.date}</span></span>
-            <a href="/claim-checker" style={{ whiteSpace: "nowrap", border: "1px solid #137333", color: "#137333", borderRadius: 6, padding: "6px 10px", textDecoration: "none", fontWeight: 600 }}>I was on this flight</a>
+              <span className={f.status === "cancelled" ? "board-cancelled" : "board-delayed"}>{fmt(f.delayMinutes)}</span>
+              <span className="board-meta"> · {f.region} · {f.date}</span></span>
+            <a className="board-check" href="/claim-checker">I was on this flight</a>
           </li>
         ))}
       </ul>
       {day && flights.length === 0 && <p>No delayed or cancelled flights on the board for that airport and date.</p>}
-      {flights.length > 60 && <p style={{ color: "#555" }}>Showing the first 60. Pick a departure airport to narrow the list.</p>}
-      <p style={{ marginTop: 16 }}><strong>Delayed 3 hours or more, or cancelled?</strong> The airline may owe you more than a meal voucher: up to EUR 600 in Europe, GBP 520 in the UK, CAD 1,000 in Canada, USD 2,150 in the USA. No payout is promised. The airline decides your claim.</p>
+      {flights.length > 60 && <p className="board-note">Showing the first 60. Pick a departure airport to narrow the list.</p>}
+      <p className="board-amounts"><strong>Delayed 3 hours or more or cancelled?</strong> You may be owed more than a meal voucher. EUR 600 / GBP 520 / CAD 1,000 / USD 2,150. <a href="/claim-checker">Check free</a>. No payout is promised. The airline decides your claim.</p>
     </section>
   );
 }

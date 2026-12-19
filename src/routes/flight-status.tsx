@@ -32,10 +32,9 @@ export const Route = createFileRoute("/flight-status")({
 function FlightStatusPage() {
   return (
     <main>
-      <div className="wrap toolhead">
-        <p className="eyebrow">Flight status, Europe, UK, Canada, USA</p>
-        <h1>Daily cancelled and delayed flight tracking.</h1>
-        <p className="lede">
+      <div className="wrap board-first">
+        <h1>Daily cancelled and delayed flight tracking</h1>
+        <p className="board-first-sub">
           Check flight times here. Find your flight on today&apos;s delayed
           flights and cancelled flights board, then check if compensation
           applies. Pick a departure airport, or a past date in the archive.
