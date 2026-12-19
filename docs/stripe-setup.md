@@ -20,7 +20,7 @@ Nothing is for sale until both enable flags are turned on deliberately.
    handling is idempotent on the event ID (`stripe_events`), the order is
    marked paid, the pack zip (PDF and DOCX) is generated into the private
    `claim-packs` bucket, a download token is created (hash only, 7 days,
-   max 5 downloads) and the link is emailed through Resend. Logic:
+   max 5 downloads) and the link is emailed through Lovable Emails. Logic:
    `src/lib/claim-pack-orders.server.ts`.
 4. The success page (`/checkout-success`) polls for the paid order and
    shows a download button. The emailed link (`/pack-download`) is the
@@ -64,7 +64,7 @@ replace that parameter with `automatic_tax: { enabled: true }`.
 | `CHECKOUT_ENABLED` | secret | `true` allows real and test checkouts; `false` refuses all real ones |
 | `CHECKOUT_TEST_ENABLED` | secret | `true` allows test-mode checkouts only, for trial runs |
 | `SITE_URL` | secret | base of the emailed download link |
-| `RESEND_API_KEY`, `EMAIL_FROM` | secrets | order and refund emails |
+| `LOVABLE_API_KEY` | platform-managed secret | Lovable purchase/download and refund emails |
 
 `VITE_PAYMENTS_CLIENT_TOKEN` (in `.env.development`, test) is written by
 Lovable. Without a token for the build, buying stays closed.
@@ -95,14 +95,19 @@ generation/download or our material errors, not airline refusals or change
 of mind after successful download; non-waivable consumer rights remain.
 Preview checkout is enabled in `.env.development.local`. Public sales remain
 disabled until email delivery and real notification delivery are checked.
-The owner requested help setting up purchase emails. No Lovable email
-sender domain is configured yet; continue after sender-domain setup.
+Lovable Emails is configured for notify.reviewthengo.com, with DNS still
+verifying. Claim Pack purchase/download and refund sends now use the
+registered React Email templates and the managed email helper. No local
+email queue, email cron or generic send endpoint is needed. Other legacy
+email functions still use Resend; do not delete its key until those uses
+are separately replaced. Inbox delivery is not yet tested.
 
 - [ ] Sending domain verified so order and refund emails deliver; repeat
       the test purchase and confirm the email link downloads.
 - [ ] Real notification delivery confirmed on the preview endpoint.
 - [x] Terms of sale and refund policy approved by Tommy, linked from /claim-pack.
-- [ ] Resend: verify reviewthengo.com sending domain in Resend (add DKIM/SPF DNS records Resend shows), set RESEND_API_KEY and EMAIL_FROM secrets, send test order email, confirm download link works. Until then buyers rely on success page only, do not go live.
+- [x] Configure Lovable purchase/download and refund templates, authenticated preview route and per-order sends.
+- [ ] After notify.reviewthengo.com verifies, test purchase and refund email delivery. Public sales stay closed until these checks pass.
 - [x] Tommy claims the payments account and finishes go-live in the
       Payments tab; add `charge.refunded` and `charge.dispute.created` to
       the live notification endpoint.

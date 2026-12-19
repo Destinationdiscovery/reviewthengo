@@ -11,6 +11,7 @@
 import type Stripe from "stripe";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import type { Json } from "@/integrations/supabase/types";
+import { sendClaimPackDownloadEmail, sendClaimPackRefundEmail } from './claim-pack-email.server';
 import {
   CHECKOUT_TIERS,
   DOWNLOAD_TOKEN_MAX_DOWNLOADS,
@@ -187,34 +188,6 @@ export async function ensurePackFile(orderId: string): Promise<string | null> {
   return path;
 }
 
-async function sendResendEmail(args: {
-  to: string;
-  subject: string;
-  text: string;
-}): Promise<boolean> {
-  const apiKey = process.env["RESEND_API_KEY"];
-  if (!apiKey) return false;
-  try {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from: process.env["EMAIL_FROM"] ?? "support@reviewthengo.com",
-        to: [args.to],
-        subject: args.subject,
-        text: args.text,
-      }),
-    });
-    if (!res.ok) console.error(`Order email failed with status ${res.status}`);
-    return res.ok;
-  } catch {
-    return false;
-  }
-}
-
 function idOf(value: unknown): string | null {
   if (typeof value === "string") return value;
   if (value && typeof value === "object" && "id" in value) {
@@ -308,24 +281,18 @@ async function fulfilOrder(session: any, env: StripeEnv): Promise<void> {
   if (tokenError) throw tokenError;
 
   const packName = tier === "claim-pack-premium" ? "Claim Pack Premium" : "Claim Pack";
-  const sent = await sendResendEmail({
-    to: email,
-    subject: `Your ReviewThenGo ${packName} download`,
-    text: [
-      `Thank you. Your ${packName} is ready to download:`,
-      "",
-      `${siteUrl()}/pack-download?token=${token}`,
-      "",
-      "The link works for 7 days and up to 5 downloads. Keep this email.",
-      "If the link expires, reply to this email and we will send a new one.",
-      "",
-      "General information only, not legal advice. The airline decides your claim.",
-    ].join("\n"),
-  });
-  if (!sent) {
-    // Leave fulfilment_email_sent_at unset and fail the notification so it
-    // is retried; a fresh token is minted on the retry.
-    // The unsent token is removed so retries do not pile up unused links.
+  try {
+    const result = await sendClaimPackDownloadEmail({
+      orderId, email, packName, tokenHash,
+      downloadUrl: `${siteUrl()}/pack-download?token=${token}`,
+    });
+    if (!result.sent) {
+      await supabaseAdmin.from("download_tokens").delete().eq("token_hash", tokenHash);
+      // Suppression is handled by Lovable. Never retry around it.
+      if (result.reason === 'recipient_suppressed') return;
+      throw new Error('Unexpected scheduled purchase email');
+    }
+  } catch {
     await supabaseAdmin.from("download_tokens").delete().eq("token_hash", tokenHash);
     throw new Error(`Fulfilment email to order ${orderId} failed`);
   }
@@ -370,16 +337,9 @@ async function revokeOrder(
     .is("revoked_at", null);
   if (revokeError) throw revokeError;
 
-  if (status === "refunded" && order.status !== "refunded" && order.email) {
-    await sendResendEmail({
-      to: order.email,
-      subject: "Your ReviewThenGo Claim Pack refund",
-      text: [
-        "Your Claim Pack payment has been refunded to your original payment method.",
-        "The download link for the pack no longer works.",
-        "Questions: reply to this email.",
-      ].join("\n"),
-    });
+  if (status === "refunded" && order.email) {
+    // Stable key means a retry after the status write cannot send twice.
+    await sendClaimPackRefundEmail(order.id, order.email);
   }
 }
 
