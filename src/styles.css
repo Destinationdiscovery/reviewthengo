@@ -505,3 +505,9 @@ h2[id],h3[id]{scroll-margin-top:120px}
 .guide-contents{position:static !important}
 h2[id],h3[id]{scroll-margin-top:24px}
 .identity-banner{font-size:19px;font-weight:600}
+
+/* Board arrival: Step 1 confirmed summary, land on Step 2 */
+.country-picker-collapsed{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.country-picker-collapsed .checker-step{margin:0}
+.country-picker-collapsed .note{margin:0;flex:1 1 260px}
+#checker-step-2{scroll-margin-top:16px}

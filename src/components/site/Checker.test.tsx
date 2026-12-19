@@ -260,6 +260,27 @@ describe("Checker component", () => {
     expect(badge?.className).not.toContain("board-badge-3h");
   });
 
+  it("board arrival collapses Step 1, preloads distance, leaves notice and rerouting to choose", () => {
+    window.history.pushState({}, "", "/claim-checker?country=eu&issue=cancel&date=2026-12-18&from=board&flight=AM4&origin=CDG&destination=MEX&distance=long&intra=no&passengers=1#checker-step-2");
+    try {
+      render(<Checker />);
+      expect(screen.getByText("Step 1 of 2, done")).toBeTruthy();
+      expect(screen.queryByRole("heading", { name: "Where did your flight start?" })).toBeNull();
+      expect(screen.getByText(/Step 1 is done and the flight details are pre-filled/)).toBeTruthy();
+      expect((screen.getByLabelText("What happened to your flight? (required)") as HTMLSelectElement).value).toBe("cancel");
+      expect((screen.getByLabelText("Flight date (required)") as HTMLInputElement).value).toBe("2026-12-18");
+      expect((screen.getByLabelText("Flight distance (required)") as HTMLSelectElement).value).toBe("long");
+      expect(screen.getByText(/Worked out from CDG to MEX/)).toBeTruthy();
+      expect((screen.getByLabelText("How many passengers are claiming?") as HTMLInputElement).value).toBe("1");
+      expect((screen.getByLabelText("How much notice did the airline give you? (required)") as HTMLSelectElement).value).toBe("");
+      // Change country reopens the full Step 1 picker.
+      fireEvent.click(screen.getAllByRole("button", { name: "Change country" })[0]!);
+      expect(screen.getByRole("heading", { name: "Where did your flight start?" })).toBeTruthy();
+    } finally {
+      window.history.pushState({}, "", "/");
+    }
+  });
+
   it("board link shows the flight identity banner and carries answers plus identity to the Claim Pack", () => {
     window.history.pushState(
       {},

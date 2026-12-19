@@ -13,6 +13,7 @@ import latestDay from "@/data/board/latest.json";
 import latestIndex from "@/data/board/latest-index.json";
 import weekData from "@/data/board/week.json";
 import type { LaunchAirport } from "@/lib/airport-pages";
+import { distanceBandForRoute, intraEuForRoute } from "@/lib/airport-coords";
 
 export type Flight = {
   region: string;
@@ -160,10 +161,19 @@ export function checkerHrefForFlight(f: Flight): string {
     flight: f.flight,
     origin: f.origin,
     destination: f.destination,
+    passengers: "1",
   });
+  // Pre-load the distance band from the route itself (CDG to MEX is
+  // over 3,500 km) so the traveller only answers what the board cannot
+  // know: notice and rerouting. Unknown airports leave it unselected.
+  const band = distanceBandForRoute(f.origin, f.destination);
+  if (band) params.set("distance", band);
+  const intra = intraEuForRoute(f.origin, f.destination);
+  if (intra !== null) params.set("intra", intra ? "yes" : "no");
   if (f.status !== "cancelled") {
     const m = f.delayMinutes ?? 0;
     params.set("delay", m >= 540 ? "9plus" : m >= 360 ? "6to9" : m >= 240 ? "4to6" : m >= 180 ? "3to4" : "under3");
   }
-  return `/claim-checker?${params.toString()}`;
+  // Land on Step 2: Step 1 is already answered by the board row.
+  return `/claim-checker?${params.toString()}#checker-step-2`;
 }

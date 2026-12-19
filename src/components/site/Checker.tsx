@@ -10,7 +10,7 @@
 // site. The Claim Pack is coming soon and are not for sale,
 // so nothing here sells anything or takes payment.
 
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import ClaimPackCTA from "@/components/site/ClaimPackCTA";
 import WaitlistForm from "@/components/site/WaitlistForm";
 import { trackSiteEvent } from "@/lib/site";
@@ -178,7 +178,7 @@ function Select<T extends string>({
   value: T;
   onChange: (v: T) => void;
   options: { value: T; label: string }[];
-  hint?: string;
+  hint?: string | undefined;
   onFocus?: () => void;
   error?: string | undefined;
 }) {
@@ -415,6 +415,7 @@ function inputFromUrl(fallbackCountry?: Country): {
   selectedCountry: Country | null;
   fromBoard: boolean;
   identity: FlightIdentity;
+  preloaded: string[];
 } {
   const input: CheckerInput = {
     ...DEFAULT_INPUT,
@@ -423,7 +424,7 @@ function inputFromUrl(fallbackCountry?: Country): {
   let selectedCountry: Country | null = fallbackCountry ?? null;
   const identity: FlightIdentity = {};
   if (typeof window === "undefined")
-    return { input, selectedCountry, fromBoard: false, identity };
+    return { input, selectedCountry, fromBoard: false, identity, preloaded: [] };
   const p = new URLSearchParams(window.location.search);
   const country = p.get("country");
   if (
@@ -495,7 +496,8 @@ function inputFromUrl(fallbackCountry?: Country): {
   const destination = p.get("destination");
   if (destination && /^[A-Za-z]{3}$/.test(destination))
     identity.destination = destination.toUpperCase();
-  return { input, selectedCountry, fromBoard: p.get("from") === "board", identity };
+  const preloaded = ["country","issue","date","delay","distance","passengers"].filter((k) => p.get(k));
+  return { input, selectedCountry, fromBoard: p.get("from") === "board", identity, preloaded };
 }
 
 export default function Checker({
@@ -516,9 +518,20 @@ export default function Checker({
   const [chosenUnsure, setChosenUnsure] = useState<Record<string,boolean>>({});
   const [issueChosen, setIssueChosen] = useState(() => typeof window !== 'undefined' && ['delay','cancel','bumped'].includes(new URLSearchParams(window.location.search).get('issue') ?? ''));
   const [identity] = useState<FlightIdentity>(initial.identity);
+  // Board arrivals already answered Step 1 (the flight's origin sets
+  // the rule), so Step 1 collapses to a confirmed summary and the page
+  // lands on Step 2. Change reopens the picker.
+  const [step1Open, setStep1Open] = useState(!(initial.fromBoard && initial.selectedCountry));
+  const step2Ref = useRef<HTMLDivElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
   const pickerRef = useRef<HTMLDivElement>(null);
   const countrySelectRef = useRef<HTMLSelectElement>(null);
+
+  useEffect(() => {
+    if (initial.fromBoard) step2Ref.current?.scrollIntoView?.({ block: "start" });
+    // Landing position only, once on mount.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   function set<K extends keyof CheckerInput>(key: K, value: CheckerInput[K]) {
     setInput((f) => ({ ...f, [key]: value }));
@@ -556,16 +569,24 @@ export default function Checker({
   function onCountry(country: Country) {
     if (!selectedCountry) trackSiteEvent("checker_start", { country });
     setSelectedCountry(country);
+    if (initial.fromBoard) setStep1Open(false);
     setInput((f) => ({ ...f, country }));
     if (result) setStaleNotice(true);
     setResult(null);
   }
 
   function changeCountry() {
-    pickerRef.current?.scrollIntoView?.({ behavior: "smooth", block: "start" });
-    countrySelectRef.current?.focus();
+    setStep1Open(true);
+    window.setTimeout(() => {
+      pickerRef.current?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+      countrySelectRef.current?.focus();
+    }, 0);
   }
 
+  const prefilled = (key: string) =>
+    initial.fromBoard && initial.preloaded.includes(key)
+      ? "Pre-filled from your flight. Change it if it is wrong."
+      : undefined;
   const showDistance = input.country === "eu" || input.country === "uk";
   const showSize = input.country === "ca";
   const showNotice = (input.issue === "cancel" && input.country !== "us") || (input.country === "ca" && input.issue === "delay");
@@ -578,9 +599,22 @@ export default function Checker({
           Your flight from the board: <strong>{identity.flight ?? "flight"}</strong>
           {identity.origin || identity.destination ? <>, <strong>{identity.origin ?? "?"} to {identity.destination ?? "?"}</strong></> : null}
           {input.flightDate ? <>, <strong>{input.flightDate}</strong></> : null}
-          . Confirm below, then press Check my flight.
+          . Step 1 is done and the flight details are pre-filled below.
+          Check them, answer the questions only you know, then press Check my flight.
         </div>
       ) : null}
+      {!step1Open && selectedCountry ? (
+        <div className="card country-picker country-picker-collapsed">
+          <p className="checker-step">Step 1 of 2, done</p>
+          <p className="note">
+            Your flight started in <strong>{COUNTRY_CARD[selectedCountry].name}</strong>,
+            so we check it under <strong>{COUNTRY_LABEL[selectedCountry]}</strong>.
+          </p>
+          <button className="btn" type="button" onClick={changeCountry}>
+            Change country
+          </button>
+        </div>
+      ) : (
       <div className="card country-picker" ref={pickerRef}>
         <p className="checker-step">Step 1 of 2</p>
         <h2>Where did your flight start?</h2>
@@ -658,9 +692,10 @@ export default function Checker({
           </p>
         )}
       </div>
+      )}
 
       {selectedCountry ? (
-      <div className="wrap tool-grid stacked" id="tool">
+      <div className="wrap tool-grid stacked" id="checker-step-2" ref={step2Ref}>
         <form className="card tool-form" onSubmit={onSubmit} noValidate>
           <p className="checker-step">Step 2 of 2</p>
           <h2>Check my flight</h2>
@@ -674,6 +709,7 @@ export default function Checker({
               id="ck-issue"
               label="What happened to your flight? (required)"
               error={fieldErrors['issue']}
+              hint={prefilled("issue")}
               value={issueChosen ? input.issue : ""}
               onChange={(v) => { if (v) set("issue", v); }}
               options={[
@@ -699,6 +735,7 @@ export default function Checker({
               {fieldErrors['flightDate'] ? <p className="field-error" role="alert">{fieldErrors['flightDate']}</p> : null}
               <p className="hint">
                 We need the date to work out your claim deadline.
+                {prefilled("date") ? ` ${prefilled("date")}` : ""}
               </p>
               <p className="hint">{LOOKBACK[input.country]}</p>
             </div>
@@ -718,7 +755,7 @@ export default function Checker({
                   { value: "6to9", label: "6 to under 9 hours late" },
                   { value: "9plus", label: "9 hours or more late" },
                 ]}
-                hint="Delay is measured at your final destination, not at departure."
+                hint={`Delay is measured at your final destination, not at departure.${prefilled("delay") ? ` ${prefilled("delay")}` : ""}`}
               />
             ) : (
               <Select<DelayBand | "">
@@ -758,7 +795,7 @@ export default function Checker({
               />
               <p className="hint">
                 1 to 9. The result shows the amount per passenger and the total
-                for your party.
+                for your party.{prefilled("passengers") ? ` ${prefilled("passengers")}` : ""}
               </p>
             </div>
             {showDistance ? (
@@ -775,7 +812,7 @@ export default function Checker({
                   { value: "medium", label: "1,500 to 3,500 km" },
                   { value: "long", label: "Over 3,500 km" },
                 ]}
-                hint="EU and UK amounts depend on distance."
+                hint={`EU and UK amounts depend on distance.${prefilled("distance") ? ` Worked out from ${identity.origin ?? "your departure airport"} to ${identity.destination ?? "your destination"}. Change it if it is wrong.` : ""}`}
               />
             ) : null}
             {showSize ? (
