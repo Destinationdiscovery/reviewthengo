@@ -60,6 +60,7 @@ export async function startClaimPackCheckout(args: {
     isCheckoutEnabled(process.env["CHECKOUT_ENABLED"]) ||
     (args.environment === "sandbox" &&
       isCheckoutEnabled(process.env["CHECKOUT_TEST_ENABLED"]));
+  if (args.tier !== "claim-pack") return { error: "premium_coming_soon" };
   if (!open) return { error: "checkout_disabled" };
   const spec = CHECKOUT_TIERS[args.tier];
   if (

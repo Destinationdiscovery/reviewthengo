@@ -29,6 +29,7 @@ import { Route as PackDownloadRouteImport } from './routes/pack-download'
 import { Route as PorterFlightCompensationRouteImport } from './routes/porter-flight-compensation'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as RefundVsCompensationRouteImport } from './routes/refund-vs-compensation'
+import { Route as TermsOfSaleRouteImport } from './routes/terms-of-sale'
 import { Route as TorontoPearsonCompensationRouteImport } from './routes/toronto-pearson-compensation'
 import { Route as TravelInsuranceClaimDeniedRouteImport } from './routes/travel-insurance-claim-denied'
 import { Route as TravelInsuranceClaimDocumentsRouteImport } from './routes/travel-insurance-claim-documents'
@@ -146,6 +147,11 @@ const RefundVsCompensationRoute = RefundVsCompensationRouteImport.update({
   path: '/refund-vs-compensation',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TermsOfSaleRoute = TermsOfSaleRouteImport.update({
+  id: '/terms-of-sale',
+  path: '/terms-of-sale',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TorontoPearsonCompensationRoute =
   TorontoPearsonCompensationRouteImport.update({
     id: '/toronto-pearson-compensation',
@@ -236,6 +242,7 @@ export interface FileRoutesByFullPath {
   '/porter-flight-compensation': typeof PorterFlightCompensationRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/refund-vs-compensation': typeof RefundVsCompensationRoute
+  '/terms-of-sale': typeof TermsOfSaleRoute
   '/toronto-pearson-compensation': typeof TorontoPearsonCompensationRoute
   '/travel-insurance-claim-denied': typeof TravelInsuranceClaimDeniedRoute
   '/travel-insurance-claim-documents': typeof TravelInsuranceClaimDocumentsRoute
@@ -270,6 +277,7 @@ export interface FileRoutesByTo {
   '/porter-flight-compensation': typeof PorterFlightCompensationRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/refund-vs-compensation': typeof RefundVsCompensationRoute
+  '/terms-of-sale': typeof TermsOfSaleRoute
   '/toronto-pearson-compensation': typeof TorontoPearsonCompensationRoute
   '/travel-insurance-claim-denied': typeof TravelInsuranceClaimDeniedRoute
   '/travel-insurance-claim-documents': typeof TravelInsuranceClaimDocumentsRoute
@@ -305,6 +313,7 @@ export interface FileRoutesById {
   '/porter-flight-compensation': typeof PorterFlightCompensationRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/refund-vs-compensation': typeof RefundVsCompensationRoute
+  '/terms-of-sale': typeof TermsOfSaleRoute
   '/toronto-pearson-compensation': typeof TorontoPearsonCompensationRoute
   '/travel-insurance-claim-denied': typeof TravelInsuranceClaimDeniedRoute
   '/travel-insurance-claim-documents': typeof TravelInsuranceClaimDocumentsRoute
@@ -341,6 +350,7 @@ export interface FileRouteTypes {
     | '/porter-flight-compensation'
     | '/privacy-policy'
     | '/refund-vs-compensation'
+    | '/terms-of-sale'
     | '/toronto-pearson-compensation'
     | '/travel-insurance-claim-denied'
     | '/travel-insurance-claim-documents'
@@ -375,6 +385,7 @@ export interface FileRouteTypes {
     | '/porter-flight-compensation'
     | '/privacy-policy'
     | '/refund-vs-compensation'
+    | '/terms-of-sale'
     | '/toronto-pearson-compensation'
     | '/travel-insurance-claim-denied'
     | '/travel-insurance-claim-documents'
@@ -409,6 +420,7 @@ export interface FileRouteTypes {
     | '/porter-flight-compensation'
     | '/privacy-policy'
     | '/refund-vs-compensation'
+    | '/terms-of-sale'
     | '/toronto-pearson-compensation'
     | '/travel-insurance-claim-denied'
     | '/travel-insurance-claim-documents'
@@ -444,6 +456,7 @@ export interface RootRouteChildren {
   PorterFlightCompensationRoute: typeof PorterFlightCompensationRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   RefundVsCompensationRoute: typeof RefundVsCompensationRoute
+  TermsOfSaleRoute: typeof TermsOfSaleRoute
   TorontoPearsonCompensationRoute: typeof TorontoPearsonCompensationRoute
   TravelInsuranceClaimDeniedRoute: typeof TravelInsuranceClaimDeniedRoute
   TravelInsuranceClaimDocumentsRoute: typeof TravelInsuranceClaimDocumentsRoute
@@ -600,6 +613,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RefundVsCompensationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/terms-of-sale': {
+      id: '/terms-of-sale'
+      path: '/terms-of-sale'
+      fullPath: '/terms-of-sale'
+      preLoaderRoute: typeof TermsOfSaleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/toronto-pearson-compensation': {
       id: '/toronto-pearson-compensation'
       path: '/toronto-pearson-compensation'
@@ -708,6 +728,7 @@ const rootRouteChildren: RootRouteChildren = {
   PorterFlightCompensationRoute: PorterFlightCompensationRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   RefundVsCompensationRoute: RefundVsCompensationRoute,
+  TermsOfSaleRoute: TermsOfSaleRoute,
   TorontoPearsonCompensationRoute: TorontoPearsonCompensationRoute,
   TravelInsuranceClaimDeniedRoute: TravelInsuranceClaimDeniedRoute,
   TravelInsuranceClaimDocumentsRoute: TravelInsuranceClaimDocumentsRoute,

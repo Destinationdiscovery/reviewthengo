@@ -27,6 +27,10 @@ import {
   type AirlineSize,
   type Issue,
   type Notice,
+  type Cause,
+  type Reroute,
+  type UsTrip,
+  type DeniedDelay,
 } from "@/lib/checker";
 
 const COUNTRIES: Country[] = ["eu", "uk", "ca", "us"];
@@ -98,6 +102,11 @@ function resultLink(input: CheckerInput): string {
   if (input.acceptedRebooking !== null)
     params.set("rebook", input.acceptedRebooking ? "yes" : "no");
   params.set("passengers", String(input.passengers));
+  if (input.cause) params.set("cause", input.cause);
+  if (input.intraRegion !== null && input.intraRegion !== undefined) params.set("intra", input.intraRegion ? "yes" : "no");
+  if (input.reroute) params.set("reroute", input.reroute);
+  if (input.usTrip) params.set("ustrip", input.usTrip);
+  if (input.deniedDelay) params.set("denieddelay", input.deniedDelay);
   return `${window.location.origin}/claim-checker?${params.toString()}`;
 }
 
@@ -194,6 +203,10 @@ export function CheckerResultCard({
 
   return (
     <div className="card" aria-live="polite">
+      <p className="board-legend">
+        {input.issue === "cancel" ? <span className="board-badge board-badge-cancelled">Cancelled</span> : result.eligible === true ? <span className="board-badge board-badge-3h">3h+</span> : result.eligible === "unclear" ? <span className="board-badge board-badge-2h">2h+</span> : <span className="board-badge board-badge-1h">1h+</span>}
+        <span>{result.eligible === true ? "Green: compensation may apply." : result.eligible === "unclear" ? "More detail needed." : "Compensation does not appear to apply."}</span>
+      </p>
       <h2>{result.headline}</h2>
       <p className="sumline">
         <strong>{result.sentence}</strong>
@@ -266,8 +279,7 @@ export function CheckerResultCard({
             </a>
           </div>
           <p className="hint">
-            A Claim Pack with a letter written for this exact flight is coming
-            soon. It is not for sale yet.
+            <a href="/claim-pack">Claim Pack (USD 29, coming soon)</a> with a letter written for this exact flight. It is not for sale yet. Premium is coming soon too.
           </p>
         </div>
       ) : result.eligible === false ? (
@@ -383,6 +395,11 @@ function inputFromUrl(fallbackCountry?: Country): {
   const rebook = p.get("rebook");
   if (rebook === "yes") input.acceptedRebooking = true;
   else if (rebook === "no") input.acceptedRebooking = false;
+  const cause=p.get("cause"); if(cause==="within"||cause==="safety"||cause==="outside"||cause==="unsure") input.cause=cause;
+  const intra=p.get("intra"); if(intra==="yes") input.intraRegion=true; else if(intra==="no") input.intraRegion=false;
+  const reroute=p.get("reroute"); if(reroute==="exception"||reroute==="none"||reroute==="unsure") input.reroute=reroute;
+  const ustrip=p.get("ustrip"); if(ustrip==="domestic"||ustrip==="international"||ustrip==="unsure") input.usTrip=ustrip;
+  const dd=p.get("denieddelay"); if(dd==="under1"||dd==="1to2"||dd==="2to4"||dd==="4plus"||dd==="unsure") input.deniedDelay=dd;
   const passengers = p.get("passengers");
   if (passengers) {
     const n = Number.parseInt(passengers, 10);
@@ -439,7 +456,7 @@ export default function Checker({
 
   const showDistance = input.country === "eu" || input.country === "uk";
   const showSize = input.country === "ca";
-  const showNotice = input.issue === "cancel" && input.country !== "us";
+  const showNotice = (input.issue === "cancel" && input.country !== "us") || (input.country === "ca" && input.issue === "delay");
   const showUsa = input.country === "us";
 
   return (
@@ -607,9 +624,10 @@ export default function Checker({
                 onChange={(v) => set("delay", v)}
                 onFocus={() => setStep(3)}
                 options={[
-                  { value: "under3", label: "Under 6 hours late" },
-                  { value: "6to9", label: "6 to 9 hours late" },
-                  { value: "9plus", label: "Over 9 hours late" },
+                  { value: "under3", label: "Under 3 hours late" },
+                  { value: "3to6", label: "3 to under 6 hours late" },
+                  { value: "6to9", label: "6 to under 9 hours late" },
+                  { value: "9plus", label: "9 hours or more late" },
                 ]}
               />
             )}
@@ -683,6 +701,39 @@ export default function Checker({
                 ]}
               />
             ) : null}
+            {input.country === "ca" ? (
+              <Select<Cause> id="ck-cause" label="What cause category did the airline give?" value={input.cause ?? "unsure"} onChange={(v) => set("cause", v)} options={[
+                { value: "unsure", label: "Not sure / no category given" },
+                { value: "within", label: "Within airline control, not safety (for example crew or maintenance)" },
+                { value: "safety", label: "Within control but required for safety" },
+                { value: "outside", label: "Outside airline control (for example weather)" },
+              ]} hint="APPR compensation depends on this category." />
+            ) : null}
+            {input.country === "ca" && input.issue !== "bumped" ? (
+              <Select<string> id="ck-carefund" label="Did you accept rebooking, or choose a refund?" value={input.acceptedRebooking === null ? "" : input.acceptedRebooking ? "yes" : "no"} onChange={(v) => set("acceptedRebooking", v === "" ? null : v === "yes")} options={[
+                { value: "", label: "Not sure / not decided" }, { value: "yes", label: "Accepted rebooking" }, { value: "no", label: "Chose a refund instead" },
+              ]} hint="A qualifying refund case pays a flat $400 large / $125 small minimum." />
+            ) : null}
+            {input.country === "eu" && input.distance === "long" ? (
+              <Select<string> id="ck-intra" label="Were both airports inside the EU?" value={input.intraRegion === null || input.intraRegion === undefined ? "" : input.intraRegion ? "yes" : "no"} onChange={(v) => set("intraRegion", v === "" ? null : v === "yes")} options={[
+                { value: "", label: "Not sure" }, { value: "yes", label: "Yes, both inside" }, { value: "no", label: "No" },
+              ]} hint="Over 3,500 km wholly inside pays the middle amount, not the top amount." />
+            ) : null}
+            {(input.country === "eu" || input.country === "uk") && input.issue === "cancel" && input.notice !== "over14" ? (
+              <Select<Reroute> id="ck-reroute" label="Did rerouting meet the exception times?" value={input.reroute ?? "unsure"} onChange={(v) => set("reroute", v)} options={[
+                { value: "unsure", label: "Not sure / no rerouting offered" },
+                { value: "exception", label: "Yes: 7 to 14 days notice, left no more than 2h early and arrived under 4h late; or under 7 days, left no more than 1h early and arrived under 2h late" },
+                { value: "none", label: "No, rerouting was outside those times or none was offered" },
+              ]} />
+            ) : null}
+            {input.country === "us" && input.issue === "bumped" ? (<>
+              <Select<UsTrip> id="ck-ustrip" label="Domestic or international flight?" value={input.usTrip ?? "unsure"} onChange={(v) => set("usTrip", v)} options={[
+                { value: "unsure", label: "Not sure" }, { value: "domestic", label: "Domestic (inside USA)" }, { value: "international", label: "International" },
+              ]} />
+              <Select<DeniedDelay> id="ck-denieddelay" label="How late did substitute transport get you there?" value={input.deniedDelay ?? "unsure"} onChange={(v) => set("deniedDelay", v)} options={[
+                { value: "unsure", label: "Not sure" }, { value: "under1", label: "1 hour late or less" }, { value: "1to2", label: "Over 1 to under 2 hours late" }, { value: "2to4", label: "2 to under 4 hours late" }, { value: "4plus", label: "4 hours or more late" },
+              ]} />
+            </>) : null}
             {showUsa && input.issue === "cancel" ? (
               <>
                 <div className="field">

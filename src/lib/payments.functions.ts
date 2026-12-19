@@ -6,7 +6,7 @@ const ALLOWED_ORIGIN =
   /^https:\/\/([a-z0-9-]+\.)*(reviewthengo\.com|lovable\.app|lovableproject\.com)$|^http:\/\/localhost(:\d+)?$/;
 
 const checkoutInput = z.object({
-  tier: z.enum(["claim-pack", "claim-pack-premium"]),
+  tier: z.literal("claim-pack"), // Premium is coming soon and cannot be sold
   packInputs: z.record(z.unknown()),
   origin: z.string().max(200).regex(ALLOWED_ORIGIN),
   environment: z.enum(["sandbox", "live"]),

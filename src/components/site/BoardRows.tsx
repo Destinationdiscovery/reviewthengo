@@ -32,6 +32,12 @@ export function BoardLegend() {
   );
 }
 
+function checkerHref(f: Flight): string {
+  const country = f.region === "Canada" ? "ca" : f.region === "UK" ? "uk" : f.region === "USA" ? "us" : "eu";
+  const delay = f.status === "cancelled" || (f.delayMinutes ?? 0) >= 540 ? "9plus" : (f.delayMinutes ?? 0) >= 360 ? "6to9" : (f.delayMinutes ?? 0) >= 180 ? "3to6" : "under3";
+  return `/claim-checker?country=${country}&issue=${f.status === "cancelled" ? "cancel" : "delay"}&date=${f.date}&delay=${delay}`;
+}
+
 export function BoardFlightList({ flights }: { flights: Flight[] }) {
   return (
     <ul className="board-list">
@@ -47,7 +53,7 @@ export function BoardFlightList({ flights }: { flights: Flight[] }) {
               · {f.region} · {f.date}
             </span>
           </span>
-          <a className="board-check" href="/claim-checker">
+          <a className="board-check" href={checkerHref(f)}>
             I was on this flight
           </a>
         </li>

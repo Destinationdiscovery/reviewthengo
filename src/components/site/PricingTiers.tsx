@@ -54,8 +54,8 @@ export const PRICING_TIERS = [
   {
     id: "claim-pack-premium",
     name: "Claim Pack Premium",
-    price: "USD 99",
-    tagline: "Everything in Claim Pack, plus reply help.",
+    price: "Coming soon",
+    tagline: "Not for sale. In development.",
     features: [
       "Everything in Claim Pack",
       "Airline reply review template pack",
@@ -139,7 +139,7 @@ export default function PricingTiers({
                   <li key={feature}>{feature}</li>
                 ))}
               </ul>
-              {checkoutEnabled && tier.id !== "free-guide" ? (
+              {checkoutEnabled && tier.id === "claim-pack" ? (
                 <p>
                   <button
                     type="button"

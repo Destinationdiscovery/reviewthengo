@@ -277,8 +277,27 @@ function canada(input, today) {
   if (isPast(deadlineDate, today)) {
     return notEligibleResult(input, `The 1 year deadline to claim passed on ${formatDate(deadlineDate)}.`, rerun);
   }
+  if (input.issue !== "bumped" && input.delay === "under3" && input.acceptedRebooking !== false) {
+    return notEligibleResult(input, "Your flight arrived less than 3 hours late.", rerun);
+  }
+  if (input.cause === "outside" || input.cause === "safety") {
+    return notEligibleResult(input, input.cause === "outside" ? "The cause was outside the airline's control, such as weather. APPR compensation is not payable for that category, although rebooking, care, or a refund may still apply." : "The cause was within the airline's control but required for safety. APPR compensation is not payable for that category, although rebooking and care may still apply.", rerun);
+  }
+  if (input.cause === "unsure" || input.cause === undefined) {
+    return unclearResult(input, "The APPR cause category the airline gave: within its control, within its control but required for safety, or outside its control such as weather. Compensation depends on that category.", deadline);
+  }
   if (input.issue === "bumped") {
     return eligibleResult(input, CA_DENIED[input.delay], deadline, "You were denied boarding, you checked in on time, and the airline could not get you to your destination on time.", nextStep, CA_DENIED_NUM[input.delay], "CAD");
+  }
+  if (input.notice === "over14") {
+    return notEligibleResult(input, "You were informed more than 14 days before departure, so APPR inconvenience compensation is not payable. Rebooking or a refund may still apply.", rerun);
+  }
+  if (input.notice === "unsure" || input.notice === undefined) {
+    return unclearResult(input, "When the airline informed you of the delay or cancellation. APPR compensation requires notice 14 days or less before departure.", deadline);
+  }
+  if (input.acceptedRebooking === false) {
+    const flat = input.size === "small" ? "$125 (small airline)" : input.size === "large" ? "$400 (large airline)" : "$400 for a large airline, $125 for a small airline";
+    return eligibleResult(input, flat, deadline, "The disruption was within the airline's control and not required for safety, you were informed 14 days or less before departure, and you chose a refund instead of rebooking. APPR sets this flat minimum instead of the arrival delay band.", nextStep, input.size === "large" ? 400 : input.size === "small" ? 125 : null, input.size === "unsure" ? null : "CAD");
   }
   if (input.delay === "under3") {
     return notEligibleResult(input, "Your flight arrived less than 3 hours late.", rerun);
@@ -290,7 +309,7 @@ function canada(input, today) {
   return eligibleResult(input, amount, deadline, "Your flight was 3 hours or more late at your final destination, and the delay or cancellation was within the airline's control and not needed for safety.", nextStep, amountValue, amountValue === null ? null : "CAD");
 }
 function europe(input) {
-  const deadline = "the national limit in your country, often 2 to 6 years from your flight date";
+  const deadline = "the national limit (court limit) in your country, often 2 to 6 years from your flight date; file with the airline now, and note a 9 month request rule applies from October 23, 2027";
   const nextStep = "Send a written claim to the airline. Read the free guide to file it yourself.";
   const rerun = "Check your arrival time, notice period, and the reason the airline gave. If that information changes, run the checker again.";
   if (input.issue === "cancel" && input.notice === "over14") {
@@ -299,14 +318,24 @@ function europe(input) {
   if (input.issue === "delay" && input.delay === "under3") {
     return notEligibleResult(input, "Your flight arrived less than 3 hours late.", rerun);
   }
-  const halfPay = input.distance === "long" && (input.delay === "3to4" || input.delay === "3to6");
-  const amount = halfPay ? "300 euros" : EU_AMOUNTS[input.distance];
-  const amountValue = halfPay ? 300 : EU_AMOUNTS_NUM[input.distance];
+  if (input.issue === "cancel" && input.reroute === "exception") {
+    return notEligibleResult(input, "The rerouting offered met the EU261 timing exception for the notice you were given, so cancellation compensation is generally not payable. Care, rebooking, or a refund may still apply.", rerun);
+  }
+  if (input.issue === "cancel" && input.notice !== "over14" && (input.reroute === "unsure" || input.reroute === undefined)) {
+    return unclearResult(input, "Whether any rerouting departed and arrived inside the EU261 exception times for your notice period. That timing can remove cancellation compensation.", deadline);
+  }
+  if (input.distance === "long" && (input.intraRegion === null || input.intraRegion === undefined)) {
+    return unclearResult(input, "Whether both airports were inside the EU. A flight over 3,500 km wholly inside the EU pays 400 euros, not 600.", deadline);
+  }
+  const intraLong = input.distance === "long" && input.intraRegion === true;
+  const halfPay = !intraLong && input.distance === "long" && (input.delay === "3to4" || input.delay === "3to6");
+  const amount = intraLong ? "400 euros" : halfPay ? "300 euros" : EU_AMOUNTS[input.distance];
+  const amountValue = intraLong ? 400 : halfPay ? 300 : EU_AMOUNTS_NUM[input.distance];
   return eligibleResult(input, amount, deadline, "You arrived 3 hours or more late at your final destination, or your flight was cancelled with less than 14 days notice, or you were denied boarding, and it was not caused by an extraordinary circumstance such as severe weather or an air traffic control strike.", nextStep, amountValue, "EUR");
 }
 function uk(input, today) {
   const deadlineDate = addYears(input.flightDate, 6);
-  const deadline = `${formatDate(deadlineDate)}, 6 years from your flight date in England, Wales, and Northern Ireland, 5 years in Scotland`;
+  const deadline = `file with the airline as soon as possible; ${formatDate(deadlineDate)} is only the 6 year court limit in England, Wales, and Northern Ireland (5 years in Scotland), not an airline filing deadline`;
   const nextStep = "Send a written claim to the airline. If it refuses or does not reply within 8 weeks, use its dispute scheme or contact the Civil Aviation Authority. Read the free guide to file it yourself.";
   const rerun = "Check your arrival time, notice period, and the reason the airline gave. If that information changes, run the checker again.";
   if (isPast(deadlineDate, today)) {
@@ -318,6 +347,12 @@ function uk(input, today) {
   if (input.issue === "delay" && input.delay === "under3") {
     return notEligibleResult(input, "Your flight arrived less than 3 hours late.", rerun);
   }
+  if (input.issue === "cancel" && input.reroute === "exception") {
+    return notEligibleResult(input, "The rerouting offered met the UK261 timing exception for the notice you were given, so cancellation compensation is generally not payable. Care, rebooking, or a refund may still apply.", rerun);
+  }
+  if (input.issue === "cancel" && input.notice !== "over14" && (input.reroute === "unsure" || input.reroute === undefined)) {
+    return unclearResult(input, "Whether any rerouting departed and arrived inside the UK261 exception times for your notice period. That timing can remove cancellation compensation.", deadline);
+  }
   const halfPay = input.distance === "long" && (input.delay === "3to4" || input.delay === "3to6");
   const amount = halfPay ? "260 pounds" : UK_AMOUNTS[input.distance];
   const amountValue = halfPay ? 260 : UK_AMOUNTS_NUM[input.distance];
@@ -327,7 +362,14 @@ function usa(input) {
   const rerun = "Check whether you accepted a rebooking or voucher, and how big the change was. If that information changes, run the checker again.";
   const refundDeadline = "no claim deadline, the refund is automatic and due within 7 business days if you paid by card, and within 20 calendar days if you paid another way";
   if (input.issue === "bumped") {
-    const amount = input.delay === "9plus" || input.delay === "6to9" ? "400% of your one-way fare, up to $2,150" : "200% of your one-way fare, up to $1,075";
+    if (!input.usTrip || input.usTrip === "unsure" || !input.deniedDelay || input.deniedDelay === "unsure") {
+      return unclearResult(input, "Whether the flight was domestic or international, and how late substitute transport got you there: under 1 hour, 1 to 2, 2 to 4, or over 4 hours. DOT denied boarding pay depends on both.", "no separate submit deadline, the airline must pay denied boarding compensation at the airport");
+    }
+    if (input.deniedDelay === "under1") {
+      return notEligibleResult(input, "Substitute transport got you there under 1 hour late, so DOT denied boarding compensation is not payable.", rerun);
+    }
+    const fourHundred = input.usTrip === "domestic" ? input.deniedDelay !== "1to2" : input.deniedDelay === "4plus";
+    const amount = fourHundred ? "400% of your one-way fare, up to $2,150" : "200% of your one-way fare, up to $1,075";
     return eligibleResult(input, amount, "no separate submit deadline, the airline must pay denied boarding compensation at the airport", "You were involuntarily denied boarding on an oversold flight leaving the USA, and you checked in on time.", "Ask the airline in writing for the denied boarding compensation and the written statement of your rights. Read the free guide to file it yourself.");
   }
   if (input.issue === "delay") {
@@ -465,6 +507,7 @@ function claimLetter(ctx) {
     p(`I am writing about ${flightLine(ctx)}. The passengers on this booking ` + `claiming are ${ctx.passengerNames.join(", ")}.`),
     p(whatHappened(ctx)),
     p(amountSentence(ctx)),
+    ...input.expenses?.length ? [p(`I also claim my out of pocket expenses listed in the enclosures (${input.expenses.map((e) => `${e.description}: ${e.amount}`).join("; ")}), to the extent the rule and receipts support them. Please itemise any expense you refuse.`)] : [],
     p(`Please pay this amount in money to ${input.paymentMethod ?? "the original payment method"}, ` + "or reply in writing explaining why you believe compensation does not " + "apply, including the specific cause, the category you rely on, and " + "the evidence for it."),
     p(enclosures(ctx)),
     p("Please confirm receipt of this claim and give me a reference number. " + "I understand the airline decides the claim, and I am asking for a " + "written decision."),
@@ -939,10 +982,11 @@ var REGION_RULES = {
     airlineReplyWait: "2 months from the date you sent your claim to the airline, if it has not replied",
     summaryLines: [
       "Rule: EU Regulation 261/2004 (EU261). It covers flights departing from the EU, and flights to the EU on an EU airline.",
-      "Amounts: EUR 250, EUR 400 or EUR 600 by flight distance: up to 1,500 km, 1,500 to 3,500 km, over 3,500 km.",
+      "Amounts: EUR 250 up to 1,500 km; EUR 400 for intra-EU over 1,500 km (including over 3,500 km wholly inside the EU) and other flights 1,500 to 3,500 km; EUR 600 for other flights over 3,500 km.",
       "On a flight over 3,500 km where you arrived 3 to 4 hours late, the amount may be EUR 300, not EUR 600.",
       "Deadline: there is no single EU wide deadline. The time limit is set by the national law of the country, often 2 to 6 years from your flight date. Do not guess it, check the limit for the country you claim in.",
-      "Cancellation: if the airline told you 14 days or more before the cancellation, compensation is generally not payable.",
+      "Cancellation: no compensation if told at least 14 days before, or rerouted inside the exception times: 7 to 14 days notice, depart no more than 2 hours early and arrive under 4 hours late; under 7 days, depart no more than 1 hour early and arrive under 2 hours late.",
+      "Deadline note: no EU-wide deadline now, national court limits apply. A 9 month compensation request rule applies from October 23, 2027.",
       "Where to file: the operating airline first, in writing. Then the national enforcement body (NEB) of the country the flight departed from, or of arrival for a flight from outside the EU to the EU on an EU carrier."
     ],
     regulatorLimit: "Check the national enforcement body's own website for what it can and cannot do before you send your complaint."
@@ -966,7 +1010,7 @@ var REGION_RULES = {
       "Amounts: GBP 220, GBP 350 or GBP 520 by flight distance: up to 1,500 km, 1,500 to 3,500 km, over 3,500 km.",
       "On a flight over 3,500 km where you arrived 3 to 4 hours late, the amount may be GBP 260, not GBP 520.",
       "Deadline: UK261 itself sets no fixed deadline for writing to the airline, so file as soon as possible. The court time limit is 6 years from the incident in England, Wales and Northern Ireland, and 5 years in Scotland. The court limit is not your filing deadline.",
-      "Cancellation: if the airline told you 14 days or more before the cancellation, compensation is generally not payable.",
+      "Cancellation: no compensation if told at least 14 days before, or rerouted inside the exception times: 7 to 14 days notice, depart no more than 2 hours early and arrive under 4 hours late; under 7 days, depart no more than 1 hour early and arrive under 2 hours late. UK261 amounts are distance only, no intra-UK middle band.",
       "Where to file: the operating airline first, in writing. Then its approved ADR scheme where it has one, within 12 months of the airline's final response, or the CAA Passenger Advice and Complaints Team (PACT)."
     ],
     regulatorLimit: "PACT gives an opinion, it cannot order the airline to pay."
@@ -988,7 +1032,7 @@ var REGION_RULES = {
       "Rule: Canada Air Passenger Protection Regulations (APPR). It covers flights to, from and within Canada, including connecting flights.",
       "Amounts for delay or cancellation: CAD 400, CAD 700 or CAD 1,000 on a large airline, CAD 125, CAD 250 or CAD 500 on a small airline, for arrival delays of 3, 6 and 9 hours.",
       "Amounts for denied boarding: CAD 900, CAD 1,800 or CAD 2,400.",
-      "Applies when your flight arrived 3 hours or more late at your final destination, and the delay or cancellation was within the airline's control and not needed for safety.",
+      "Compensation only when within the airline's control and not required for safety, you were informed 14 days or less before departure, and you arrived 3 hours or more late. Safety-required and outside-control cases, including weather making safe operation impossible, get rebooking, care, or refund rights but no inconvenience compensation. A qualifying refund instead of rebooking pays a flat CAD 400 large / CAD 125 small minimum.",
       "Deadline: claim in writing within 1 year of your flight date. The airline must pay or give you a written explanation within 30 days of receiving your written request.",
       "Vouchers: compensation must be paid in money unless the alternative is worth more, its value is given in writing, it never expires, and you confirm in writing that you choose it. You do not have to accept a voucher.",
       "Where to file: the airline that operated your flight first, in writing. Then the Canadian Transportation Agency (CTA) if 30 days pass with no payment and no explanation."
@@ -1011,7 +1055,7 @@ var REGION_RULES = {
       "Rule: US Department of Transportation (DOT) rules. They work differently from the other three rules: there is no fixed payment for a delay alone.",
       "Delays: the USA has no fixed cash payment for a delay alone. You may be eligible for a refund only if the flight was cancelled or significantly changed and you chose not to travel.",
       "Refunds: if your flight was cancelled or significantly changed and you did not accept a rebooking, credit or voucher, the airline must refund the price of the unused part of your ticket to your original payment method: within 7 business days if you paid by card, within 20 calendar days if you paid another way.",
-      "Denied boarding: if you were involuntarily denied boarding on an oversold flight, compensation is 200% of your one way fare, up to USD 1,075, or 400% of your one way fare, up to USD 2,150, depending on how late you arrived. The airline must pay it at the airport on the same day, or within 24 hours if substitute transport leaves before payment can be made.",
+      "Denied boarding: substitute arrival 1 hour or less late pays nothing. Domestic over 1 to under 2 hours, or international over 1 to under 4 hours: 200% of one way fare up to USD 1,075. Domestic 2 hours or more, or international 4 hours or more, or no qualifying alternate: 400% up to USD 2,150. The airline must pay it at the airport on the same day, or within 24 hours if substitute transport leaves before payment can be made.",
       "Where to file: the operating airline first, in writing. Then the US Department of Transportation (DOT) through ACERS at https://airconsumer.dot.gov/consumer/s/"
     ],
     regulatorLimit: "A DOT complaint creates a regulatory record and requires the airline to respond to you, it does not by itself order the airline to pay you."
@@ -1174,6 +1218,13 @@ var DELAYS = [
 var DISTANCES = ["short", "medium", "long"];
 var SIZES = ["large", "small", "unsure"];
 var NOTICES = ["under7", "7to14", "over14", "unsure"];
+var CAUSES = ["within", "safety", "outside", "unsure"];
+var REROUTES = ["exception", "none", "unsure"];
+var US_TRIPS = ["domestic", "international", "unsure"];
+var DENIED_DELAYS = ["under1", "1to2", "2to4", "4plus", "unsure"];
+function optionalOneOf(value, allowed, fallback) {
+  return typeof value === "string" && allowed.includes(value) ? value : fallback;
+}
 function packInputFromOrder(tier, rawInputs, today) {
   const raw = asRecord(rawInputs);
   const rawPassenger = asRecord(raw["passenger"]);
@@ -1207,6 +1258,10 @@ function packInputFromOrder(tier, rawInputs, today) {
     ...optional("actualArrival", 60),
     ...optional("airlineReason", 600),
     ...optional("paymentMethod", 120),
+    ...Array.isArray(raw["expenses"]) ? { expenses: raw["expenses"].slice(0, 20).map((e) => {
+      const r = asRecord(e);
+      return { description: text(r["description"], 120), amount: text(r["amount"], 40) };
+    }).filter((e) => e.description) } : {},
     ...today ? { today, letterDate: today } : {},
     checker: {
       country: oneOf(rawChecker["country"], COUNTRIES, "checker.country"),
@@ -1217,7 +1272,12 @@ function packInputFromOrder(tier, rawInputs, today) {
       notice: oneOf(rawChecker["notice"], NOTICES, "checker.notice"),
       ticketPrice: text(rawChecker["ticketPrice"], 12).replace(/[^0-9.]/g, ""),
       acceptedRebooking: typeof accepted === "boolean" ? accepted : null,
-      passengers: 1 + additionalPassengers.length
+      passengers: 1 + additionalPassengers.length,
+      cause: optionalOneOf(rawChecker["cause"], CAUSES, "unsure"),
+      intraRegion: typeof rawChecker["intraRegion"] === "boolean" ? rawChecker["intraRegion"] : null,
+      reroute: optionalOneOf(rawChecker["reroute"], REROUTES, "unsure"),
+      usTrip: optionalOneOf(rawChecker["usTrip"], US_TRIPS, "unsure"),
+      deniedDelay: optionalOneOf(rawChecker["deniedDelay"], DENIED_DELAYS, "unsure")
     }
   };
 }

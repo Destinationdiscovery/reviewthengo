@@ -53,14 +53,9 @@ function ClaimPackPage() {
         </p>
         <p className="lede">
           <strong>
-            The Claim Pack and the Money Guide are not for sale yet.
+            The Claim Pack is not for sale yet, and Premium is coming soon.
           </strong>{" "}
           There is no checkout on this site right now, and no payment is taken.
-        </p>
-        <p className="lede">
-          The Money Guide is a shorter starting point: it explains the rule
-          behind the amount the checker showed, with the amounts, the deadlines,
-          and the filing steps. It is information, not personalised letters.
         </p>
         <p className="hint">
           Checking flight status today? See{" "}
@@ -77,15 +72,15 @@ function ClaimPackPage() {
         <div className="wrap">
           <h2 className="s">What will be in the pack.</h2>
           <p className="sub">
-            1 pack, 7 documents, 3 letters, 1 deadline sheet, PDF plus web
-            checklist, no account, no password, no subscription.
+            1 pack, 8 documents, 3 letters, 1 deadline sheet, PDF and editable
+            DOCX, no account, no password, no subscription.
           </p>
           <div className="tools">
             <div className="tool">
               <h3>Personalised claim letter</h3>
               <p>
-                Written for your exact flight, using the official form and the
-                details you entered.
+                Written for your exact flight from the details you entered. If the
+                airline has its own claim form, use that form as well.
               </p>
             </div>
             <div className="tool">
@@ -199,7 +194,8 @@ function ClaimPackPage() {
               Rules change. Check the official regulation and your airline
               tariff before you file. The version date on your pack shows when
               it was last checked. Read the full{" "}
-              <a href="/disclaimer">disclaimer</a>.
+              <a href="/disclaimer">disclaimer</a> and the draft{" "}
+              <a href="/terms-of-sale">terms of sale and refund policy</a>.
             </p>
           </div>
         </div>

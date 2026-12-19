@@ -58,7 +58,7 @@ function Disclaimer() {
       <p>
         We do not file, send or negotiate any claim or complaint for you. The
         checker gives you the rule, the amount and the deadline, and the pack
-        gives you the official form and the steps. You check it, fill it in, and
+        gives you letters and the steps. You check it, fill it in, and
         send it yourself. We never ask for or hold your claim documents.
       </p>
 

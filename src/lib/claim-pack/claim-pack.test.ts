@@ -20,7 +20,7 @@ function base(over: Partial<ClaimPackInput>): ClaimPackInput {
     bookingReference: "ABC123",
     letterDate: TODAY,
     today: TODAY,
-    checker: { ...DEFAULT_INPUT, country: "ca", size: "large", delay: "9plus" },
+    checker: { ...DEFAULT_INPUT, country: "ca", size: "large", delay: "9plus", cause: "within", notice: "under7" },
     ...over,
   };
 }
@@ -49,6 +49,7 @@ const REGION_CASES: Array<{
         country: "eu",
         distance: "long",
         delay: "9plus",
+        intraRegion: false,
       },
     },
     amount: "600 euros",
@@ -81,6 +82,8 @@ const REGION_CASES: Array<{
         country: "us",
         issue: "bumped",
         delay: "9plus",
+        usTrip: "international",
+        deniedDelay: "4plus",
       },
     },
     amount: "400% of your one-way fare, up to $2,150",

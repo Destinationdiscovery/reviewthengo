@@ -179,6 +179,7 @@ function claimLetter(ctx: PackContext): PackDocument {
       ),
       p(whatHappened(ctx)),
       p(amountSentence(ctx)),
+      ...(input.expenses?.length ? [p(`I also claim my out of pocket expenses listed in the enclosures (${input.expenses.map((e) => `${e.description}: ${e.amount}`).join("; ")}), to the extent the rule and receipts support them. Please itemise any expense you refuse.`)] : []),
       p(
         `Please pay this amount in money to ${input.paymentMethod ?? "the original payment method"}, ` +
           "or reply in writing explaining why you believe compensation does not " +

@@ -14,6 +14,10 @@ import {
   type Distance,
   type Issue,
   type Notice,
+  type Cause,
+  type Reroute,
+  type UsTrip,
+  type DeniedDelay,
 } from "@/lib/checker";
 
 type Details = {
@@ -36,6 +40,15 @@ type Details = {
   notice: Notice;
   ticketPrice: string;
   acceptedRebooking: "" | "yes" | "no";
+  scheduledArrival: string;
+  actualArrival: string;
+  expenses: string;
+  paymentMethod: string;
+  cause: Cause;
+  intraRegion: "" | "yes" | "no";
+  reroute: Reroute;
+  usTrip: UsTrip;
+  deniedDelay: DeniedDelay;
 };
 
 const EMPTY: Details = {
@@ -58,6 +71,15 @@ const EMPTY: Details = {
   notice: DEFAULT_INPUT.notice,
   ticketPrice: "",
   acceptedRebooking: "",
+  scheduledArrival: "",
+  actualArrival: "",
+  expenses: "",
+  paymentMethod: "",
+  cause: "unsure",
+  intraRegion: "",
+  reroute: "unsure",
+  usTrip: "unsure",
+  deniedDelay: "unsure",
 };
 
 const COUNTRIES: Country[] = ["eu", "uk", "ca", "us"];
@@ -78,6 +100,10 @@ export function toPackInputs(d: Details): Record<string, unknown> {
     arrival: d.arrival,
     bookingReference: d.bookingReference,
     airlineReason: d.airlineReason,
+    scheduledArrival: d.scheduledArrival,
+    actualArrival: d.actualArrival,
+    expenses: d.expenses.split(/\n/).map((line) => line.trim()).filter(Boolean).map((line) => { const i = line.lastIndexOf(":"); return i > 0 ? { description: line.slice(0, i).trim(), amount: line.slice(i + 1).trim() } : { description: line, amount: "" }; }),
+    paymentMethod: d.paymentMethod || undefined,
     checker: {
       country: d.country,
       issue: d.issue,
@@ -88,6 +114,11 @@ export function toPackInputs(d: Details): Record<string, unknown> {
       ticketPrice: d.ticketPrice,
       acceptedRebooking:
         d.acceptedRebooking === "" ? null : d.acceptedRebooking === "yes",
+      cause: d.cause,
+      intraRegion: d.intraRegion === "" ? null : d.intraRegion === "yes",
+      reroute: d.reroute,
+      usTrip: d.usTrip,
+      deniedDelay: d.deniedDelay,
     },
   };
 }
@@ -250,6 +281,10 @@ export default function PackDetailsForm({
               value={d.airlineReason}
               onChange={(v) => set("airlineReason", v)}
             />
+            <TextField id="pd-sched" label="Scheduled arrival time (optional)" value={d.scheduledArrival} onChange={(v) => set("scheduledArrival", v)} hint="For example 14:30 on the flight date." />
+            <TextField id="pd-actual" label="Actual arrival time (optional)" value={d.actualArrival} onChange={(v) => set("actualArrival", v)} />
+            <TextField id="pd-expenses" label="Out of pocket expenses, one per line as item: amount (optional)" value={d.expenses} onChange={(v) => set("expenses", v)} hint="For example Hotel: CAD 180. Keep receipts." />
+            <TextField id="pd-paymethod" label="How you want to be paid (optional)" value={d.paymentMethod} onChange={(v) => set("paymentMethod", v)} hint="Default: original payment method." />
             <SelectField<Country>
               id="pd-country"
               label="Where did your flight start?"
@@ -295,9 +330,10 @@ export default function PackDetailsForm({
                 value={d.delay}
                 onChange={(v) => set("delay", v)}
                 options={[
-                  { value: "under3", label: "Under 6 hours late" },
-                  { value: "6to9", label: "6 to 9 hours late" },
-                  { value: "9plus", label: "Over 9 hours late" },
+                  { value: "under3", label: "Under 3 hours late" },
+                  { value: "3to6", label: "3 to under 6 hours late" },
+                  { value: "6to9", label: "6 to under 9 hours late" },
+                  { value: "9plus", label: "9 hours or more late" },
                 ]}
               />
             )}
@@ -327,7 +363,7 @@ export default function PackDetailsForm({
                 ]}
               />
             ) : null}
-            {d.issue === "cancel" && d.country !== "us" ? (
+            {(d.issue === "cancel" && d.country !== "us") || (d.country === "ca" && d.issue === "delay") ? (
               <SelectField<Notice>
                 id="pd-notice"
                 label="How much notice did the airline give you?"
@@ -341,6 +377,37 @@ export default function PackDetailsForm({
                 ]}
               />
             ) : null}
+            {d.country === "ca" ? (<>
+              <SelectField<Cause> id="pd-cause" label="APPR cause category" value={d.cause} onChange={(v) => set("cause", v)} options={[
+                { value: "unsure", label: "Not sure / no category given" },
+                { value: "within", label: "Within control, not safety" },
+                { value: "safety", label: "Within control but required for safety" },
+                { value: "outside", label: "Outside control, for example weather" },
+              ]} />
+              {d.issue !== "bumped" ? <SelectField<"" | "yes" | "no"> id="pd-carefund" label="Rebooking or refund?" value={d.acceptedRebooking} onChange={(v) => set("acceptedRebooking", v)} options={[
+                { value: "", label: "Not sure / not decided" }, { value: "yes", label: "Accepted rebooking" }, { value: "no", label: "Chose a refund instead" },
+              ]} /> : null}
+            </>) : null}
+            {d.country === "eu" && d.distance === "long" ? (
+              <SelectField<"" | "yes" | "no"> id="pd-intra" label="Were both airports inside the EU?" value={d.intraRegion} onChange={(v) => set("intraRegion", v)} options={[
+                { value: "", label: "Not sure" }, { value: "yes", label: "Yes, both inside EU" }, { value: "no", label: "No" },
+              ]} />
+            ) : null}
+            {(d.country === "eu" || d.country === "uk") && d.issue === "cancel" && d.notice !== "over14" ? (
+              <SelectField<Reroute> id="pd-reroute" label="Did rerouting meet the exception times?" value={d.reroute} onChange={(v) => set("reroute", v)} options={[
+                { value: "unsure", label: "Not sure / no rerouting offered" },
+                { value: "exception", label: "Yes, inside exception departure and arrival times" },
+                { value: "none", label: "No, outside those times or none offered" },
+              ]} />
+            ) : null}
+            {d.country === "us" && d.issue === "bumped" ? (<>
+              <SelectField<UsTrip> id="pd-ustrip" label="Domestic or international?" value={d.usTrip} onChange={(v) => set("usTrip", v)} options={[
+                { value: "unsure", label: "Not sure" }, { value: "domestic", label: "Domestic" }, { value: "international", label: "International" },
+              ]} />
+              <SelectField<DeniedDelay> id="pd-denieddelay" label="Substitute transport arrival delay" value={d.deniedDelay} onChange={(v) => set("deniedDelay", v)} options={[
+                { value: "unsure", label: "Not sure" }, { value: "under1", label: "1 hour or less" }, { value: "1to2", label: "Over 1 to under 2 hours" }, { value: "2to4", label: "2 to under 4 hours" }, { value: "4plus", label: "4 hours or more" },
+              ]} />
+            </>) : null}
             {d.country === "us" && d.issue === "cancel" ? (
               <>
                 <TextField

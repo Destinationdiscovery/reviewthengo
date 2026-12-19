@@ -97,6 +97,7 @@ export async function startCheckout(
   packInputs: Record<string, unknown> = {},
 ): Promise<string> {
   const environment = paymentsEnvironment();
+  if (tier !== "claim-pack") throw new Error("premium_coming_soon");
   if (!isCheckoutEnabled() || !environment) {
     throw new Error("checkout_disabled");
   }

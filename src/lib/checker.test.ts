@@ -4,7 +4,7 @@ import { checkFlight, DEFAULT_INPUT, type CheckerInput } from "@/lib/checker";
 const TODAY = "2026-12-09";
 
 function input(over: Partial<CheckerInput>): CheckerInput {
-  return { ...DEFAULT_INPUT, flightDate: "2026-11-01", ...over };
+  return { ...DEFAULT_INPUT, flightDate: "2026-11-01", cause: "within", notice: "under7", intraRegion: false, reroute: "none", usTrip: "domestic", deniedDelay: "4plus", ...over };
 }
 
 describe("checker, exact result wording", () => {
@@ -252,5 +252,36 @@ describe("checker, numeric amount for party totals", () => {
 
   it("default passenger count is 1", () => {
     expect(DEFAULT_INPUT.passengers).toBe(1);
+  });
+});
+
+describe("checker, Dec 19 2026 accuracy fixes", () => {
+  it("US domestic bumped 1to2 pays 200, 2to4 pays 400, under1 none", () => {
+    expect(checkFlight(input({country:"us",issue:"bumped",usTrip:"domestic",deniedDelay:"1to2"}),TODAY).sentence).toContain("200%");
+    expect(checkFlight(input({country:"us",issue:"bumped",usTrip:"domestic",deniedDelay:"2to4"}),TODAY).sentence).toContain("400%");
+    expect(checkFlight(input({country:"us",issue:"bumped",usTrip:"domestic",deniedDelay:"under1"}),TODAY).eligible).toBe(false);
+  });
+  it("US international bumped 2to4 pays 200, 4plus pays 400", () => {
+    expect(checkFlight(input({country:"us",issue:"bumped",usTrip:"international",deniedDelay:"2to4"}),TODAY).sentence).toContain("200%");
+    expect(checkFlight(input({country:"us",issue:"bumped",usTrip:"international",deniedDelay:"4plus"}),TODAY).sentence).toContain("400%");
+  });
+  it("EU intra long pays 400 not 600, UK long pays 520 distance only", () => {
+    expect(checkFlight(input({country:"eu",distance:"long",delay:"9plus",intraRegion:true}),TODAY).amountValue).toBe(400);
+    expect(checkFlight(input({country:"uk",distance:"long",delay:"9plus",intraRegion:true}),TODAY).amountValue).toBe(520);
+  });
+  it("EU and UK reroute exception removes cancellation compensation, unsure is unclear", () => {
+    expect(checkFlight(input({country:"eu",issue:"cancel",notice:"7to14",reroute:"exception",distance:"medium"}),TODAY).eligible).toBe(false);
+    expect(checkFlight(input({country:"uk",issue:"cancel",notice:"under7",reroute:"exception",distance:"medium"}),TODAY).eligible).toBe(false);
+    expect(checkFlight(input({country:"eu",issue:"cancel",notice:"under7",reroute:"unsure",distance:"medium"}),TODAY).eligible).toBe("unclear");
+  });
+  it("Canada weather and safety no compensation, unsure unclear, refund flat 400", () => {
+    expect(checkFlight(input({country:"ca",cause:"outside",delay:"9plus"}),TODAY).eligible).toBe(false);
+    expect(checkFlight(input({country:"ca",cause:"safety",delay:"9plus"}),TODAY).eligible).toBe(false);
+    expect(checkFlight(input({country:"ca",cause:"unsure",delay:"9plus"}),TODAY).eligible).toBe("unclear");
+    const r=checkFlight(input({country:"ca",cause:"within",size:"large",delay:"9plus",acceptedRebooking:false}),TODAY);
+    expect(r.amountValue).toBe(400);
+  });
+  it("UK deadline wording is court limit not filing deadline", () => {
+    expect(checkFlight(input({country:"uk",distance:"medium",delay:"6to9"}),TODAY).deadline).toContain("court limit");
   });
 });

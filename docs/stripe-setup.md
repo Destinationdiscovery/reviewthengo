@@ -1,6 +1,6 @@
 # ReviewThenGo Claim Pack payments
 
-Claim Pack USD 29, Claim Pack Premium USD 99, one-time, sold through
+Claim Pack USD 29 one-time. Premium is coming soon and cannot be sold: pricing shows coming soon, checkout server rejects premium tier, sold through
 Lovable Payments (Stripe, managed by Lovable). There are no payment keys,
 price IDs or webhook secrets to copy anywhere: Lovable provisions them.
 Nothing is for sale until both enable flags are turned on deliberately.
@@ -92,7 +92,8 @@ Lovable. Without a token for the build, buying stays closed.
 - [ ] Sending domain verified so order and refund emails deliver; repeat
       the test purchase and confirm the email link downloads.
 - [ ] Real notification delivery confirmed on the preview endpoint.
-- [ ] Terms of sale and refund policy pages live and linked.
+- [x] Terms of sale and refund policy draft page at /terms-of-sale, linked from /claim-pack. Tommy approves final refund stance before sales.
+- [ ] Resend: verify reviewthengo.com sending domain in Resend (add DKIM/SPF DNS records Resend shows), set RESEND_API_KEY and EMAIL_FROM secrets, send test order email, confirm download link works. Until then buyers rely on success page only, do not go live.
 - [ ] Tommy claims the payments account and finishes go-live in the
       Payments tab; add `charge.refunded` and `charge.dispute.created` to
       the live notification endpoint.

@@ -27,6 +27,8 @@ describe("Checker component", () => {
     setDate("2026-11-01");
     setSelect("How late did you arrive at your final destination?", "4to6");
     setSelect("Airline size in Canada", "large");
+    setSelect("What cause category did the airline give?", "within");
+    setSelect("How much notice did the airline give you?", "under7");
     submit();
     expect(
       screen.getByText(
@@ -60,6 +62,8 @@ describe("Checker component", () => {
     pickCountry("USA, US DOT");
     setDate("2026-11-01");
     setSelect("What happened to your flight?", "bumped");
+    setSelect("Domestic or international flight?", "domestic");
+    setSelect("How late did substitute transport get you there?", "1to2");
     submit();
     expect(
       screen.getByText(
@@ -105,6 +109,7 @@ describe("Checker component", () => {
     setDate("2026-11-01");
     setSelect("How late did you arrive at your final destination?", "9plus");
     setSelect("Flight distance", "long");
+    setSelect("Were both airports inside the EU?", "no");
     const passengers = screen.getByLabelText(
       "How many passengers are claiming?",
     ) as HTMLInputElement;
@@ -131,13 +136,13 @@ describe("Checker component", () => {
     window.history.pushState(
       {},
       "",
-      "/claim-checker?country=eu&issue=delay&date=2026-11-01&delay=9plus&distance=long&passengers=2",
+      "/claim-checker?country=eu&issue=delay&date=2026-11-01&delay=9plus&distance=long&passengers=2&intra=no",
     );
     try {
       render(<Checker />);
       expect(
         screen.getByText(
-          "Based on the information you entered, you may be eligible for 600 euros, with a deadline of the national limit in your country, often 2 to 6 years from your flight date to submit.",
+          "Based on the information you entered, you may be eligible for 600 euros, with a deadline of the national limit (court limit) in your country, often 2 to 6 years from your flight date; file with the airline now, and note a 9 month request rule applies from October 23, 2027 to submit.",
         ),
       ).toBeTruthy();
       expect(screen.getByText("For your party of 2:")).toBeTruthy();

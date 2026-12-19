@@ -47,6 +47,7 @@ const PAGES: { path: string; lastmod: string }[] = [
   { path: "/missed-flight-travel-insurance", lastmod: "2026-12-12" },
   { path: "/disclaimer", lastmod: "2026-12-12" },
   { path: "/privacy-policy", lastmod: "2026-12-12" },
+  { path: "/terms-of-sale", lastmod: "2026-12-19" },
 ];
 // Airport pages, straight from the board index: same list and same slug
 // logic as the routes, lastmod = newest archived board date.

@@ -19,6 +19,10 @@ import type {
   Distance,
   Issue,
   Notice,
+  Cause,
+  Reroute,
+  UsTrip,
+  DeniedDelay,
 } from "../checker";
 import { zipStored } from "./docx";
 import { generateClaimPack } from "./index";
@@ -66,6 +70,13 @@ const DELAYS: readonly DelayBand[] = [
 const DISTANCES: readonly Distance[] = ["short", "medium", "long"];
 const SIZES: readonly AirlineSize[] = ["large", "small", "unsure"];
 const NOTICES: readonly Notice[] = ["under7", "7to14", "over14", "unsure"];
+const CAUSES: readonly Cause[] = ["within", "safety", "outside", "unsure"];
+const REROUTES: readonly Reroute[] = ["exception", "none", "unsure"];
+const US_TRIPS: readonly UsTrip[] = ["domestic", "international", "unsure"];
+const DENIED_DELAYS: readonly DeniedDelay[] = ["under1", "1to2", "2to4", "4plus", "unsure"];
+function optionalOneOf<T extends string>(value: unknown, allowed: readonly T[], fallback: T): T {
+  return typeof value === "string" && (allowed as readonly string[]).includes(value) ? value as T : fallback;
+}
 
 /** Build generator input from the answers stored on the order. */
 export function packInputFromOrder(
@@ -113,6 +124,7 @@ export function packInputFromOrder(
     ...optional("actualArrival", 60),
     ...optional("airlineReason", 600),
     ...optional("paymentMethod", 120),
+    ...(Array.isArray(raw["expenses"]) ? { expenses: raw["expenses"].slice(0, 20).map((e) => { const r = asRecord(e); return { description: text(r["description"], 120), amount: text(r["amount"], 40) }; }).filter((e) => e.description) } : {}),
     ...(today ? { today, letterDate: today } : {}),
     checker: {
       country: oneOf(rawChecker["country"], COUNTRIES, "checker.country"),
@@ -124,6 +136,11 @@ export function packInputFromOrder(
       ticketPrice: text(rawChecker["ticketPrice"], 12).replace(/[^0-9.]/g, ""),
       acceptedRebooking: typeof accepted === "boolean" ? accepted : null,
       passengers: 1 + additionalPassengers.length,
+      cause: optionalOneOf(rawChecker["cause"], CAUSES, "unsure"),
+      intraRegion: typeof rawChecker["intraRegion"] === "boolean" ? rawChecker["intraRegion"] : null,
+      reroute: optionalOneOf(rawChecker["reroute"], REROUTES, "unsure"),
+      usTrip: optionalOneOf(rawChecker["usTrip"], US_TRIPS, "unsure"),
+      deniedDelay: optionalOneOf(rawChecker["deniedDelay"], DENIED_DELAYS, "unsure"),
     },
   };
 }

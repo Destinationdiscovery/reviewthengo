@@ -23,16 +23,13 @@ describe("Claim Pack pricing tiers", () => {
     expect(screen.queryByRole("button", { name: /Buy the/ })).toBeNull();
     expect(screen.getAllByText("Join the waitlist")).toHaveLength(2);
   });
-  it("shows USD 29 and USD 99 buy buttons only when checkout is enabled", () => {
+  it("shows only USD 29 buy button when checkout is enabled, Premium coming soon", () => {
     render(<PricingTiers checkoutEnabled />);
     expect(
       screen.getByRole("button", { name: "Buy the Claim Pack: USD 29" }),
     ).toBeTruthy();
-    expect(
-      screen.getByRole("button", {
-        name: "Buy the Claim Pack Premium: USD 99",
-      }),
-    ).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /Premium/ })).toBeNull();
+    expect(screen.getByText(/Claim Pack Premium: Coming soon/)).toBeTruthy();
     expect(screen.queryByText(/Coming soon\. Not for sale yet/)).toBeNull();
   });
 });

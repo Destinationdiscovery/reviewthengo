@@ -41,10 +41,11 @@ export const REGION_RULES: Record<ClaimPackRegion, RegionRules> = {
       "2 months from the date you sent your claim to the airline, if it has not replied",
     summaryLines: [
       "Rule: EU Regulation 261/2004 (EU261). It covers flights departing from the EU, and flights to the EU on an EU airline.",
-      "Amounts: EUR 250, EUR 400 or EUR 600 by flight distance: up to 1,500 km, 1,500 to 3,500 km, over 3,500 km.",
+      "Amounts: EUR 250 up to 1,500 km; EUR 400 for intra-EU over 1,500 km (including over 3,500 km wholly inside the EU) and other flights 1,500 to 3,500 km; EUR 600 for other flights over 3,500 km.",
       "On a flight over 3,500 km where you arrived 3 to 4 hours late, the amount may be EUR 300, not EUR 600.",
       "Deadline: there is no single EU wide deadline. The time limit is set by the national law of the country, often 2 to 6 years from your flight date. Do not guess it, check the limit for the country you claim in.",
-      "Cancellation: if the airline told you 14 days or more before the cancellation, compensation is generally not payable.",
+      "Cancellation: no compensation if told at least 14 days before, or rerouted inside the exception times: 7 to 14 days notice, depart no more than 2 hours early and arrive under 4 hours late; under 7 days, depart no more than 1 hour early and arrive under 2 hours late.",
+      "Deadline note: no EU-wide deadline now, national court limits apply. A 9 month compensation request rule applies from October 23, 2027.",
       "Where to file: the operating airline first, in writing. Then the national enforcement body (NEB) of the country the flight departed from, or of arrival for a flight from outside the EU to the EU on an EU carrier.",
     ],
     regulatorLimit:
@@ -72,7 +73,7 @@ export const REGION_RULES: Record<ClaimPackRegion, RegionRules> = {
       "Amounts: GBP 220, GBP 350 or GBP 520 by flight distance: up to 1,500 km, 1,500 to 3,500 km, over 3,500 km.",
       "On a flight over 3,500 km where you arrived 3 to 4 hours late, the amount may be GBP 260, not GBP 520.",
       "Deadline: UK261 itself sets no fixed deadline for writing to the airline, so file as soon as possible. The court time limit is 6 years from the incident in England, Wales and Northern Ireland, and 5 years in Scotland. The court limit is not your filing deadline.",
-      "Cancellation: if the airline told you 14 days or more before the cancellation, compensation is generally not payable.",
+      "Cancellation: no compensation if told at least 14 days before, or rerouted inside the exception times: 7 to 14 days notice, depart no more than 2 hours early and arrive under 4 hours late; under 7 days, depart no more than 1 hour early and arrive under 2 hours late. UK261 amounts are distance only, no intra-UK middle band.",
       "Where to file: the operating airline first, in writing. Then its approved ADR scheme where it has one, within 12 months of the airline's final response, or the CAA Passenger Advice and Complaints Team (PACT).",
     ],
     regulatorLimit:
@@ -96,7 +97,7 @@ export const REGION_RULES: Record<ClaimPackRegion, RegionRules> = {
       "Rule: Canada Air Passenger Protection Regulations (APPR). It covers flights to, from and within Canada, including connecting flights.",
       "Amounts for delay or cancellation: CAD 400, CAD 700 or CAD 1,000 on a large airline, CAD 125, CAD 250 or CAD 500 on a small airline, for arrival delays of 3, 6 and 9 hours.",
       "Amounts for denied boarding: CAD 900, CAD 1,800 or CAD 2,400.",
-      "Applies when your flight arrived 3 hours or more late at your final destination, and the delay or cancellation was within the airline's control and not needed for safety.",
+      "Compensation only when within the airline's control and not required for safety, you were informed 14 days or less before departure, and you arrived 3 hours or more late. Safety-required and outside-control cases, including weather making safe operation impossible, get rebooking, care, or refund rights but no inconvenience compensation. A qualifying refund instead of rebooking pays a flat CAD 400 large / CAD 125 small minimum.",
       "Deadline: claim in writing within 1 year of your flight date. The airline must pay or give you a written explanation within 30 days of receiving your written request.",
       "Vouchers: compensation must be paid in money unless the alternative is worth more, its value is given in writing, it never expires, and you confirm in writing that you choose it. You do not have to accept a voucher.",
       "Where to file: the airline that operated your flight first, in writing. Then the Canadian Transportation Agency (CTA) if 30 days pass with no payment and no explanation.",
@@ -122,7 +123,7 @@ export const REGION_RULES: Record<ClaimPackRegion, RegionRules> = {
       "Rule: US Department of Transportation (DOT) rules. They work differently from the other three rules: there is no fixed payment for a delay alone.",
       "Delays: the USA has no fixed cash payment for a delay alone. You may be eligible for a refund only if the flight was cancelled or significantly changed and you chose not to travel.",
       "Refunds: if your flight was cancelled or significantly changed and you did not accept a rebooking, credit or voucher, the airline must refund the price of the unused part of your ticket to your original payment method: within 7 business days if you paid by card, within 20 calendar days if you paid another way.",
-      "Denied boarding: if you were involuntarily denied boarding on an oversold flight, compensation is 200% of your one way fare, up to USD 1,075, or 400% of your one way fare, up to USD 2,150, depending on how late you arrived. The airline must pay it at the airport on the same day, or within 24 hours if substitute transport leaves before payment can be made.",
+      "Denied boarding: substitute arrival 1 hour or less late pays nothing. Domestic over 1 to under 2 hours, or international over 1 to under 4 hours: 200% of one way fare up to USD 1,075. Domestic 2 hours or more, or international 4 hours or more, or no qualifying alternate: 400% up to USD 2,150. The airline must pay it at the airport on the same day, or within 24 hours if substitute transport leaves before payment can be made.",
       "Where to file: the operating airline first, in writing. Then the US Department of Transportation (DOT) through ACERS at https://airconsumer.dot.gov/consumer/s/",
     ],
     regulatorLimit:
