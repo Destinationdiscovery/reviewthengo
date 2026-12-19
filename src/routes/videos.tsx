@@ -3,9 +3,10 @@ import { pageHead } from "@/lib/seo";
 import ExplainerVideo from "@/components/site/ExplainerVideo";
 import toolsCss from "../tools.css?url";
 
-const TITLE = "Watch: Flight and Travel Insurance Videos | ReviewThenGo";
+const TITLE =
+  "Delayed or Cancelled Flight Videos: Plain Answers | ReviewThenGo";
 const DESCRIPTION =
-  "Short plain-language videos: my flight was cancelled, do I get money back for a delayed flight, and travel insurance claim denied, how to appeal. Captions on screen, transcripts included.";
+  "Short videos for delayed flights today and cancelled flights today: what happens next, flight delayed compensation, and travel insurance claim denied. Captions and transcripts included.";
 
 const FAQ = [
   {
@@ -14,11 +15,11 @@ const FAQ = [
   },
   {
     q: "Where do I check my own flight?",
-    a: "Use the one flight checker. Pick your country first, Canada APPR, Europe EU261, UK UK261, or USA US DOT, then answer only that rule's questions. It is free and nothing you type is sent or saved.",
+    a: "Spot it on the delayed and cancelled flights today board at reviewthengo.com/flight-status, then use the one flight checker. It asks where did your flight start, Europe, the UK, Canada or the USA, then only that rule's questions. It is free and nothing you type is sent or saved.",
   },
   {
     q: "What if my travel insurance claim was denied?",
-    a: "Watch the appeal video, then read the travel insurance claim denied page for the step by step appeal, a model letter, and the free escalation routes in Canada, the USA, Europe, and the UK.",
+    a: "Watch the appeal video, then read the travel insurance claim denied page for the step by step appeal, a model letter, and the free escalation routes in Europe, the UK, Canada, and the USA.",
   },
 ];
 
@@ -33,7 +34,7 @@ const VIDEOS = [
     label: "Video: my flight was cancelled, what happens now",
     durationText: "48 seconds",
     summary:
-      "Rebooking or a refund first, voucher warning, meals and hotel if you are stuck, and why compensation may also apply.",
+      "Rebooking or a refund first, voucher warning, meals and hotel if you are stuck, and why compensation may also apply. The video uses a Canada example, the page covers Europe, the UK, Canada and the USA.",
     pageHref: "/my-flight-was-cancelled",
     pageLabel: "Read: my flight was cancelled, what happens now",
     transcript:
@@ -46,7 +47,7 @@ const VIDEOS = [
     label: "Video: do I get money back for a delayed flight",
     durationText: "46 seconds",
     summary:
-      "Arrival delay is what counts, 3 hours or more can matter in Canada and Europe, and the reason for the delay can change the answer.",
+      "Arrival delay is what counts, 3 hours or more can matter in Europe, the UK and Canada, and the reason for the delay can change the answer. The video uses a Canada example.",
     pageHref: "/do-i-get-money-back-delayed-flight",
     pageLabel: "Read: do I get money back for a delayed flight?",
     transcript:
@@ -73,7 +74,7 @@ export const Route = createFileRoute("/videos")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/videos",
-      modified: "2026-12-12",
+      modified: "2026-12-18",
       css: toolsCss,
       crumbs: [
         { name: "Home", path: "/" },
@@ -88,16 +89,21 @@ function VideosPage() {
   return (
     <main>
       <div className="wrap toolhead">
-        <p className="eyebrow">Watch</p>
-        <h1>Short videos, plain answers.</h1>
+        <p className="eyebrow">Delayed and cancelled flights today</p>
+        <h1>Delayed or cancelled? Short videos, plain answers.</h1>
         <p className="lede">
-          Flight cancelled, flight delayed, or travel insurance claim denied?
-          Start with the 48 second video for your problem, then read the full
-          page under it. Captions are on screen, transcripts are included, and
-          every video is free.
+          A meal voucher is not the whole story. Flight cancelled, flight
+          delayed, or travel insurance claim denied? Start with the short video
+          for your problem, then read the full page under it. Where your flight
+          started, Europe, the UK, Canada or the USA, decides which rule to
+          check. Captions are on screen, transcripts are included, and every
+          video is free.
         </p>
         <div className="btns">
-          <a className="btn solid" href="/claim-checker">
+          <a className="btn solid" href="/flight-status">
+            See delayed and cancelled flights today
+          </a>
+          <a className="btn" href="/claim-checker">
             Check my flight, free
           </a>
           <a className="btn" href="/travel-insurance-help">

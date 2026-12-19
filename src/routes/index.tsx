@@ -1,33 +1,39 @@
 import { createFileRoute } from "@tanstack/react-router";
 import Checker from "@/components/site/Checker";
+import FlightBoard from "@/components/site/FlightBoard";
 import { pageHead } from "@/lib/seo";
 import ExplainerVideo from "@/components/site/ExplainerVideo";
 import toolsCss from "../tools.css?url";
 
-const TITLE = "Flight Delay Compensation Checker | Canada, EU, UK, US";
+const TITLE =
+  "Flight Status: Delayed Flights Today, Cancelled Flights Today | ReviewThenGo";
 const DESCRIPTION =
-  "Flight delayed or cancelled? Check what you may be eligible for under Canada APPR, EU261, UK261 or US DOT. Free, 2 minutes, no email, no account.";
+  "Daily cancelled and delayed flight tracking. Check flight times and flight status, find your flight, then check flight delayed compensation for Europe, the UK, Canada and the USA (EU261, UK261, APPR, US DOT). Free, about 2 minutes, no email, no account.";
 
 const FAQ = [
   {
-    q: "How much compensation can I claim for a delayed flight?",
-    a: "It depends on the rule that covers your flight and how late you arrived. Canada APPR sets $400, $700 or $1,000 on a large airline for arrival delays of 3, 6 and 9 hours. EU261 sets 250, 400 or 600 euros by distance. UK261 sets 220, 350 or 520 pounds by distance. Any amount shown is only what the rule may allow. The airline decides your claim.",
+    q: "I only got a meal voucher. Is that all I get?",
+    a: "No. A meal voucher is care while you wait, not compensation. Compensation is separate money the rule for your flight may set for the delay itself, per passenger, children included. Depending on where your flight started, the top amounts are EUR 600 in Europe, GBP 520 in the UK, CAD 1,000 in Canada, and up to USD 2,150 in the USA if you were bumped. Run the free checker to see if your flight qualifies. The airline decides your claim.",
   },
   {
-    q: "How long do I have to claim flight compensation?",
-    a: "It depends on the rule. Canada APPR gives 1 year from your flight date to claim in writing. EU261 has no single EU-wide deadline. The time limit is set by the national law of the country you claim in, often 2 to 6 years. UK261 sets no fixed deadline for writing to the airline, so file as soon as possible.",
+    q: "I did not know this existed. Is it too late to claim?",
+    a: "Maybe not. Deadlines depend on where your flight started. In Europe, the time limit is set by the national law of the country you claim in, often 2 to 6 years. In the UK, UK261 sets no fixed deadline for writing to the airline, so file as soon as possible. Canada gives 1 year from your flight date to claim in writing. In the USA, refunds follow their own rules and there is no fixed cash payment for a delay alone. The checker names your deadline.",
+  },
+  {
+    q: "How much compensation can I claim for a delayed flight?",
+    a: "It depends where your flight started and how late you arrived. Europe sets EUR 250, 400 or 600 by distance. The UK sets GBP 220, 350 or 520 by distance. Canada sets CAD 400, 700 or 1,000 on a large airline for arrival delays of 3, 6 and 9 hours. The USA sets refunds, and up to USD 2,150 if you were bumped, with no fixed payment for a delay alone. Any amount shown is only what the rule may allow. The airline decides your claim.",
   },
   {
     q: "My flight was cancelled. What happens now?",
-    a: "In Canada, the airline must rebook you on the next available flight, or refund you if it cannot get you there within the time the rules set. Cash compensation on top depends on why the flight was cancelled. Cancellations within the airline control, like crew or maintenance, may qualify under Canada APPR. Weather and labour disruption usually do not pay cash, but rebooking and refund rights still apply. Run the free checker to see which rule covers your flight.",
+    a: "It depends where your flight started, but the shared pattern in Europe, the UK and Canada is a choice of rebooking or a refund, care such as meals and a hotel while you wait, and possible compensation on top if you arrive 3 hours or more late and the cause qualifies. In the USA, a cancelled flight you choose not to take generally means an automatic refund. Weather usually does not pay cash compensation, but rebooking and refund rights still apply. Run the free checker to see which rule covers your flight.",
   },
   {
     q: "Do I get money back for a delayed flight?",
-    a: "Maybe. In Canada, arrival delays of 3 hours or more on a large airline may qualify for $400, $700 or $1,000 per passenger under APPR, depending on how late you arrived and why. In Europe, EU261 sets 250, 400 or 600 euros for arrival delays of 3 hours or more, by distance. The reason for the delay matters as much as the length. The free checker works through both.",
+    a: "Maybe. In Europe and the UK, arrival delays of 3 hours or more may qualify for EUR 250 to 600 or GBP 220 to 520 by distance. In Canada, arrival delays of 3 hours or more on a large airline may qualify for CAD 400, 700 or 1,000 per passenger, depending on how late you arrived and why. In the USA there is no fixed payment for a delay alone. The reason for the delay matters as much as the length. The free checker works through both.",
   },
   {
     q: "What if the airline refuses my claim?",
-    a: "Quote the airline's reason back to it in its own words and ask for the specific evidence behind that reason. If it offers less than the rule sets, or a voucher instead of money, say so in writing and restate the amount the rule sets. Then follow the escalation steps for your country in the free guide.",
+    a: "Quote the airline's reason back to it in its own words and ask for the specific evidence behind that reason. If it offers less than the rule sets, or a voucher instead of money, say so in writing and restate the amount the rule sets. Then follow the escalation steps for your flight in the free guide.",
   },
 ];
 
@@ -37,7 +43,7 @@ export const Route = createFileRoute("/")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/",
-      modified: "2026-12-12",
+      modified: "2026-12-18",
       css: toolsCss,
       faq: FAQ,
     }),
@@ -51,73 +57,69 @@ function Home() {
         <div className="wrap hero">
           <div>
             <p className="eyebrow">
-              ReviewThenGo, flight compensation checker, Canada, USA, Europe and
-              the UK
+              ReviewThenGo, Europe, the UK, Canada and the USA
             </p>
-            <h1>Flight delayed or cancelled? Check your compensation.</h1>
+            <h1>Daily cancelled and delayed flight tracking</h1>
             <p className="lede">
-              One checker for every country. Pick your country first below,
-              then answer only that rule&apos;s questions. Six questions check
-              your flight against the rule that covers it,
-              Canada APPR, EU261, UK261 or US DOT, free, in about 2 minutes. No
-              email, no account. You may be eligible for up to $1,000.
+              Find your flight. Check flight times and flight status for
+              delayed flights today and cancelled flights today, then check if
+              compensation applies.
             </p>
             <p className="lede">
-              <strong>We do not file claims for you.</strong> We show you the
-              rule, the amount and the deadline, so you can claim it yourself
-              with the free guide.
+              Delayed 3 hours or more, cancelled, or bumped? The airline may
+              owe you more than a meal voucher. Most passengers never claim it
+              because nobody tells them it exists. Depending on where your
+              flight started, the rule may set EUR 600, GBP 520, CAD 1,000, or
+              up to USD 2,150 per passenger.
             </p>
-            <p className="hint">Free no obligation check below.</p>
+            <p className="lede">
+              <strong>We do not file claims for you</strong> and we take no
+              percentage. We show you the rule, the amount and the deadline,
+              so you can claim it yourself with the free guide. The airline
+              decides your claim.
+            </p>
+            <p className="hint">Free, about 2 minutes. No email, no account.</p>
             <div className="cta">
-              <a className="btn solid" href="#checker">
-                Check my flight
+              <a className="btn solid" href="#flight-board">
+                See delayed and cancelled flights today
               </a>
-              <a className="btn" href="/free-guide">
-                Read the free guide
+              <a className="btn" href="#checker">
+                Check my flight free
               </a>
             </div>
           </div>
 
-          <div className="card boarding-pass" aria-label="Example claim">
+          <div className="card boarding-pass" aria-label="Example claims">
             <p className="bp-head">
-              <span>BOARDING PASS</span>
-              <span>EXAMPLE CLAIM</span>
+              <span>MEAL VOUCHER</span>
+              <span>VS WHAT THE LAW MAY SET</span>
             </p>
-            <p className="bp-route">
-              <span>
-                <strong>YYZ</strong>
-                <br />
-                Toronto Pearson
-              </span>
-              <span aria-hidden="true">---</span>
-              <span>
-                <strong>LHR</strong>
-                <br />
-                London Heathrow
-              </span>
-            </p>
+            <ul className="hero-examples">
+              <li>
+                <strong>Europe:</strong> Paris to New York, 5 hours late.
+                Airline gave a meal voucher. The rule may set{" "}
+                <strong>EUR 600 per passenger</strong>. Family of four: EUR
+                2,400.
+              </li>
+              <li>
+                <strong>UK:</strong> London to Boston, missed connection, 7
+                hours late. The rule may set{" "}
+                <strong>GBP 520 per passenger</strong>.
+              </li>
+              <li>
+                <strong>Canada:</strong> Toronto to London, 7 hours late. The
+                rule may set <strong>CAD 700 per passenger</strong>.
+              </li>
+              <li>
+                <strong>USA:</strong> New York to Chicago, bumped from an
+                oversold flight. The rule may set{" "}
+                <strong>up to USD 2,150 per passenger</strong>.
+              </li>
+            </ul>
             <p className="hint">
-              Airline: Air Canada. Arrived 7 hours 10 minutes late. Rule: Canada
-              APPR.
-            </p>
-            <div className="bp-compare">
-              <div>
-                <p className="hint">What the airline gave you</p>
-                <p>
-                  <strong>$25 meal voucher</strong>
-                </p>
-              </div>
-              <div>
-                <p className="hint">
-                  What the law says you may be eligible for
-                </p>
-                <p className="bp-amount">$700 per passenger</p>
-                <p>Two passengers on one booking: $1,400.</p>
-              </div>
-            </div>
-            <p className="hint">
-              General information only, not legal advice. The airline decides
-              your claim.
+              Examples only. Your amount depends on your flight, the cause, and
+              how late you arrived. General information only, not legal advice.
+              The airline decides your claim.
             </p>
           </div>
         </div>
@@ -135,11 +137,74 @@ function Home() {
           <p>
             <span className="dot" aria-hidden="true" />
             <strong>Rules last checked 12 Dec 2026.</strong> Next full review:
-            first week of Jan 2027. Sources: APPR (SOR/2019-150), EU Regulation
-            261/2004, UK261, US DOT refund and denied boarding rules.
+            first week of Jan 2027. Sources: EU Regulation 261/2004, UK261,
+            Canada APPR (SOR/2019-150), US DOT refund and denied boarding
+            rules.
           </p>
         </div>
       </div>
+
+      <section className="band" id="flight-board">
+        <div className="wrap">
+          <h2 className="s">Delayed and cancelled flights today.</h2>
+          <p className="sub">
+            Check flight times on today&apos;s board for Europe, the UK, Canada
+            and the USA. Spot your flight, then check if compensation applies.
+            Times can change, so confirm with your airline.
+          </p>
+          <FlightBoard />
+          <p className="hint">
+            Looking for an older flight, or the full board?{" "}
+            <a href="/flight-status">
+              Open flight status: delayed and cancelled flights
+            </a>
+            . Your flight may still qualify even if it is not on the board.{" "}
+            <a href="#checker">Check it free.</a>
+          </p>
+        </div>
+      </section>
+
+      <section className="band" id="nobody-tells-you">
+        <div className="wrap">
+          <h2 className="s">Nobody at the airport tells you this part.</h2>
+          <div className="tools">
+            <div className="tool">
+              <h3>A voucher is not compensation</h3>
+              <p>
+                A meal voucher is care while you wait. It is not compensation
+                for the delay itself, and accepting one does not have to be the
+                end of it.
+              </p>
+              <a className="btn" href="#checker">
+                Check my flight free
+              </a>
+            </div>
+            <div className="tool">
+              <h3>Per passenger, children included</h3>
+              <p>
+                Compensation is per passenger, on top of rebooking or a refund
+                where the rule allows both. Claims companies keep about 35
+                percent. This check is free and you keep everything the airline
+                pays.
+              </p>
+              <a className="btn" href="/free-guide">
+                Read the free guide
+              </a>
+            </div>
+            <div className="tool">
+              <h3>Deadlines are real</h3>
+              <p>
+                Europe and the UK usually give years. Canada gives 1 year, so
+                some last-Christmas flights expire this month. Check your
+                deadline before it passes.
+              </p>
+              <a className="btn" href="#checker">
+                Check your deadline
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <div className="wrap">
         <Checker />
@@ -150,12 +215,13 @@ function Home() {
           <h2 className="s">How it works.</h2>
           <div className="tools">
             <div className="tool">
-              <h3>1. Check free</h3>
+              <h3>1. Find your flight, then check free</h3>
               <p>
-                Pick your country first, then answer that rule&apos;s questions
-                about your flight, date, what happened, and how late you
-                arrived. About 2 minutes, no email, no
-                account, and nothing you type is sent or saved.
+                Spot your flight on the board, or go straight to the checker.
+                Tell us where your flight started, Europe, the UK, Canada or
+                the USA, then answer only that rule&apos;s questions. About 2
+                minutes, no email, no account, and nothing you type is sent or
+                saved.
               </p>
               <a className="btn solid" href="#checker">
                 Start the check
@@ -164,11 +230,9 @@ function Home() {
             <div className="tool">
               <h3>2. See the rule, the amount, the deadline</h3>
               <p>
-                The checker names the rule that covers your flight, the exact
-                amount it sets per passenger, and your claim deadline as a
-                calendar date where the rule sets one; for EU261 we show the
-                national time limit for the country you claim in, with the
-                official source and the day it was last checked.
+                The checker names the rule that covers your flight, EU261,
+                UK261, APPR or US DOT, the amount it sets per passenger, and
+                your claim deadline as a calendar date where the rule sets one.
               </p>
             </div>
             <div className="tool">
@@ -200,7 +264,8 @@ function Home() {
               <h3>My flight was cancelled. What do I do?</h3>
               <p>
                 Rebooking or a refund first, cash compensation second. What you
-                are owed depends on why the airline cancelled.
+                are owed depends on where your flight started and why the
+                airline cancelled.
               </p>
               <a className="btn" href="/my-flight-was-cancelled">
                 What happens now
@@ -209,8 +274,9 @@ function Home() {
             <div className="tool">
               <h3>Do I get money back for a delayed flight?</h3>
               <p>
-                Delays of 3 hours or more may qualify in Canada and Europe. See
-                the amounts by rule, and what can disqualify a claim.
+                Delays of 3 hours or more may qualify in Europe, the UK and
+                Canada, and a bumped seat may qualify in the USA. See the
+                amounts by rule, and what can disqualify a claim.
               </p>
               <a className="btn" href="/do-i-get-money-back-delayed-flight">
                 See the amounts
@@ -230,7 +296,7 @@ function Home() {
               <h3>Flying at Christmas?</h3>
               <p>
                 What to do at the airport when a holiday flight goes wrong, and
-                why December 2025 claims expire this month.
+                which last-Christmas claims are expiring this month.
               </p>
               <a className="btn" href="/christmas-flight-disruption">
                 Christmas playbook
@@ -238,10 +304,10 @@ function Home() {
             </div>
           </div>
           <p className="hint">
-            Had a delayed or cancelled flight last Christmas? Canada APPR gives
-            you 1 year from the flight date to claim in writing, so December
-            2025 flights hit their deadline this month.{" "}
-            <a href="#checker">Check yours before it expires.</a>
+            Had a delayed or cancelled flight last Christmas? Some claims are
+            expiring this month. Canada gives 1 year from the flight date.
+            Europe and the UK usually give years.{" "}
+            <a href="#checker">Check your deadline before it passes.</a>
           </p>
         </div>
       </section>
@@ -257,7 +323,7 @@ function Home() {
             transcript="My flight was cancelled. What happens now? First, do not just walk away, and do not rebook yourself before you ask. In Canada, the airline usually has to offer you a choice. Rebooking on the next available flight, even on another airline in some cases, or a refund if you no longer want to travel. Do not accept a voucher before you know your options, because a voucher can be worth less than cash. Ask about meals, a hotel, and transport if you are stuck overnight. Compensation may also apply, depending on why it was cancelled and how late you finally arrive. Keep your boarding pass, receipts, screenshots, and every message from the airline. Then check your flight free at ReviewThenGo.com. It takes about a minute, and it tells you your deadline."
           />
           <p className="hint" style={{ textAlign: "center" }}>
-            More short videos in the{" "}
+            The video uses a Canada example. The board and checker cover Europe, the UK, Canada and the USA. More short videos in the{" "}
             <a href="/videos">video section</a>:{" "}
             <a href="/do-i-get-money-back-delayed-flight">
               do I get money back for a delayed flight
@@ -291,9 +357,9 @@ function Home() {
               <h3>The free guide: how to claim it yourself</h3>
               <p>
                 The steps, the evidence to gather, what to put in your letter,
-                the amounts and deadlines by country, and what to do if the
-                airline refuses or does not reply. Free, on this site, no email,
-                no account.
+                the amounts and deadlines for Europe, the UK, Canada and the
+                USA, and what to do if the airline refuses or does not reply.
+                Free, on this site, no email, no account.
               </p>
               <a className="btn solid" href="/free-guide">
                 Read the free guide
@@ -321,6 +387,18 @@ function Home() {
             The Claim Pack and the Money Guide are coming soon. They are not for
             sale yet, and this site takes no payment.
           </p>
+        </div>
+      </section>
+
+      <section className="band" id="faq">
+        <div className="wrap">
+          <h2 className="s">Frequently asked questions.</h2>
+          {FAQ.map((item) => (
+            <div key={item.q}>
+              <h3>{item.q}</h3>
+              <p>{item.a}</p>
+            </div>
+          ))}
         </div>
       </section>
     </main>

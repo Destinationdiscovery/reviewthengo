@@ -84,7 +84,7 @@ describe("Checker component", () => {
   it("shows the progress cue, the relabelled size option, and the lookback line", () => {
     render(<Checker />);
     pickCountry("Canada, APPR");
-    expect(screen.getByText(/Step 1 of 2: pick your country/)).toBeTruthy();
+    expect(screen.getByText(/Step 1 of 2: where did your flight start?/)).toBeTruthy();
     expect(screen.getByText(/Canada, APPR questions. Question 1 of 6/)).toBeTruthy();
     expect(screen.getByText("Not sure, show both amounts")).toBeTruthy();
     expect(
@@ -94,7 +94,7 @@ describe("Checker component", () => {
     ).toBeTruthy();
     expect(
       screen.getByText(
-        "After your result, read the free guide for your country and send your claim yourself.",
+        "After your result, read the free guide for your flight and send your claim yourself.",
       ),
     ).toBeTruthy();
   });
@@ -149,7 +149,7 @@ describe("Checker component", () => {
   it("asks for country first and shows no flight questions until one is picked", () => {
     render(<Checker />);
     expect(
-      screen.getByLabelText("Where did your flight start, or which rules apply?"),
+      screen.getByLabelText("Where did your flight start?"),
     ).toBeTruthy();
     expect(
       screen.getByText(
@@ -169,11 +169,11 @@ describe("Checker component", () => {
 
   it("dropdown selection shows only that regime's questions, and change country switches regime", () => {
     render(<Checker />);
-    setSelect("Where did your flight start, or which rules apply?", "ca");
+    setSelect("Where did your flight start?", "ca");
     expect(screen.getByLabelText("Airline size in Canada")).toBeTruthy();
     expect(screen.queryByLabelText("Flight distance")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Change country" }));
-    setSelect("Where did your flight start, or which rules apply?", "eu");
+    setSelect("Where did your flight start?", "eu");
     expect(screen.getByLabelText("Flight distance")).toBeTruthy();
     expect(screen.queryByLabelText("Airline size in Canada")).toBeNull();
   });

@@ -3,18 +3,19 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ComparisonTable } from "@/components/site/CheckerTables";
 import { pageHead } from "@/lib/seo";
 
-const TITLE = "How to Claim Flight Compensation Yourself: Free Guide";
+const TITLE =
+  "How to Claim Flight Delayed Compensation Yourself: Free Guide";
 const DESCRIPTION =
-  "File your flight compensation claim yourself under APPR, EU261, UK261 or US DOT. Steps, evidence, amounts, deadlines, and what to do if refused.";
+  "Delayed or cancelled flight? Where to file by country in Europe, the UK, Canada and the USA, with steps, evidence, amounts, deadlines, a model letter and what to do if refused.";
 
 const FAQ = [
   {
     q: "How much compensation can I claim for a delayed flight?",
-    a: "It depends on the rule that covers your flight and how late you arrived. Canada APPR sets $400, $700 or $1,000 on a large airline for arrival delays of 3, 6 and 9 hours. EU261 sets 250, 400 or 600 euros by distance. UK261 sets 220, 350 or 520 pounds by distance. Any amount shown is only what the rule may allow. The airline decides your claim.",
+    a: "It depends on where your flight started and how late you arrived. Europe EU261 sets EUR 250, EUR 400 or EUR 600 by distance. UK UK261 sets GBP 220, GBP 350 or GBP 520 by distance. Canada APPR sets CAD 400, CAD 700 or CAD 1,000 on a large airline for arrival delays of 3, 6 and 9 hours. The USA has no fixed delay payment. Any amount shown is only what the rule may allow. The airline decides your claim.",
   },
   {
     q: "How long do I have to claim flight compensation?",
-    a: "It depends on the rule. Canada APPR gives 1 year from your flight date to claim in writing. EU261 has no single EU-wide deadline. The time limit is set by the national law of the country you claim in, often 2 to 6 years. UK261 sets no fixed deadline for writing to the airline, so file as soon as possible.",
+    a: "It depends on where your flight started. EU261 has no single EU-wide deadline, the time limit is set by the national law of the country you claim in, often 2 to 6 years. UK261 sets no fixed deadline for writing to the airline, so file as soon as possible, and the court time limit is 6 years in England, Wales and Northern Ireland and 5 years in Scotland. Canada APPR gives 1 year from your flight date to claim in writing. In the USA there is no claim deadline for refunds, and denied boarding compensation is payable at the airport.",
   },
   {
     q: "What if the airline refuses my claim?",
@@ -25,7 +26,7 @@ const FAQ = [
 const HOWTO = {
   name: "How to claim flight compensation yourself",
   description:
-    "File your flight compensation claim yourself under APPR, EU261, UK261 or US DOT. Steps, evidence, amounts, deadlines, and what to do if refused.",
+    "File your flight delayed compensation claim yourself. Where to file by country in Europe, the UK, Canada and the USA, with steps, evidence, amounts, deadlines, and what to do if refused.",
   steps: [
     {
       name: "The steps, in order",
@@ -40,20 +41,20 @@ const HOWTO = {
       text: "Gather your booking confirmation or e-ticket, ticket number, boarding pass, the airline's disruption notice, your record of the actual arrival time, the airline's stated reason, receipts for every out of pocket expense, and denied boarding confirmation where it applies, before you send the claim.",
     },
     {
-      name: "Canada, APPR",
-      text: "Delay or cancellation: $400, $700 or $1,000 on a large airline, $125, $250 or $500 on a small airline, for arrival delays of 3, 6 and 9 hours. Denied boarding: $900, $1,800 or $2,400. Claim in writing within 1 year of your flight date.",
-    },
-    {
       name: "Europe, EU261",
-      text: "250, 400 or 600 euros by flight distance: up to 1,500 km, 1,500 to 3,500 km, over 3,500 km. There is no single EU wide deadline. The time limit is set by the national law of the country, often 2 to 6 years from your flight date.",
+      text: "EUR 250, EUR 400 or EUR 600 by flight distance: up to 1,500 km, 1,500 to 3,500 km, over 3,500 km. There is no single EU wide deadline. The time limit is set by the national law of the country, often 2 to 6 years from your flight date.",
     },
     {
       name: "UK, UK261",
-      text: "220, 350 or 520 pounds by flight distance: up to 1,500 km, 1,500 to 3,500 km, over 3,500 km. UK261 itself sets no fixed deadline for writing to the airline, so file as soon as possible. The court time limit is 6 years from the incident in England, Wales and Northern Ireland, and 5 years in Scotland.",
+      text: "GBP 220, GBP 350 or GBP 520 by flight distance: up to 1,500 km, 1,500 to 3,500 km, over 3,500 km. UK261 itself sets no fixed deadline for writing to the airline, so file as soon as possible. The court time limit is 6 years from the incident in England, Wales and Northern Ireland, and 5 years in Scotland.",
+    },
+    {
+      name: "Canada, APPR",
+      text: "Delay or cancellation: CAD 400, CAD 700 or CAD 1,000 on a large airline, CAD 125, CAD 250 or CAD 500 on a small airline, for arrival delays of 3, 6 and 9 hours. Denied boarding: CAD 900, CAD 1,800 or CAD 2,400. Claim in writing within 1 year of your flight date.",
     },
     {
       name: "USA, US DOT",
-      text: "The USA has no fixed cash payment for a delay alone. If your flight was cancelled or significantly changed and you chose not to travel, you may be eligible for a refund. Denied boarding compensation is 200% of your one way fare, up to $1,075, or 400% of your one way fare, up to $2,150.",
+      text: "The USA has no fixed cash payment for a delay alone. If your flight was cancelled or significantly changed and you chose not to travel, you may be eligible for a refund. Denied boarding compensation is 200% of your one way fare, up to USD 1,075, or 400% of your one way fare, up to USD 2,150.",
     },
     {
       name: "If the airline refuses or does not reply",
@@ -76,7 +77,7 @@ export const Route = createFileRoute("/free-guide")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/free-guide",
-      modified: "2026-12-12",
+      modified: "2026-12-18",
       crumbs: [
         { name: "Home", path: "/" },
         { name: "Free guide", path: "/free-guide" },
@@ -102,7 +103,7 @@ I am writing about flight [flight number] from [departure airport] to [arrival a
 
 What happened: [the flight was delayed / cancelled / I was denied boarding]. I was scheduled to arrive at [final destination] at [scheduled arrival time] and actually arrived at [actual arrival time], which is [number] hours late. [If you were rebooked, add: I was rebooked on flight [flight number], which arrived at [actual arrival time].] The reason given by the airline at the time was: [quote the reason in the airline's own words, with the date and time it was given, or write: no reason was given].
 
-Based on the information above, I believe I may be eligible for compensation under [Canada Air Passenger Protection Regulations (APPR) / EU Regulation 261/2004 (EU261) / UK Regulation 261/2004 (UK261) / US Department of Transportation rules]. The amount the rule sets for this flight is [amount and currency] per passenger, for [number] passenger(s), a total of [total amount and currency]. My deadline to submit this claim is [deadline date from the checker, or the national time limit for EU261].
+Based on the information above, I believe I may be eligible for compensation under [EU Regulation 261/2004 (EU261) / UK Regulation 261/2004 (UK261) / Canada Air Passenger Protection Regulations (APPR) / US Department of Transportation rules]. The amount the rule sets for this flight is [amount and currency] per passenger, for [number] passenger(s), a total of [total amount and currency]. My deadline to submit this claim is [deadline date from the checker, or the national time limit for EU261].
 
 Please pay this amount in money to [how you want to be paid, for example the original payment method], or reply in writing explaining why you believe compensation does not apply, including the specific cause, the category you rely on, and the evidence for it.
 
@@ -155,44 +156,49 @@ function CopyModelLetter() {
 function FreeGuide() {
   return (
     <main className="plain">
-      <h1>How to claim flight compensation yourself</h1>
+      <h1>How to claim flight delayed compensation yourself</h1>
       <p className="when">
         Free guide. Rules checked Dec 9, 2026. Model letter and airline filing
         links added Dec 12, 2026.
       </p>
 
       <p>
-        This guide shows you how to file a flight compensation claim yourself,
-        step by step, under the rule that covers your flight. It is free, and it
-        stays on this site. It is general information, not legal advice. No
-        amount in this guide is a promise you will get it. The airline decides
-        your claim.
+        A meal voucher is care while you wait, not compensation for a delayed
+        or cancelled flight. This guide shows you how to file a flight delayed
+        compensation claim yourself, step by step, under the rule for where
+        your flight started: Europe, the UK, Canada or the USA. It is free,
+        and it stays on this site. It is general information, not legal advice.
+        No amount in this guide is a promise you will get it. The airline
+        decides your claim.
       </p>
       <p>
-        Not sure which rule covers your flight?{" "}
-        <a href="/claim-checker">Run the free checker first</a>, pick your country, and it names the
-        rule, the amount and your deadline as a calendar date where the rule
-        sets one; for EU261 it shows the national time limit for the country you
-        claim in.
+        Still checking flight status or flight times? See{" "}
+        <a href="/flight-status">delayed and cancelled flights today</a> on the
+        disruption board. Ready to check compensation?{" "}
+        <a href="/claim-checker">Run the free checker first</a>. It asks where
+        your flight started and names the rule, the amount and your deadline
+        as a calendar date where the rule sets one; for EU261 it shows the
+        national time limit for the country you claim in.
       </p>
 
       <p>
         Jump to: <a href="#steps">1. The steps, in order</a> ·{" "}
         <a href="#letter">2. What to put in your letter</a> ·{" "}
         <a href="#model-letter">Model claim letter</a> ·{" "}
-        <a href="#filing-links">Where to file in Canada</a> ·{" "}
+        <a href="#filing-links">Where to file by country</a> ·{" "}
         <a href="#evidence">3. Evidence checklist</a> ·{" "}
-        <a href="#ca">4. Canada, APPR</a> · <a href="#eu">5. Europe, EU261</a> ·{" "}
-        <a href="#uk">6. UK, UK261</a> · <a href="#us">7. USA, US DOT</a>
+        <a href="#eu">4. Europe, EU261</a> · <a href="#uk">5. UK, UK261</a> ·{" "}
+        <a href="#ca">6. Canada, APPR</a> · <a href="#us">7. USA, US DOT</a>
       </p>
 
       <h2 id="steps">1. The steps, in order</h2>
       <ol>
         <li>
-          Work out which rule covers your flight: Canada Air Passenger
-          Protection Regulations (APPR), Europe EU Regulation 261/2004 (EU261),
-          UK Regulation 261/2004 as retained in UK law (UK261), or US Department
-          of Transportation (DOT). The free checker does this for you.
+          Work out which rule covers your flight, starting with where it took
+          off: Europe EU Regulation 261/2004 (EU261), UK Regulation 261/2004
+          as retained in UK law (UK261), Canada Air Passenger Protection
+          Regulations (APPR), or US Department of Transportation (DOT) rules.
+          The free checker does this for you.
         </li>
         <li>
           Gather your evidence before you write anything. See the checklist
@@ -277,16 +283,40 @@ function FreeGuide() {
         date you sent it.
       </p>
 
-      <h2 id="filing-links">
-        Where to file in Canada: Air Canada, WestJet, Porter
-      </h2>
+      <h2 id="filing-links">Where to file by country</h2>
       <p>
-        File with the airline that operated your flight, in writing, within 1
-        year of your flight date under the APPR. These are the airlines&apos;
-        own disruption and claim pages, checked Dec 12, 2026. Airline pages
-        move, so if a link lands on a general page, look for the flight delay,
-        cancellation, or compensation claim option there, and keep a screenshot
-        or confirmation of what you submitted.
+        File with the airline that operated your flight first, in writing,
+        wherever your flight started. Airline claim pages move, so if a link
+        lands on a general page, look for the flight delay, cancellation, or
+        compensation claim option there, and keep a screenshot or confirmation
+        of what you submitted. The Canada airline links below were checked
+        Dec 12, 2026.
+      </p>
+      <h3>Europe: file with the operating airline, then the national body</h3>
+      <p>
+        For an EU261 flight, write to the operating airline first. If you have
+        had no reply within 2 months, or you are not satisfied with the reply,
+        complain to the national enforcement body of the country the flight
+        departed from, or of arrival for a flight from outside the EU to the
+        EU on an EU carrier. Find the right body on the{" "}
+        <a href="https://transport.ec.europa.eu/transport-themes/passenger-rights/air_en">
+          European Commission list of National Enforcement Bodies
+        </a>
+        . Amounts, deadlines and the full steps are in section 4 below.
+      </p>
+      <h3>UK: file with the operating airline, then ADR or the CAA</h3>
+      <p>
+        For a UK261 flight, write to the operating airline first. Escalate
+        when the airline gives a final response you disagree with, or when 8
+        weeks have passed with no reply, through the airline&apos;s approved
+        Alternative Dispute Resolution scheme where it has one, or the Civil
+        Aviation Authority Passenger Advice and Complaints Team. Links and
+        time limits are in section 5 below.
+      </p>
+      <h3>Canada: Air Canada, WestJet and Porter claim pages</h3>
+      <p>
+        For a Canada APPR flight, file in writing within 1 year of your flight
+        date. These are the airlines&apos; own disruption and claim pages.
       </p>
       <ul>
         <li>
@@ -323,11 +353,19 @@ function FreeGuide() {
           airline&apos;s control for APPR cash compensation.
         </li>
       </ul>
+      <h3>USA: file with the operating airline, then the US DOT</h3>
       <p>
-        For any other airline, file through the operating airline&apos;s own
-        customer relations or claims page, in writing, and keep the reference
-        number. If the airline refuses or does not reply in time, follow the
-        escalation steps for your country in this guide.
+        For a US flight, complain to the operating airline first, in writing.
+        Then, if needed, file a complaint with the US Department of
+        Transportation through{" "}
+        <a href="https://airconsumer.dot.gov/consumer/s/">airconsumer.dot.gov</a>
+        . Refund timing and denied boarding amounts are in section 7 below.
+      </p>
+      <p>
+        For any other airline in any country, file through the operating
+        airline&apos;s own customer relations or claims page, in writing, and
+        keep the reference number. If the airline refuses or does not reply in
+        time, follow the escalation steps for your country in this guide.
       </p>
 
       <h2 id="evidence">3. Evidence checklist</h2>
@@ -371,65 +409,7 @@ function FreeGuide() {
         </li>
       </ul>
 
-      <h2 id="ca">4. Canada, APPR</h2>
-      <p><a className="btn solid" href="/claim-checker?country=ca">Check a Canada flight</a></p>
-      <p>
-        Flight compensation in Canada is set by the Air Passenger Protection
-        Regulations (APPR). It covers flights to, from and within Canada,
-        including connecting flights.
-      </p>
-      <p>
-        <strong>Amounts.</strong> Delay or cancellation: $400, $700 or $1,000 on
-        a large airline, $125, $250 or $500 on a small airline, for arrival
-        delays of 3, 6 and 9 hours. Denied boarding: $900, $1,800 or $2,400.
-      </p>
-      <p>
-        <strong>Applies when.</strong> Your flight arrived 3 hours or more late
-        at your final destination, and the delay or cancellation was within the
-        airline&apos;s control and not needed for safety.
-      </p>
-      <p>
-        <strong>Does not apply when.</strong> The disruption was outside the
-        airline&apos;s control, such as weather, or was needed for safety, or
-        you arrived less than 3 hours late, or you were told more than 14 days
-        before a cancellation.
-      </p>
-      <p>
-        <strong>Example.</strong> A flight on a large airline arrived 4 hours
-        late at its final destination. The rule sets $400 for that flight, $125
-        on a small airline.
-      </p>
-      <p>
-        <strong>Deadline.</strong> Claim in writing within 1 year of your flight
-        date.
-      </p>
-      <p>
-        <strong>After you file.</strong> The airline must pay or give you a
-        written explanation within 30 days of receiving your written request. If
-        30 days pass with no payment and no explanation, you can complain to the
-        Canadian Transportation Agency (CTA). CTA help line: 1-888-222-2592,
-        Monday to Friday, 8:00 a.m. to 8:00 p.m. Eastern Time. File the
-        complaint on the{" "}
-        <a href="https://forms-formulaires.cta-otc.gc.ca/en/air-travel-complaint">
-          CTA complaint form
-        </a>
-        .
-      </p>
-      <p>
-        <strong>Vouchers.</strong> Compensation must be paid in money unless the
-        alternative is worth more, its value is given in writing, it never
-        expires, and you confirm in writing that you choose it. You do not have
-        to accept a voucher.
-      </p>
-      <p>
-        Source:{" "}
-        <a href="https://protection-passager-passenger.otc-cta.gc.ca/en/refunds-and-compensation/flight-delays-cancellations-rebooking-refunds-compensation">
-          Canadian Transportation Agency (CTA) passenger page
-        </a>
-        .
-      </p>
-
-      <h2 id="eu">5. Europe, EU261</h2>
+      <h2 id="eu">4. Europe, EU261</h2>
       <p><a className="btn solid" href="/claim-checker?country=eu">Check a Europe flight</a></p>
       <p>
         Flight compensation in Europe is set by EU Regulation 261/2004 (EU261).
@@ -437,10 +417,10 @@ function FreeGuide() {
         airline.
       </p>
       <p>
-        <strong>Amounts.</strong> 250, 400 or 600 euros by flight distance: up
+        <strong>Amounts.</strong> EUR 250, EUR 400 or EUR 600 by flight distance: up
         to 1,500 km, 1,500 to 3,500 km, over 3,500 km. On a flight over 3,500 km
-        where you arrived 3 to 4 hours late, the amount may be 300 euros, not
-        600.
+        where you arrived 3 to 4 hours late, the amount may be EUR 300, not
+        EUR 600.
       </p>
       <p>
         <strong>Deadline.</strong> There is no single EU wide deadline. The time
@@ -465,7 +445,7 @@ function FreeGuide() {
         before the cancellation, compensation is generally not payable.
       </p>
 
-      <h2 id="uk">6. UK, UK261</h2>
+      <h2 id="uk">5. UK, UK261</h2>
       <p><a className="btn solid" href="/claim-checker?country=uk">Check a UK flight</a></p>
       <p>
         Flight compensation in the UK is set by UK Regulation 261/2004 as
@@ -473,10 +453,10 @@ function FreeGuide() {
         flights arriving in the UK on a UK or EU airline.
       </p>
       <p>
-        <strong>Amounts.</strong> 220, 350 or 520 pounds by flight distance: up
+        <strong>Amounts.</strong> GBP 220, GBP 350 or GBP 520 by flight distance: up
         to 1,500 km, 1,500 to 3,500 km, over 3,500 km. On a flight over 3,500 km
-        where you arrived 3 to 4 hours late, the amount may be 260 pounds, not
-        520.
+        where you arrived 3 to 4 hours late, the amount may be GBP 260, not
+        GBP 520.
       </p>
       <p>
         <strong>Deadline.</strong> UK261 itself sets no fixed deadline for
@@ -515,6 +495,64 @@ function FreeGuide() {
         .
       </p>
 
+      <h2 id="ca">6. Canada, APPR</h2>
+      <p><a className="btn solid" href="/claim-checker?country=ca">Check a Canada flight</a></p>
+      <p>
+        Flight compensation in Canada is set by the Air Passenger Protection
+        Regulations (APPR). It covers flights to, from and within Canada,
+        including connecting flights.
+      </p>
+      <p>
+        <strong>Amounts.</strong> Delay or cancellation: CAD 400, CAD 700 or CAD 1,000 on
+        a large airline, CAD 125, CAD 250 or CAD 500 on a small airline, for arrival
+        delays of 3, 6 and 9 hours. Denied boarding: CAD 900, CAD 1,800 or CAD 2,400.
+      </p>
+      <p>
+        <strong>Applies when.</strong> Your flight arrived 3 hours or more late
+        at your final destination, and the delay or cancellation was within the
+        airline&apos;s control and not needed for safety.
+      </p>
+      <p>
+        <strong>Does not apply when.</strong> The disruption was outside the
+        airline&apos;s control, such as weather, or was needed for safety, or
+        you arrived less than 3 hours late, or you were told more than 14 days
+        before a cancellation.
+      </p>
+      <p>
+        <strong>Example.</strong> A flight on a large airline arrived 4 hours
+        late at its final destination. The rule sets CAD 400 for that flight, CAD 125
+        on a small airline.
+      </p>
+      <p>
+        <strong>Deadline.</strong> Claim in writing within 1 year of your flight
+        date.
+      </p>
+      <p>
+        <strong>After you file.</strong> The airline must pay or give you a
+        written explanation within 30 days of receiving your written request. If
+        30 days pass with no payment and no explanation, you can complain to the
+        Canadian Transportation Agency (CTA). CTA help line: 1-888-222-2592,
+        Monday to Friday, 8:00 a.m. to 8:00 p.m. Eastern Time. File the
+        complaint on the{" "}
+        <a href="https://forms-formulaires.cta-otc.gc.ca/en/air-travel-complaint">
+          CTA complaint form
+        </a>
+        .
+      </p>
+      <p>
+        <strong>Vouchers.</strong> Compensation must be paid in money unless the
+        alternative is worth more, its value is given in writing, it never
+        expires, and you confirm in writing that you choose it. You do not have
+        to accept a voucher.
+      </p>
+      <p>
+        Source:{" "}
+        <a href="https://protection-passager-passenger.otc-cta.gc.ca/en/refunds-and-compensation/flight-delays-cancellations-rebooking-refunds-compensation">
+          Canadian Transportation Agency (CTA) passenger page
+        </a>
+        .
+      </p>
+
       <h2 id="us">7. USA, US DOT</h2>
       <p><a className="btn solid" href="/claim-checker?country=us">Check a USA flight</a></p>
       <p>
@@ -542,7 +580,7 @@ function FreeGuide() {
       <p>
         <strong>Denied boarding.</strong> If you were involuntarily denied
         boarding on an oversold flight, compensation is 200% of your one way
-        fare, up to $1,075, or 400% of your one way fare, up to $2,150,
+        fare, up to USD 1,075, or 400% of your one way fare, up to USD 2,150,
         depending on how late you arrived. The airline must pay it at the
         airport on the same day, or within 24 hours if substitute transport
         leaves before payment can be made.

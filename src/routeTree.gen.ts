@@ -20,6 +20,7 @@ import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as DisruptionWatchRouteImport } from './routes/disruption-watch'
 import { Route as DiyVsClaimsCompanyRouteImport } from './routes/diy-vs-claims-company'
 import { Route as DoIGetMoneyBackDelayedFlightRouteImport } from './routes/do-i-get-money-back-delayed-flight'
+import { Route as FlightStatusRouteImport } from './routes/flight-status'
 import { Route as FreeGuideRouteImport } from './routes/free-guide'
 import { Route as MissedFlightTravelInsuranceRouteImport } from './routes/missed-flight-travel-insurance'
 import { Route as MyFlightWasCancelledRouteImport } from './routes/my-flight-was-cancelled'
@@ -93,6 +94,11 @@ const DoIGetMoneyBackDelayedFlightRoute =
     path: '/do-i-get-money-back-delayed-flight',
     getParentRoute: () => rootRouteImport,
   } as any)
+const FlightStatusRoute = FlightStatusRouteImport.update({
+  id: '/flight-status',
+  path: '/flight-status',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FreeGuideRoute = FreeGuideRouteImport.update({
   id: '/free-guide',
   path: '/free-guide',
@@ -190,6 +196,7 @@ export interface FileRoutesByFullPath {
   '/disruption-watch': typeof DisruptionWatchRoute
   '/diy-vs-claims-company': typeof DiyVsClaimsCompanyRoute
   '/do-i-get-money-back-delayed-flight': typeof DoIGetMoneyBackDelayedFlightRoute
+  '/flight-status': typeof FlightStatusRoute
   '/free-guide': typeof FreeGuideRoute
   '/missed-flight-travel-insurance': typeof MissedFlightTravelInsuranceRoute
   '/my-flight-was-cancelled': typeof MyFlightWasCancelledRoute
@@ -218,6 +225,7 @@ export interface FileRoutesByTo {
   '/disruption-watch': typeof DisruptionWatchRoute
   '/diy-vs-claims-company': typeof DiyVsClaimsCompanyRoute
   '/do-i-get-money-back-delayed-flight': typeof DoIGetMoneyBackDelayedFlightRoute
+  '/flight-status': typeof FlightStatusRoute
   '/free-guide': typeof FreeGuideRoute
   '/missed-flight-travel-insurance': typeof MissedFlightTravelInsuranceRoute
   '/my-flight-was-cancelled': typeof MyFlightWasCancelledRoute
@@ -247,6 +255,7 @@ export interface FileRoutesById {
   '/disruption-watch': typeof DisruptionWatchRoute
   '/diy-vs-claims-company': typeof DiyVsClaimsCompanyRoute
   '/do-i-get-money-back-delayed-flight': typeof DoIGetMoneyBackDelayedFlightRoute
+  '/flight-status': typeof FlightStatusRoute
   '/free-guide': typeof FreeGuideRoute
   '/missed-flight-travel-insurance': typeof MissedFlightTravelInsuranceRoute
   '/my-flight-was-cancelled': typeof MyFlightWasCancelledRoute
@@ -277,6 +286,7 @@ export interface FileRouteTypes {
     | '/disruption-watch'
     | '/diy-vs-claims-company'
     | '/do-i-get-money-back-delayed-flight'
+    | '/flight-status'
     | '/free-guide'
     | '/missed-flight-travel-insurance'
     | '/my-flight-was-cancelled'
@@ -305,6 +315,7 @@ export interface FileRouteTypes {
     | '/disruption-watch'
     | '/diy-vs-claims-company'
     | '/do-i-get-money-back-delayed-flight'
+    | '/flight-status'
     | '/free-guide'
     | '/missed-flight-travel-insurance'
     | '/my-flight-was-cancelled'
@@ -333,6 +344,7 @@ export interface FileRouteTypes {
     | '/disruption-watch'
     | '/diy-vs-claims-company'
     | '/do-i-get-money-back-delayed-flight'
+    | '/flight-status'
     | '/free-guide'
     | '/missed-flight-travel-insurance'
     | '/my-flight-was-cancelled'
@@ -362,6 +374,7 @@ export interface RootRouteChildren {
   DisruptionWatchRoute: typeof DisruptionWatchRoute
   DiyVsClaimsCompanyRoute: typeof DiyVsClaimsCompanyRoute
   DoIGetMoneyBackDelayedFlightRoute: typeof DoIGetMoneyBackDelayedFlightRoute
+  FlightStatusRoute: typeof FlightStatusRoute
   FreeGuideRoute: typeof FreeGuideRoute
   MissedFlightTravelInsuranceRoute: typeof MissedFlightTravelInsuranceRoute
   MyFlightWasCancelledRoute: typeof MyFlightWasCancelledRoute
@@ -456,6 +469,13 @@ declare module '@tanstack/react-router' {
       path: '/do-i-get-money-back-delayed-flight'
       fullPath: '/do-i-get-money-back-delayed-flight'
       preLoaderRoute: typeof DoIGetMoneyBackDelayedFlightRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/flight-status': {
+      id: '/flight-status'
+      path: '/flight-status'
+      fullPath: '/flight-status'
+      preLoaderRoute: typeof FlightStatusRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/free-guide': {
@@ -578,6 +598,7 @@ const rootRouteChildren: RootRouteChildren = {
   DisruptionWatchRoute: DisruptionWatchRoute,
   DiyVsClaimsCompanyRoute: DiyVsClaimsCompanyRoute,
   DoIGetMoneyBackDelayedFlightRoute: DoIGetMoneyBackDelayedFlightRoute,
+  FlightStatusRoute: FlightStatusRoute,
   FreeGuideRoute: FreeGuideRoute,
   MissedFlightTravelInsuranceRoute: MissedFlightTravelInsuranceRoute,
   MyFlightWasCancelledRoute: MyFlightWasCancelledRoute,

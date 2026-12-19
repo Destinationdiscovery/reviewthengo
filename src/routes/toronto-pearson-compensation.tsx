@@ -59,6 +59,12 @@ function TorontoPearsonCompensation() {
           flights to the UK under UK261. Check your flight against the rule,
           then send the claim yourself.
         </p>
+        <p>
+          Checking flight status today? See{" "}
+          <a href="/flight-status">delayed and cancelled flights today</a> for
+          Europe, the UK, Canada and the USA, then check compensation. This
+          page covers Canada flights.
+        </p>
         <p className="hint">
           Page checked Dec 12, 2026. Amounts last verified Dec 10, 2026 at the
           Canadian Transportation Agency.

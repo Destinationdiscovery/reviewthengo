@@ -372,3 +372,9 @@ details p { margin-top: 10px; }
 .video-card .video-block { margin-bottom: 18px; }
 .video-card .video-embed video { max-width: 320px; }
 @media (max-width: 640px) { .video-grid { grid-template-columns: 1fr; } }
+
+/* home hero: voucher versus law examples, Europe, UK, Canada, USA */
+.hero-examples { list-style: none; margin: 14px 0; padding: 0; }
+.hero-examples li { padding: 10px 0; border-top: 1px solid var(--rule); line-height: 1.5; }
+.hero-examples li:first-child { border-top: none; padding-top: 2px; }
+#flight-board { scroll-margin-top: 16px; }

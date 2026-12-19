@@ -1,7 +1,9 @@
 // Free claim checker for ReviewThenGo.
 //
-// One country-first checker: pick the country or region first, then only
-// that rule's questions appear. Six questions at most, instant result, no gate, no
+// One checker that starts where the flight started: Europe, the UK, Canada
+// or the USA, in that order, then only that rule's questions appear. Plain
+// place name first, rule acronym second, for travellers who never knew a
+// compensation rule existed. Six questions at most, instant result, no gate, no
 // email before the result, nothing typed is sent or saved. Result wording
 // comes from src/lib/checker.ts, which uses the exact templates Tommy
 // approved on 9 Dec 2026. Eligible results link to the free guide on this
@@ -27,13 +29,13 @@ import {
   type Notice,
 } from "@/lib/checker";
 
-const COUNTRIES: Country[] = ["ca", "eu", "uk", "us"];
+const COUNTRIES: Country[] = ["eu", "uk", "ca", "us"];
 
 const AMOUNT_PREVIEW: Record<Country, string> = {
-  ca: "$400 / $700 / $1,000",
-  eu: "€250 / €400 / €600",
-  uk: "£220 / £350 / £520",
-  us: "Refunds, not delay cash",
+  eu: "EUR 250 / 400 / 600 by distance",
+  uk: "GBP 220 / 350 / 520 by distance",
+  ca: "CAD 400 / 700 / 1,000 by arrival delay",
+  us: "Refunds, plus up to USD 2,150 if bumped",
 };
 
 // Plain scope lines, matching the free guide country sections checked
@@ -250,8 +252,8 @@ export function CheckerResultCard({
           <p>
             The free guide shows you how to file the claim yourself, step by
             step: what to gather, what to put in your letter, a model claim
-            letter you can copy, where to file with Air Canada, WestJet, and
-            Porter, the amounts and deadlines for your country, and what to do
+            letter you can copy, where to file with your airline, the amounts
+            and deadlines for your flight, and what to do
             if the airline refuses or does not reply. File before your deadline
             above.
           </p>
@@ -444,13 +446,13 @@ export default function Checker({
     <div id="checker">
       <div className="card country-picker" ref={pickerRef}>
         <p className="hint">
-          Step 1 of 2: pick your country. Step 2: answer that rule&apos;s
-          questions.
+          Step 1 of 2: where did your flight start? Step 2: answer that
+          rule&apos;s questions.
         </p>
-        <h2>One checker. Start with your country.</h2>
+        <h2>Where did your flight start?</h2>
         <div className="field">
           <label htmlFor="ck-country">
-            Where did your flight start, or which rules apply?
+            Where did your flight start?
           </label>
           <select
             id="ck-country"
@@ -461,7 +463,7 @@ export default function Checker({
               if (v) onCountry(v);
             }}
           >
-            <option value="">Choose your country or region</option>
+            <option value="">Choose where your flight started</option>
             {COUNTRIES.map((c) => (
               <option key={c} value={c}>
                 {COUNTRY_LABEL[c]}
@@ -469,12 +471,12 @@ export default function Checker({
             ))}
           </select>
           <p className="hint">
-            Not sure? Pick the rule for where your flight started, then read the
-            short scope line under it. A flight can touch more than one country,
-            but you claim under one rule for the same delay, not two.
+            Not sure which rule covers you? Pick where your flight took off.
+            We will name the rule for you. A flight can touch more than one
+            country, but you claim under one rule for the same delay, not two.
           </p>
         </div>
-        <div className="country-options" role="group" aria-label="Choose your country or region">
+        <div className="country-options" role="group" aria-label="Choose where your flight started">
           {COUNTRIES.map((c) => (
             <button
               key={c}
@@ -505,8 +507,8 @@ export default function Checker({
           </div>
         ) : (
           <p className="note">
-            Pick a country above and the questions for that rule will appear
-            here. Free, about 2 minutes, no email, no account, and nothing you
+            Choose where your flight started above and the questions for that
+            rule will appear here. Free, about 2 minutes, no email, no account, and nothing you
             type is sent or saved.
           </p>
         )}
@@ -528,7 +530,7 @@ export default function Checker({
                 country you claim in.
               </p>
               <p className="note">
-                After your result, read the free guide for your country and send
+                After your result, read the free guide for your flight and send
                 your claim yourself.
               </p>
               <p className="hint">

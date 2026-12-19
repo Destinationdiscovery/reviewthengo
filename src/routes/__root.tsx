@@ -16,9 +16,10 @@ import SiteFooter from "@/components/site/SiteFooter";
 import PreferredSourceBadge from "@/components/site/PreferredSourceBadge";
 import appCss from "../styles.css?url";
 
-const SITE_TITLE = "Flight Delay Compensation Checker | Canada, EU, UK, US";
+const SITE_TITLE =
+  "Flight Status: Delayed Flights Today, Cancelled Flights Today | ReviewThenGo";
 const SITE_DESCRIPTION =
-  "Flight delayed or cancelled? Check what you may be eligible for under Canada APPR, EU261, UK261 or US DOT. Free, 2 minutes, no email, no account.";
+  "Check flight times and flight status for delayed flights today and cancelled flights today, then check flight delayed compensation. Europe, UK, Canada and USA. Free, about 2 minutes, no email, no account.";
 
 const HEAD_LINKS = [
   { rel: "stylesheet", href: appCss },

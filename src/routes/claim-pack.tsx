@@ -3,9 +3,10 @@ import WaitlistForm from "@/components/site/WaitlistForm";
 import { pageHead } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
 
-const TITLE = "Claim Pack: Flight Compensation Letters, Coming Soon";
+const TITLE =
+  "Flight Delayed Compensation Claim Pack: Coming Soon | ReviewThenGo";
 const DESCRIPTION =
-  "The Claim Pack is coming soon: a personalised claim letter, escalation letters, regulator pack and deadline sheet. No percentage taken if the airline pays. Join the optional waitlist.";
+  "The Claim Pack is coming soon and not for sale yet: a personalised flight delayed compensation letter for Europe, the UK, Canada or the USA, plus escalation letters and a deadline sheet. Join the optional waitlist.";
 
 export const Route = createFileRoute("/claim-pack")({
   head: () =>
@@ -13,7 +14,7 @@ export const Route = createFileRoute("/claim-pack")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/claim-pack",
-      modified: "2026-12-12",
+      modified: "2026-12-18",
       css: toolsCss,
       crumbs: [
         { name: "Home", path: "/" },
@@ -30,7 +31,9 @@ function ClaimPackPage() {
         <p className="eyebrow">The pack</p>
         <h1>The Claim Pack. Coming soon.</h1>
         <p className="lede">
-          The Claim Pack will help you claim flight compensation yourself. You
+          The Claim Pack will help you claim flight delayed compensation
+          yourself, wherever your flight started: Europe, the UK, Canada or
+          the USA. You
           will answer 8 to 10 questions about your flight. You will get a
           personalised letter, the escalation letters, the regulator pack and a
           deadline sheet. You send it. If the airline pays, the whole amount is
@@ -52,6 +55,8 @@ function ClaimPackPage() {
           and the filing steps. It is information, not personalised letters.
         </p>
         <p className="hint">
+          Checking flight status today? See{" "}
+          <a href="/flight-status">delayed and cancelled flights today</a>.
           Not sure if you may be eligible for anything?{" "}
           <a href="/claim-checker">Check first, free, 2 minutes.</a> Ready to
           file now? <a href="/free-guide">Read the free guide</a>, it shows you
@@ -89,8 +94,8 @@ function ClaimPackPage() {
             <div className="tool">
               <h3>Regulator complaint pack</h3>
               <p>
-                The complaint route for your country, CTA, UK CAA, EU national
-                enforcement body, or US DOT.
+                The complaint route for your country: EU national enforcement
+                body, UK CAA, Canada CTA, or US DOT.
               </p>
             </div>
             <div className="tool">
@@ -137,7 +142,7 @@ function ClaimPackPage() {
                 <tr>
                   <td>Typical done-for-you claims service</td>
                   <td>
-                    Around 35% of the payout, 390 euros on a 600 euro claim.
+                    Around 35% of the payout, EUR 210 on a EUR 600 claim.
                   </td>
                 </tr>
                 <tr>
@@ -150,8 +155,9 @@ function ClaimPackPage() {
               </tbody>
             </table>
             <p className="note">
-              If the airline pays a $1,000 CAD APPR amount, a 35% fee would be
-              $350 of it. No amount is promised. The airline decides your claim.
+              On a EUR 600 EU261 amount, a 35% fee would be EUR 210 of it. On
+              a CAD 1,000 APPR amount, it would be CAD 350. No amount is
+              promised. The airline decides your claim.
             </p>
           </div>
         </div>
@@ -164,8 +170,8 @@ function ClaimPackPage() {
             <p>
               A ReviewThenGo Claim Pack is a do it yourself guide. It gives
               general information about flight delay, cancellation, denied
-              boarding, and baggage rules in Canada, the United States, and
-              Europe. It is not legal advice.
+              boarding, and baggage rules in Europe, the UK, Canada, and the
+              United States. It is not legal advice.
             </p>
             <p>
               ReviewThenGo is not a law firm. We are not a claims company. We

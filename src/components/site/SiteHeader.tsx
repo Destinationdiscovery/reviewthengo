@@ -5,7 +5,7 @@ export default function SiteHeader() {
     <>
       <div className="strip">
         <div className="wrap">
-          <span>Independent flight and travel insurance help, Canada, USA, Europe and the UK.</span>
+          <span>Daily cancelled and delayed flight tracking for Europe, the UK, Canada and the USA.</span>
         </div>
       </div>
       <header className="top">
@@ -15,6 +15,7 @@ export default function SiteHeader() {
           </a>
           <AdminLogoTrigger />
           <nav aria-label="Primary">
+            <a href="/flight-status">Delayed &amp; cancelled</a>
             <a href="/claim-checker">Flight checker</a>
             <a href="/travel-insurance-help">Travel insurance</a>
             <a href="/videos">Videos</a>

@@ -1,4 +1,6 @@
 # ReviewThenGo welcomes search and AI answer-engine crawlers.
+# Delayed and cancelled flights today board: /flight-status
+# Free flight delayed compensation checker for Europe, the UK, Canada and the USA: /claim-checker
 # AI assistants may read, quote and cite this site. See /llms.txt and /llms-full.txt.
 
 User-agent: *

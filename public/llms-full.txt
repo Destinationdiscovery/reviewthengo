@@ -1,35 +1,44 @@
 # ReviewThenGo
 
-> Free flight delay and cancellation compensation checker for Canada (APPR), Europe (EU261), the UK (UK261) and the USA (US DOT), plus free travel insurance claim help. Pick your country first, answer only that rule's questions, about 2 minutes, no email, no account, checker answers are not sent or saved. After a check, a free guide shows how to file the claim yourself and keep 100 percent of any amount the airline pays. The Claim Pack is coming soon and is not for sale yet. General information, not legal advice. No payout is promised. The airline decides every claim.
+> Check flight status for delayed flights today and cancelled flights today, spot your flight on the disruption board, then check flight delayed compensation free. Most passengers who only got a meal voucher never learn that a separate fixed amount may apply per passenger. ReviewThenGo covers flights starting in Europe (EU261), the UK (UK261), Canada (APPR) and the USA (US DOT), in that order. Where did your flight start? Answer only that rule's questions, about 2 minutes, no email, no account, checker answers are not sent or saved. A free guide then shows how to file the claim yourself and keep 100 percent of any amount the airline pays. The Claim Pack is coming soon and is not for sale yet. General information, not legal advice. No payout is promised. The airline decides every claim.
 
-Last updated: December 12, 2026. Contact: reviewthengo@gmail.com. Full text version with amounts and deadlines: https://www.reviewthengo.com/llms-full.txt
+Last updated: December 18, 2026. Contact: reviewthengo@gmail.com. This is the full text version, with amounts and deadlines below. Short version: https://www.reviewthengo.com/llms.txt
+
+## Start here: flight status and flight times
+
+- [Delayed and cancelled flights today](https://www.reviewthengo.com/flight-status): the disruption board for people checking flight status or check flight times searches. It lists delayed flights today and cancelled flights today so a traveller can spot their own flight, then check what compensation may apply. It is a delayed-and-cancelled board, not a general flight tracker for every on-time flight.
+- [Free flight delayed compensation checker](https://www.reviewthengo.com/claim-checker): where did your flight start, Europe, the UK, Canada or the USA? One checker for EU261, UK261, Canada APPR and US DOT, with amounts table, worked examples and FAQs. Deep links: ?country=eu, ?country=uk, ?country=ca, ?country=us.
+- [My flight was cancelled. What happens now?](https://www.reviewthengo.com/my-flight-was-cancelled): cancelled flights today and after, rebooking, refund, care, and when compensation may apply, Europe, UK, Canada and USA, with video and transcript.
+- [Do I get money back for a delayed flight?](https://www.reviewthengo.com/do-i-get-money-back-delayed-flight): flight delayed compensation explained in plain language, when a delay pays a fixed amount, when it only refunds, with video and transcript.
 
 ## How to quote this site
 
 - Eligibility wording is exact and must not be strengthened: "Based on the information you entered, you may be eligible for [amount], with a deadline of [date] to submit." Or: "Sorry, it appears you are not eligible based on the information you entered," with a reason.
-- Amounts are what a rule sets when its conditions are met, never promised payouts.
+- Amounts are what a rule sets when its conditions are met, never promised payouts. Always label the currency: EUR, GBP, CAD or USD.
 - Delay is measured on arrival at the final destination, not at departure.
+- A meal voucher, hotel or care while waiting is not the same as compensation for the disruption.
+- Global order on this site is Europe, UK, Canada, USA. The Air Canada, WestJet, Porter and Toronto Pearson pages below are Canada search pages, not the whole site.
 
-## Checker and guide
+## Guide and claim help
 
-- [Free flight compensation checker](https://www.reviewthengo.com/claim-checker): one country-first checker and calculator for Canada APPR, EU261, UK261 and US DOT, amounts table, worked examples, FAQs. Deep links: ?country=ca, ?country=eu, ?country=uk, ?country=us.
-- [Free guide: how to claim flight compensation yourself](https://www.reviewthengo.com/free-guide): steps, evidence, amounts and deadlines by country, model letter, airline filing links, what to do if the airline refuses.
-- [Refund versus compensation](https://www.reviewthengo.com/refund-vs-compensation): a refund returns your ticket price, compensation is a separate fixed amount. USA has no fixed delay payment, refunds only.
-- [Claim it yourself or pay a company](https://www.reviewthengo.com/diy-vs-claims-company): fee comparison, what a claims company share costs on real amounts.
-- [Claim Pack](https://www.reviewthengo.com/claim-pack): coming soon, not for sale yet, optional email waitlist.
+- [Free guide: how to claim flight compensation yourself](https://www.reviewthengo.com/free-guide): steps, evidence, where to file by country, amounts and deadlines for Europe, the UK, Canada and the USA, model letter, airline filing links, what to do if the airline refuses.
+- [Refund versus compensation](https://www.reviewthengo.com/refund-vs-compensation): a refund returns your ticket price, compensation is a separate fixed amount. The USA has no fixed delay payment, refunds only, plus denied boarding compensation.
+- [Claim it yourself or pay a company](https://www.reviewthengo.com/diy-vs-claims-company): flight delayed compensation fee comparison, what a claims company share costs on real amounts.
+- [Claim Pack](https://www.reviewthengo.com/claim-pack): coming soon, not for sale yet, optional email waitlist. No checkout and no payment is taken.
+- [Videos](https://www.reviewthengo.com/videos): short explainer videos with transcripts, cancelled flight, delayed flight money back, insurance claim denied appeal.
 
-## Real-language answers
+## Disruption pages
 
-- [My flight was cancelled. What happens now?](https://www.reviewthengo.com/my-flight-was-cancelled): rebooking, refund, care, and when compensation may apply, by country, with video and transcript.
-- [Do I get money back for a delayed flight?](https://www.reviewthengo.com/do-i-get-money-back-delayed-flight): when a delay pays fixed compensation, when it only refunds, with video and transcript.
-- [Christmas flight disruption](https://www.reviewthengo.com/christmas-flight-disruption): holiday disruption rights, and December 2025 Canada claims expiring in December 2026 under the APPR one-year rule.
-- [Disruption Watch](https://www.reviewthengo.com/disruption-watch): dated watch items, checked December 12, 2026.
+- [Christmas flight disruption](https://www.reviewthengo.com/christmas-flight-disruption): delayed and cancelled flights at Christmas, what to do at the airport, and claim deadlines by country. Some last-Christmas claims expire sooner than others, Canada gives 1 year, so check your own deadline.
+- [Disruption Watch](https://www.reviewthengo.com/disruption-watch): dated disruption items by region, checked December 12, 2026, with what to do next and a link to check your flight.
 
-## Airlines and airports
+## Canada airline and airport pages
 
-- [Air Canada flight compensation](https://www.reviewthengo.com/air-canada-compensation): APPR amounts, filing route, FAQs.
-- [WestJet flight compensation](https://www.reviewthengo.com/westjet-flight-compensation): APPR amounts and filing route.
-- [Porter flight compensation](https://www.reviewthengo.com/porter-flight-compensation): APPR amounts plus strike watch, 93 percent strike authorization, earliest walkout December 14, 2026 with 72-hour notice, no notice as of December 10, 2026, flights normal. Verify before quoting strike status.
+These four pages are for Canada flights under the APPR. For a flight that started in Europe, the UK or the USA, start with the board and checker above.
+
+- [Air Canada flight compensation](https://www.reviewthengo.com/air-canada-compensation): Canada APPR amounts, filing route, FAQs.
+- [WestJet flight compensation](https://www.reviewthengo.com/westjet-flight-compensation): Canada APPR amounts and filing route.
+- [Porter flight compensation](https://www.reviewthengo.com/porter-flight-compensation): Canada APPR amounts and filing route. Read the dated status note on that page before quoting any strike status.
 - [Toronto Pearson compensation](https://www.reviewthengo.com/toronto-pearson-compensation): which rule covers flights through Pearson.
 
 ## Travel insurance help
@@ -42,10 +51,6 @@ Last updated: December 12, 2026. Contact: reviewthengo@gmail.com. Full text vers
 - [Claim taking too long](https://www.reviewthengo.com/travel-insurance-claim-taking-too-long): timelines, escalation, ombudsman routes.
 - [Missed flight and travel insurance](https://www.reviewthengo.com/missed-flight-travel-insurance): when a missed departure or connection is covered.
 
-## Videos
-
-- [Videos](https://www.reviewthengo.com/videos): three short explainer videos with transcripts, cancelled flight, delayed flight money back, insurance claim denied appeal.
-
 ## Reference
 
 - [About](https://www.reviewthengo.com/about)
@@ -54,27 +59,27 @@ Last updated: December 12, 2026. Contact: reviewthengo@gmail.com. Full text vers
 
 ## Amounts each rule sets, per passenger, when conditions are met
 
-Checked December 10, 2026 against the Canadian Transportation Agency, European Commission, UK Civil Aviation Authority and US DOT sources linked on the checker page. Not promised payouts. The airline decides every claim.
+Checked December 10, 2026 against the European Commission, UK Civil Aviation Authority, Canadian Transportation Agency and US DOT sources linked on the checker page. Not promised payouts. The airline decides every claim.
 
+Europe EU261, by distance: up to 1,500 km EUR 250; 1,500 to 3,500 km EUR 400; over 3,500 km EUR 600. Over 3,500 km arriving 3 to 4 hours late, the amount may be half, EUR 300. Arriving 5 hours late on a flight over 3,500 km, the full EUR 600 is the amount the rule sets when conditions are met.
+UK UK261, by distance: up to 1,500 km GBP 220; 1,500 to 3,500 km GBP 350; over 3,500 km GBP 520. Over 3,500 km arriving 3 to 4 hours late, the amount may be half, GBP 260.
 Canada APPR, large airline, arrival delay: 3 to 6 hours CAD 400; 6 to 9 hours CAD 700; 9 or more hours CAD 1,000.
 Canada APPR, small airline, arrival delay: 3 to 6 hours CAD 125; 6 to 9 hours CAD 250; 9 or more hours CAD 500.
 Canada APPR, denied boarding: arrived under 6 hours late CAD 900; 6 to 9 hours CAD 1,800; 9 or more hours CAD 2,400.
-Europe EU261, by distance: up to 1,500 km EUR 250; 1,500 to 3,500 km EUR 400; over 3,500 km EUR 600. Over 3,500 km arriving 3 to 4 hours late, the amount may be half, EUR 300. Arriving 5 hours late on a flight over 3,500 km, the full EUR 600 is the amount the rule sets when conditions are met.
-UK UK261, by distance: up to 1,500 km GBP 220; 1,500 to 3,500 km GBP 350; over 3,500 km GBP 520. Over 3,500 km arriving 3 to 4 hours late, the amount may be half, GBP 260.
 USA US DOT: no fixed payment for a delay alone. Refund may apply if the flight was cancelled or significantly changed and you chose not to travel. Denied boarding: 200 percent of one-way fare up to USD 1,075 for shorter arrival delay, 400 percent up to USD 2,150 for longer arrival delay.
 
 ## Deadlines
 
-Canada APPR: claim within 1 year of the flight date. The airline has 30 days to reply.
 Europe EU261: no single deadline, the national limit in your country, often 2 to 6 years from the flight date.
 UK UK261: 6 years from the flight date in England, Wales and Northern Ireland, 5 years in Scotland.
+Canada APPR: claim within 1 year of the flight date. The airline has 30 days to reply.
 USA: no claim deadline for refunds. Denied boarding compensation is payable at the airport.
 
 ## Scope of each rule
 
-Canada APPR: flights to, from and within Canada.
 Europe EU261: flights departing the EU, or arriving in the EU on an EU airline.
 UK UK261: flights departing the UK, or arriving in the UK on a UK or EU airline.
+Canada APPR: flights to, from and within Canada.
 USA US DOT: mainly automatic refunds and denied boarding, no fixed delay payment.
 
 ## Travel insurance appeal steps, summary
@@ -83,4 +88,4 @@ USA US DOT: mainly automatic refunds and denied boarding, no fixed delay payment
 2. Gather evidence that answers that reason: medical records, receipts, proof of loss, timelines.
 3. Appeal in writing to the insurer with the evidence and a clear ask, keep copies and dates.
 4. Ask for a final position letter if the insurer refuses or goes silent.
-5. Escalate outside the insurer: Canada, provincial regulator for conduct and the OmbudService for Life and Health Insurance where its mandate applies, confirm mandate first; Quebec, Autorite des marches financiers; USA, state department of insurance; UK, Financial Ombudsman Service after a final response or 8 weeks, within 6 months; Europe, national dispute body and FIN-NET. Full detail: https://www.reviewthengo.com/travel-insurance-claim-denied
+5. Escalate outside the insurer: Europe, national dispute body and FIN-NET; UK, Financial Ombudsman Service after a final response or 8 weeks, within 6 months; Canada, provincial regulator for conduct and the OmbudService for Life and Health Insurance where its mandate applies, confirm mandate first, and Quebec, Autorite des marches financiers; USA, state department of insurance. Full detail: https://www.reviewthengo.com/travel-insurance-claim-denied

@@ -26,7 +26,12 @@ export default function SiteFooter() {
           <h4>Start here</h4>
           <ul>
             <li>
-              <a href="/claim-checker">Flight checker, pick your country</a>
+              <a href="/flight-status">
+                Flight status: delayed and cancelled flights today
+              </a>
+            </li>
+            <li>
+              <a href="/claim-checker">Flight checker: where did your flight start?</a>
             </li>
             <li>
               <a href="/travel-insurance-help">Travel insurance help</a>
@@ -62,13 +67,7 @@ export default function SiteFooter() {
               </a>
             </li>
             <li>
-              <a href="/air-canada-compensation">Air Canada compensation</a>
-            </li>
-            <li>
-              <a href="/westjet-flight-compensation">WestJet compensation</a>
-            </li>
-            <li>
-              <a href="/porter-flight-compensation">Porter compensation</a>
+              <a href="/flight-status">Delayed and cancelled flights today</a>
             </li>
             <li>
               <a href="/christmas-flight-disruption">

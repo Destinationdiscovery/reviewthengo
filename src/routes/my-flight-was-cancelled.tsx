@@ -3,22 +3,39 @@ import { pageHead } from "@/lib/seo";
 import ExplainerVideo from "@/components/site/ExplainerVideo";
 import toolsCss from "../tools.css?url";
 
-const TITLE = "My Flight Was Cancelled: What Happens Now? | ReviewThenGo";
+const TITLE =
+  "Cancelled Flights Today: My Flight Was Cancelled, What Now? | ReviewThenGo";
 const DESCRIPTION =
-  "My flight was cancelled, what do I do? Your rights in Canada under the APPR, plus US DOT, EU261 and UK261: rebooking, refunds, care and compensation.";
+  "Checking flight status or flight times and your flight was cancelled? See cancelled flights today, then your rights in Europe, the UK, Canada and the USA: rebooking, refund, care and compensation.";
 
 const FAQ = [
   {
+    q: "I only got a meal voucher. Is that all I get?",
+    a: "No. A meal voucher is care while you wait. It is not compensation for the cancellation itself. In Europe, the UK and Canada, a fixed amount per passenger may apply on top when the conditions are met. In the USA, the main right is a refund if you choose not to travel. Where your flight started decides which rule to check.",
+  },
+  {
     q: "My flight was cancelled. What happens now?",
-    a: "The airline must tell you why, and offer you a new flight or, in the situations the rule sets out, a refund. In Canada, if the cancellation was within the airline's control, it must rebook you on the next available flight, including on another airline if it cannot get you out within 9 hours on a large airline. If the cause was outside its control, such as weather or a labour disruption, it must rebook you on a flight leaving within 48 hours, or let you choose a refund or alternate travel. Compensation on top depends on the cause and how late you finally arrive.",
+    a: "Do not cancel anything yourself. The airline must tell you why, and the rule for where your flight started sets your choice of a new flight or, in the situations it sets out, a refund, plus care while you wait. Compensation on top depends on the cause, when you were told, and how late you finally arrive. Check flight status and flight times for today on the disruption board, then check your own flight in the free checker.",
+  },
+  {
+    q: "What are my rights if my flight is cancelled in Europe?",
+    a: "Under EU261, for flights departing from the EU and flights to the EU on an EU airline, a cancellation gives you the choice of a refund of the unused part of your ticket or a rebooking, plus care while you wait: meals, communication, and a hotel and transport if you wait overnight. Care is owed even in extraordinary circumstances such as severe weather. Compensation of EUR 250, EUR 400 or EUR 600 by flight distance may also apply, unless you were told 14 days or more before departure or an extraordinary circumstance applies.",
+  },
+  {
+    q: "What are my rights if my flight is cancelled in the UK?",
+    a: "Under UK261, for flights departing from the UK and flights arriving in the UK on a UK or EU airline, a cancellation gives you the choice of a refund or a rebooking, plus care while you wait even in extraordinary circumstances. Compensation of GBP 220, GBP 350 or GBP 520 by flight distance may apply where the conditions are met and no extraordinary circumstance applies.",
   },
   {
     q: "What are my rights if my flight is cancelled in Canada?",
-    a: "Under Canada's Air Passenger Protection Regulations (APPR) you have the right to be told the reason, to be rebooked or refunded as the rule sets out, to food, drink, communication and, if you wait overnight, a hotel and transport when the cause was within the airline's control, and to compensation of $400, $700 or $1,000 on a large airline ($125, $250 or $500 on a small airline) when the cancellation was within the airline's control, not needed for safety, you were told 14 days or less before departure, and you arrived 3 hours or more late. You must claim in writing within 1 year of your flight date.",
+    a: "Under Canada's Air Passenger Protection Regulations (APPR) you have the right to be told the reason, to be rebooked or refunded as the rule sets out, to food, drink, communication and, if you wait overnight, a hotel and transport when the cause was within the airline's control, and to compensation of CAD 400, CAD 700 or CAD 1,000 on a large airline (CAD 125, CAD 250 or CAD 500 on a small airline) when the cancellation was within the airline's control, not needed for safety, you were told 14 days or less before departure, and you arrived 3 hours or more late. You must claim in writing within 1 year of your flight date.",
+  },
+  {
+    q: "What are my rights if my flight is cancelled in the USA?",
+    a: "Under US Department of Transportation (DOT) rules, if your flight was cancelled and you choose not to travel on the alternative offered, you may be eligible for an automatic refund of the unused part of your ticket, plus fees for extras you did not receive, to your original payment method. The USA has no fixed cash payment for a cancellation or delay alone. Meals and hotels depend on the airline's own commitments, not a fixed federal amount.",
   },
   {
     q: "The airline cancelled my flight. Refund or rebooking?",
-    a: "It depends on the rule and the cause. In Canada, if the airline cannot rebook you inside the window the APPR sets, you can choose a refund of the unused part of your ticket instead, and on a cancellation within the airline's control that refund choice can also carry $400 on a large airline or $125 on a small airline. In the USA, a cancelled flight you choose not to replace means an automatic refund to your original payment method. In Europe and the UK, a cancellation gives you the choice of a refund or a rebooking. Accepting a rebooking or a voucher can end the refund choice, so decide before you accept.",
+    a: "It depends on where your flight started and the cause. In Europe and the UK, a cancellation gives you the choice of a refund or a rebooking. In Canada, if the airline cannot rebook you inside the window the APPR sets, you can choose a refund of the unused part of your ticket instead, and on a qualifying cancellation within the airline's control that refund choice can also carry CAD 400 on a large airline or CAD 125 on a small airline. In the USA, a cancelled flight you choose not to replace means an automatic refund to your original payment method. Accepting a rebooking or a voucher can end the refund choice, so decide before you accept.",
   },
   {
     q: "Do I get compensation as well as a refund or a new flight?",
@@ -36,7 +53,7 @@ export const Route = createFileRoute("/my-flight-was-cancelled")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/my-flight-was-cancelled",
-      modified: "2026-12-12",
+      modified: "2026-12-18",
       css: toolsCss,
       crumbs: [
         { name: "Home", path: "/" },
@@ -46,7 +63,7 @@ export const Route = createFileRoute("/my-flight-was-cancelled")({
       video: {
         name: "My flight was cancelled, what happens now?",
         description:
-          "A 48 second explainer: in Canada the airline usually has to offer rebooking or a refund, why a voucher can be worth less than cash, meals and hotel while you wait, compensation may also apply, and what proof to keep.",
+          "A 48 second explainer using a Canada example: rebooking or a refund, why a voucher can be worth less than cash, meals and hotel while you wait, compensation may also apply, and what proof to keep. The page covers Europe, the UK, Canada and the USA.",
         uploadDate: "2026-12-12",
         duration: "PT48S",
         contentPath: "/videos/my-flight-was-cancelled.mp4",
@@ -60,13 +77,20 @@ function MyFlightWasCancelled() {
   return (
     <main>
       <div className="wrap toolhead">
-        <p className="eyebrow">Cancelled flight rights</p>
+        <p className="eyebrow">Cancelled flights today</p>
         <h1>My flight was cancelled. What happens now?</h1>
         <p className="lede">
-          First, do not cancel anything yourself. A cancellation by the airline
-          carries rights that a cancellation by you may not. What you are owed
-          next depends on where you were flying and why the flight was
-          cancelled. Canada first, then the USA, Europe and the UK.
+          A meal voucher is not the whole story. First, do not cancel anything
+          yourself: a cancellation by the airline carries rights that a
+          cancellation by you may not. What happens next depends on where your
+          flight started and why it was cancelled. Europe, the UK, Canada and
+          the USA are covered below, in that order.
+        </p>
+        <p>
+          Checking flight status or flight times right now? See{" "}
+          <a href="/flight-status">delayed and cancelled flights today</a> on
+          the disruption board, spot your flight, then come back here for what
+          to do next.
         </p>
       </div>
       <div className="wrap">
@@ -78,6 +102,11 @@ function MyFlightWasCancelled() {
           durationText="48 seconds"
           transcript="My flight was cancelled. What happens now? First, do not just walk away, and do not rebook yourself before you ask. In Canada, the airline usually has to offer you a choice. Rebooking on the next available flight, even on another airline in some cases, or a refund if you no longer want to travel. Do not accept a voucher before you know your options, because a voucher can be worth less than cash. Ask about meals, a hotel, and transport if you are stuck overnight. Compensation may also apply, depending on why it was cancelled and how late you finally arrive. Keep your boarding pass, receipts, screenshots, and every message from the airline. Then check your flight free at ReviewThenGo.com. It takes about a minute, and it tells you your deadline."
         />
+        <p className="hint">
+          The video uses a Canada example. The first steps below are the same
+          wherever your flight started, and the country sections after them
+          name the rule for Europe, the UK, Canada and the USA.
+        </p>
         <h2 className="s">The first hour.</h2>
         <ol>
           <li>
@@ -108,6 +137,27 @@ function MyFlightWasCancelled() {
           </li>
         </ol>
 
+        <h2 className="s">Europe: your rights under EU261.</h2>
+        <p>
+          EU261 covers flights departing from the EU, and flights to the EU on
+          an EU airline. A cancellation gives you the choice of a refund of the
+          unused part of your ticket or a rebooking, plus care while you wait:
+          meals, communication, and a hotel and transport if you wait overnight.
+          Care is owed even when the cause was extraordinary, such as severe
+          weather. Compensation of EUR 250, EUR 400 or EUR 600 by flight distance may
+          also be payable, unless you were told 14 days or more before
+          departure, or the cause was an extraordinary circumstance the airline
+          could not have avoided.
+        </p>
+
+        <h2 className="s">UK: your rights under UK261.</h2>
+        <p>
+          UK261 covers flights departing from the UK, and flights arriving in
+          the UK on a UK or EU airline. It works like EU261: your choice of a
+          refund or a rebooking on a cancellation, care while you wait even in
+          extraordinary circumstances, and compensation of GBP 220, GBP 350 or GBP 520 by flight distance where the conditions are met and no
+          extraordinary circumstance applies.
+        </p>
         <h2 className="s">Canada: your rights under the APPR.</h2>
         <p>
           Canada&apos;s Air Passenger Protection Regulations (APPR) cover
@@ -151,10 +201,10 @@ function MyFlightWasCancelled() {
           compensation when the cancellation was within the airline&apos;s
           control, not needed for safety, you were told 14 days or less before
           departure, and you arrived at your final destination 3 hours or more
-          late: $400, $700 or $1,000 per passenger on a large airline, and $125,
-          $250 or $500 on a small airline, for arrival delays of 3, 6 and 9
+          late: CAD 400, CAD 700 or CAD 1,000 per passenger on a large airline, and CAD 125,
+          CAD 250 or CAD 500 on a small airline, for arrival delays of 3, 6 and 9
           hours. If you choose a refund instead of travelling on a qualifying
-          cancellation, the APPR sets $400 on a large airline and $125 on a
+          cancellation, the APPR sets CAD 400 on a large airline and CAD 125 on a
           small airline. Claim in writing within 1 year of your flight date. The
           airline has 30 days to pay or explain in writing why it will not.
         </p>
@@ -173,28 +223,6 @@ function MyFlightWasCancelled() {
           airline&apos;s own commitments, not a fixed federal amount.
         </p>
 
-        <h2 className="s">Europe: EU261.</h2>
-        <p>
-          EU261 covers flights departing from the EU, and flights to the EU on
-          an EU airline. A cancellation gives you the choice of a refund of the
-          unused part of your ticket or a rebooking, plus care while you wait:
-          meals, communication, and a hotel and transport if you wait overnight.
-          Care is owed even when the cause was extraordinary, such as severe
-          weather. Compensation of 250, 400 or 600 euros by flight distance may
-          also be payable, unless you were told 14 days or more before
-          departure, or the cause was an extraordinary circumstance the airline
-          could not have avoided.
-        </p>
-
-        <h2 className="s">UK: UK261.</h2>
-        <p>
-          UK261 covers flights departing from the UK, and flights arriving in
-          the UK on a UK or EU airline. It works like EU261: your choice of a
-          refund or a rebooking on a cancellation, care while you wait even in
-          extraordinary circumstances, and compensation of 220, 350 or 520
-          pounds by flight distance where the conditions are met and no
-          extraordinary circumstance applies.
-        </p>
         <p>
           One disruption, one rule. A flight from Canada to Europe may fall
           under both the APPR and EU261 on paper, but you claim under one rule
@@ -205,6 +233,9 @@ function MyFlightWasCancelled() {
         <div className="btns">
           <a className="btn solid" href="/claim-checker">
             Check my cancelled flight
+          </a>
+          <a className="btn" href="/flight-status">
+            See cancelled flights today
           </a>
           <a className="btn" href="/free-guide">
             Read the free guide
@@ -230,15 +261,15 @@ function MyFlightWasCancelled() {
         </div>
 
         <p className="hint">
-          Rules checked Dec 12, 2026 at the{" "}
-          <a href="https://protection-passager-passenger.otc-cta.gc.ca/en/refunds-and-compensation/flight-delays-cancellations-rebooking-refunds-compensation">
-            Canadian Transportation Agency
-          </a>
-          ,{" "}
+          Rules checked Dec 12, 2026 at{" "}
           <a href="https://transport.ec.europa.eu/transport-themes/passenger-rights/air_en">
             the European Commission
           </a>
-          , the UK Civil Aviation Authority, and the{" "}
+          , the UK Civil Aviation Authority, the{" "}
+          <a href="https://protection-passager-passenger.otc-cta.gc.ca/en/refunds-and-compensation/flight-delays-cancellations-rebooking-refunds-compensation">
+            Canadian Transportation Agency
+          </a>
+          , and the{" "}
           <a href="https://airconsumer.dot.gov/consumer/s/">
             US Department of Transportation
           </a>

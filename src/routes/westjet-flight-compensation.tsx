@@ -65,6 +65,12 @@ function WestJetFlightCompensation() {
           flights to, from and within Canada. Here is what the rule sets, when
           it applies, and how to file the claim yourself.
         </p>
+        <p>
+          Checking flight status today? See{" "}
+          <a href="/flight-status">delayed and cancelled flights today</a> for
+          Europe, the UK, Canada and the USA, then check compensation. This
+          page covers Canada flights.
+        </p>
       </div>
       <div className="wrap">
         <h2 className="s">What the APPR sets on WestJet.</h2>

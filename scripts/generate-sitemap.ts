@@ -1,31 +1,34 @@
 // Writes public/sitemap.xml with the pages that exist now.
 // Runs via the predev / prebuild hooks in package.json. No network needed.
-// Checker-only site: only the checker pages, the free guide, the Claim Pack
-// (coming soon), About, Disclaimer and Privacy. When a page content really
-// changes, update its date.
+// Order is global and board-first: flight status board, checker, plain
+// language delayed and cancelled flight pages, guide and claim help, then
+// the Canada airline and airport pages, then travel insurance help.
+// When a page content really changes, update its date.
 
 import { writeFileSync, mkdirSync } from "fs";
 import { resolve, dirname } from "path";
 
 const SITE = "https://www.reviewthengo.com";
 const PAGES: { path: string; lastmod: string }[] = [
-  { path: "/", lastmod: "2026-12-12" },
-  { path: "/claim-checker", lastmod: "2026-12-12" },
-  { path: "/free-guide", lastmod: "2026-12-12" },
-  { path: "/claim-pack", lastmod: "2026-12-12" },
-  { path: "/about", lastmod: "2026-12-12" },
-  { path: "/disclaimer", lastmod: "2026-12-12" },
-  { path: "/privacy-policy", lastmod: "2026-12-12" },
-  { path: "/refund-vs-compensation", lastmod: "2026-12-12" },
-  { path: "/air-canada-compensation", lastmod: "2026-12-12" },
-  { path: "/toronto-pearson-compensation", lastmod: "2026-12-12" },
-  { path: "/disruption-watch", lastmod: "2026-12-12" },
-  { path: "/diy-vs-claims-company", lastmod: "2026-12-12" },
-  { path: "/my-flight-was-cancelled", lastmod: "2026-12-12" },
-  { path: "/do-i-get-money-back-delayed-flight", lastmod: "2026-12-12" },
-  { path: "/porter-flight-compensation", lastmod: "2026-12-12" },
-  { path: "/westjet-flight-compensation", lastmod: "2026-12-12" },
-  { path: "/christmas-flight-disruption", lastmod: "2026-12-12" },
+  { path: "/", lastmod: "2026-12-18" },
+  { path: "/flight-status", lastmod: "2026-12-18" },
+  { path: "/claim-checker", lastmod: "2026-12-18" },
+  { path: "/my-flight-was-cancelled", lastmod: "2026-12-18" },
+  { path: "/do-i-get-money-back-delayed-flight", lastmod: "2026-12-18" },
+  { path: "/christmas-flight-disruption", lastmod: "2026-12-18" },
+  { path: "/disruption-watch", lastmod: "2026-12-18" },
+  { path: "/free-guide", lastmod: "2026-12-18" },
+  { path: "/refund-vs-compensation", lastmod: "2026-12-18" },
+  { path: "/diy-vs-claims-company", lastmod: "2026-12-18" },
+  { path: "/videos", lastmod: "2026-12-18" },
+  { path: "/claim-pack", lastmod: "2026-12-18" },
+  { path: "/about", lastmod: "2026-12-18" },
+  // Canada airline and airport pages. Legitimate Canada search pages,
+  // listed after the global board, checker and guide pages.
+  { path: "/air-canada-compensation", lastmod: "2026-12-18" },
+  { path: "/westjet-flight-compensation", lastmod: "2026-12-18" },
+  { path: "/porter-flight-compensation", lastmod: "2026-12-18" },
+  { path: "/toronto-pearson-compensation", lastmod: "2026-12-18" },
   { path: "/travel-insurance-help", lastmod: "2026-12-12" },
   { path: "/travel-insurance-not-working", lastmod: "2026-12-12" },
   { path: "/travel-insurance-claim-denied", lastmod: "2026-12-12" },
@@ -36,7 +39,8 @@ const PAGES: { path: string; lastmod: string }[] = [
   },
   { path: "/travel-insurance-claim-taking-too-long", lastmod: "2026-12-12" },
   { path: "/missed-flight-travel-insurance", lastmod: "2026-12-12" },
-  { path: "/videos", lastmod: "2026-12-12" },
+  { path: "/disclaimer", lastmod: "2026-12-12" },
+  { path: "/privacy-policy", lastmod: "2026-12-12" },
 ];
 const OUT_PATH = resolve("public/sitemap.xml");
 

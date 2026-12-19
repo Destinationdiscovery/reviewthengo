@@ -2,9 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
 
-const TITLE = "Christmas Flight Disruption Playbook | ReviewThenGo";
+const TITLE =
+  "Delayed or Cancelled Flights at Christmas: What to Do | ReviewThenGo";
 const DESCRIPTION =
-  "Christmas flight delayed or cancelled? A printable playbook: what to do at the airport, rebooking or refund, care rights, receipts, and last Christmas claims expiring.";
+  "Delayed flights today or cancelled flights today at Christmas? Check flight status and flight times, what to do at the airport in Europe, the UK, Canada and the USA, and claim deadlines by country.";
 
 const FAQ = [
   {
@@ -13,15 +14,15 @@ const FAQ = [
   },
   {
     q: "Rebooking or refund: which should I choose at Christmas?",
-    a: "Choose the rebooking if you still need to get there and the new flight works. Choose the refund where the rule allows it if the trip no longer makes sense, for example arriving after the event you were travelling for. In Canada, if the airline cannot rebook you inside the APPR window, 9 hours on a large airline for a cause within its control or 48 hours for a cause outside its control, you can choose a refund of the unused part of your ticket. Accepting a rebooking or a voucher can end the refund choice, so decide before you accept.",
+    a: "Choose the rebooking if you still need to get there and the new flight works. Choose the refund where the rule allows it if the trip no longer makes sense, for example arriving after the event you were travelling for. In Europe and the UK, a cancellation gives you the choice of a refund or a rebooking. In Canada, if the airline cannot rebook you inside the APPR window, 9 hours on a large airline for a cause within its control or 48 hours for a cause outside its control, you can choose a refund of the unused part of your ticket. In the USA, a cancelled or significantly changed flight you choose not to replace means an automatic refund. Accepting a rebooking or a voucher can end the refund choice, so decide before you accept.",
   },
   {
     q: "Does the airline have to pay for my hotel and meals?",
-    a: "In Canada, when the cause was within the airline's control, including safety, and you wait 2 hours or more, the airline must provide food and drink, communication, and a hotel and transport if you wait overnight. For weather and other causes outside the airline's control, the APPR does not require care. In Europe and the UK, care is owed even in extraordinary circumstances such as severe weather. Either way, keep itemized receipts for anything you pay for yourself.",
+    a: "In Europe and the UK, care is owed even in extraordinary circumstances such as severe weather: meals, communication, and a hotel and transport if you wait overnight. In Canada, when the cause was within the airline's control, including safety, and you wait 2 hours or more, the airline must provide food and drink, communication, and a hotel and transport if you wait overnight. For weather and other causes outside the airline's control, the APPR does not require care. In the USA there is no fixed federal care amount. Either way, keep itemized receipts for anything you pay for yourself.",
   },
   {
     q: "Can I still claim for a flight disrupted last Christmas?",
-    a: "In Canada, maybe, but the clock is running out. The APPR gives you 1 year from your flight date to claim in writing with the airline, so a disruption in December 2025 expires on its anniversary in December 2026. File before that date, even if you are still gathering evidence. EU261 deadlines are set by national law, often 2 to 6 years, and UK261 sets no fixed deadline for writing to the airline, so file as soon as possible.",
+    a: "Maybe, and your deadline depends on where the flight started. Some last-Christmas claims expire this month: Canada gives 1 year from the flight date to claim in writing, so a December 2025 disruption expires on its anniversary in December 2026. EU261 deadlines are set by national law, often 2 to 6 years. UK261 sets no fixed deadline for writing to the airline, so file as soon as possible. Check your own deadline before it passes, and file first if it is close, even if you are still gathering evidence.",
   },
   {
     q: "What receipts should I keep during a Christmas disruption?",
@@ -35,7 +36,7 @@ export const Route = createFileRoute("/christmas-flight-disruption")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/christmas-flight-disruption",
-      modified: "2026-12-12",
+      modified: "2026-12-18",
       css: toolsCss,
       crumbs: [
         { name: "Home", path: "/" },
@@ -53,19 +54,26 @@ function ChristmasFlightDisruption() {
   return (
     <main>
       <div className="wrap toolhead">
-        <p className="eyebrow">Christmas travel playbook</p>
-        <h1>Christmas flight disruption: the playbook.</h1>
+        <p className="eyebrow">Delayed and cancelled flights today</p>
+        <h1>Christmas flight delayed or cancelled? The playbook.</h1>
         <p className="lede">
           Full flights, winter weather and tight connections make Christmas the
-          hardest week of the year to get rebooked. This page is the short
-          version: what to do at the airport, how to choose between a new flight
+          hardest week of the year to get rebooked, wherever your flight
+          starts. This page is the short version for Europe, the UK, Canada and
+          the USA: what to do at the airport, how to choose between a new flight
           and a refund, and what to keep. Print it or save it before you travel.
         </p>
+        <p>
+          Checking flight status or flight times today? See{" "}
+          <a href="/flight-status">delayed and cancelled flights today</a> on
+          the disruption board, spot your flight, then use the steps below.
+        </p>
         <p className="notice">
-          Last Christmas claims are expiring now. In Canada you have 1 year from
-          your flight date to claim in writing under the APPR, so a flight
-          disrupted in December 2025 must be claimed by its anniversary date in
-          December 2026. If that is your flight, file first and gather the rest
+          Some last-Christmas claims expire this month. Deadlines differ by
+          country: Canada gives 1 year from the flight date, so a December 2025
+          disruption must be claimed by its anniversary date in December 2026,
+          while Europe and the UK usually give years. Check your deadline
+          before it passes. If it is close, file first and gather the rest
           after.
         </p>
       </div>
@@ -125,13 +133,20 @@ function ChristmasFlightDisruption() {
             itemized receipts and claim the expenses after.
           </li>
           <li>
-            <strong>Note the time you finally arrive.</strong> Compensation
-            bands are set by arrival delay at your final destination: 3, 6 and 9
-            hours in Canada.
+            <strong>Note the time you finally arrive.</strong> Arriving 3
+            hours or more late at your final destination is the threshold in
+            Europe, the UK and Canada. Canada then sets bands at 3, 6 and 9
+            hours, while Europe and the UK set amounts by flight distance.
           </li>
         </ol>
 
         <h2 className="s">Rebooking or refund: the choice.</h2>
+        <p>
+          In Europe and the UK, a cancellation gives you the choice of a refund
+          or a rebooking, and care while you wait is owed even when severe
+          weather caused the disruption. Where your flight started decides
+          which rule names that choice.
+        </p>
         <p>
           In Canada, the APPR sets the rebooking window. For a cause within the
           airline&apos;s control, a large airline must rebook you on a flight
@@ -151,20 +166,24 @@ function ChristmasFlightDisruption() {
           compensation, where the rule allows both, may serve you better than a
           seat days later. On a qualifying cancellation within the
           airline&apos;s control, choosing the refund in Canada can also carry
-          $400 per passenger on a large airline and $125 on a small airline.
+          CAD 400 per passenger on a large airline and CAD 125 on a small airline.
           Whatever you decide, decide before you accept a rebooking or a
           voucher, because accepting one can end the refund choice.
         </p>
         <p>
           In the USA, a cancelled or significantly changed flight you choose not
           to replace means an automatic refund to your original payment method.
-          In Europe and the UK, a cancellation gives you the choice of a refund
-          or a rebooking, and care while you wait is owed even when severe
-          weather caused the disruption.
+          The USA has no fixed cash payment for a delay or cancellation alone,
+          so the refund choice is the main right there.
         </p>
 
         <h2 className="s">Care rights, plainly.</h2>
         <ul>
+          <li>
+            <strong>Europe and the UK:</strong> meals, communication, hotel and
+            transport while you wait, even in extraordinary circumstances.
+            Compensation is the part severe weather removes, not care.
+          </li>
           <li>
             <strong>Canada, cause within the airline&apos;s control</strong>{" "}
             (including safety): after a wait of 2 hours or more, food and drink
@@ -177,11 +196,6 @@ function ChristmasFlightDisruption() {
             require meals or a hotel. Rebooking or a refund still applies.
             Travel insurance and credit card benefits are where hotel money may
             come from, so keep receipts.
-          </li>
-          <li>
-            <strong>Europe and the UK:</strong> meals, communication, hotel and
-            transport while you wait, even in extraordinary circumstances.
-            Compensation is the part severe weather removes, not care.
           </li>
           <li>
             <strong>USA:</strong> no fixed federal care amount for a delay or
@@ -214,21 +228,22 @@ function ChristmasFlightDisruption() {
 
         <h2 className="s">After Christmas: file while it is fresh.</h2>
         <p>
-          In Canada, claim in writing within 1 year of your flight date. The
-          airline has 30 days to pay or explain in writing why it will not. That
-          deadline is why last Christmas matters now: a December 2025 disruption
-          expires on its anniversary this month, December 2026, and a late claim
-          can be refused for lateness alone. If your deadline is close, send the
+          Deadlines are real, and they differ by country. In Europe, EU261
+          deadlines are set by national law, often 2 to 6 years from the flight
+          date. In the UK, UK261 sets no fixed deadline for writing to the
+          airline, so file as soon as possible. In Canada, claim in writing
+          within 1 year of your flight date, and the airline has 30 days to pay
+          or explain in writing why it will not, which is why a December 2025
+          disruption expires on its anniversary this month, December 2026. In
+          the USA, the refund right is the main claim. A late claim can be
+          refused for lateness alone, so if your deadline is close, send the
           claim first and add evidence after.
         </p>
         <p>
-          Run your flight through the checker to see the rule, the amount it may
-          allow and your deadline as a date, then follow the free guide for your
-          country. Flying Porter this Christmas? Read the{" "}
-          <a href="/porter-flight-compensation">
-            Porter compensation and strike watch
-          </a>{" "}
-          page. Cancelled outright? Start with{" "}
+          Check your flight, whatever airline you flew and wherever it started,
+          to see the rule, the amount it may allow and your deadline as a date,
+          then follow the free guide for your country. Cancelled outright?
+          Start with{" "}
           <a href="/my-flight-was-cancelled">
             my flight was cancelled, what happens now
           </a>
@@ -238,6 +253,9 @@ function ChristmasFlightDisruption() {
         <div className="btns">
           <a className="btn solid" href="/claim-checker">
             Check my flight
+          </a>
+          <a className="btn" href="/flight-status">
+            See delayed and cancelled flights today
           </a>
           <a className="btn" href="/free-guide">
             Read the free guide
@@ -255,15 +273,15 @@ function ChristmasFlightDisruption() {
         </div>
 
         <p className="hint">
-          Rules checked Dec 12, 2026 at the{" "}
-          <a href="https://protection-passager-passenger.otc-cta.gc.ca/en/refunds-and-compensation/flight-delays-cancellations-rebooking-refunds-compensation">
-            Canadian Transportation Agency
-          </a>
-          ,{" "}
+          Rules checked Dec 12, 2026 at{" "}
           <a href="https://transport.ec.europa.eu/transport-themes/passenger-rights/air_en">
             the European Commission
           </a>
-          , the UK Civil Aviation Authority, and the{" "}
+          , the UK Civil Aviation Authority, the{" "}
+          <a href="https://protection-passager-passenger.otc-cta.gc.ca/en/refunds-and-compensation/flight-delays-cancellations-rebooking-refunds-compensation">
+            Canadian Transportation Agency
+          </a>
+          , and the{" "}
           <a href="https://airconsumer.dot.gov/consumer/s/">
             US Department of Transportation
           </a>

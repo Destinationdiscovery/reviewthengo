@@ -2,9 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import { ComparisonTable } from "@/components/site/CheckerTables";
 
-const TITLE = "Claim It Yourself vs a Claims Company | ReviewThenGo";
+const TITLE =
+  "Claim Flight Compensation Yourself vs a Claims Company | ReviewThenGo";
 const DESCRIPTION =
-  "Compare claiming flight compensation yourself with using a claims company: the fee, who does the work, who goes to court, and what you keep.";
+  "Flight delayed compensation: claims companies keep about 35 percent. Compare claiming it yourself in Europe, the UK, Canada or the USA, the fee, the work, and what you keep.";
 
 export const Route = createFileRoute("/diy-vs-claims-company")({
   head: () =>
@@ -12,7 +13,7 @@ export const Route = createFileRoute("/diy-vs-claims-company")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/diy-vs-claims-company",
-      modified: "2026-12-10",
+      modified: "2026-12-18",
       crumbs: [
         { name: "Home", path: "/" },
         {
@@ -29,14 +30,21 @@ function DiyVsClaimsCompany() {
   return (
     <main>
       <div className="wrap toolhead">
-        <p className="eyebrow">Claim it yourself vs a claims company</p>
+        <p className="eyebrow">Flight delayed compensation</p>
         <h1>Claim it yourself vs a claims company</h1>
         <p className="lede">
-          There are two routes to the same money. Claim it yourself and you
-          keep the full amount the airline pays, but you do the work. Use a
-          claims company and they do the work, but they keep a percentage of
-          what is paid. This page compares the two routes side by side, with
-          the fees each company publishes.
+          Claims companies keep about 35 percent of what the airline pays.
+          Claim flight delayed compensation yourself and you keep everything
+          the airline pays, but you do the work. This page compares the two
+          routes side by side, with the fees each company publishes, for
+          flights starting in Europe, the UK, Canada or the USA. No amount is
+          promised either way. The airline decides your claim.
+        </p>
+        <p>
+          Checking flight status today? See{" "}
+          <a href="/flight-status">delayed and cancelled flights today</a>,
+          spot your flight, then check compensation free before you sign
+          anything with a company.
         </p>
       </div>
       <div className="wrap">
@@ -63,9 +71,10 @@ function DiyVsClaimsCompany() {
         <h2 className="s">Who goes to court.</h2>
         <p>
           Claim it yourself: if the airline refuses and the regulator or
-          dispute scheme does not settle it, going to court is on you. In
-          Canada that usually means a small claims filing, and in the UK the
-          county court. You pay your own costs, and you keep whatever is paid.
+          dispute scheme does not settle it, going to court is on you, and the
+          route depends on where your flight started. In the UK that usually
+          means the county court, and in Canada a small claims filing. You pay
+          your own costs, and you keep whatever is paid.
         </p>
         <p>
           Use a claims company: the company decides whether to take the case
@@ -90,6 +99,9 @@ function DiyVsClaimsCompany() {
         <div className="btns">
           <a className="btn solid" href="/claim-checker">
             Check my flight
+          </a>
+          <a className="btn" href="/flight-status">
+            See delayed and cancelled flights today
           </a>
           <a className="btn" href="/free-guide">
             Read the free guide

@@ -2,9 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { CONTACT_EMAIL } from "@/lib/site";
 import { pageHead } from "@/lib/seo";
 
-const TITLE = "About ReviewThenGo | Flight Compensation Checker";
+const TITLE =
+  "About ReviewThenGo | Flight Status Board and Compensation Checker";
 const DESCRIPTION =
-  "ReviewThenGo is an independent flight compensation checker for Canada, Europe, the UK and the USA. Official sources first, always dated, no account needed.";
+  "ReviewThenGo helps travellers spot delayed and cancelled flights today, then check flight delayed compensation for Europe, the UK, Canada and the USA. Dated, sourced, no account.";
 
 export const Route = createFileRoute("/about")({
   head: () =>
@@ -12,7 +13,7 @@ export const Route = createFileRoute("/about")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/about",
-      modified: "2026-12-09",
+      modified: "2026-12-18",
       type: "AboutPage",
       crumbs: [
         { name: "Home", path: "/" },
@@ -30,12 +31,25 @@ function About() {
         <h1>About ReviewThenGo</h1>
         <div className="about-body">
           <p className="lede">
-            ReviewThenGo is an independent flight rules checker. Flight delay
-            and cancellation rules change quickly and sit scattered across
-            government pages and sales pages. This site puts the four rule sets
-            that matter most in one place, Canada APPR, Europe EU261, UK UK261
-            and US DOT, with the source and the date we last checked each one,
-            and a plain label when we are not sure.
+            ReviewThenGo starts where travellers start: checking flight status
+            and flight times. Spot your flight among{" "}
+            <a href="/flight-status">delayed and cancelled flights today</a>,
+            then check whether a meal voucher was really all you were owed.
+            The free checker covers the four rule sets that matter most, in
+            this order: Europe EU261, UK UK261, Canada APPR and US DOT, with
+            the source and the date we last checked each one, and a plain label
+            when we are not sure.
+          </p>
+          <h2 className="s">Where did your flight start?</h2>
+          <p>
+            That is the first question, because it names the rule. Europe,
+            the UK, Canada and the USA each set different amounts, deadlines
+            and filing routes, and the USA has no fixed delay payment. The{" "}
+            <a href="/claim-checker">free checker</a> asks only the questions
+            for your rule, and the <a href="/free-guide">free guide</a> shows
+            where to file by country so you can claim it yourself and keep
+            everything the airline pays. No payout is promised. The airline
+            decides every claim.
           </p>
           <h2 className="s">Who runs this.</h2>
           <p>
@@ -67,6 +81,7 @@ function About() {
             We are not lawyers, and nothing here is legal advice. We are not a
             claims company and not a travel agency. We do not file or send
             anything for you. This site does not sell trips or take bookings.
+            The Claim Pack is coming soon and is not for sale yet.
             Read the <a href="/disclaimer">disclaimer</a>.
           </p>
           <h2 className="s">Contact.</h2>
