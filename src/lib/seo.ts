@@ -7,9 +7,9 @@ export const SITE_NAME = "ReviewThenGo";
 export const SITE_TITLE = "Flight Status & Delay Compensation Checker | ReviewThenGo";
 export const SITE_DESCRIPTION =
   "Track delayed and cancelled flights today, then check if you qualify for compensation (EU, UK, Canada & US). Free 2-minute check, no account required.";
-export const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
+export const OG_IMAGE = `${SITE_URL}/og-image-2026.jpg`;
 export const OG_IMAGE_ALT =
-  "ReviewThenGo: flight delay and cancellation compensation checker for Canada, Europe, the UK and the USA.";
+  "ReviewThenGo: Daily Cancelled And Delayed Flight Tracking. See if you get money back. Check free at reviewthengo.com.";
 
 export type Crumb = { name: string; path: string };
 export type FaqLike = { q: string; a: string };
@@ -167,6 +167,8 @@ export function pageHead(o: Options) {
       { property: "og:description", content: o.description },
       { property: "og:url", content: url },
       { property: "og:image", content: OG_IMAGE },
+      { property: "og:image:secure_url", content: OG_IMAGE },
+      { property: "og:image:type", content: "image/jpeg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: OG_IMAGE_ALT },

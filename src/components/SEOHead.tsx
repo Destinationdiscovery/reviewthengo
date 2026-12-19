@@ -51,7 +51,7 @@ interface SEOHeadProps {
 }
 
 const SITE_NAME = "ReviewThenGo";
-const DEFAULT_IMAGE = "https://www.reviewthengo.com/og-image.jpg";
+const DEFAULT_IMAGE = "https://www.reviewthengo.com/og-image-2026.jpg";
 const BASE_URL = "https://www.reviewthengo.com";
 
 const SEOHead = ({ title, description, image, url, type = "website", noindex, breadcrumbs, jsonLd, keywords, faq, aggregateRating, publishedTime, modifiedTime, author, alternateUrls }: SEOHeadProps) => {
