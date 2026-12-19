@@ -6,6 +6,7 @@ import {
   HeadContent,
   Outlet,
   Scripts,
+  useLocation,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 
@@ -18,6 +19,7 @@ import {
   SITE_TITLE,
   siteGraph,
 } from "@/lib/seo";
+import { trackPageView } from "@/lib/site";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
 import appCss from "../styles.css?url";
@@ -98,12 +100,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: HEAD_LINKS,
     scripts: [
-      // Google tag (gtag.js), ReviewThenGo property
-      { src: "https://www.googletagmanager.com/gtag/js?id=G-SX0173GTZS", async: true },
-      {
-        children:
-          "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-SX0173GTZS');",
-      },
+      // Google Analytics lives in RootShell as static tags, not here:
+      // TanStack manages head scripts per route and can unload/reorder
+      // them, which left GA4 realtime empty. See RootShell below.
       // Google AdSense, unchanged from before
       {
         src: "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7122383865667044",
@@ -133,6 +132,23 @@ function RootShell({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Google tag (gtag.js), ReviewThenGo property G-SX0173GTZS.
+            Static shell tags so the tag is never unloaded or reordered
+            by route head management. Inline queue first, library
+            deferred so config is queued before gtag.js runs.
+            send_page_view is false: trackPageView sends the initial
+            and SPA pageviews exactly once. Add ?ga_debug=1 to a URL
+            to see the session in GA4 DebugView. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-SX0173GTZS', { send_page_view: false, debug_mode: window.location.search.indexOf('ga_debug=1') !== -1 });",
+          }}
+        />
+        <script
+          defer
+          src="https://www.googletagmanager.com/gtag/js?id=G-SX0173GTZS"
+        />
         <HeadContent />
       </head>
       <body>
@@ -145,6 +161,12 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const location = useLocation();
+
+  // GA4 pageview for the initial page and every SPA navigation.
+  useEffect(() => {
+    trackPageView();
+  }, [location.pathname, location.searchStr]);
 
   // Session tracking + Web Vitals (browser-only), kept from the previous setup
   useEffect(() => {
