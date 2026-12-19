@@ -4,9 +4,9 @@ import FlightBoard from "@/components/site/FlightBoard";
 import { pageHead } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
 
-const TITLE = "Flight Status: Delayed Flights Today and Cancelled Flights Today | Europe, UK, Canada, USA";
+const TITLE = "Flight Status: Delayed & Cancelled Flights Today";
 const DESCRIPTION =
-  "Check flight times and flight status on the daily cancelled and delayed flight tracking board for Europe, the UK, Canada and the USA. Spot your flight, then check flight delayed compensation: EUR 600, GBP 520, CAD 1,000, up to USD 2,150 if bumped. Free.";
+  "Check flight status and flight times for delayed and cancelled flights today in Europe, the UK, Canada and the USA, then check compensation free.";
 
 export const Route = createFileRoute("/flight-status")({
   head: () =>

@@ -3,10 +3,9 @@ import { CONTACT_EMAIL } from "@/lib/site";
 import { pageHead } from "@/lib/seo";
 import { isClaimPackCheckoutVisible } from "@/lib/stripe";
 
-const TITLE =
-  "About ReviewThenGo | Flight Status Board and Compensation Checker";
+const TITLE = "About ReviewThenGo | Flight Compensation Checker";
 const DESCRIPTION =
-  "ReviewThenGo helps travellers spot delayed and cancelled flights today, then check flight delayed compensation for Europe, the UK, Canada and the USA. Dated, sourced, no account.";
+  "ReviewThenGo tracks delayed and cancelled flights today, then checks flight compensation for Europe, the UK, Canada and the USA. Free, no account.";
 
 export const Route = createFileRoute("/about")({
   head: () =>
@@ -37,7 +36,7 @@ function About() {
             <a href="/flight-status">delayed and cancelled flights today</a>,
             then check whether a meal voucher was really all the rule may set.
             The free checker covers the four rule sets that matter most, in
-            this order: Europe EU261, UK UK261, Canada APPR and US DOT, with
+            this order: Europe, the UK, Canada and the USA, with
             the source and the date we last checked each one, and a plain label
             when we are not sure.
           </p>

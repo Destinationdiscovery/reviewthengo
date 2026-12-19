@@ -5,7 +5,7 @@ import toolsCss from "../tools.css?url";
 
 const TITLE = "WestJet Flight Compensation: How to Claim | ReviewThenGo";
 const DESCRIPTION =
-  "WestJet delayed or cancelled your flight? APPR amounts, when they apply, the 72-hour claim window, filing steps and deadlines. Check your flight free.";
+  "WestJet delayed or cancelled your flight? Canada compensation amounts, the 72-hour claim window, filing steps and deadlines. Check your flight free.";
 
 const WESTJET_CLAIMS_URL =
   "https://www.westjet.com/en-ca/interruptions/compensation-claims";
@@ -59,10 +59,10 @@ function WestJetFlightCompensation() {
     <main>
       <div className="wrap toolhead">
         <p className="eyebrow">WestJet compensation</p>
-        <h1>WestJet delayed or cancelled your flight?</h1>
+        <h1>WestJet Delayed Or Cancelled Your Flight?</h1>
         <p className="lede">
-          WestJet is a large airline under Canada&apos;s Air Passenger
-          Protection Regulations (APPR), so the large-airline amounts apply on
+          WestJet is a large airline under Canada&apos;s passenger
+          protection rules, so the large-airline amounts apply on
           flights to, from and within Canada. Here is what the rule sets, when
           it applies, and how to file the claim yourself.
         </p>

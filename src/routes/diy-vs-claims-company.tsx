@@ -3,10 +3,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import { ComparisonTable } from "@/components/site/CheckerTables";
 
-const TITLE =
-  "Claim Flight Compensation Yourself vs a Claims Company | ReviewThenGo";
+const TITLE = "DIY vs Claims Company: Flight Compensation | ReviewThenGo";
 const DESCRIPTION =
-  "Flight delayed compensation: claims companies keep about 35 percent. Compare claiming it yourself in Europe, the UK, Canada or the USA, the fee, the work, and what you keep.";
+  "Claims companies keep about 35 percent. Compare claiming flight compensation yourself in Europe, the UK, Canada or the USA, and what you keep.";
 
 export const Route = createFileRoute("/diy-vs-claims-company")({
   head: () =>
@@ -32,7 +31,7 @@ function DiyVsClaimsCompany() {
     <main>
       <div className="wrap toolhead">
         <p className="eyebrow">Flight delayed compensation</p>
-        <h1>Claim it yourself vs a claims company</h1>
+        <h1>Claim It Yourself Vs A Claims Company</h1>
         <p className="lede">
           Claims companies keep about 35 percent of what the airline pays.
           Claim flight delayed compensation yourself and you keep everything

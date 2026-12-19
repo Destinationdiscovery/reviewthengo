@@ -74,7 +74,7 @@ export default function AirportPage({ airport }: { airport: LaunchAirport }) {
     <main>
       <section className="wrap board-first">
         <h1>
-          {name} ({airport.iata}) delayed &amp; cancelled flights today
+          {name} ({airport.iata}) Delayed &amp; Cancelled Flights Today
         </h1>
         <p className="board-first-sub">
           {airport.airport_name}, {airport.city}, {airport.country}. Spot your

@@ -2,10 +2,9 @@ import ClaimPackCTA from "@/components/site/ClaimPackCTA";
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 
-const TITLE =
-  "Delayed and Cancelled Flights Today: Disruption Watch | ReviewThenGo";
+const TITLE = "Disruption Watch: Delayed Flights Today | ReviewThenGo";
 const DESCRIPTION =
-  "Flight status disruption watch checked Dec 18, 2026: Christmas peak, Europe strikes and cancellations, Canada and USA items, each dated, with what to do next and a free checker.";
+  "Flight status disruption watch, checked Dec 18, 2026: strikes and cancellations in Europe, the UK, Canada and the USA, with what to do next.";
 
 export const Route = createFileRoute("/disruption-watch")({
   head: () =>
@@ -27,7 +26,7 @@ function DisruptionWatch() {
     <main>
       <div className="wrap toolhead">
         <p className="eyebrow">Delayed flights today and cancelled flights today</p>
-        <h1>Disruption watch: delayed and cancelled flights</h1>
+        <h1>Disruption Watch: Delayed And Cancelled Flights</h1>
         <p className="lede">
           Checked Dec 18, 2026. Strikes, shutdowns, and cancellations that
           affect flights in Europe, the UK, Canada and the USA, listed with

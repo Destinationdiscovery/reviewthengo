@@ -5,7 +5,7 @@ import { pageHead } from "@/lib/seo";
 const TITLE =
   "Flight Refund vs Flight Delayed Compensation | ReviewThenGo";
 const DESCRIPTION =
-  "Delayed flights today or cancelled flights today? A refund returns your ticket money, flight delayed compensation is separate. Europe, UK, Canada and USA rules explained.";
+  "Delayed or cancelled flights today? A refund returns your ticket money. Flight delayed compensation is separate. Europe, UK, Canada and USA rules.";
 
 export const Route = createFileRoute("/refund-vs-compensation")({
   head: () =>
@@ -27,7 +27,7 @@ function RefundVsCompensation() {
     <main>
       <div className="wrap toolhead">
         <p className="eyebrow">Delayed and cancelled flights today</p>
-        <h1>Refund or compensation? They are not the same.</h1>
+        <h1>Refund Or Compensation? They Are Not The Same.</h1>
         <p className="lede">
           A refund, compensation and a meal voucher are three different things.
           Many passengers ask for one when they mean another, and airlines

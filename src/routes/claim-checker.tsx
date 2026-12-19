@@ -10,7 +10,7 @@ import toolsCss from "../tools.css?url";
 
 const TITLE = "Flight Delayed Compensation Checker: Europe, UK, Canada, USA";
 const DESCRIPTION =
-  "Flight delayed compensation checker for flights starting in Europe, the UK, Canada and the USA. Only got a meal voucher? Check what the rule may set: EUR 600, GBP 520, CAD 1,000 or up to USD 2,150. Free, about 2 minutes, no email, no account. No payout is promised.";
+  "Flight delayed compensation checker for Europe, the UK, Canada and the USA: EUR 600, GBP 520, CAD 1,000 or up to USD 2,150 may apply. Free, no account.";
 
 export const Route = createFileRoute("/claim-checker")({
   head: () =>

@@ -4,7 +4,7 @@ import { pageHead } from "@/lib/seo";
 
 const TITLE = "Air Canada Delay Compensation Checker | ReviewThenGo";
 const DESCRIPTION =
-  "My Air Canada flight was cancelled or delayed, what do I do? APPR amounts, when they apply, how long you have to claim, and a free checker. Checked Dec 12, 2026.";
+  "Air Canada delayed or cancelled your flight? Canada compensation amounts, when they apply, your claim deadline, and a free checker. Checked Dec 12, 2026.";
 
 const FAQ = [
   {
@@ -52,10 +52,10 @@ function AirCanadaCompensation() {
     <main>
       <div className="wrap toolhead">
         <p className="eyebrow">Air Canada compensation</p>
-        <h1>Air Canada delayed or cancelled your flight?</h1>
+        <h1>Air Canada Delayed Or Cancelled Your Flight?</h1>
         <p className="lede">
-          Air Canada is a large airline under Canada&apos;s Air Passenger
-          Protection Regulations (APPR), so the large-airline amounts apply on
+          Air Canada is a large airline under Canada&apos;s passenger
+          protection rules, so the large-airline amounts apply on
           flights to, from, and within Canada. Check your flight against the
           rule, then send the claim yourself.
         </p>

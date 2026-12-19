@@ -4,10 +4,9 @@ import { pageHead } from "@/lib/seo";
 import ExplainerVideo from "@/components/site/ExplainerVideo";
 import toolsCss from "../tools.css?url";
 
-const TITLE =
-  "Cancelled Flights Today: My Flight Was Cancelled, What Now? | ReviewThenGo";
+const TITLE = "My Flight Was Cancelled: What Happens Now? | ReviewThenGo";
 const DESCRIPTION =
-  "Checking flight status or flight times and your flight was cancelled? See cancelled flights today, then your rights in Europe, the UK, Canada and the USA: rebooking, refund, care and compensation.";
+  "Your flight was cancelled? See cancelled flights today, then your rights in Europe, the UK, Canada and the USA: rebooking, refund, care, compensation.";
 
 const FAQ = [
   {
@@ -79,7 +78,7 @@ function MyFlightWasCancelled() {
     <main>
       <div className="wrap toolhead">
         <p className="eyebrow">Cancelled flights today</p>
-        <h1>My flight was cancelled. What happens now?</h1>
+        <h1>My Flight Was Cancelled. What Happens Now?</h1>
         <p className="lede">
           A meal voucher is not the whole story. First, do not cancel anything
           yourself: a cancellation by the airline carries rights that a

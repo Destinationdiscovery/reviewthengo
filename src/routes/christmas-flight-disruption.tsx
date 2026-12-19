@@ -3,10 +3,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
 
-const TITLE =
-  "Delayed or Cancelled Flights at Christmas: What to Do | ReviewThenGo";
+const TITLE = "Delayed or Cancelled Flights at Christmas | ReviewThenGo";
 const DESCRIPTION =
-  "Delayed flights today or cancelled flights today at Christmas? Check flight status and flight times, what to do at the airport in Europe, the UK, Canada and the USA, and claim deadlines by country.";
+  "Delayed or cancelled at Christmas? Check flight status, what to do at the airport, and claim deadlines in Europe, the UK, Canada and the USA.";
 
 const FAQ = [
   {
@@ -56,7 +55,7 @@ function ChristmasFlightDisruption() {
     <main>
       <div className="wrap toolhead">
         <p className="eyebrow">Delayed and cancelled flights today</p>
-        <h1>Christmas flight delayed or cancelled? The playbook.</h1>
+        <h1>Christmas Flight Delayed Or Cancelled? The Playbook.</h1>
         <p className="lede">
           Full flights, winter weather and tight connections make Christmas the
           hardest week of the year to get rebooked, wherever your flight

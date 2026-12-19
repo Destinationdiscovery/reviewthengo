@@ -4,7 +4,7 @@ import { pageHead } from "@/lib/seo";
 
 const TITLE = "Toronto Pearson Flight Compensation | ReviewThenGo";
 const DESCRIPTION =
-  "My flight from Toronto Pearson was cancelled or delayed, what do I do? APPR amounts, when they apply, how long you have to claim, free checker. Checked Dec 12, 2026.";
+  "Delayed or cancelled at Toronto Pearson? Canada compensation amounts, when they apply, your claim deadline, and a free checker. Checked Dec 12, 2026.";
 
 const FAQ = [
   {
@@ -52,12 +52,12 @@ function TorontoPearsonCompensation() {
     <main>
       <div className="wrap toolhead">
         <p className="eyebrow">Toronto Pearson compensation</p>
-        <h1>Delayed or cancelled at Toronto Pearson?</h1>
+        <h1>Delayed Or Cancelled At Toronto Pearson?</h1>
         <p className="lede">
           Toronto Pearson is Canada&apos;s busiest airport, and most flights
-          through it fall under Canada&apos;s Air Passenger Protection
-          Regulations (APPR). Flights to Europe may also fall under EU261, and
-          flights to the UK under UK261. Check your flight against the rule,
+          through it fall under Canada&apos;s passenger protection rules.
+          Flights to Europe may also fall under Europe&apos;s rules, and
+          flights to the UK under the UK&apos;s rules. Check your flight against the rule,
           then send the claim yourself.
         </p>
         <p>

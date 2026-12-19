@@ -66,7 +66,7 @@ function PackDownloadPage() {
     <main>
       <div className="wrap toolhead">
         <p className="eyebrow">Claim Pack</p>
-        <h1>Download your pack.</h1>
+        <h1>Download Your Pack.</h1>
         <p className="lede">
           Your link works for 7 days from purchase and up to 5 downloads. Save
           the files somewhere safe once they arrive.

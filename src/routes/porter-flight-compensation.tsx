@@ -5,7 +5,7 @@ import toolsCss from "../tools.css?url";
 
 const TITLE = "Porter Flight Compensation | ReviewThenGo";
 const DESCRIPTION =
-  "Porter Airlines compensation under the APPR: tentative pilot agreement reached Dec 17, 2026, no flight disruption expected, and how to file a claim.";
+  "Porter Airlines compensation in Canada: tentative pilot agreement reached Dec 17, 2026, no disruption expected, and how to file a claim.";
 
 const PORTER_CLAIMS_URL =
   "https://www.flyporter.com/en-ca/customer-service/help-contact/claims";
@@ -59,10 +59,10 @@ function PorterFlightCompensation() {
     <main>
       <div className="wrap toolhead">
         <p className="eyebrow">Porter Airlines compensation</p>
-        <h1>Porter flight compensation.</h1>
+        <h1>Porter Flight Compensation.</h1>
         <p className="lede">
-          Porter is a large airline under Canada&apos;s Air Passenger Protection
-          Regulations (APPR), so the large-airline amounts apply on flights to,
+          Porter is a large airline under Canada&apos;s passenger protection
+          rules, so the large-airline amounts apply on flights to,
           from and within Canada. Porter and ALPA reached a tentative
           agreement on Dec 17, 2026, so no strike disruption is expected;
           ratification is pending.

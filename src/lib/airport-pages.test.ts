@@ -40,12 +40,21 @@ describe("airport pages", () => {
 
   it("titles and descriptions target delayed and cancelled searches", () => {
     expect(airportTitle(byCode("LHR"))).toBe(
-      "London Heathrow (LHR) Delayed & Cancelled Flights Today | ReviewThenGo",
+      "London Heathrow (LHR) Delayed & Cancelled Flights Today",
     );
     const description = airportDescription(byCode("YYZ"));
     expect(description).toContain("Toronto Pearson (YYZ)");
-    expect(description).toContain("may apply");
+    expect(description).toContain("may be owed");
     expect(description).toContain("No payout is promised");
+    // Every airport snippet fits Google lengths, country wording only.
+    for (const airport of LAUNCH_AIRPORTS) {
+      expect(airportTitle(airport).length).toBeLessThanOrEqual(60);
+      expect(airportDescription(airport).length).toBeLessThanOrEqual(160);
+      expect(airportTitle(airport)).not.toMatch(/EU261|UK261|APPR|US DOT/);
+      expect(airportDescription(airport)).not.toMatch(
+        /EU261|UK261|APPR|US DOT/,
+      );
+    }
   });
 
   it("filters board rows to the departure airport, cancelled first", () => {

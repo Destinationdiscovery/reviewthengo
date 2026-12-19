@@ -7,9 +7,9 @@ import PricingTiers from "@/components/site/PricingTiers";
 import { pageHead } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
 
-const TITLE = "Flight Delayed Compensation Claim Pack: USD 29 | ReviewThenGo";
+const TITLE = "Flight Compensation Claim Pack: USD 29 | ReviewThenGo";
 const DESCRIPTION =
-  "Prepare a personalised flight compensation claim letter, escalation letters and deadline sheet in PDF and editable DOCX. USD 29 one time. Premium is coming soon.";
+  "Prepare a personalised flight compensation claim letter, escalation letters and deadline sheet in PDF and DOCX. USD 29 one time. Premium coming soon.";
 
 export const Route = createFileRoute("/claim-pack")({
   head: () =>

@@ -24,7 +24,7 @@ export const Route = createFileRoute("/terms-of-sale")({
 function TermsOfSale() {
   return (
     <main className="plain">
-      <h1>Terms of sale and refund policy</h1>
+      <h1>Terms Of Sale And Refund Policy</h1>
       <p className="when">Updated December 19, 2026. Applies to Claim Pack purchases when checkout is open.</p>
       <p>
         The Claim Pack costs USD 29 one time when checkout is open. Claim Pack

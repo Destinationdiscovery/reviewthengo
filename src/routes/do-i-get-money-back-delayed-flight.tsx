@@ -4,10 +4,9 @@ import { pageHead } from "@/lib/seo";
 import ExplainerVideo from "@/components/site/ExplainerVideo";
 import toolsCss from "../tools.css?url";
 
-const TITLE =
-  "Flight Delayed Compensation: Do I Get Money Back? | ReviewThenGo";
+const TITLE = "Do I Get Money Back for a Delayed Flight? | ReviewThenGo";
 const DESCRIPTION =
-  "Delayed flights today? Check flight status and flight times, then flight delayed compensation in Europe, the UK, Canada and the USA, and when a refund applies instead.";
+  "Delayed flight? Check flight status, then flight delayed compensation in Europe, the UK, Canada and the USA, and when a refund applies instead.";
 
 const FAQ = [
   {
@@ -82,7 +81,7 @@ function MoneyBackDelayedFlight() {
     <main>
       <div className="wrap toolhead">
         <p className="eyebrow">Delayed flights today</p>
-        <h1>Do I get money back for a delayed flight?</h1>
+        <h1>Do I Get Money Back For A Delayed Flight?</h1>
         <p className="lede">
           Sometimes, and it can be more than a meal voucher. Money back comes
           in two kinds: a refund of your ticket when you do not travel, and

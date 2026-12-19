@@ -4,8 +4,7 @@ import { pageHead } from "@/lib/seo";
 import ExplainerVideo from "@/components/site/ExplainerVideo";
 import toolsCss from "../tools.css?url";
 
-const TITLE =
-  "Delayed or Cancelled Flight Videos: Plain Answers | ReviewThenGo";
+const TITLE = "Delayed or Cancelled Flight Videos | ReviewThenGo";
 const DESCRIPTION =
   "Short videos for delayed flights today and cancelled flights today: what happens next and flight delayed compensation. Captions and transcripts included.";
 
@@ -75,7 +74,7 @@ function VideosPage() {
     <main>
       <div className="wrap toolhead">
         <p className="eyebrow">Delayed and cancelled flights today</p>
-        <h1>Delayed or cancelled? Short videos, plain answers.</h1>
+        <h1>Delayed Or Cancelled? Short Videos, Plain Answers.</h1>
         <p className="lede">
           A meal voucher is not the whole story. Flight cancelled, flight
           delayed? Start with the short video

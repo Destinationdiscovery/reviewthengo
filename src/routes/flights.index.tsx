@@ -17,10 +17,9 @@ import FlightSearch from "@/components/site/FlightSearch";
 import { pageHead } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
 
-const TITLE =
-  "Delayed & Cancelled Flights Today by Airport | Europe, UK, Canada, USA";
+const TITLE = "Delayed & Cancelled Flights Today by Airport";
 const DESCRIPTION =
-  "Delayed and cancelled flights today at 54 airports across Europe, the UK, Canada and the USA. Pick your departure airport, spot your flight, then check free if compensation may apply: EUR 600, GBP 520, CAD 1,000, up to USD 2,150 if bumped.";
+  "Delayed and cancelled flights today at 54 airports in Europe, the UK, Canada and the USA. Pick your airport, spot your flight, check compensation free.";
 
 export const Route = createFileRoute("/flights/")({
   head: () =>
@@ -42,7 +41,7 @@ function FlightsIndexPage() {
   return (
     <main>
       <section className="wrap board-first">
-        <h1>Delayed &amp; cancelled flights today by airport</h1>
+        <h1>Delayed &amp; Cancelled Flights Today By Airport</h1>
         <p className="board-first-sub">
           Pick your departure airport. Spot your flight, then see if you get
           money back. Counts below are verified rows {weekRangeLabel().toLowerCase()};

@@ -24,7 +24,7 @@ export const Route = createFileRoute("/privacy-policy")({
 function PrivacyPolicy() {
   return (
     <main className="plain">
-      <h1>Privacy policy</h1>
+      <h1>Privacy Policy</h1>
       <p className="when">Last updated: December 12, 2026</p>
 
       <h2>1. Information we collect</h2>

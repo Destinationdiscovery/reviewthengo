@@ -173,7 +173,7 @@ function RootComponent() {
 function NotFound() {
   return (
     <main className="plain">
-      <h1>Page not found</h1>
+      <h1>Page Not Found</h1>
       <p>This page does not exist. Find your flight instead:</p>
       <p className="btns">
         <a className="btn solid" href="/flight-status">Search flights</a>{" "}
@@ -193,7 +193,7 @@ function RootErrorComponent({ error }: ErrorComponentProps) {
 
   return (
     <main className="plain">
-      <h1>This page did not load</h1>
+      <h1>This Page Did Not Load</h1>
       <p>Something went wrong on our end. You can try refreshing or head back home.</p>
       <p>
         <button className="btn solid" type="button" onClick={() => location.reload()}>

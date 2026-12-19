@@ -4,10 +4,9 @@ import ClaimPackCTA from "@/components/site/ClaimPackCTA";
 import { ComparisonTable } from "@/components/site/CheckerTables";
 import { pageHead } from "@/lib/seo";
 
-const TITLE =
-  "How to Claim Flight Delayed Compensation Yourself: Free Guide";
+const TITLE = "How to Claim Flight Delayed Compensation: Free Guide";
 const DESCRIPTION =
-  "Delayed or cancelled flight? Where to file by country in Europe, the UK, Canada and the USA, with steps, evidence, amounts, deadlines, a model letter and what to do if refused.";
+  "Delayed or cancelled flight? Where to file in Europe, the UK, Canada and the USA, with steps, amounts, deadlines and a model letter. Free guide.";
 
 const FAQ = [
   {
@@ -157,7 +156,7 @@ function CopyModelLetter() {
 function FreeGuide() {
   return (
     <main className="plain">
-      <h1>How to claim flight delayed compensation yourself</h1>
+      <h1>How To Claim Flight Delayed Compensation Yourself</h1>
       <p className="when">
         Free guide. Rules checked Dec 9, 2026. Model letter and airline filing
         links added Dec 12, 2026.

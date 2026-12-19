@@ -131,13 +131,27 @@ export function regionRule(region: string): RegionRule {
   }
 }
 
+// Search snippets truncate long titles and descriptions, so both stay
+// inside 60 / 160 characters for every airport: the full airport name
+// where it fits, the city where a long name would push past the limit.
+// Country wording only, no rule names up front.
 export function airportTitle(airport: LaunchAirport): string {
-  return `${shortAirportName(airport)} (${airport.iata}) Delayed & Cancelled Flights Today | ReviewThenGo`;
+  const name = shortAirportName(airport);
+  const candidates = [
+    `${name} (${airport.iata}) Delayed & Cancelled Flights Today`,
+    `${name} (${airport.iata}) Delayed & Cancelled Today`,
+    `${airport.city} (${airport.iata}) Delayed & Cancelled Flights Today`,
+    `${airport.city} (${airport.iata}) Delayed & Cancelled Today`,
+  ];
+  return candidates.find((c) => c.length <= 60) ?? candidates[3]!;
 }
 
 export function airportDescription(airport: LaunchAirport): string {
   const rule = regionRule(airport.region);
-  return `Delayed and cancelled flights today at ${shortAirportName(airport)} (${airport.iata}), ${airport.city}, ${airport.country}. Spot your flight on the daily board, then check free if compensation may apply under ${rule.ruleName}: ${rule.amounts}. No payout is promised.`;
+  const build = (place: string) =>
+    `Delayed and cancelled flights today at ${place} (${airport.iata}). Spot your flight and check free if you may be owed up to ${rule.topAmount}. No payout is promised.`;
+  const full = build(shortAirportName(airport));
+  return full.length <= 160 ? full : build(airport.city);
 }
 
 export function airportFaq(airport: LaunchAirport): { q: string; a: string }[] {
