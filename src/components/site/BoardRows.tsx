@@ -27,7 +27,10 @@ export function BoardLegend() {
       <span className="board-badge board-badge-2h">2h+</span>
       <span className="board-badge board-badge-3h">3h+</span>
       <span className="board-badge board-badge-cancelled">Cancelled</span>
-      <span>Green = 3+ hours, compensation may apply.</span>
+      <span>
+        1h+ usually no fixed compensation. 3h+ is the strongest case,
+        compensation may apply.
+      </span>
     </p>
   );
 }

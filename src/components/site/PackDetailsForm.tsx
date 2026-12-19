@@ -7,11 +7,8 @@
 import { useEffect, useState } from "react";
 import {
   COUNTRY_LABEL,
-  DEFAULT_INPUT,
   type AirlineSize,
   type Country,
-  type DelayBand,
-  type Distance,
   type Issue,
   type Notice,
   type Cause,
@@ -32,10 +29,11 @@ type Details = {
   arrival: string;
   bookingReference: string;
   airlineReason: string;
-  country: Country;
-  issue: Issue;
-  delay: DelayBand;
-  distance: Distance;
+  country: Country | "";
+  issue: Issue | "";
+  delay: string;
+  distance: string;
+  passengerCount: number;
   size: AirlineSize;
   notice: Notice;
   ticketPrice: string;
@@ -63,12 +61,14 @@ const EMPTY: Details = {
   arrival: "",
   bookingReference: "",
   airlineReason: "",
-  country: DEFAULT_INPUT.country,
-  issue: DEFAULT_INPUT.issue,
-  delay: DEFAULT_INPUT.delay,
-  distance: DEFAULT_INPUT.distance,
-  size: DEFAULT_INPUT.size,
-  notice: DEFAULT_INPUT.notice,
+  // No defaults: absent checker answers start unselected, never Canada.
+  country: "",
+  issue: "",
+  delay: "",
+  distance: "",
+  passengerCount: 1,
+  size: "unsure",
+  notice: "unsure",
   ticketPrice: "",
   acceptedRebooking: "",
   scheduledArrival: "",
@@ -83,6 +83,52 @@ const EMPTY: Details = {
 };
 
 const COUNTRIES: Country[] = ["eu", "uk", "ca", "us"];
+
+// Prefill from the checker link:
+// /claim-pack?country&issue&date&delay&distance&passengers&flight&origin&
+// destination&cause&intra&reroute&size&notice&ustrip&denieddelay
+// Parsed as plain strings against allowlists, so unknown or "unsure"
+// checker values never break the form. Server eligibility is still enforced.
+const pick = (v: string | null, allowed: string[], aliases: Record<string, string> = {}) => {
+  const raw = (v ?? "").trim().toLowerCase();
+  const value = aliases[raw] ?? raw;
+  return allowed.includes(value) ? value : "";
+};
+const text = (v: string | null) => (v ?? "").trim().slice(0, 80);
+
+export function detailsFromSearch(search: string): Details {
+  const q = new URLSearchParams(search);
+  const date = text(q.get("date"));
+  const passengers = Number.parseInt(q.get("passengers") ?? "", 10);
+  const intra = pick(q.get("intra"), ["yes", "no"], {
+    true: "yes", false: "no", "1": "yes", "0": "no",
+  });
+  return {
+    ...EMPTY,
+    flightNumber: text(q.get("flight")),
+    flightDate: /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : "",
+    departure: text(q.get("origin")),
+    arrival: text(q.get("destination")),
+    passengerCount: Number.isFinite(passengers)
+      ? Math.min(9, Math.max(1, passengers))
+      : 1,
+    country: pick(q.get("country"), COUNTRIES, {
+      canada: "ca", europe: "eu", usa: "us", "united-kingdom": "uk",
+    }) as Details["country"],
+    issue: pick(q.get("issue"), ["delay", "cancel", "bumped"], {
+      cancelled: "cancel", canceled: "cancel", denied: "bumped",
+    }) as Details["issue"],
+    delay: pick(q.get("delay"), ["under3", "3to4", "4to6", "3to6", "6to9", "9plus", "unsure"]),
+    distance: pick(q.get("distance"), ["short", "medium", "long", "unsure"]),
+    size: (pick(q.get("size"), ["large", "small", "unsure"]) || "unsure") as AirlineSize,
+    notice: (pick(q.get("notice"), ["under7", "7to14", "over14", "unsure"]) || "unsure") as Notice,
+    cause: (pick(q.get("cause"), ["within", "safety", "outside", "unsure"]) || "unsure") as Cause,
+    intraRegion: intra as Details["intraRegion"],
+    reroute: (pick(q.get("reroute"), ["exception", "none", "unsure"]) || "unsure") as Reroute,
+    usTrip: (pick(q.get("ustrip"), ["domestic", "international", "unsure"]) || "unsure") as UsTrip,
+    deniedDelay: (pick(q.get("denieddelay"), ["under1", "1to2", "2to4", "4plus", "unsure"]) || "unsure") as DeniedDelay,
+  };
+}
 
 /** Shape stored on the order and read by the pack generator. */
 export function toPackInputs(d: Details): Record<string, unknown> {
@@ -123,6 +169,11 @@ export function toPackInputs(d: Details): Record<string, unknown> {
   };
 }
 
+const clearFieldError = (el: HTMLElement) => {
+  el.classList.remove("field-error");
+  el.removeAttribute("aria-invalid");
+};
+
 function TextField({
   id,
   label,
@@ -130,6 +181,7 @@ function TextField({
   onChange,
   type = "text",
   hint,
+  requiredLabel,
 }: {
   id: string;
   label: string;
@@ -137,6 +189,7 @@ function TextField({
   onChange: (v: string) => void;
   type?: "text" | "date" | "email";
   hint?: string;
+  requiredLabel?: string;
 }) {
   return (
     <div className="field">
@@ -145,7 +198,9 @@ function TextField({
         id={id}
         type={type}
         value={value}
-        onChange={(e) => onChange(e.target.value)}
+        data-required={requiredLabel}
+        aria-required={requiredLabel ? true : undefined}
+        onChange={(e) => { clearFieldError(e.currentTarget); onChange(e.target.value); }}
       />
       {hint ? <p className="hint">{hint}</p> : null}
     </div>
@@ -158,12 +213,16 @@ function SelectField<T extends string>({
   value,
   onChange,
   options,
+  requiredLabel,
+  placeholder,
 }: {
   id: string;
   label: string;
   value: T;
   onChange: (v: T) => void;
   options: { value: T; label: string }[];
+  requiredLabel?: string;
+  placeholder?: string;
 }) {
   return (
     <div className="field">
@@ -171,8 +230,11 @@ function SelectField<T extends string>({
       <select
         id={id}
         value={value}
-        onChange={(e) => onChange(e.target.value as T)}
+        data-required={requiredLabel}
+        aria-required={requiredLabel ? true : undefined}
+        onChange={(e) => { clearFieldError(e.currentTarget); onChange(e.target.value as T); }}
       >
+        {placeholder ? <option value="">{placeholder}</option> : null}
         {options.map((o) => (
           <option key={o.value} value={o.value}>
             {o.label}
@@ -188,7 +250,9 @@ export default function PackDetailsForm({
 }: {
   onChange: (packInputs: Record<string, unknown>) => void;
 }) {
-  const [d, setD] = useState<Details>(EMPTY);
+  const [d, setD] = useState<Details>(() =>
+    typeof window === "undefined" ? EMPTY : detailsFromSearch(window.location.search),
+  );
   const set = <K extends keyof Details>(key: K, value: Details[K]) =>
     setD((prev) => ({ ...prev, [key]: value }));
 
@@ -201,9 +265,10 @@ export default function PackDetailsForm({
       <div className="wrap">
         <h2 className="s">Your flight details.</h2>
         <p className="sub">
-          Your pack is written from these answers, so fill them in before you
-          buy. Fields marked required must be filled. We only start checkout
-          when the checker shows your flight may be eligible. No amount is
+          Only 6 required fields write your letter. Below them are the
+          eligibility questions from the checker, prefilled if you came from
+          it, so we only start checkout when your flight may be eligible.
+          Optional letter details are tucked away at the end. No amount is
           promised. The airline decides your claim.
         </p>
         <form
@@ -211,142 +276,90 @@ export default function PackDetailsForm({
           onSubmit={(e) => e.preventDefault()}
           noValidate
         >
+          <h3>6 required fields</h3>
           <div className="fgrid">
-            <TextField
-              id="pd-name"
-              label="Your full name (required)"
-              value={d.fullName}
-              onChange={(v) => set("fullName", v)}
-            />
-            <TextField
-              id="pd-email"
-              label="Email to print on your letters (optional)"
-              type="email"
-              value={d.email}
-              onChange={(v) => set("email", v)}
-            />
-            <TextField
-              id="pd-address"
-              label="Postal address to print on your letters (optional)"
-              value={d.address}
-              onChange={(v) => set("address", v)}
-            />
-            <TextField
-              id="pd-others"
-              label="Other passengers claiming with you (optional)"
-              value={d.otherPassengers}
-              onChange={(v) => set("otherPassengers", v)}
-              hint="Full names, separated by commas."
-            />
-            <TextField
-              id="pd-airline"
-              label="Airline (required)"
-              value={d.airline}
-              onChange={(v) => set("airline", v)}
-            />
-            <TextField
-              id="pd-flight"
-              label="Flight number (required)"
-              value={d.flightNumber}
-              onChange={(v) => set("flightNumber", v)}
-            />
-            <TextField
-              id="pd-date"
-              label="Flight date (required)"
-              type="date"
-              value={d.flightDate}
-              onChange={(v) => set("flightDate", v)}
-            />
-            <TextField
-              id="pd-from"
-              label="Departure airport or city (required)"
-              value={d.departure}
-              onChange={(v) => set("departure", v)}
-            />
-            <TextField
-              id="pd-to"
-              label="Final destination airport or city (required)"
-              value={d.arrival}
-              onChange={(v) => set("arrival", v)}
-            />
-            <TextField
-              id="pd-booking"
-              label="Booking reference (optional)"
-              value={d.bookingReference}
-              onChange={(v) => set("bookingReference", v)}
-            />
-            <TextField
-              id="pd-reason"
-              label="Reason the airline gave, in its words (optional)"
-              value={d.airlineReason}
-              onChange={(v) => set("airlineReason", v)}
-            />
-            <TextField id="pd-sched" label="Scheduled arrival time (optional)" value={d.scheduledArrival} onChange={(v) => set("scheduledArrival", v)} hint="For example 14:30 on the flight date." />
-            <TextField id="pd-actual" label="Actual arrival time (optional)" value={d.actualArrival} onChange={(v) => set("actualArrival", v)} />
-            <TextField id="pd-expenses" label="Out of pocket expenses, one per line as item: amount (optional)" value={d.expenses} onChange={(v) => set("expenses", v)} hint="For example Hotel: CAD 180. Keep receipts." />
-            <TextField id="pd-paymethod" label="How you want to be paid (optional)" value={d.paymentMethod} onChange={(v) => set("paymentMethod", v)} hint="Default: original payment method." />
-            <SelectField<Country>
+            <TextField id="pd-name" label="Your full name (required)" requiredLabel="Your full name" value={d.fullName} onChange={(v) => set("fullName", v)} />
+            <TextField id="pd-airline" label="Airline (required)" requiredLabel="Airline" value={d.airline} onChange={(v) => set("airline", v)} />
+            <TextField id="pd-flight" label="Flight number (required)" requiredLabel="Flight number" value={d.flightNumber} onChange={(v) => set("flightNumber", v)} />
+            <TextField id="pd-date" label="Flight date (required)" requiredLabel="Flight date" type="date" value={d.flightDate} onChange={(v) => set("flightDate", v)} />
+            <TextField id="pd-from" label="Departure airport or city (required)" requiredLabel="Departure airport or city" value={d.departure} onChange={(v) => set("departure", v)} />
+            <TextField id="pd-to" label="Final destination airport or city (required)" requiredLabel="Final destination airport or city" value={d.arrival} onChange={(v) => set("arrival", v)} />
+          </div>
+          {d.passengerCount > 1 ? (
+            <p className="hint" role="note">
+              The checker said {d.passengerCount} passengers in total. Add
+              the other {d.passengerCount - 1}{" "}
+              {d.passengerCount - 1 === 1 ? "passenger" : "passengers"} by
+              full name under optional letter details below, so every
+              claimant is named in the letter.
+            </p>
+          ) : null}
+
+          <h3>Eligibility questions</h3>
+          <p className="hint">
+            These check the rule for your flight before checkout. Choose an
+            answer for each one shown; &ldquo;not sure&rdquo; will not start
+            checkout.
+          </p>
+          <div className="fgrid">
+            <SelectField<Country | "">
               id="pd-country"
-              label="Where did your flight start?"
+              label="Where did your flight start? (required)"
+              requiredLabel="Where your flight started"
+              placeholder="Choose where your flight started"
               value={d.country}
               onChange={(v) => set("country", v)}
-              options={COUNTRIES.map((c) => ({
-                value: c,
-                label: COUNTRY_LABEL[c],
-              }))}
+              options={COUNTRIES.map((c) => ({ value: c, label: COUNTRY_LABEL[c] }))}
             />
-            <SelectField<Issue>
+            <SelectField<Issue | "">
               id="pd-issue"
-              label="What happened to your flight?"
+              label="What happened to your flight? (required)"
+              requiredLabel="What happened to your flight"
+              placeholder="Choose what happened"
               value={d.issue}
               onChange={(v) => set("issue", v)}
               options={[
                 { value: "delay", label: "Delayed, I arrived late" },
                 { value: "cancel", label: "Cancelled" },
-                {
-                  value: "bumped",
-                  label: "Denied boarding (bumped from an oversold flight)",
-                },
+                { value: "bumped", label: "Denied boarding (bumped from an oversold flight)" },
               ]}
             />
-            {d.issue !== "bumped" ? (
-              <SelectField<DelayBand>
-                id="pd-delay"
-                label="How late did you arrive at your final destination?"
-                value={d.delay}
-                onChange={(v) => set("delay", v)}
-                options={[
-                  { value: "under3", label: "Under 3 hours late" },
-                  { value: "3to4", label: "3 to under 4 hours late" },
-                  { value: "4to6", label: "4 to under 6 hours late" },
-                  { value: "6to9", label: "6 to under 9 hours late" },
-                  { value: "9plus", label: "9 hours or more late" },
-                ]}
-              />
-            ) : (
-              <SelectField<DelayBand>
-                id="pd-delay"
-                label="How late did you reach your destination?"
-                value={d.delay}
-                onChange={(v) => set("delay", v)}
-                options={[
-                  { value: "under3", label: "Under 3 hours late" },
-                  { value: "3to6", label: "3 to under 6 hours late" },
-                  { value: "6to9", label: "6 to under 9 hours late" },
-                  { value: "9plus", label: "9 hours or more late" },
-                ]}
-              />
-            )}
+            <SelectField<string>
+              id="pd-delay"
+              label={d.issue === "bumped"
+                ? "How late did you reach your destination? (required)"
+                : "How late did you arrive at your final destination? (required)"}
+              requiredLabel="How late you arrived"
+              placeholder="Choose how late you arrived"
+              value={d.delay}
+              onChange={(v) => set("delay", v)}
+              options={[
+                { value: "under3", label: "Under 3 hours late" },
+                ...(d.issue === "bumped"
+                  ? [{ value: "3to6", label: "3 to under 6 hours late" }]
+                  : [
+                      { value: "3to4", label: "3 to under 4 hours late" },
+                      { value: "4to6", label: "4 to under 6 hours late" },
+                      ...(d.delay === "3to6" ? [{ value: "3to6", label: "3 to under 6 hours late" }] : []),
+                    ]),
+                { value: "6to9", label: "6 to under 9 hours late" },
+                { value: "9plus", label: "9 hours or more late" },
+                { value: "unsure", label: "Not sure yet" },
+              ]}
+            />
             {d.country === "eu" || d.country === "uk" ? (
-              <SelectField<Distance>
+              <SelectField<string>
                 id="pd-distance"
-                label="Flight distance"
+                label="Flight distance (required)"
+                requiredLabel="Flight distance"
+                placeholder="Choose the flight distance"
                 value={d.distance}
                 onChange={(v) => set("distance", v)}
                 options={[
                   { value: "short", label: "Up to 1,500 km" },
                   { value: "medium", label: "1,500 to 3,500 km" },
                   { value: "long", label: "Over 3,500 km" },
+                  { value: "unsure", label: "Not sure yet" },
                 ]}
               />
             ) : null}
@@ -363,7 +376,7 @@ export default function PackDetailsForm({
                 ]}
               />
             ) : null}
-            {(d.issue === "cancel" && d.country !== "us") || (d.country === "ca" && d.issue === "delay") ? (
+            {d.country !== "" && ((d.issue === "cancel" && d.country !== "us") || (d.country === "ca" && d.issue === "delay")) ? (
               <SelectField<Notice>
                 id="pd-notice"
                 label="How much notice did the airline give you?"
@@ -384,7 +397,7 @@ export default function PackDetailsForm({
                 { value: "safety", label: "Within control but required for safety" },
                 { value: "outside", label: "Outside control, for example weather" },
               ]} />
-              {d.issue !== "bumped" ? <SelectField<"" | "yes" | "no"> id="pd-carefund" label="Rebooking or refund?" value={d.acceptedRebooking} onChange={(v) => set("acceptedRebooking", v)} options={[
+              {d.issue !== "bumped" && d.issue !== "" ? <SelectField<"" | "yes" | "no"> id="pd-carefund" label="Rebooking or refund?" value={d.acceptedRebooking} onChange={(v) => set("acceptedRebooking", v)} options={[
                 { value: "", label: "Not sure / not decided" }, { value: "yes", label: "Accepted rebooking" }, { value: "no", label: "Chose a refund instead" },
               ]} /> : null}
             </>) : null}
@@ -410,12 +423,7 @@ export default function PackDetailsForm({
             </>) : null}
             {d.country === "us" && d.issue === "cancel" ? (
               <>
-                <TextField
-                  id="pd-price"
-                  label="Price of the unused part of your ticket, in dollars (optional)"
-                  value={d.ticketPrice}
-                  onChange={(v) => set("ticketPrice", v)}
-                />
+                <TextField id="pd-price" label="Price of the unused part of your ticket, in dollars (optional)" value={d.ticketPrice} onChange={(v) => set("ticketPrice", v)} />
                 <SelectField<"" | "yes" | "no">
                   id="pd-rebook"
                   label="Did you accept a rebooking, credit, or voucher?"
@@ -430,6 +438,34 @@ export default function PackDetailsForm({
               </>
             ) : null}
           </div>
+
+          <details>
+            <summary>Optional letter details</summary>
+            <p className="hint">
+              Only if you want them printed in your letters. The email here
+              goes on the letter; it is not the checkout email that receives
+              your download and receipt.
+            </p>
+            <div className="fgrid">
+              <TextField id="pd-email" label="Email to print on your letters (optional)" type="email" value={d.email} onChange={(v) => set("email", v)} />
+              <TextField id="pd-address" label="Postal address to print on your letters (optional)" value={d.address} onChange={(v) => set("address", v)} />
+              <TextField
+                id="pd-others"
+                label="Other passengers claiming with you (optional)"
+                value={d.otherPassengers}
+                onChange={(v) => set("otherPassengers", v)}
+                hint={d.passengerCount > 1
+                  ? `Checker total: ${d.passengerCount} passengers. Full names of the other ${d.passengerCount - 1}, separated by commas.`
+                  : "Full names, separated by commas."}
+              />
+              <TextField id="pd-booking" label="Booking reference (optional)" value={d.bookingReference} onChange={(v) => set("bookingReference", v)} />
+              <TextField id="pd-reason" label="Reason the airline gave, in its words (optional)" value={d.airlineReason} onChange={(v) => set("airlineReason", v)} />
+              <TextField id="pd-sched" label="Scheduled arrival time (optional)" value={d.scheduledArrival} onChange={(v) => set("scheduledArrival", v)} hint="For example 14:30 on the flight date." />
+              <TextField id="pd-actual" label="Actual arrival time (optional)" value={d.actualArrival} onChange={(v) => set("actualArrival", v)} />
+              <TextField id="pd-expenses" label="Out of pocket expenses, one per line as item: amount (optional)" value={d.expenses} onChange={(v) => set("expenses", v)} hint="For example Hotel: CAD 180. Keep receipts." />
+              <TextField id="pd-paymethod" label="How you want to be paid (optional)" value={d.paymentMethod} onChange={(v) => set("paymentMethod", v)} hint="Default: original payment method." />
+            </div>
+          </details>
           <p className="hint">
             Your answers are sent only to ReviewThenGo to write your pack, and
             are not shared with the payment provider. General information

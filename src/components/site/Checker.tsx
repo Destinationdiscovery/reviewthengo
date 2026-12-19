@@ -70,7 +70,7 @@ const COUNTRY_SCOPE: Record<Country, string> = {
 // not confused.
 const LOOKBACK: Record<Country, string> = {
   ca: "You can check a flight from up to 1 year ago, the APPR claim deadline.",
-  eu: "You can check a flight from up to 2 to 6 years ago, depending on the country.",
+  eu: "You can check a flight from up to 2 to 6 years ago, depending on the country. To be safe, act within 2 years of your flight date.",
   uk: "You can check a flight from up to 6 years ago.",
   us: "There is no claim deadline for refunds, so you can check an older flight.",
 };
@@ -100,10 +100,46 @@ function cadApprox(value: number, currency: AmountCurrency): string {
   return `, about CAD $${cad} at the Bank of Canada rate of ${date}`;
 }
 
+// Flight identity carried from the board (flight number and route), so
+// the checker can show which flight is being checked and pass it on to
+// the Claim Pack. Display and link data only, never an answer.
+export type FlightIdentity = {
+  flight?: string;
+  origin?: string;
+  destination?: string;
+};
+
+// Claim Pack link carrying every checker answer plus the flight
+// identity, so nothing already entered has to be typed again.
+function buildClaimPackHref(
+  input: CheckerInput,
+  identity?: FlightIdentity,
+): string {
+  const params = new URLSearchParams();
+  params.set("country", input.country);
+  params.set("issue", input.issue);
+  if (input.flightDate) params.set("date", input.flightDate);
+  params.set("delay", input.delay);
+  params.set("distance", input.distance);
+  params.set("passengers", String(input.passengers));
+  if (identity?.flight) params.set("flight", identity.flight);
+  if (identity?.origin) params.set("origin", identity.origin);
+  if (identity?.destination) params.set("destination", identity.destination);
+  if (input.cause) params.set("cause", input.cause);
+  if (input.intraRegion !== null && input.intraRegion !== undefined)
+    params.set("intra", input.intraRegion ? "yes" : "no");
+  if (input.reroute) params.set("reroute", input.reroute);
+  params.set("size", input.size);
+  params.set("notice", input.notice);
+  if (input.usTrip) params.set("ustrip", input.usTrip);
+  if (input.deniedDelay) params.set("denieddelay", input.deniedDelay);
+  return `/claim-pack?${params.toString()}`;
+}
+
 // Result link: the current inputs encoded in the URL, so a result can be
 // shared or reopened. Nothing is sent or saved; the answers live only in
 // the address the user copies.
-function resultLink(input: CheckerInput): string {
+function resultLink(input: CheckerInput, identity?: FlightIdentity): string {
   const params = new URLSearchParams();
   params.set("country", input.country);
   params.set("issue", input.issue);
@@ -121,6 +157,9 @@ function resultLink(input: CheckerInput): string {
   if (input.reroute) params.set("reroute", input.reroute);
   if (input.usTrip) params.set("ustrip", input.usTrip);
   if (input.deniedDelay) params.set("denieddelay", input.deniedDelay);
+  if (identity?.flight) params.set("flight", identity.flight);
+  if (identity?.origin) params.set("origin", identity.origin);
+  if (identity?.destination) params.set("destination", identity.destination);
   return `${window.location.origin}/claim-checker?${params.toString()}`;
 }
 
@@ -164,16 +203,18 @@ function Select<T extends string>({
 export function CheckerResultCard({
   result,
   input,
+  identity,
   onChangeCountry,
 }: {
   result: CheckerResult;
   input: CheckerInput;
+  identity?: FlightIdentity;
   onChangeCountry?: () => void;
 }) {
   const [copied, setCopied] = useState(false);
 
   async function copyLink() {
-    const link = resultLink(input);
+    const link = resultLink(input, identity);
     try {
       await navigator.clipboard.writeText(link);
       setCopied(true);
@@ -218,7 +259,34 @@ export function CheckerResultCard({
   return (
     <div className="card" aria-live="polite">
       <p className="board-legend">
-        {input.issue === "cancel" ? <span className="board-badge board-badge-cancelled">Cancelled</span> : input.issue === "bumped" ? <span className="board-badge board-badge-cancelled">Bumped</span> : input.delay === "under3" ? <span className="board-badge board-badge-1h">Under 3h</span> : <span className="board-badge board-badge-3h">3h+</span>}
+        {(() => {
+          // Never green when the answer is unclear: a neutral badge
+          // until the missing detail is in. Under 3 hours usually
+          // means no fixed compensation, and the label says so.
+          const unclear = result.eligible === "unclear";
+          const label =
+            input.issue === "cancel"
+              ? "Cancelled"
+              : input.issue === "bumped"
+                ? "Bumped"
+                : input.delay === "under3"
+                  ? result.eligible === true
+                    ? "Under 3h"
+                    : "Under 3h: usually no fixed compensation"
+                  : input.delay === "unsure"
+                    ? "Delay not sure"
+                    : "3h+";
+          const cls = unclear
+            ? "board-badge board-badge-under1h"
+            : input.issue === "cancel" || input.issue === "bumped"
+              ? "board-badge board-badge-cancelled"
+              : input.delay === "under3"
+                ? "board-badge board-badge-1h"
+                : input.delay === "unsure"
+                  ? "board-badge board-badge-under1h"
+                  : "board-badge board-badge-3h";
+          return <span className={cls}>{label}</span>;
+        })()}
         <span>{result.eligible === true ? "Compensation may apply." : result.eligible === "unclear" ? "More detail needed." : "Compensation does not appear to apply."}</span>
       </p>
       <h2>{result.headline}</h2>
@@ -292,7 +360,7 @@ export function CheckerResultCard({
               Model claim letter
             </a>
           </div>
-          <ClaimPackCTA variant="compact" source="checker-eligible" showGuide={false} guideHref={`/free-guide#${result.pack}`} />
+          <ClaimPackCTA variant="compact" source="checker-eligible" showGuide={false} guideHref={`/free-guide#${result.pack}`} packHref={buildClaimPackHref(input, identity)} />
         </div>
       ) : result.eligible === false ? (
         <div className="pack-cta">
@@ -341,13 +409,16 @@ function inputFromUrl(fallbackCountry?: Country): {
   input: CheckerInput;
   selectedCountry: Country | null;
   fromBoard: boolean;
+  identity: FlightIdentity;
 } {
   const input: CheckerInput = {
     ...DEFAULT_INPUT,
     country: fallbackCountry ?? DEFAULT_INPUT.country,
   };
   let selectedCountry: Country | null = fallbackCountry ?? null;
-  if (typeof window === "undefined") return { input, selectedCountry, fromBoard: false };
+  const identity: FlightIdentity = {};
+  if (typeof window === "undefined")
+    return { input, selectedCountry, fromBoard: false, identity };
   const p = new URLSearchParams(window.location.search);
   const country = p.get("country");
   if (
@@ -366,6 +437,7 @@ function inputFromUrl(fallbackCountry?: Country): {
   if (date && /^\d{4}-\d{2}-\d{2}$/.test(date)) input.flightDate = date;
   const delay = p.get("delay");
   if (
+    delay === "unsure" ||
     delay === "under3" ||
     delay === "3to4" ||
     delay === "4to6" ||
@@ -375,7 +447,12 @@ function inputFromUrl(fallbackCountry?: Country): {
   )
     input.delay = delay;
   const distance = p.get("distance");
-  if (distance === "short" || distance === "medium" || distance === "long")
+  if (
+    distance === "unsure" ||
+    distance === "short" ||
+    distance === "medium" ||
+    distance === "long"
+  )
     input.distance = distance;
   const size = p.get("size");
   if (size === "large" || size === "small" || size === "unsure")
@@ -403,7 +480,17 @@ function inputFromUrl(fallbackCountry?: Country): {
     const n = Number.parseInt(passengers, 10);
     if (Number.isInteger(n) && n >= 1 && n <= 9) input.passengers = n;
   }
-  return { input, selectedCountry, fromBoard: p.get("from") === "board" };
+  // Flight identity from the board link. Shape-checked only; it is
+  // shown back to the visitor and carried to the Claim Pack.
+  const flight = p.get("flight");
+  if (flight && /^[A-Za-z0-9-]{2,12}$/.test(flight)) identity.flight = flight;
+  const origin = p.get("origin");
+  if (origin && /^[A-Za-z]{3}$/.test(origin))
+    identity.origin = origin.toUpperCase();
+  const destination = p.get("destination");
+  if (destination && /^[A-Za-z]{3}$/.test(destination))
+    identity.destination = destination.toUpperCase();
+  return { input, selectedCountry, fromBoard: p.get("from") === "board", identity };
 }
 
 export default function Checker({
@@ -416,20 +503,18 @@ export default function Checker({
   const [selectedCountry, setSelectedCountry] = useState<Country | null>(
     initial.selectedCountry,
   );
-  // If a shared result link carried a flight date, run the check on mount
-  // so the result shows straight away.
-  const [result, setResult] = useState<CheckerResult | null>(() =>
-    initial.selectedCountry && initial.input.flightDate && !initial.fromBoard
-      ? checkFlight(initial.input)
-      : null,
-  );
-  const [step, setStep] = useState(1);
+  // A result is never shown before the visitor presses Check, not even
+  // from a shared link or the board: links only pre-fill the answers.
+  const [result, setResult] = useState<CheckerResult | null>(null);
+  const [identity] = useState<FlightIdentity>(initial.identity);
   const resultRef = useRef<HTMLDivElement>(null);
   const pickerRef = useRef<HTMLDivElement>(null);
   const countrySelectRef = useRef<HTMLSelectElement>(null);
 
   function set<K extends keyof CheckerInput>(key: K, value: CheckerInput[K]) {
     setInput((f) => ({ ...f, [key]: value }));
+    // A stale result must never sit under changed answers.
+    setResult(null);
   }
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -444,7 +529,6 @@ export default function Checker({
     setSelectedCountry(country);
     setInput((f) => ({ ...f, country }));
     setResult(null);
-    setStep(1);
   }
 
   function changeCountry() {
@@ -542,9 +626,24 @@ export default function Checker({
         <form className="card tool-form" onSubmit={onSubmit} noValidate>
           <p className="checker-step">Step 2 of 2</p>
           <h2>Check my flight</h2>
-          <p className="hint">
-            {COUNTRY_LABEL[input.country]} questions. Question {step} of 6.
-          </p>
+          {identity.flight || identity.origin || identity.destination ? (
+            <p className="board-note" role="status">
+              Checking{" "}
+              {identity.flight ? (
+                <>
+                  flight <strong>{identity.flight}</strong>
+                </>
+              ) : (
+                "your flight"
+              )}
+              {identity.origin || identity.destination
+                ? `, ${identity.origin ?? "?"} to ${identity.destination ?? "?"}`
+                : ""}
+              {input.flightDate ? `, ${input.flightDate}` : ""}. Confirm the
+              answers below match your flight, then press Check my flight.
+            </p>
+          ) : null}
+          <p className="hint">{COUNTRY_LABEL[input.country]} questions.</p>
           <p className="hint">
             Free, about 2 minutes, no email, no account, and nothing you type is
             sent or saved.
@@ -555,7 +654,6 @@ export default function Checker({
               label="What happened to your flight?"
               value={input.issue}
               onChange={(v) => set("issue", v)}
-              onFocus={() => setStep(1)}
               options={[
                 { value: "delay", label: "Delayed, I arrived late" },
                 { value: "cancel", label: "Cancelled" },
@@ -572,7 +670,6 @@ export default function Checker({
                 type="date"
                 value={input.flightDate}
                 onChange={(e) => set("flightDate", e.target.value)}
-                onFocus={() => setStep(2)}
                 required
               />
               <p className="hint">
@@ -586,8 +683,8 @@ export default function Checker({
                 label="How late did you arrive at your final destination?"
                 value={input.delay}
                 onChange={(v) => set("delay", v)}
-                onFocus={() => setStep(3)}
                 options={[
+                  { value: "unsure", label: "Choose / Not sure" },
                   { value: "under3", label: "Under 3 hours late" },
                   { value: "3to4", label: "3 to under 4 hours late" },
                   { value: "4to6", label: "4 to under 6 hours late" },
@@ -602,8 +699,8 @@ export default function Checker({
                 label="How late did you reach your destination?"
                 value={input.delay}
                 onChange={(v) => set("delay", v)}
-                onFocus={() => setStep(3)}
                 options={[
+                  { value: "unsure", label: "Choose / Not sure" },
                   { value: "under3", label: "Under 3 hours late" },
                   { value: "3to6", label: "3 to under 6 hours late" },
                   { value: "6to9", label: "6 to under 9 hours late" },
@@ -629,7 +726,6 @@ export default function Checker({
                     Number.isInteger(n) ? Math.min(9, Math.max(1, n)) : 1,
                   );
                 }}
-                onFocus={() => setStep(4)}
               />
               <p className="hint">
                 1 to 9. The result shows the amount per passenger and the total
@@ -642,8 +738,8 @@ export default function Checker({
                 label="Flight distance"
                 value={input.distance}
                 onChange={(v) => set("distance", v)}
-                onFocus={() => setStep(4)}
                 options={[
+                  { value: "unsure", label: "Choose / Not sure" },
                   { value: "short", label: "Up to 1,500 km" },
                   { value: "medium", label: "1,500 to 3,500 km" },
                   { value: "long", label: "Over 3,500 km" },
@@ -657,7 +753,6 @@ export default function Checker({
                 label="Airline size in Canada"
                 value={input.size}
                 onChange={(v) => set("size", v)}
-                onFocus={() => setStep(4)}
                 options={[
                   { value: "unsure", label: "Not sure, show both amounts" },
                   { value: "large", label: "Large airline" },
@@ -672,7 +767,6 @@ export default function Checker({
                 label="How much notice did the airline give you?"
                 value={input.notice}
                 onChange={(v) => set("notice", v)}
-                onFocus={() => setStep(4)}
                 options={[
                   { value: "unsure", label: "Not sure" },
                   { value: "under7", label: "Under 7 days" },
@@ -728,7 +822,6 @@ export default function Checker({
                     value={input.ticketPrice}
                     placeholder="for example 412"
                     onChange={(e) => set("ticketPrice", e.target.value)}
-                    onFocus={() => setStep(5)}
                   />
                 </div>
                 <Select<string>
@@ -744,7 +837,6 @@ export default function Checker({
                   onChange={(v) =>
                     set("acceptedRebooking", v === "" ? null : v === "yes")
                   }
-                  onFocus={() => setStep(6)}
                   options={[
                     { value: "", label: "Not sure yet" },
                     { value: "no", label: "No, I chose not to travel" },
@@ -775,7 +867,7 @@ export default function Checker({
         </form>
         {result ? (
           <div className="result" ref={resultRef}>
-            <CheckerResultCard result={result} input={input} onChangeCountry={changeCountry} />
+            <CheckerResultCard result={result} input={input} identity={identity} onChangeCountry={changeCountry} />
           </div>
         ) : null}
       </div>

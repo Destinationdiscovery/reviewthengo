@@ -16,6 +16,10 @@ type Props = {
   body?: string;
   checkoutVisible?: boolean;
   showGuide?: boolean;
+  // Optional prebuilt Claim Pack link carrying the visitor's checker
+  // answers and flight identity (built by the checker). Used exactly
+  // as given so nothing they already entered is lost on the way over.
+  packHref?: string;
 };
 
 export default function ClaimPackCTA({
@@ -26,9 +30,11 @@ export default function ClaimPackCTA({
   body,
   checkoutVisible = isClaimPackCheckoutVisible(),
   showGuide = true,
+  packHref: packHrefProp,
 }: Props) {
   const price = CHECKOUT_PRICE_SPEC["claim-pack"].display;
-  const packHref = checkoutVisible ? "/claim-pack" : "/claim-pack#waitlist";
+  const packHref =
+    packHrefProp ?? (checkoutVisible ? "/claim-pack" : "/claim-pack#waitlist");
   const packButton = checkoutVisible
     ? `Get the Claim Pack: ${price}`
     : "See what is coming";

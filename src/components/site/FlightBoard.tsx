@@ -46,6 +46,9 @@ export default function FlightBoard() {
   const [day, setDay] = useState<BoardDay | null>(LATEST_DAY);
   const [error, setError] = useState("");
   const [range, setRange] = useState<"week" | "day">("week");
+  const [status, setStatus] = useState<
+    "all" | "cancelled" | "delayed" | "delayed3h"
+  >("all");
 
   useEffect(() => {
     fetch("/data/board/index.json").then((r) => r.json()).then((j) => {
@@ -63,11 +66,39 @@ export default function FlightBoard() {
     }).then(setDay).catch(() => { setDay(null); setError("No board archived for that date yet. The archive starts Dec 18, 2026 and grows daily. You can still check a past flight below."); });
   }, [date]);
 
-  const flights = useMemo(() => {
+  // Counts follow the current range and airport, before the status
+  // filter, so each toggle shows what picking it would give.
+  const inRange = useMemo(() => {
     const source = range === "week" ? WEEK_FLIGHTS : (day?.flights ?? []);
-    const list = source.filter((f) => !airport || f.origin === airport);
-    return sortFlights(list);
+    return source.filter((f) => !airport || f.origin === airport);
   }, [day, airport, range]);
+  const statusCounts = {
+    all: inRange.length,
+    cancelled: inRange.filter((f) => f.status === "cancelled").length,
+    delayed: inRange.filter((f) => f.status === "delayed").length,
+    delayed3h: inRange.filter(
+      (f) => f.status === "delayed" && (f.delayMinutes ?? 0) >= 180,
+    ).length,
+  };
+  const flights = useMemo(
+    () =>
+      sortFlights(
+        inRange.filter((f) =>
+          status === "all"
+            ? true
+            : status === "delayed3h"
+              ? f.status === "delayed" && (f.delayMinutes ?? 0) >= 180
+              : f.status === status,
+        ),
+      ),
+    [inRange, status],
+  );
+  const STATUS_FILTERS = [
+    { key: "all", label: "All" },
+    { key: "cancelled", label: "Cancelled" },
+    { key: "delayed", label: "Delayed" },
+    { key: "delayed3h", label: "Delayed 3h+" },
+  ] as const;
   const weekStats = weeklyRegionStats();
   const stats = range === "week" ? weekStats : day?.stats;
   const rangeLabel = range === "week"
@@ -113,11 +144,29 @@ export default function FlightBoard() {
             ))}
           </select>
         </label>
-        <label>Date
-          <input type="date" disabled={range === "week"} value={date} min={dates[0]} max={dates[dates.length - 1]}
-            onChange={(e) => setDate(e.target.value)} />
-        </label>
+        {range === "day" ? (
+          <label>Date
+            <input type="date" value={date} min={dates[0]} max={dates[dates.length - 1]}
+              onChange={(e) => setDate(e.target.value)} />
+          </label>
+        ) : null}
       </div>
+
+      <div className="board-range" role="group" aria-label="Flight status filter">
+        {STATUS_FILTERS.map((f) => (
+          <button key={f.key} type="button" aria-pressed={status === f.key}
+            className={status === f.key ? "search-chip active" : "search-chip"}
+            onClick={() => setStatus(f.key)}>
+            {f.label} ({statusCounts[f.key]})
+          </button>
+        ))}
+      </div>
+      <p className="board-note">
+        The board archive begins Dec 18, 2026, so flights before that date
+        are not listed here. Older flight?{" "}
+        <a href="/claim-checker">Check an older flight in the free checker</a>,
+        it works for flights from before the archive started.
+      </p>
 
       {day && <p className="board-note">{day.label}. Cancelled flights first, then longest delays. Search back as the archive grows, as far as compensation deadlines allow. Times can change, so confirm with your airline.</p>}
       {error && <p>{error}</p>}
@@ -125,7 +174,7 @@ export default function FlightBoard() {
       <BoardLegend />
 
       <BoardFlightList flights={flights.slice(0, 60)} />
-      {flights.length === 0 && <p>No delayed or cancelled flights on the board for that airport in this range.</p>}
+      {flights.length === 0 && <p>No flights on the board for that airport and status filter in this range.</p>}
       {flights.length > 60 && <p className="board-note">Showing the first 60. Pick a departure airport to narrow the list.</p>}
       <BoardAmounts />
       <p className="board-note">

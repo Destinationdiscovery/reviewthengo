@@ -56,6 +56,37 @@ top of standard fees. Buyers see `LINK.COM*` plus the business name on their
 statement. To switch to calculate-and-collect only (+0.5%, seller files),
 replace that parameter with `automatic_tax: { enabled: true }`.
 
+## Tommy settings in Lovable / Stripe (currency and seller name)
+
+These are dashboard settings only. The code cannot control them: session
+creation in `src/lib/claim-pack-orders.server.ts` sets no
+`adaptive_pricing` parameter (checked by grep), and the embedded payment
+form, including the Pay button and the amount and currency it shows, is
+rendered and controlled by Stripe. Nothing in this repo can change the
+Pay button amount, the currency offered, or the seller name shown.
+
+Tommy, in the Lovable Payments / Stripe dashboard for the live account:
+
+1. Adaptive Pricing / local currency: turn OFF Adaptive Pricing (local
+   currency presentation) if the setting is available, so buyers are
+   charged the USD 29 price as USD. If it cannot be turned off, set the
+   default / presentment currency to USD if that option is offered.
+   Reason: local currency presentation has been observed adding about a
+   4% conversion fee on top of USD 29, plus tax. The site now warns
+   buyers about this and tells them to choose USD if offered, but only
+   this setting stops it.
+2. Merchant display name: the payment form currently shows the seller as
+   "Life Hacks". Change the merchant / business display name to
+   "ReviewThenGo" if the Lovable/Stripe settings allow it. Until then the
+   site, checkout and terms state that Life Hacks is the seller for
+   ReviewThenGo, so buyers are not surprised.
+3. After changing either setting, run one live checkout up to (not
+   through) the Pay button and confirm: currency shown is USD, total is
+   USD 29 plus any tax only (no conversion fee), and the seller name
+   shown matches the site copy. If the name becomes ReviewThenGo, tell
+   Jude so the Life Hacks copy can be removed from PricingTiers and
+   /terms-of-sale.
+
 ## Flags and secrets
 
 | Name | Where | Meaning |

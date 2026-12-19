@@ -66,6 +66,12 @@ describe("checker, exact result wording", () => {
     expect(r.eligible).toBe(true);
     expect(r.sentence).toContain("600 euros");
     expect(r.sentence).toContain("national limit");
+    // Safest earliest date: flight date plus 2 years.
+    expect(r.sentence).toContain("November 1, 2028");
+    expect(r.deadline).toContain("safest earliest date");
+    expect(r.deadline).toContain("October 23, 2027");
+    expect(r.deadline).toContain("does not mean you should wait");
+    expect(r.deadline).toContain("does not extend");
   });
 
   it("Europe under 3 hours late is not eligible", () => {
@@ -161,7 +167,7 @@ describe("checker, numeric amount for party totals", () => {
   });
 
   it("Canada unsure size carries no single numeric amount", () => {
-    const r = checkFlight(input({ country: "ca", size: "unsure" }), TODAY);
+    const r = checkFlight(input({ country: "ca", size: "unsure", delay: "4to6" }), TODAY);
     expect(r.amountValue).toBeNull();
     expect(r.amountCurrency).toBeNull();
   });
@@ -283,5 +289,36 @@ describe("checker, Dec 19 2026 accuracy fixes", () => {
   });
   it("UK deadline wording is court limit not filing deadline", () => {
     expect(checkFlight(input({country:"uk",distance:"medium",delay:"6to9"}),TODAY).deadline).toContain("court limit");
+  });
+});
+
+describe("checker, no generic defaults", () => {
+  it("defaults delay and distance to unsure, never a guessed band", () => {
+    expect(DEFAULT_INPUT.delay).toBe("unsure");
+    expect(DEFAULT_INPUT.distance).toBe("unsure");
+  });
+  it("Canada unsure delay is unclear, distance unsure does not matter", () => {
+    expect(checkFlight(input({ country: "ca", delay: "unsure" }), TODAY).eligible).toBe("unclear");
+    expect(checkFlight(input({ country: "ca", delay: "4to6", distance: "unsure", size: "large" }), TODAY).eligible).toBe(true);
+  });
+  it("EU and UK unsure distance or delay is unclear", () => {
+    expect(checkFlight(input({ country: "eu", delay: "9plus", distance: "unsure" }), TODAY).eligible).toBe("unclear");
+    expect(checkFlight(input({ country: "eu", delay: "unsure", distance: "medium" }), TODAY).eligible).toBe("unclear");
+    expect(checkFlight(input({ country: "uk", delay: "9plus", distance: "unsure" }), TODAY).eligible).toBe("unclear");
+    expect(checkFlight(input({ country: "uk", delay: "unsure", distance: "short" }), TODAY).eligible).toBe("unclear");
+  });
+  it("EU cancel with a known short distance does not need the delay band", () => {
+    expect(checkFlight(input({ country: "eu", issue: "cancel", delay: "unsure", distance: "short" }), TODAY).eligible).toBe(true);
+  });
+  it("USA unsure delay and distance do not block the refund answer", () => {
+    const r = checkFlight(input({ country: "us", issue: "cancel", delay: "unsure", distance: "unsure", acceptedRebooking: false, ticketPrice: "412" }), TODAY);
+    expect(r.eligible).toBe(true);
+  });
+  it("EU safest date already passed says file immediately, still not a wait", () => {
+    const r = checkFlight(input({ country: "eu", flightDate: "2023-01-15", delay: "9plus", distance: "medium" }), TODAY);
+    expect(r.eligible).toBe(true);
+    expect(r.deadline).toContain("January 15, 2025");
+    expect(r.deadline).toContain("file with the airline immediately");
+    expect(r.deadline).toContain("does not extend");
   });
 });

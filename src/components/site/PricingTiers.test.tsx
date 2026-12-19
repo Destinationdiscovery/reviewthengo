@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { render, screen } from "@testing-library/react";
-import PricingTiers, { PRICING_TIERS } from "./PricingTiers";
+import { fireEvent, render, screen } from "@testing-library/react";
+import PricingTiers, { PRICING_TIERS, validatePackInputs } from "./PricingTiers";
+import { detailsFromSearch } from "./PackDetailsForm";
 
 describe("Claim Pack pricing tiers", () => {
   it("has free, target, and decoy premium in order", () => {
@@ -31,5 +32,77 @@ describe("Claim Pack pricing tiers", () => {
     expect(screen.queryByRole("button", { name: /Premium/ })).toBeNull();
     expect(screen.getByText(/Claim Pack Premium: Coming soon/)).toBeTruthy();
     expect(screen.queryByText(/Coming soon\. Not for sale yet/)).toBeNull();
+  });
+});
+
+const COMPLETE = {
+  passenger: { fullName: "Ada Lovelace" },
+  airline: "Example Air",
+  flightNumber: "EX123",
+  flightDate: "2026-12-01",
+  departure: "Toronto",
+  arrival: "London",
+  checker: { country: "ca", issue: "delay", delay: "4to6", distance: "" },
+};
+
+describe("validatePackInputs", () => {
+  it("passes the 6 required fields plus chosen eligibility answers", () => {
+    expect(validatePackInputs(COMPLETE)).toEqual([]);
+  });
+  it("lists every missing required field with its pd-* id", () => {
+    expect(validatePackInputs({}).map((f) => f.id)).toEqual([
+      "pd-name", "pd-airline", "pd-flight", "pd-date", "pd-from", "pd-to",
+      "pd-country", "pd-issue", "pd-delay",
+    ]);
+  });
+  it("treats checker unsure delay/distance as not chosen, distance EU/UK only", () => {
+    const eu = { ...COMPLETE, checker: { country: "eu", issue: "delay", delay: "unsure", distance: "unsure" } };
+    expect(validatePackInputs(eu).map((f) => f.id)).toEqual(["pd-delay", "pd-distance"]);
+    const ca = { ...COMPLETE, checker: { country: "ca", issue: "delay", delay: "9plus", distance: "unsure" } };
+    expect(validatePackInputs(ca)).toEqual([]);
+  });
+  it("buy with missing fields lists them and highlights the first, no checkout", () => {
+    render(
+      <>
+        <input id="pd-name" data-required="Your full name" />
+        <PricingTiers checkoutEnabled packInputs={{}} />
+      </>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Buy the Claim Pack: USD 29" }));
+    expect(screen.getByText(/Before checkout, fill in these required fields/)).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Your full name" })).toBeTruthy();
+    const name = document.getElementById("pd-name")!;
+    expect(name.classList.contains("field-error")).toBe(true);
+    expect(name.getAttribute("aria-invalid")).toBe("true");
+    expect(document.activeElement).toBe(name);
+  });
+  it("shows seller, conversion fee and refund trust beside Buy", () => {
+    render(<PricingTiers checkoutEnabled packInputs={COMPLETE} />);
+    expect(screen.getByText(/Life Hacks is the seller for ReviewThenGo/)).toBeTruthy();
+    expect(screen.getByText(/conversion fee \(we have observed/)).toBeTruthy();
+    expect(screen.getByText(/Refund within 14 days/)).toBeTruthy();
+    expect(screen.getByText(/valid for 7 days and up to 5 downloads/)).toBeTruthy();
+  });
+});
+
+describe("pack form checker prefill", () => {
+  it("starts unselected with no params, never Canada by default", () => {
+    const d = detailsFromSearch("");
+    expect([d.country, d.issue, d.delay, d.distance]).toEqual(["", "", "", ""]);
+  });
+  it("prefills every checker param defensively", () => {
+    const d = detailsFromSearch(
+      "?country=eu&issue=cancel&date=2026-11-02&delay=unsure&distance=long" +
+      "&passengers=3&flight=EX123&origin=Toronto&destination=London&cause=within" +
+      "&intra=yes&reroute=none&size=large&notice=under7&ustrip=domestic&denieddelay=2to4",
+    );
+    expect(d).toMatchObject({
+      country: "eu", issue: "cancel", flightDate: "2026-11-02", delay: "unsure",
+      distance: "long", passengerCount: 3, flightNumber: "EX123",
+      departure: "Toronto", arrival: "London", cause: "within",
+      intraRegion: "yes", reroute: "none", size: "large", notice: "under7",
+      usTrip: "domestic", deniedDelay: "2to4",
+    });
+    expect(detailsFromSearch("?country=xx&delay=banana&date=nope").country).toBe("");
   });
 });

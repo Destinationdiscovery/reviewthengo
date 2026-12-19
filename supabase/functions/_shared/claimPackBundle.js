@@ -286,6 +286,9 @@ function canada(input, today) {
   if (input.cause === "unsure" || input.cause === undefined) {
     return unclearResult(input, "The APPR cause category the airline gave: within its control, within its control but required for safety, or outside its control such as weather. Compensation depends on that category.", deadline);
   }
+  if (input.delay === "unsure" && input.acceptedRebooking !== false && !(input.issue !== "bumped" && input.notice === "over14")) {
+    return unclearResult(input, "How late you arrived at your final destination. APPR compensation starts at 3 hours late, and the amount depends on the delay band.", deadline);
+  }
   if (input.issue === "bumped") {
     return eligibleResult(input, CA_DENIED[input.delay], deadline, "You were denied boarding, you checked in on time, and the airline could not get you to your destination on time.", nextStep, CA_DENIED_NUM[input.delay], "CAD");
   }
@@ -308,8 +311,9 @@ function canada(input, today) {
   const amountValue = input.size === "large" ? largeNum : input.size === "small" ? smallNum : null;
   return eligibleResult(input, amount, deadline, "Your flight was 3 hours or more late at your final destination, and the delay or cancellation was within the airline's control and not needed for safety.", nextStep, amountValue, amountValue === null ? null : "CAD");
 }
-function europe(input) {
-  const deadline = "the national limit (court limit) in your country, often 2 to 6 years from your flight date; file with the airline now, and note a 9 month request rule applies from October 23, 2027";
+function europe(input, today) {
+  const safestDate = addYears(input.flightDate, 2);
+  const deadline = isPast(safestDate, today) ? `${formatDate(safestDate)} was the safest earliest date (2 years from your flight date, the earliest national limit in the usual 2 to 6 year range) and it has passed, so file with the airline immediately in case your country allows longer; the 9 month request rule from October 23, 2027 does not mean you should wait and does not extend any deadline` : `${formatDate(safestDate)} (the safest earliest date: 2 years from your flight date, the earliest national limit in the usual 2 to 6 year range, so act by then even if your country may allow longer; file with the airline now, and the 9 month request rule from October 23, 2027 does not mean you should wait and does not extend this date)`;
   const nextStep = "Send a written claim to the airline. Read the free guide to file it yourself.";
   const rerun = "Check your arrival time, notice period, and the reason the airline gave. If that information changes, run the checker again.";
   if (input.issue === "cancel" && input.notice === "over14") {
@@ -323,6 +327,12 @@ function europe(input) {
   }
   if (input.issue === "cancel" && input.notice !== "over14" && (input.reroute === "unsure" || input.reroute === undefined)) {
     return unclearResult(input, "Whether any rerouting departed and arrived inside the EU261 exception times for your notice period. That timing can remove cancellation compensation.", deadline);
+  }
+  if (input.distance === "unsure") {
+    return unclearResult(input, "Your flight distance: up to 1,500 km, 1,500 to 3,500 km, or over 3,500 km. The EU261 amount depends on distance.", deadline);
+  }
+  if (input.delay === "unsure" && (input.issue === "delay" || input.distance === "long")) {
+    return unclearResult(input, "How late you arrived at your final destination. EU261 compensation starts at 3 hours late, and on a flight over 3,500 km the amount depends on whether you arrived 3 to 4 hours late or later.", deadline);
   }
   if (input.distance === "long" && (input.intraRegion === null || input.intraRegion === undefined)) {
     return unclearResult(input, "Whether both airports were inside the EU. A flight over 3,500 km wholly inside the EU pays 400 euros, not 600.", deadline);
@@ -352,6 +362,12 @@ function uk(input, today) {
   }
   if (input.issue === "cancel" && input.notice !== "over14" && (input.reroute === "unsure" || input.reroute === undefined)) {
     return unclearResult(input, "Whether any rerouting departed and arrived inside the UK261 exception times for your notice period. That timing can remove cancellation compensation.", deadline);
+  }
+  if (input.distance === "unsure") {
+    return unclearResult(input, "Your flight distance: up to 1,500 km, 1,500 to 3,500 km, or over 3,500 km. The UK261 amount depends on distance.", deadline);
+  }
+  if (input.delay === "unsure" && (input.issue === "delay" || input.distance === "long")) {
+    return unclearResult(input, "How late you arrived at your final destination. UK261 compensation starts at 3 hours late, and on a flight over 3,500 km the amount depends on whether you arrived 3 to 4 hours late or later.", deadline);
   }
   const halfPay = input.distance === "long" && (input.delay === "3to4" || input.delay === "3to6");
   const amount = halfPay ? "260 pounds" : UK_AMOUNTS[input.distance];
@@ -387,14 +403,14 @@ function usa(input) {
 }
 function checkFlight(input, today = todayIso()) {
   if (!input.flightDate) {
-    const deadline = input.country === "ca" ? "If you may be eligible, claim with the airline within 1 year of your flight date. Do not wait." : input.country === "uk" ? "If you may be eligible, you have 6 years in England, Wales, and Northern Ireland, and 5 years in Scotland. Do not wait." : input.country === "eu" ? "If you may be eligible, the deadline depends on the country, often 2 to 6 years. Do not wait." : "If you may be eligible, the refund is automatic and due within 7 business days by card, or 20 calendar days by another payment method. Do not wait.";
+    const deadline = input.country === "ca" ? "If you may be eligible, claim with the airline within 1 year of your flight date. Do not wait." : input.country === "uk" ? "If you may be eligible, you have 6 years in England, Wales, and Northern Ireland, and 5 years in Scotland. Do not wait." : input.country === "eu" ? "If you may be eligible, act within 2 years of your flight date to be safe: that is the earliest national limit in the usual 2 to 6 year range. The 9 month request rule from October 23, 2027 does not mean you should wait and does not extend your deadline. Do not wait." : "If you may be eligible, the refund is automatic and due within 7 business days by card, or 20 calendar days by another payment method. Do not wait.";
     return unclearResult(input, "Your flight date, so we can work out the deadline.", deadline);
   }
   switch (input.country) {
     case "ca":
       return canada(input, today);
     case "eu":
-      return europe(input);
+      return europe(input, today);
     case "uk":
       return uk(input, today);
     case "us":

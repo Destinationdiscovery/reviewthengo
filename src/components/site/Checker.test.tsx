@@ -91,7 +91,9 @@ describe("Checker component", () => {
     expect(screen.getByText("Step 1 of 2")).toBeTruthy();
     expect(screen.getByText("Step 2 of 2")).toBeTruthy();
     expect(screen.queryByText("Your result will show here")).toBeNull();
-    expect(screen.getByText(/Canada, APPR questions. Question 1 of 6/)).toBeTruthy();
+    expect(screen.getByText(/Canada, APPR questions\./)).toBeTruthy();
+    expect(screen.queryByText(/Question \d+ of \d+/)).toBeNull();
+    expect(screen.getAllByText("Choose / Not sure").length).toBeGreaterThan(0);
     expect(screen.getByText("Not sure, show both amounts")).toBeTruthy();
     expect(
       screen.getByText(
@@ -130,7 +132,7 @@ describe("Checker component", () => {
     ).toBeTruthy();
   });
 
-  it("a shared result link pre-fills the form and runs the check on mount", () => {
+  it("a shared result link pre-fills the form but never shows a result before Check", () => {
     window.history.pushState(
       {},
       "",
@@ -138,11 +140,13 @@ describe("Checker component", () => {
     );
     try {
       render(<Checker />);
+      // Pre-filled, but no result until Check is pressed.
+      expect(screen.queryByText(/you may be eligible for 600 euros/)).toBeNull();
+      submit();
       expect(
-        screen.getByText(
-          "Based on the information you entered, you may be eligible for 600 euros, with a deadline of the national limit (court limit) in your country, often 2 to 6 years from your flight date; file with the airline now, and note a 9 month request rule applies from October 23, 2027 to submit.",
-        ),
+        screen.getByText(/you may be eligible for 600 euros, with a deadline of November 1, 2028 \(the safest earliest date/),
       ).toBeTruthy();
+      expect(screen.getAllByText(/does not mean you should wait/).length).toBeGreaterThan(0);
       expect(screen.getByText("For your party of 2:")).toBeTruthy();
     } finally {
       window.history.pushState({}, "", "/");
@@ -222,5 +226,65 @@ describe("Checker component", () => {
       ),
     ).toBeTruthy();
     expect(screen.getAllByRole("button", { name: "Change country" })).toHaveLength(2);
+  });
+
+  it("changing any answer clears the result until Check is pressed again", () => {
+    render(<Checker />);
+    pickCountry("Canada, APPR");
+    setDate("2026-11-01");
+    setSelect("How late did you arrive at your final destination?", "4to6");
+    setSelect("Airline size in Canada", "large");
+    setSelect("What cause category did the airline give?", "within");
+    setSelect("How much notice did the airline give you?", "under7");
+    submit();
+    expect(screen.getByText(/you may be eligible for \$400/)).toBeTruthy();
+    setSelect("How late did you arrive at your final destination?", "under3");
+    expect(screen.queryByText(/you may be eligible for \$400/)).toBeNull();
+    submit();
+    expect(screen.getByText(/usually no fixed compensation/)).toBeTruthy();
+  });
+
+  it("unsure answers give a neutral unclear badge, never green", () => {
+    const { container } = render(<Checker />);
+    pickCountry("Europe, EU261");
+    setDate("2026-11-01");
+    submit();
+    expect(screen.getByText("Need more information")).toBeTruthy();
+    const badge = container.querySelector(".board-legend .board-badge");
+    expect(badge?.className).toContain("board-badge-under1h");
+    expect(badge?.className).not.toContain("board-badge-3h");
+  });
+
+  it("board link shows the flight identity banner and carries answers plus identity to the Claim Pack", () => {
+    window.history.pushState(
+      {},
+      "",
+      "/claim-checker?country=ca&issue=delay&date=2026-12-18&delay=6to9&from=board&flight=AC123&origin=YYZ&destination=YVR",
+    );
+    try {
+      const { container } = render(<Checker />);
+      expect(screen.getAllByText(/Checking/).length).toBeGreaterThan(0);
+      expect(screen.getByText("AC123")).toBeTruthy();
+      expect(screen.getByText(/YYZ to YVR/)).toBeTruthy();
+      expect(screen.queryByText(/you may be eligible/)).toBeNull();
+      setSelect("Airline size in Canada", "large");
+      setSelect("What cause category did the airline give?", "within");
+      setSelect("How much notice did the airline give you?", "under7");
+      submit();
+      expect(screen.getByText(/you may be eligible for \$700/)).toBeTruthy();
+      const pack = container.querySelector('a[href^="/claim-pack?"]');
+      expect(pack).toBeTruthy();
+      const href = pack?.getAttribute("href") ?? "";
+      for (const part of [
+        "country=ca", "issue=delay", "date=2026-12-18", "delay=6to9",
+        "distance=unsure", "passengers=1", "flight=AC123", "origin=YYZ",
+        "destination=YVR", "cause=within", "reroute=unsure", "size=large",
+        "notice=under7", "ustrip=unsure", "denieddelay=unsure",
+      ]) {
+        expect(href).toContain(part);
+      }
+    } finally {
+      window.history.pushState({}, "", "/");
+    }
   });
 });

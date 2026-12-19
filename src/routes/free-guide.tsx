@@ -181,17 +181,31 @@ function FreeGuide() {
         national time limit for the country you claim in.
       </p>
 
-      <p>
-        Jump to: <a href="#steps">1. The steps, in order</a> ·{" "}
-        <a href="#letter">2. What to put in your letter</a> ·{" "}
-        <a href="#model-letter">Model claim letter</a> ·{" "}
-        <a href="#filing-links">Where to file by country</a> ·{" "}
-        <a href="#evidence">3. Evidence checklist</a> ·{" "}
-        <a href="#eu">4. Europe, EU261</a> · <a href="#uk">5. UK, UK261</a> ·{" "}
-        <a href="#ca">6. Canada, APPR</a> · <a href="#us">7. USA, US DOT</a>
+      <nav className="guide-contents" aria-label="Guide contents">
+        <span>Jump to:</span>
+        <a href="#steps">1. Start here: the steps, in order</a>
+        <a href="#letter">2. What to put in your letter</a>
+        <a href="#model-letter">Model claim letter</a>
+        <a href="#filing-links">Where to file by country</a>
+        <a href="#evidence">3. Evidence checklist</a>
+        <a href="#eu">4. Europe, EU261</a>
+        <a href="#uk">5. UK, UK261</a>
+        <a href="#ca">6. Canada, APPR</a>
+        <a href="#us">7. USA, US DOT</a>
+      </nav>
+
+      <p className="guide-start-cue">
+        <strong>Landed on your country first?</strong>{" "}
+        <a href="#steps">Start at Step 1</a>, then come back to your country
+        section for its amounts and deadline.
       </p>
 
-      <ClaimPackCTA variant="compact" source="free-guide-top" headline="Reading the free guide, or want it done for your flight?" />
+      <ClaimPackCTA
+        variant="compact"
+        source="free-guide-top"
+        showGuide={false}
+        headline="Reading the free guide, or want it done for your flight?"
+      />
 
       <h2 id="steps">1. The steps, in order</h2>
       <ol>
@@ -285,7 +299,12 @@ function FreeGuide() {
         date you sent it.
       </p>
 
-      <ClaimPackCTA variant="compact" source="free-guide-model-letter" headline="Want this letter written for your exact flight?" />
+      <ClaimPackCTA
+        variant="compact"
+        source="free-guide-model-letter"
+        showGuide={false}
+        headline="Want this letter written for your exact flight?"
+      />
 
       <h2 id="filing-links">Where to file by country</h2>
       <p>

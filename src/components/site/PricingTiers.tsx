@@ -72,6 +72,111 @@ export const PRICING_TIERS = [
   },
 ] as const;
 
+export type MissingPackField = { id: string; label: string };
+
+const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
+const obj = (v: unknown): Record<string, unknown> =>
+  v && typeof v === "object" ? (v as Record<string, unknown>) : {};
+
+/**
+ * Required pack fields, checked before checkout starts. Ids match the
+ * pd-* fields in PackDetailsForm (which carry the same labels in
+ * data-required). Parsed defensively as strings: "" and "unsure" from the
+ * checker count as not chosen. Distance only applies to EU/UK flights.
+ * The server still re-checks eligibility before creating a session.
+ */
+export function validatePackInputs(
+  packInputs: Record<string, unknown> = {},
+): MissingPackField[] {
+  const passenger = obj(packInputs["passenger"]);
+  const checker = obj(packInputs["checker"]);
+  const country = str(checker["country"]).toLowerCase();
+  const missing: MissingPackField[] = [];
+  const requireText = (id: string, label: string, value: unknown) => {
+    if (!str(value)) missing.push({ id, label });
+  };
+  const requireChoice = (
+    id: string,
+    label: string,
+    value: unknown,
+    allowed: string[],
+  ) => {
+    if (!allowed.includes(str(value).toLowerCase())) missing.push({ id, label });
+  };
+  requireText("pd-name", "Your full name", passenger["fullName"] ?? packInputs["fullName"]);
+  requireText("pd-airline", "Airline", packInputs["airline"]);
+  requireText("pd-flight", "Flight number", packInputs["flightNumber"]);
+  requireText("pd-date", "Flight date", packInputs["flightDate"]);
+  requireText("pd-from", "Departure airport or city", packInputs["departure"]);
+  requireText("pd-to", "Final destination airport or city", packInputs["arrival"]);
+  requireChoice("pd-country", "Where your flight started", checker["country"], ["eu", "uk", "ca", "us"]);
+  requireChoice("pd-issue", "What happened to your flight", checker["issue"], ["delay", "cancel", "bumped"]);
+  requireChoice("pd-delay", "How late you arrived", checker["delay"], ["under3", "3to4", "4to6", "3to6", "6to9", "9plus"]);
+  if (country === "eu" || country === "uk") {
+    requireChoice("pd-distance", "Flight distance", checker["distance"], ["short", "medium", "long"]);
+  }
+  return missing;
+}
+
+function highlightMissingFields(missing: MissingPackField[]) {
+  if (typeof document === "undefined") return;
+  document.querySelectorAll("[data-required].field-error").forEach((el) => {
+    el.classList.remove("field-error");
+    el.removeAttribute("aria-invalid");
+  });
+  for (const field of missing) {
+    const el = document.getElementById(field.id);
+    if (el) {
+      el.classList.add("field-error");
+      el.setAttribute("aria-invalid", "true");
+    }
+  }
+  const first = missing[0] ? document.getElementById(missing[0].id) : null;
+  if (first) {
+    if (typeof first.scrollIntoView === "function") {
+      first.scrollIntoView({ block: "center", behavior: "smooth" });
+    }
+    first.focus({ preventScroll: true });
+  }
+}
+
+/** Trust facts shown beside Buy and again above the embedded Pay form. */
+function CheckoutTrust() {
+  return (
+    <div className="checkout-trust">
+      <ul>
+        <li>
+          The payment form shows the seller as <strong>Life Hacks</strong>.
+          Life Hacks is the seller for ReviewThenGo.
+        </li>
+        <li>
+          Price is <strong>USD 29</strong>. If checkout offers your local
+          currency instead, it may add a conversion fee (we have observed
+          about 4%) plus any tax. The final total is shown in checkout
+          before you pay. If a USD option is offered, choosing USD avoids
+          the conversion fee.
+        </li>
+        <li>
+          Download from the success page after payment, plus an emailed
+          link valid for 7 days and up to 5 downloads.
+        </li>
+        <li>
+          Refund within 14 days if the pack is faulty or materially wrong
+          because of our error, or delivery fails. No refund for change of
+          mind after a successful download, or because the airline refuses
+          your claim. See the{" "}
+          <a href="/terms-of-sale">terms of sale and refund policy</a>.
+        </li>
+        <li>
+          The email you enter at checkout is for delivery and your receipt.
+          It is separate from the optional email printed on your letters.
+          Postal code is asked for tax and billing.
+        </li>
+      </ul>
+    </div>
+  );
+}
+
 export default function PricingTiers({
   checkoutEnabled = isClaimPackCheckoutVisible(),
   packInputs = {},
@@ -83,6 +188,7 @@ export default function PricingTiers({
 } = {}) {
   const [busyTier, setBusyTier] = useState<CheckoutTier | null>(null);
   const [error, setError] = useState("");
+  const [missing, setMissing] = useState<MissingPackField[]>([]);
 
   const [checkout, setCheckout] = useState<{
     tier: CheckoutTier;
@@ -95,6 +201,16 @@ export default function PricingTiers({
   }, [checkout]);
 
   async function buy(tier: CheckoutTier) {
+    const missingFields = validatePackInputs(packInputs);
+    if (missingFields.length > 0) {
+      setMissing(missingFields);
+      setError("");
+      setCheckout(null);
+      highlightMissingFields(missingFields);
+      return;
+    }
+    setMissing([]);
+    highlightMissingFields([]);
     setBusyTier(tier);
     setError("");
     setCheckout(null);
@@ -144,6 +260,7 @@ export default function PricingTiers({
                 ))}
               </ul>
               {checkoutEnabled && tier.id === "claim-pack" ? (
+                <>
                 <p>
                   <button
                     className="btn solid"
@@ -156,6 +273,8 @@ export default function PricingTiers({
                       : `Buy the ${tier.name}: ${tier.price}`}
                   </button>
                 </p>
+                <CheckoutTrust />
+                </>
               ) : tier.id === "claim-pack-premium" ? (
                 <p><button className="btn" type="button" disabled>Coming soon</button></p>
               ) : (
@@ -166,17 +285,33 @@ export default function PricingTiers({
             </div>
           ))}
         </div>
+        {missing.length > 0 ? (
+          <div className="note" role="alert">
+            <p>
+              Before checkout, fill in these required fields above. Nothing
+              was charged.
+            </p>
+            <ul>
+              {missing.map((field) => (
+                <li key={field.id}>
+                  <a href={`#${field.id}`}>{field.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
         {error ? (
           <p className="note" role="alert">
             {error}
           </p>
         ) : null}
         {checkout ? (
-          <div className="card" ref={checkoutRef} data-testid="claim-pack-checkout">
+          <div className="card checkout-shell" ref={checkoutRef} data-testid="claim-pack-checkout">
             <h3>
               Secure checkout: {CHECKOUT_PRICE_SPEC[checkout.tier].name},{" "}
               {CHECKOUT_PRICE_SPEC[checkout.tier].display}
             </h3>
+            <CheckoutTrust />
             <Suspense fallback={<p className="note">Opening secure checkout...</p>}>
               <ClaimPackCheckout
                 key={checkout.clientSecret}
@@ -198,8 +333,10 @@ export default function PricingTiers({
         ) : null}
         {checkoutEnabled ? (
           <p className="note">
-            Prices in USD; local currency and any tax are shown at checkout
-            before you pay. No amount is promised. The airline decides your
+            Price is USD 29. Local currency at checkout may add a
+            conversion fee (observed about 4%) plus tax; the final total is
+            shown before you pay, and choosing USD if offered avoids the
+            conversion fee. No amount is promised. The airline decides your
             claim.
           </p>
         ) : (

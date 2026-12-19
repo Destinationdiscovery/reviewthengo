@@ -18,8 +18,9 @@
 //
 // Deadlines are computed from the flight date where the rule gives one.
 // Canada: 1 year. UK: 6 years (5 years in Scotland, noted in the detail).
-// Europe: no single deadline, the national limit, often 2 to 6 years, so no
-// date is invented. USA refund: no claim deadline. USA denied boarding: no
+// Europe: no single deadline, the national limit, often 2 to 6 years, so
+// the actionable date given is the safest earliest one, flight date plus
+// 2 years. USA refund: no claim deadline. USA denied boarding: no
 // submit deadline, the airline must pay at the airport.
 
 export type Country = "ca" | "eu" | "uk" | "us";
@@ -29,8 +30,11 @@ export type Issue = "delay" | "cancel" | "bumped";
 // flight over 3,500 km applies only when you arrived 3 to 4 hours late.
 // Arriving 4 hours or more late on that distance may be eligible for the
 // full amount, so the two cases must not share one band.
-export type DelayBand = "under3" | "3to4" | "4to6" | "3to6" | "6to9" | "9plus";
-export type Distance = "short" | "medium" | "long";
+// "unsure" is the starting value, never a guessed band: no generic
+// defaults. When an unsure answer decides the outcome or the amount,
+// the checker returns "unclear" instead of inventing an answer.
+export type DelayBand = "unsure" | "under3" | "3to4" | "4to6" | "3to6" | "6to9" | "9plus";
+export type Distance = "unsure" | "short" | "medium" | "long";
 export type AirlineSize = "large" | "small" | "unsure";
 export type Notice = "under7" | "7to14" | "over14" | "unsure";
 export type Cause = "within" | "safety" | "outside" | "unsure";
@@ -60,8 +64,8 @@ export const DEFAULT_INPUT: CheckerInput = {
   country: "ca",
   issue: "delay",
   flightDate: "",
-  delay: "4to6",
-  distance: "long",
+  delay: "unsure",
+  distance: "unsure",
   size: "unsure",
   notice: "unsure",
   ticketPrice: "",
@@ -203,7 +207,7 @@ function unclearResult(
   };
 }
 
-const CA_AMOUNTS: Record<Exclude<DelayBand, "under3">, [string, string]> = {
+const CA_AMOUNTS: Record<Exclude<DelayBand, "under3" | "unsure">, [string, string]> = {
   "3to4": ["$400", "$125"],
   "4to6": ["$400", "$125"],
   "3to6": ["$400", "$125"],
@@ -212,7 +216,7 @@ const CA_AMOUNTS: Record<Exclude<DelayBand, "under3">, [string, string]> = {
 };
 
 // Numeric mirrors of the string amounts above, for party totals only.
-const CA_AMOUNTS_NUM: Record<Exclude<DelayBand, "under3">, [number, number]> = {
+const CA_AMOUNTS_NUM: Record<Exclude<DelayBand, "under3" | "unsure">, [number, number]> = {
   "3to4": [400, 125],
   "4to6": [400, 125],
   "3to6": [400, 125],
@@ -220,7 +224,7 @@ const CA_AMOUNTS_NUM: Record<Exclude<DelayBand, "under3">, [number, number]> = {
   "9plus": [1000, 500],
 };
 
-const CA_DENIED: Record<DelayBand, string> = {
+const CA_DENIED: Record<Exclude<DelayBand, "unsure">, string> = {
   under3: "$900",
   "3to4": "$900",
   "4to6": "$900",
@@ -229,7 +233,7 @@ const CA_DENIED: Record<DelayBand, string> = {
   "9plus": "$2,400",
 };
 
-const CA_DENIED_NUM: Record<DelayBand, number> = {
+const CA_DENIED_NUM: Record<Exclude<DelayBand, "unsure">, number> = {
   under3: 900,
   "3to4": 900,
   "4to6": 900,
@@ -238,22 +242,22 @@ const CA_DENIED_NUM: Record<DelayBand, number> = {
   "9plus": 2400,
 };
 
-const EU_AMOUNTS: Record<Distance, string> = {
+const EU_AMOUNTS: Record<Exclude<Distance, "unsure">, string> = {
   short: "250 euros",
   medium: "400 euros",
   long: "600 euros",
 };
-const EU_AMOUNTS_NUM: Record<Distance, number> = {
+const EU_AMOUNTS_NUM: Record<Exclude<Distance, "unsure">, number> = {
   short: 250,
   medium: 400,
   long: 600,
 };
-const UK_AMOUNTS: Record<Distance, string> = {
+const UK_AMOUNTS: Record<Exclude<Distance, "unsure">, string> = {
   short: "220 pounds",
   medium: "350 pounds",
   long: "520 pounds",
 };
-const UK_AMOUNTS_NUM: Record<Distance, number> = {
+const UK_AMOUNTS_NUM: Record<Exclude<Distance, "unsure">, number> = {
   short: 220,
   medium: 350,
   long: 520,
@@ -293,14 +297,24 @@ function canada(input: CheckerInput, today: string): CheckerResult {
       deadline,
     );
   }
+  if (input.delay === "unsure" && input.acceptedRebooking !== false && !(input.issue !== "bumped" && input.notice === "over14")) {
+    // Arrival delay decides both eligibility (3 hour line) and the
+    // amount band, and the denied boarding amount too. The one case
+    // that does not need it is the flat refund minimum below.
+    return unclearResult(
+      input,
+      "How late you arrived at your final destination. APPR compensation starts at 3 hours late, and the amount depends on the delay band.",
+      deadline,
+    );
+  }
   if (input.issue === "bumped") {
     return eligibleResult(
       input,
-      CA_DENIED[input.delay],
+      CA_DENIED[input.delay as Exclude<DelayBand, "unsure">],
       deadline,
       "You were denied boarding, you checked in on time, and the airline could not get you to your destination on time.",
       nextStep,
-      CA_DENIED_NUM[input.delay],
+      CA_DENIED_NUM[input.delay as Exclude<DelayBand, "unsure">],
       "CAD",
     );
   }
@@ -321,8 +335,8 @@ function canada(input: CheckerInput, today: string): CheckerResult {
       rerun,
     );
   }
-  const [large, small] = CA_AMOUNTS[input.delay];
-  const [largeNum, smallNum] = CA_AMOUNTS_NUM[input.delay];
+  const [large, small] = CA_AMOUNTS[input.delay as Exclude<DelayBand, "under3" | "unsure">];
+  const [largeNum, smallNum] = CA_AMOUNTS_NUM[input.delay as Exclude<DelayBand, "under3" | "unsure">];
   const amount =
     input.size === "large"
       ? `${large} (large airline)`
@@ -347,11 +361,16 @@ function canada(input: CheckerInput, today: string): CheckerResult {
   );
 }
 
-function europe(input: CheckerInput): CheckerResult {
-  // No single EU deadline, so no date is invented. The deadline slot carries
-  // the national limit instead.
-  const deadline =
-    "the national limit (court limit) in your country, often 2 to 6 years from your flight date; file with the airline now, and note a 9 month request rule applies from October 23, 2027";
+function europe(input: CheckerInput, today: string): CheckerResult {
+  // No single EU deadline: the national limit is often 2 to 6 years.
+  // The actionable date is the safest earliest one, flight date plus
+  // 2 years, so nobody waits on a longer limit their country may not
+  // give. The 9 month request rule from October 23, 2027 is not a
+  // reason to wait and does not extend that date.
+  const safestDate = addYears(input.flightDate, 2);
+  const deadline = isPast(safestDate, today)
+    ? `${formatDate(safestDate)} was the safest earliest date (2 years from your flight date, the earliest national limit in the usual 2 to 6 year range) and it has passed, so file with the airline immediately in case your country allows longer; the 9 month request rule from October 23, 2027 does not mean you should wait and does not extend any deadline`
+    : `${formatDate(safestDate)} (the safest earliest date: 2 years from your flight date, the earliest national limit in the usual 2 to 6 year range, so act by then even if your country may allow longer; file with the airline now, and the 9 month request rule from October 23, 2027 does not mean you should wait and does not extend this date)`;
   const nextStep =
     "Send a written claim to the airline. Read the free guide to file it yourself.";
   const rerun =
@@ -377,13 +396,21 @@ function europe(input: CheckerInput): CheckerResult {
   if (input.issue === "cancel" && input.notice !== "over14" && (input.reroute === "unsure" || input.reroute === undefined)) {
     return unclearResult(input, "Whether any rerouting departed and arrived inside the EU261 exception times for your notice period. That timing can remove cancellation compensation.", deadline);
   }
+  if (input.distance === "unsure") {
+    return unclearResult(input, "Your flight distance: up to 1,500 km, 1,500 to 3,500 km, or over 3,500 km. The EU261 amount depends on distance.", deadline);
+  }
+  if (input.delay === "unsure" && (input.issue === "delay" || input.distance === "long")) {
+    // Delay decides the 3 hour line, and on a flight over 3,500 km it
+    // also decides half pay versus the full amount.
+    return unclearResult(input, "How late you arrived at your final destination. EU261 compensation starts at 3 hours late, and on a flight over 3,500 km the amount depends on whether you arrived 3 to 4 hours late or later.", deadline);
+  }
   if (input.distance === "long" && (input.intraRegion === null || input.intraRegion === undefined)) {
     return unclearResult(input, "Whether both airports were inside the EU. A flight over 3,500 km wholly inside the EU pays 400 euros, not 600.", deadline);
   }
   const intraLong = input.distance === "long" && input.intraRegion === true;
   const halfPay = !intraLong && input.distance === "long" && (input.delay === "3to4" || input.delay === "3to6");
-  const amount = intraLong ? "400 euros" : halfPay ? "300 euros" : EU_AMOUNTS[input.distance];
-  const amountValue = intraLong ? 400 : halfPay ? 300 : EU_AMOUNTS_NUM[input.distance];
+  const amount = intraLong ? "400 euros" : halfPay ? "300 euros" : EU_AMOUNTS[input.distance as Exclude<Distance, "unsure">];
+  const amountValue = intraLong ? 400 : halfPay ? 300 : EU_AMOUNTS_NUM[input.distance as Exclude<Distance, "unsure">];
   return eligibleResult(
     input,
     amount,
@@ -430,10 +457,16 @@ function uk(input: CheckerInput, today: string): CheckerResult {
   if (input.issue === "cancel" && input.notice !== "over14" && (input.reroute === "unsure" || input.reroute === undefined)) {
     return unclearResult(input, "Whether any rerouting departed and arrived inside the UK261 exception times for your notice period. That timing can remove cancellation compensation.", deadline);
   }
+  if (input.distance === "unsure") {
+    return unclearResult(input, "Your flight distance: up to 1,500 km, 1,500 to 3,500 km, or over 3,500 km. The UK261 amount depends on distance.", deadline);
+  }
+  if (input.delay === "unsure" && (input.issue === "delay" || input.distance === "long")) {
+    return unclearResult(input, "How late you arrived at your final destination. UK261 compensation starts at 3 hours late, and on a flight over 3,500 km the amount depends on whether you arrived 3 to 4 hours late or later.", deadline);
+  }
   // UK261 is distance only, no intra-UK middle band (SI 2019/278).
   const halfPay = input.distance === "long" && (input.delay === "3to4" || input.delay === "3to6");
-  const amount = halfPay ? "260 pounds" : UK_AMOUNTS[input.distance];
-  const amountValue = halfPay ? 260 : UK_AMOUNTS_NUM[input.distance];
+  const amount = halfPay ? "260 pounds" : UK_AMOUNTS[input.distance as Exclude<Distance, "unsure">];
+  const amountValue = halfPay ? 260 : UK_AMOUNTS_NUM[input.distance as Exclude<Distance, "unsure">];
   return eligibleResult(
     input,
     amount,
@@ -519,7 +552,7 @@ export function checkFlight(
         : input.country === "uk"
           ? "If you may be eligible, you have 6 years in England, Wales, and Northern Ireland, and 5 years in Scotland. Do not wait."
           : input.country === "eu"
-            ? "If you may be eligible, the deadline depends on the country, often 2 to 6 years. Do not wait."
+            ? "If you may be eligible, act within 2 years of your flight date to be safe: that is the earliest national limit in the usual 2 to 6 year range. The 9 month request rule from October 23, 2027 does not mean you should wait and does not extend your deadline. Do not wait."
             : "If you may be eligible, the refund is automatic and due within 7 business days by card, or 20 calendar days by another payment method. Do not wait.";
     return unclearResult(
       input,
@@ -531,7 +564,7 @@ export function checkFlight(
     case "ca":
       return canada(input, today);
     case "eu":
-      return europe(input);
+      return europe(input, today);
     case "uk":
       return uk(input, today);
     case "us":

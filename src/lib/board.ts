@@ -155,6 +155,11 @@ export function checkerHrefForFlight(f: Flight): string {
     issue: f.status === "cancelled" ? "cancel" : "delay",
     date: f.date,
     from: "board",
+    // Flight identity, so the checker can show which flight is being
+    // checked and carry it through to the Claim Pack.
+    flight: f.flight,
+    origin: f.origin,
+    destination: f.destination,
   });
   if (f.status !== "cancelled") {
     const m = f.delayMinutes ?? 0;

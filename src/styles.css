@@ -398,3 +398,95 @@ input:focus, select:focus, textarea:focus { outline: 3px solid rgba(10,92,142,.3
 .claim-cta-card { overflow: hidden; }
 .claim-cta-card .btn { margin-top: auto; }
 .claim-cta-compact { margin: 24px 0; }
+
+/* ===== Dec 19 2026 guide / checkout / board / checker fixes.
+   Mirrored at the end of styles.css and tools.css (root loads both),
+   like the visual overhaul block above. Keep the two copies in sync. ===== */
+
+/* anchored headings clear the sticky guide contents bar */
+h2[id], h3[id] { scroll-margin-top: 84px; }
+
+/* free guide: sticky contents, one row, sideways scroll on small screens */
+.guide-contents {
+  position: sticky; top: 8px; z-index: 40;
+  display: flex; align-items: center; gap: 8px;
+  overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin;
+  white-space: nowrap;
+  background: var(--panel); border: 1px solid var(--rule);
+  border-radius: 999px; box-shadow: var(--shadow, 0 10px 30px rgba(8, 42, 68, .10));
+  padding: 8px 12px; margin: 24px 0 16px;
+}
+.guide-contents > span { flex: none; font-weight: 700; font-size: 14px; color: var(--muted); }
+.guide-contents a {
+  flex: none; text-decoration: none; font-size: 14px; font-weight: 700;
+  color: var(--ink); background: var(--accent-soft);
+  border-radius: 999px; padding: 7px 13px; line-height: 1.3;
+}
+.guide-contents a:hover, .guide-contents a:focus-visible { background: var(--accent); color: #fff; }
+.guide-contents a:first-of-type { background: linear-gradient(135deg, #E8641E, #C94F10); color: #fff; }
+.guide-contents a:first-of-type:hover, .guide-contents a:first-of-type:focus-visible { background: var(--accent); }
+
+/* free guide: start-at-step-1 cue under the contents */
+.guide-start-cue {
+  background: #FFF4E5; color: var(--ink);
+  border: 1px solid #F0C98A; border-left: 5px solid var(--sunset);
+  border-radius: 12px; padding: 12px 16px; margin: 0 0 20px;
+}
+.guide-start-cue a { font-weight: 800; color: var(--accent); text-underline-offset: 3px; }
+
+/* checkout: centred shell, embedded frame always full width of it */
+.checkout-shell { width: 100%; max-width: 720px; margin: 0 auto; box-sizing: border-box; }
+.checkout-shell iframe {
+  display: block; width: 100% !important; max-width: 100%;
+  border: 0; box-sizing: border-box;
+}
+
+/* form errors: red outline on the field, red label, red invalid control.
+   A .field-error that is itself the message text gets text styling only. */
+.field-error { outline: 2px solid #c62828; outline-offset: 3px; border-radius: 12px; }
+.field-error > label, .field-error > .lab, .field-error legend,
+.field-error label { color: #b71c1c; font-weight: 800; }
+p.field-error, span.field-error {
+  outline: none; color: #b71c1c; font-weight: 700; font-size: 14px;
+  line-height: 1.45; margin: 6px 0 0;
+}
+input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] {
+  border-color: #c62828 !important;
+  outline: 3px solid rgba(198, 40, 40, .45); outline-offset: 1px;
+}
+
+/* board: filter chips row */
+.board-filter { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 14px; }
+.board-filter > button, .board-filter > a {
+  border: 1.5px solid #9DB8C9; background: #fff; color: var(--ink);
+  border-radius: 999px; padding: 8px 16px; font-weight: 700; font-size: 14px;
+  line-height: 1.3; min-height: 40px; cursor: pointer; text-decoration: none;
+  display: inline-flex; align-items: center;
+}
+.board-filter > button:hover, .board-filter > a:hover,
+.board-filter > button:focus-visible, .board-filter > a:focus-visible {
+  border-color: var(--accent); color: var(--accent);
+}
+.board-filter > button.active, .board-filter > a.active,
+.board-filter > button[aria-pressed="true"], .board-filter > a[aria-current="true"] {
+  background: var(--ink); border-color: var(--ink); color: #fff;
+}
+.board-filter label { font-weight: 700; font-size: 14px; }
+.board-filter select, .board-filter input { min-height: 40px; padding: 0 10px; background: #fff; }
+
+/* board: neutral (grey) badge, alongside the delay-colour badges */
+.board-badge-neutral {
+  display: inline-block; padding: 3px 11px; border-radius: 999px;
+  font-weight: 700; font-size: 14px; line-height: 1.5; white-space: nowrap;
+  background: #616161; color: #fff;
+}
+
+/* checker: identity banner (which flight / rule is being checked) */
+.checker-identity {
+  display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center;
+  background: var(--accent-soft); color: var(--ink);
+  border: 1px solid var(--accent); border-radius: 12px;
+  padding: 12px 16px; margin: 0 0 20px; line-height: 1.45;
+}
+.checker-identity strong { font-weight: 800; }
+.checker-identity a { font-weight: 700; color: var(--accent); text-underline-offset: 3px; }

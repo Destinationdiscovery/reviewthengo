@@ -47,8 +47,11 @@ function ClaimPackPage() {
           yours. We take no percentage, ever.
         </p>
         <p className="lede">
-          The pack asks 8 to 10 questions because it also collects the details
-          for your letter. The free checker asks 6.
+          Only 6 required fields write your letter: your name, airline,
+          flight number, flight date, departure and destination. The
+          eligibility questions from the free checker sit below them,
+          prefilled if you came from the checker, and optional letter
+          details are tucked away in case you want them printed.
         </p>
         <p className="lede">
           <strong>

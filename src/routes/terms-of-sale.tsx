@@ -42,8 +42,13 @@ function TermsOfSale() {
       </p>
       <h2>Price and tax</h2>
       <p>
-        USD 29 one time, no percentage and no subscription. Local currency
-        and any tax are shown at checkout before you pay.
+        USD 29 one time, no percentage and no subscription. The seller shown
+        in the payment form is Life Hacks; Life Hacks is the seller for
+        ReviewThenGo. If checkout offers your local currency instead of USD,
+        it may add a currency conversion fee (we have observed about 4%) on
+        top of the USD 29 price, plus any tax. The final total is shown in
+        checkout before you pay. If a USD option is offered, choosing USD
+        avoids the conversion fee.
       </p>
       <h2>Delivery</h2>
       <p>
