@@ -44,21 +44,15 @@ export function ClaimCheckerPage() {
       <div className="wrap toolhead">
         <p className="eyebrow">Free checker and calculator</p>
         <h1>
-          Flight delay compensation calculator: check your flight in about 2
-          minutes.
+          Flight Delay Compensation Calculator: Check Your Flight In About 2
+          Minutes.
         </h1>
         <p className="lede">
           Only got a meal voucher? That is care while you wait, not
-          compensation. This checker covers flights starting in Europe, the
-          UK, Canada and the USA. Tell us where your flight started, then
-          answer only that rule&apos;s questions. We name the rule for you,
-          EU261, UK261, APPR or US DOT. Six questions check your flight
-          against the rule that covers it. It shows the amount the rule sets per passenger and for your
-          party, and your deadline, in the form: based on the information you
-          entered, you may be eligible for that amount, with a deadline to
-          submit. It does not promise a payout. The airline decides your claim.
-          Free, in about 2 minutes. No email, no account, and nothing you type
-          into the checker is sent or saved.
+          compensation. Check a flight starting in Europe, the UK, Canada or
+          the USA free in about 2 minutes, no account, and see what you may
+          be owed and your deadline. No payout is promised, the airline
+          decides your claim.
         </p>
         <p className="hint">
           We do not file claims for you. This is general information, not legal
