@@ -64,7 +64,7 @@ export const Route = createFileRoute("/my-flight-was-cancelled")({
         name: "My flight was cancelled, what happens now?",
         description:
           "A 48 second explainer using a Canada example: rebooking or a refund, why a voucher can be worth less than cash, meals and hotel while you wait, compensation may also apply, and what proof to keep. The page covers Europe, the UK, Canada and the USA.",
-        uploadDate: "2026-12-12",
+        uploadDate: "2026-12-12T12:00:00-05:00",
         duration: "PT48S",
         contentPath: "/videos/my-flight-was-cancelled.mp4",
         thumbnailPath: "/videos/my-flight-was-cancelled-poster.jpg",

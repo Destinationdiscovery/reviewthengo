@@ -19,7 +19,7 @@ export type HowToLike = {
 export type VideoLike = {
   name: string;
   description: string;
-  uploadDate: string; // ISO date, for example 2026-12-12
+  uploadDate: string; // Full ISO 8601 datetime with timezone, for example 2026-12-12T12:00:00-05:00
   duration: string; // ISO 8601 duration, for example PT48S
   contentPath: string; // site path to the video file, for example /videos/x.mp4
   thumbnailPath: string; // site path to the poster image
@@ -130,7 +130,7 @@ export function pageHead(o: Options) {
       "@id": `${url}#video`,
       name: o.video.name,
       description: o.video.description,
-      uploadDate: o.video.uploadDate,
+      uploadDate: /^\d{4}-\d{2}-\d{2}$/.test(o.video.uploadDate) ? `${o.video.uploadDate}T12:00:00-05:00` : o.video.uploadDate,
       duration: o.video.duration,
       contentUrl: `${SITE_URL}${o.video.contentPath}`,
       embedUrl: url,
