@@ -30,17 +30,17 @@ export default function FlightSearch() {
   const inputRef = useRef<HTMLInputElement>(null);
 
   const results = useMemo<Result[]>(() => {
-    const q = query.trim().toLowerCase().replace(/\s+/g, "");
+    const norm = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    const q = norm(query);
+    const aliases: Record<string, string[]> = { london: ["LTN"], newyork: ["JFK", "EWR"], ohare: ["ORD"], pearson: ["YYZ"], heathrow: ["LHR"], schiphol: ["AMS"] };
     const inRegion = (r: string) =>
       region === "All" || regionLabel(r) === region;
     const airports: Result[] = LAUNCH_AIRPORTS.filter((a) => inRegion(a.region))
       .filter(
         (a) =>
           !q ||
-          `${a.city}${a.iata}${a.airport_name}${a.country}`
-            .toLowerCase()
-            .replace(/\s+/g, "")
-            .includes(q),
+          norm(`${a.city}${a.iata}${a.icao ?? ""}${a.airport_name}${a.country}`).includes(q) ||
+          (aliases[q]?.includes(a.iata) ?? false),
       )
       .slice(0, q ? 6 : 0)
       .map((a) => {
@@ -57,9 +57,7 @@ export default function FlightSearch() {
       ? WEEK_FLIGHTS.filter((f) => inRegion(f.region))
           .filter((f) => !date || f.date === date)
           .filter((f) =>
-            `${f.flight}${f.origin}${f.destination}`
-              .toLowerCase()
-              .includes(q),
+            norm(`${f.flight}${f.origin}${f.destination}`).includes(q),
           )
           .slice(0, 8)
           .map((f) => ({

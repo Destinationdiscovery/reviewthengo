@@ -350,7 +350,7 @@ function inputFromUrl(fallbackCountry?: Country): {
     country: fallbackCountry ?? DEFAULT_INPUT.country,
   };
   let selectedCountry: Country | null = fallbackCountry ?? null;
-  if (typeof window === "undefined") return { input, selectedCountry };
+  if (typeof window === "undefined") return { input, selectedCountry, fromBoard: p.get("from") === "board" };
   const p = new URLSearchParams(window.location.search);
   const country = p.get("country");
   if (
@@ -406,7 +406,7 @@ function inputFromUrl(fallbackCountry?: Country): {
     const n = Number.parseInt(passengers, 10);
     if (Number.isInteger(n) && n >= 1 && n <= 9) input.passengers = n;
   }
-  return { input, selectedCountry };
+  return { input, selectedCountry, fromBoard: p.get("from") === "board" };
 }
 
 export default function Checker({
@@ -422,7 +422,7 @@ export default function Checker({
   // If a shared result link carried a flight date, run the check on mount
   // so the result shows straight away.
   const [result, setResult] = useState<CheckerResult | null>(() =>
-    initial.selectedCountry && initial.input.flightDate
+    initial.selectedCountry && initial.input.flightDate && !initial.fromBoard
       ? checkFlight(initial.input)
       : null,
   );

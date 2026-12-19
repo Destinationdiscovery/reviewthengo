@@ -123,7 +123,7 @@ export function weekRangeLabel(): string {
   if (!WEEK_DATES.length) return "";
   const first = formatBoardDate(WEEK_DATES[0]);
   const last = formatBoardDate(WEEK_DATES[WEEK_DATES.length - 1]);
-  return WEEK_IS_FULL ? `This week, ${first} to ${last}` : `Since ${first}`;
+  return WEEK_IS_FULL ? `This week, ${first} to ${last}` : `Since ${first}, so far`;
 }
 export function weeklyRegionStats() {
   const out: Record<string, { delayed: number; cancelled: number }> = {};
@@ -145,8 +145,18 @@ export function weeklyAirportCounts(iata: string) {
   };
 }
 export function checkerHrefForFlight(f: Flight): string {
-  const region = f.region === "USA" ? "US" : f.region;
-  const country = region === "Canada" ? "ca" : region === "UK" ? "uk" : region === "US" ? "us" : "eu";
-  const delay = f.status === "cancelled" || (f.delayMinutes ?? 0) >= 540 ? "9plus" : (f.delayMinutes ?? 0) >= 360 ? "6to9" : (f.delayMinutes ?? 0) >= 180 ? "3to6" : "under3";
-  return `/claim-checker?country=${country}&issue=${f.status === "cancelled" ? "cancel" : "delay"}&date=${f.date}&delay=${delay}`;
+  const origin = airportByCode.get(f.origin);
+  const region = origin ? origin.region : f.region === "USA" ? "US" : f.region;
+  const country = region === "Canada" ? "ca" : region === "UK" ? "uk" : region === "US" || region === "USA" ? "us" : "eu";
+  const params = new URLSearchParams({
+    country,
+    issue: f.status === "cancelled" ? "cancel" : "delay",
+    date: f.date,
+    from: "board",
+  });
+  if (f.status !== "cancelled") {
+    const m = f.delayMinutes ?? 0;
+    params.set("delay", m >= 540 ? "9plus" : m >= 360 ? "6to9" : m >= 240 ? "4to6" : m >= 180 ? "3to4" : "under3");
+  }
+  return `/claim-checker?${params.toString()}`;
 }
