@@ -18,6 +18,7 @@ export const Route = createFileRoute("/checkout-success")({
       path: "/checkout-success",
       modified: "2026-12-18",
       css: toolsCss,
+      noindex: true,
     }),
   component: CheckoutSuccessPage,
 });

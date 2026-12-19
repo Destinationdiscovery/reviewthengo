@@ -16,6 +16,7 @@ import {
   weeklyRegionStats,
   type BoardDay,
 } from "@/lib/board";
+import { trackSiteEvent } from "@/lib/site";
 import FlightSearch from "@/components/site/FlightSearch";
 
 /* Daily cancelled and delayed flight tracking board.
@@ -111,12 +112,12 @@ export default function FlightBoard() {
       <div className="board-range" role="group" aria-label="Board range">
         <button type="button" aria-pressed={range === "week"}
           className={range === "week" ? "search-chip active" : "search-chip"}
-          onClick={() => setRange("week")}>
+          onClick={() => { setRange("week"); trackSiteEvent("board_filter", { filter: "range_week" }); }}>
           {WEEK_DATES.length >= 7 ? "This week" : `Since ${WEEK_DATES[0] ? formatBoardDate(WEEK_DATES[0]) : ""}`}
         </button>
         <button type="button" aria-pressed={range === "day"}
           className={range === "day" ? "search-chip active" : "search-chip"}
-          onClick={() => setRange("day")}>
+          onClick={() => { setRange("day"); trackSiteEvent("board_filter", { filter: "range_day" }); }}>
           One day
         </button>
         <span className="board-range-label">{rangeLabel} · verified flights only</span>
@@ -156,7 +157,7 @@ export default function FlightBoard() {
         {STATUS_FILTERS.map((f) => (
           <button key={f.key} type="button" aria-pressed={status === f.key}
             className={status === f.key ? "search-chip active" : "search-chip"}
-            onClick={() => setStatus(f.key)}>
+            onClick={() => { setStatus(f.key); trackSiteEvent("board_filter", { filter: f.key }); }}>
             {f.label} ({statusCounts[f.key]})
           </button>
         ))}

@@ -17,6 +17,7 @@ export const Route = createFileRoute("/pack-download")({
       path: "/pack-download",
       modified: "2026-12-18",
       css: toolsCss,
+      noindex: true,
     }),
   component: PackDownloadPage,
 });

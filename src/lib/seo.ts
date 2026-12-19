@@ -41,6 +41,7 @@ type Options = {
   css?: string;
   type?: "WebPage" | "AboutPage" | "Article";
   published?: string;
+  noindex?: boolean;
 };
 
 export function pageHead(o: Options) {
@@ -147,7 +148,7 @@ export function pageHead(o: Options) {
     meta: [
       { title: o.title },
       { name: "description", content: o.description },
-      { name: "robots", content: "index, follow, max-image-preview:large" },
+      { name: "robots", content: o.noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large" },
       {
         property: "og:type",
         content: o.type === "Article" ? "article" : "website",

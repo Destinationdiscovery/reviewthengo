@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from "react";
+import { trackSiteEvent } from "@/lib/site";
 import { airportPath, regionLabel, shortAirportName } from "@/lib/airport-pages";
 import {
   BOARD_DATES,
@@ -149,7 +150,7 @@ export default function FlightSearch() {
           ) : (
             results.map((r, i) => (
               <li key={r.key} id={`fsr-${i}`} role="option" aria-selected={i === active}>
-                <a href={r.href} className={i === active ? "active" : ""}
+                <a href={r.href} onClick={() => trackSiteEvent("board_search_click", { result_kind: r.kind, region })} className={i === active ? "active" : ""}
                   onMouseEnter={() => setActive(i)}>
                   <span>
                     <strong>{r.title}</strong>

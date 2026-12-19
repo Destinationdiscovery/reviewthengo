@@ -554,6 +554,7 @@ export default function Checker({
   }
 
   function onCountry(country: Country) {
+    if (!selectedCountry) trackSiteEvent("checker_start", { country });
     setSelectedCountry(country);
     setInput((f) => ({ ...f, country }));
     if (result) setStaleNotice(true);
