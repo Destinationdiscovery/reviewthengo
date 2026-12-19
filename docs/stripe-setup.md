@@ -60,7 +60,7 @@ replace that parameter with `automatic_tax: { enabled: true }`.
 
 | Name | Where | Meaning |
 |---|---|---|
-| `VITE_CHECKOUT_ENABLED` | build variable | `true` shows buy buttons and the details form; anything else shows coming soon |
+| `CLAIM_PACK_SALES_OPEN` | source constant in src/lib/stripe.ts | Owner-approved launch switch; shows buying only with a configured payments token |
 | `CHECKOUT_ENABLED` | secret | `true` allows LIVE checkouts only (production origin); never opens sandbox |
 | `CHECKOUT_TEST_ENABLED` | secret | `true` allows sandbox checkouts only (preview/localhost origin). Set `false` before live flip |
 | `SITE_URL` | secret | base of the emailed download link |
@@ -96,8 +96,9 @@ Premium stays Coming Soon and is rejected by the client and server.
 The owner approved the refund policy in /terms-of-sale: 14 days for failed
 generation/download or our material errors, not airline refusals or change
 of mind after successful download; non-waivable consumer rights remain.
-Tommy confirmed opening real sales. Production checkout visibility is enabled
-in `.env.production`; live checkout is on and sandbox checkout is off.
+Tommy confirmed opening real sales. Production checkout visibility uses the owner-approved source launch switch;
+live checkout is on and sandbox checkout is off. Arbitrary VITE_* variables
+were absent from the published bundle, so they are not used for this decision.
 Lovable Emails is configured for notify.reviewthengo.com, with DNS Active. Claim Pack purchase/download and refund sends now use the
 registered React Email templates and the managed email helper. No local
 email queue, email cron or generic send endpoint is needed. Other legacy
@@ -114,8 +115,7 @@ are separately replaced. Outlook receipt was confirmed in Junk, not Inbox.
       Payments tab; add `charge.refunded` and `charge.dispute.created` to
       the live notification endpoint.
 - [x] With Tommy's confirmation: set `CHECKOUT_TEST_ENABLED=false`,
-      `CHECKOUT_ENABLED=true`, `VITE_CHECKOUT_ENABLED=true` in production
-      build env, publish. Live flag no longer opens sandbox (Dec 19 fix:
+      `CHECKOUT_ENABLED=true`, owner-approved source launch switch on, publish. Live flag no longer opens sandbox (Dec 19 fix:
       separate gates + origin/environment binding, Premium fulfilment
       rejected in webhook).
 - [ ] One real USD 29 purchase, download, refund.

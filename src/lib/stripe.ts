@@ -1,7 +1,6 @@
 // Claim Pack Stripe checkout, frontend side.
 //
-// Key-ready but disabled: buy buttons only appear when
-// VITE_CHECKOUT_ENABLED=true at build time, and the checkout server function
+// The owner-approved launch switch controls buy buttons, and the checkout server function
 // independently refuses unless its CHECKOUT_ENABLED secret is
 // "true". Until both are on, the site stays in coming-soon mode and no
 // payment can be taken. There is no secret key in the frontend, ever; the
@@ -11,6 +10,10 @@ import { loadStripe, type Stripe } from "@stripe/stripe-js";
 import { createClaimPackCheckout } from "./payments.functions";
 
 export type CheckoutTier = "claim-pack" | "claim-pack-premium";
+
+// Owner approved live USD 29 sales. Hosting does not forward arbitrary
+// VITE_* build flags, so keep this non-secret launch decision in source.
+const CLAIM_PACK_SALES_OPEN = true;
 
 export const CHECKOUT_PRICE_SPEC: Record<
   CheckoutTier,
@@ -79,7 +82,7 @@ export function paymentsEnvironment(): PaymentsEnvironment | null {
 
 /** Only advertise buying when this build has enabled, configured checkout. */
 export function isClaimPackCheckoutVisible(): boolean {
-  return isCheckoutEnabled() && paymentsEnvironment() !== null;
+  return CLAIM_PACK_SALES_OPEN && paymentsEnvironment() !== null;
 }
 
 let stripePromise: Promise<Stripe | null> | null = null;
@@ -103,7 +106,7 @@ export async function startCheckout(
 ): Promise<string> {
   const environment = paymentsEnvironment();
   if (tier !== "claim-pack") throw new Error("premium_coming_soon");
-  if (!isCheckoutEnabled() || !environment) {
+  if (!isClaimPackCheckoutVisible() || !environment) {
     throw new Error("checkout_disabled");
   }
   const result = await createClaimPackCheckout({
