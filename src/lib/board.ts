@@ -11,6 +11,7 @@
 
 import latestDay from "@/data/board/latest.json";
 import latestIndex from "@/data/board/latest-index.json";
+import weekData from "@/data/board/week.json";
 import type { LaunchAirport } from "@/lib/airport-pages";
 
 export type Flight = {
@@ -107,4 +108,45 @@ export function formatBoardDate(iso: string): string {
   const [y, m, d] = iso.split("-").map(Number);
   if (!y || !m || !d || m < 1 || m > 12) return iso;
   return `${MONTHS[m - 1]} ${d}, ${y}`;
+}
+
+
+/* Weekly totals (Tommy, Dec 19 2026): cards default to the last 7
+   archived days so they look substantial, labelled with the exact date
+   range. Until 7 days are archived the label is "Since <first date>",
+   never "today" and never a full week that does not exist yet. */
+export const WEEK_DAYS = (weekData.days ?? []) as BoardDay[];
+export const WEEK_DATES = (weekData.dates ?? []) as string[];
+export const WEEK_FLIGHTS: Flight[] = WEEK_DAYS.flatMap((d) => d.flights);
+export const WEEK_IS_FULL = WEEK_DATES.length >= 7;
+export function weekRangeLabel(): string {
+  if (!WEEK_DATES.length) return "";
+  const first = formatBoardDate(WEEK_DATES[0]);
+  const last = formatBoardDate(WEEK_DATES[WEEK_DATES.length - 1]);
+  return WEEK_IS_FULL ? `This week, ${first} to ${last}` : `Since ${first}`;
+}
+export function weeklyRegionStats() {
+  const out: Record<string, { delayed: number; cancelled: number }> = {};
+  for (const d of WEEK_DAYS)
+    for (const [region, s] of Object.entries(d.stats)) {
+      const key = region === "USA" ? "US" : region;
+      out[key] ??= { delayed: 0, cancelled: 0 };
+      out[key].delayed += s.delayed;
+      out[key].cancelled += s.cancelled;
+    }
+  return out;
+}
+export function weeklyAirportCounts(iata: string) {
+  const rows = WEEK_FLIGHTS.filter((f) => f.origin === iata);
+  return {
+    total: rows.length,
+    cancelled: rows.filter((f) => f.status === "cancelled").length,
+    delayed: rows.filter((f) => f.status === "delayed").length,
+  };
+}
+export function checkerHrefForFlight(f: Flight): string {
+  const region = f.region === "USA" ? "US" : f.region;
+  const country = region === "Canada" ? "ca" : region === "UK" ? "uk" : region === "US" ? "us" : "eu";
+  const delay = f.status === "cancelled" || (f.delayMinutes ?? 0) >= 540 ? "9plus" : (f.delayMinutes ?? 0) >= 360 ? "6to9" : (f.delayMinutes ?? 0) >= 180 ? "3to6" : "under3";
+  return `/claim-checker?country=${country}&issue=${f.status === "cancelled" ? "cancel" : "delay"}&date=${f.date}&delay=${delay}`;
 }

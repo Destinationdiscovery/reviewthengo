@@ -8,9 +8,11 @@ import {
 import {
   LAUNCH_AIRPORTS,
   LATEST_DAY,
-  airportCounts,
   formatBoardDate,
+  weekRangeLabel,
+  weeklyAirportCounts,
 } from "@/lib/board";
+import FlightSearch from "@/components/site/FlightSearch";
 import { pageHead } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
 
@@ -41,35 +43,38 @@ function FlightsIndexPage() {
       <section className="wrap board-first">
         <h1>Delayed &amp; cancelled flights today by airport</h1>
         <p className="board-first-sub">
-          Pick your departure airport. Spot your flight on its daily delayed and
-          cancelled board, then see if you get money back. Counts below are the
-          verified rows on the {formatBoardDate(LATEST_DAY.date)} board; an
-          airport with none listed still may have had disrupted flights, so
-          check your flight either way.
+          Pick your departure airport. Spot your flight, then see if you get
+          money back. Counts below are verified rows {weekRangeLabel().toLowerCase()};
+          an airport with none listed still may have had disrupted flights, so
+          check your flight either way. Latest board: {formatBoardDate(LATEST_DAY.date)}.
         </p>
         <p className="board-first-money">
           See if you get money back. <a href="/claim-checker">Check free</a>
         </p>
+        <div className="flight-board"><FlightSearch /></div>
       </section>
 
       {REGION_ORDER.map((region) => (
         <section className="band" key={region} id={region.toLowerCase()}>
           <div className="wrap">
             <h2 className="s">{regionLabel(region)} airports</h2>
-            <ul className="airport-links">
+            <ul className="airport-cards">
               {LAUNCH_AIRPORTS.filter((a) => a.region === region).map((a) => {
-                const counts = airportCounts(LATEST_DAY, a.iata);
+                const counts = weeklyAirportCounts(a.iata);
+                const img = region === "Europe" ? "/img/board/europe.jpg" : region === "UK" ? "/img/board/uk.jpg" : region === "Canada" ? "/img/board/canada.jpg" : "/img/board/usa.jpg";
                 return (
-                  <li key={a.iata}>
+                  <li key={a.iata} className="airport-card">
+                    <img src={img} alt="" loading="lazy" />
+                    <div className="airport-card-shade" />
                     <a href={airportPath(a)}>
-                      {a.city} ({a.iata})
-                    </a>{" "}
-                    <span className="airport-links-name">
-                      {shortAirportName(a)} delayed &amp; cancelled flights
-                      {counts.total > 0
-                        ? `: ${counts.cancelled} cancelled, ${counts.delayed} delayed on the latest board`
-                        : ": none listed on the latest board"}
-                    </span>
+                      <strong>{a.city} ({a.iata})</strong>
+                      <span>{shortAirportName(a)} delayed &amp; cancelled flights</span>
+                      <span className="airport-card-counts">
+                        {counts.total > 0
+                          ? `${counts.cancelled} cancelled · ${counts.delayed} delayed`
+                          : "None listed yet, check anyway"}
+                      </span>
+                    </a>
                   </li>
                 );
               })}

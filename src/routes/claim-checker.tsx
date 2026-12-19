@@ -60,7 +60,7 @@ export function ClaimCheckerPage() {
           Free, in about 2 minutes. No email, no account, and nothing you type
           into the checker is sent or saved.
         </p>
-        <p className="notice">
+        <p className="hint">
           We do not file claims for you. This is general information, not legal
           advice. The airline decides your claim. Analytics and ads load on this
           site, as the privacy policy explains, but your checker answers are not

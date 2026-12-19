@@ -8,9 +8,15 @@ import {
   BOARD_DATES,
   LAUNCH_AIRPORTS,
   LATEST_DAY,
+  WEEK_DATES,
+  WEEK_FLIGHTS,
+  formatBoardDate,
   sortFlights,
+  weekRangeLabel,
+  weeklyRegionStats,
   type BoardDay,
 } from "@/lib/board";
+import FlightSearch from "@/components/site/FlightSearch";
 
 /* Daily cancelled and delayed flight tracking board.
    Archive model (no paid API): one JSON file per day in
@@ -39,6 +45,7 @@ export default function FlightBoard() {
   const [airport, setAirport] = useState("");
   const [day, setDay] = useState<BoardDay | null>(LATEST_DAY);
   const [error, setError] = useState("");
+  const [range, setRange] = useState<"week" | "day">("week");
 
   useEffect(() => {
     fetch("/data/board/index.json").then((r) => r.json()).then((j) => {
@@ -57,12 +64,32 @@ export default function FlightBoard() {
   }, [date]);
 
   const flights = useMemo(() => {
-    const list = (day?.flights ?? []).filter((f) => !airport || f.origin === airport);
+    const source = range === "week" ? WEEK_FLIGHTS : (day?.flights ?? []);
+    const list = source.filter((f) => !airport || f.origin === airport);
     return sortFlights(list);
-  }, [day, airport]);
+  }, [day, airport, range]);
+  const weekStats = weeklyRegionStats();
+  const stats = range === "week" ? weekStats : day?.stats;
+  const rangeLabel = range === "week"
+    ? weekRangeLabel()
+    : day ? formatBoardDate(day.date) : "";
 
   return (
     <section className="flight-board" aria-label="Daily cancelled and delayed flight tracking">
+      <FlightSearch />
+      <div className="board-range" role="group" aria-label="Board range">
+        <button type="button" aria-pressed={range === "week"}
+          className={range === "week" ? "search-chip active" : "search-chip"}
+          onClick={() => setRange("week")}>
+          {WEEK_DATES.length >= 7 ? "This week" : `Since ${WEEK_DATES[0] ? formatBoardDate(WEEK_DATES[0]) : ""}`}
+        </button>
+        <button type="button" aria-pressed={range === "day"}
+          className={range === "day" ? "search-chip active" : "search-chip"}
+          onClick={() => setRange("day")}>
+          One day
+        </button>
+        <span className="board-range-label">{rangeLabel} · verified flights only</span>
+      </div>
       <div className="board-stats">
         {REGIONS.map((r) => (
           <div key={r.key} className="board-stat">
@@ -70,8 +97,8 @@ export default function FlightBoard() {
             <div className="board-stat-shade" />
             <div className="board-stat-body">
               <strong>{r.label}</strong>
-              <div className="board-stat-num">{day?.stats?.[r.key]?.delayed ?? 0} delayed</div>
-              <div>{day?.stats?.[r.key]?.cancelled ?? 0} cancelled</div>
+              <div className="board-stat-num">{stats?.[r.key]?.delayed ?? 0} delayed</div>
+              <div>{stats?.[r.key]?.cancelled ?? 0} cancelled</div>
             </div>
           </div>
         ))}
@@ -87,7 +114,7 @@ export default function FlightBoard() {
           </select>
         </label>
         <label>Date
-          <input type="date" value={date} min={dates[0]} max={dates[dates.length - 1]}
+          <input type="date" disabled={range === "week"} value={date} min={dates[0]} max={dates[dates.length - 1]}
             onChange={(e) => setDate(e.target.value)} />
         </label>
       </div>
@@ -98,7 +125,7 @@ export default function FlightBoard() {
       <BoardLegend />
 
       <BoardFlightList flights={flights.slice(0, 60)} />
-      {day && flights.length === 0 && <p>No delayed or cancelled flights on the board for that airport and date.</p>}
+      {flights.length === 0 && <p>No delayed or cancelled flights on the board for that airport in this range.</p>}
       {flights.length > 60 && <p className="board-note">Showing the first 60. Pick a departure airport to narrow the list.</p>}
       <BoardAmounts />
       <p className="board-note">

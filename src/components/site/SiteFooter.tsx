@@ -16,7 +16,7 @@ export default function SiteFooter() {
       <div className="wrap cols">
         <div>
           <a className="mark" href="/">
-            review<span>then</span>go
+            Review<span>Then</span>Go
           </a>
           <p>
             ReviewThenGo is a rules guide, not legal advice and not a claims
@@ -133,6 +133,9 @@ export default function SiteFooter() {
             </li>
             <li>
               <a href="/privacy-policy">Privacy</a>
+            </li>
+            <li>
+              <a href="/terms-of-sale">Terms of sale and refund policy</a>
             </li>
             {CONTACT_EMAIL ? (
               <li>

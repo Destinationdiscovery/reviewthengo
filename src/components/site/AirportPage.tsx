@@ -7,6 +7,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { BoardFlightList, BoardLegend } from "@/components/site/BoardRows";
+import FlightSearch from "@/components/site/FlightSearch";
 import {
   airportFaq,
   airportPath,
@@ -21,6 +22,8 @@ import {
   airportCounts,
   flightsForAirport,
   formatBoardDate,
+  weekRangeLabel,
+  weeklyAirportCounts,
   type BoardDay,
 } from "@/lib/board";
 
@@ -60,6 +63,8 @@ export default function AirportPage({ airport }: { airport: LaunchAirport }) {
     [day, airport.iata],
   );
   const boardDate = formatBoardDate(day.date);
+  const week = weeklyAirportCounts(airport.iata);
+  const img = airport.region === "Europe" ? "/img/board/europe.jpg" : airport.region === "UK" ? "/img/board/uk.jpg" : airport.region === "Canada" ? "/img/board/canada.jpg" : "/img/board/usa.jpg";
   const sameRegion = LAUNCH_AIRPORTS.filter(
     (a) => a.region === airport.region && a.iata !== airport.iata,
   );
@@ -81,6 +86,15 @@ export default function AirportPage({ airport }: { airport: LaunchAirport }) {
         </p>
 
         <div className="flight-board">
+          <FlightSearch />
+          <div className="airport-card" style={{ marginBottom: 16 }}>
+            <img src={img} alt="" />
+            <div className="airport-card-shade" />
+            <a href="/flights">
+              <strong>{name} ({airport.iata})</strong>
+              <span>{weekRangeLabel()}: {week.cancelled} cancelled · {week.delayed} delayed, verified</span>
+            </a>
+          </div>
           {counts.total > 0 ? (
             <p className="board-note">
               On the {boardDate} board: {counts.cancelled} cancelled and{" "}
@@ -169,17 +183,21 @@ export default function AirportPage({ airport }: { airport: LaunchAirport }) {
             Delayed and cancelled flights at other {regionLabel(airport.region)}{" "}
             airports
           </h2>
-          <ul className="airport-links">
-            {sameRegion.map((a) => (
-              <li key={a.iata}>
-                <a href={airportPath(a)}>
-                  {a.city} ({a.iata})
-                </a>{" "}
-                <span className="airport-links-name">
-                  {shortAirportName(a)} delayed &amp; cancelled flights
-                </span>
-              </li>
-            ))}
+          <ul className="airport-cards">
+            {sameRegion.map((a) => {
+              const c = weeklyAirportCounts(a.iata);
+              return (
+                <li key={a.iata} className="airport-card">
+                  <img src={img} alt="" loading="lazy" />
+                  <div className="airport-card-shade" />
+                  <a href={airportPath(a)}>
+                    <strong>{a.city} ({a.iata})</strong>
+                    <span>{shortAirportName(a)} delayed &amp; cancelled flights</span>
+                    <span className="airport-card-counts">{c.total > 0 ? `${c.cancelled} cancelled · ${c.delayed} delayed` : "None listed yet, check anyway"}</span>
+                  </a>
+                </li>
+              );
+            })}
           </ul>
           <p className="hint">
             <a href="/flights">

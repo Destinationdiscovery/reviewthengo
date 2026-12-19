@@ -55,7 +55,7 @@ function Home() {
   return (
     <main>
       <section className="wrap board-first" id="flight-board">
-        <h1>Daily cancelled and delayed flight tracking</h1>
+        <h1>Daily Cancelled And Delayed Flight Tracking</h1>
         <p className="board-first-sub">
           Find your flight. Check flight times and flight status for delayed
           flights today and cancelled flights today in Europe, the UK, Canada

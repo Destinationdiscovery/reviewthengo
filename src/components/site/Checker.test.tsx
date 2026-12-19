@@ -88,7 +88,7 @@ describe("Checker component", () => {
   it("shows the progress cue, the relabelled size option, and the lookback line", () => {
     render(<Checker />);
     pickCountry("Canada, APPR");
-    expect(screen.getByText(/Step 1 of 2: where did your flight start?/)).toBeTruthy();
+    expect(screen.getByText("Step 1 of 2")).toBeTruthy();
     expect(screen.getByText(/Canada, APPR questions. Question 1 of 6/)).toBeTruthy();
     expect(screen.getByText("Not sure, show both amounts")).toBeTruthy();
     expect(

@@ -38,4 +38,19 @@ latest = {"date": date, "label": "Delayed and cancelled flights tracked daily",
           "flights": [{k: v for k, v in f.items() if k != "source"} for f in flights]}
 (bundled / "latest.json").write_text(json.dumps(latest, separators=(",", ":")))
 (bundled / "latest-index.json").write_text(json.dumps(index, separators=(",", ":")))
-print(date, len(flights), stats)
+# Weekly totals: bundle the last 7 archived days so cards can show an
+# honest "this week" / "since <first archive date>" total with its date
+# range, never passed off as today. Daily data stays untouched.
+week_dates = sorted(index["dates"])[-7:]
+week_days = []
+for d in week_dates:
+    day = json.loads((board / f"{d}.json").read_text())
+    week_days.append({
+        "date": d, "label": day["label"], "stats": day["stats"],
+        "flights": [{k: v for k, v in f.items() if k != "source"}
+                    for f in day["flights"]],
+    })
+week = {"dates": week_dates, "days": week_days}
+(bundled / "week.json").write_text(json.dumps(week, separators=(",", ":")))
+(board / "week.json").write_text(json.dumps(week, indent=1))
+print(date, len(flights), stats, "week", week_dates)

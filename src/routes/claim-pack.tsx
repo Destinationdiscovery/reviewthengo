@@ -175,7 +175,7 @@ function ClaimPackPage() {
       <section className="band">
         <div className="wrap">
           <h2 className="s">Please read this.</h2>
-          <div className="notice">
+          <div className="hint">
             <p>
               A ReviewThenGo Claim Pack is a do it yourself guide. It gives
               general information about flight delay, cancellation, denied

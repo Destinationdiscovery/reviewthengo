@@ -205,8 +205,8 @@ export function CheckerResultCard({
   return (
     <div className="card" aria-live="polite">
       <p className="board-legend">
-        {input.issue === "cancel" ? <span className="board-badge board-badge-cancelled">Cancelled</span> : result.eligible === true ? <span className="board-badge board-badge-3h">3h+</span> : result.eligible === "unclear" ? <span className="board-badge board-badge-2h">2h+</span> : <span className="board-badge board-badge-1h">1h+</span>}
-        <span>{result.eligible === true ? "Green: compensation may apply." : result.eligible === "unclear" ? "More detail needed." : "Compensation does not appear to apply."}</span>
+        {input.issue === "cancel" ? <span className="board-badge board-badge-cancelled">Cancelled</span> : input.issue === "bumped" ? <span className="board-badge board-badge-cancelled">Bumped</span> : input.delay === "under3" ? <span className="board-badge board-badge-1h">Under 3h</span> : <span className="board-badge board-badge-3h">3h+</span>}
+        <span>{result.eligible === true ? "Compensation may apply." : result.eligible === "unclear" ? "More detail needed." : "Compensation does not appear to apply."}</span>
       </p>
       <h2>{result.headline}</h2>
       <p className="sumline">
@@ -463,13 +463,10 @@ export default function Checker({
   return (
     <div id="checker">
       <div className="card country-picker" ref={pickerRef}>
-        <p className="hint">
-          Step 1 of 2: where did your flight start? Step 2: answer that
-          rule&apos;s questions.
-        </p>
+        <p className="checker-step">Step 1 of 2</p>
         <h2>Where did your flight start?</h2>
         <div className="field">
-          <label htmlFor="ck-country">
+          <label className="sr-only" htmlFor="ck-country">
             Where did your flight start?
           </label>
           <select
@@ -562,7 +559,8 @@ export default function Checker({
         </div>
 
         <form className="card tool-form" onSubmit={onSubmit} noValidate>
-          <h2>Step 2: check my flight</h2>
+          <p className="checker-step">Step 2 of 2</p>
+          <h2>Check my flight</h2>
           <p className="hint">
             {COUNTRY_LABEL[input.country]} questions. Question {step} of 6.
           </p>

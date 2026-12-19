@@ -68,7 +68,7 @@ function ChristmasFlightDisruption() {
           <a href="/flight-status">delayed and cancelled flights today</a> on
           the disruption board, spot your flight, then use the steps below.
         </p>
-        <p className="notice">
+        <p className="hint">
           Some last-Christmas claims expire this month. Deadlines differ by
           country: Canada gives 1 year from the flight date, so a December 2025
           disruption must be claimed by its anniversary date in December 2026,

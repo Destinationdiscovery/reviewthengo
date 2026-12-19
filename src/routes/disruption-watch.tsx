@@ -34,7 +34,7 @@ function DisruptionWatch() {
           was last checked, and past items are labelled as past, so a stale item
           never sits under a right-now title.
         </p>
-        <p className="notice">
+        <p className="hint">
           Checking flight status or flight times today? Start with{" "}
           <a href="/flight-status">delayed and cancelled flights today</a> on
           the disruption board and spot your flight. This watch page is the

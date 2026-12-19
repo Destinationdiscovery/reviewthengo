@@ -14,6 +14,7 @@ import { OG_IMAGE, OG_IMAGE_ALT, SITE_NAME, siteGraph } from "@/lib/seo";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
 import appCss from "../styles.css?url";
+import toolsCss from "../tools.css?url";
 
 const SITE_TITLE =
   "Flight Status: Delayed Flights Today, Cancelled Flights Today | ReviewThenGo";
@@ -22,6 +23,7 @@ const SITE_DESCRIPTION =
 
 const HEAD_LINKS = [
   { rel: "stylesheet", href: appCss },
+  { rel: "stylesheet", href: toolsCss },
   { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
   { rel: "icon", type: "image/png", href: "/favicon.png" },
   { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
@@ -51,7 +53,7 @@ const NOT_FOUND_HEAD = {
         "This page does not exist on ReviewThenGo. Go back home or use the free flight compensation checker.",
     },
     { name: "robots", content: "noindex, follow" },
-    { name: "theme-color", content: "#E7EAE3" },
+    { name: "theme-color", content: "#082A44" },
   ],
   links: HEAD_LINKS,
 };
@@ -74,7 +76,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: SITE_TITLE },
       { name: "description", content: SITE_DESCRIPTION },
       { name: "robots", content: "index, follow, max-image-preview:large" },
-      { name: "theme-color", content: "#E7EAE3" },
+      { name: "theme-color", content: "#082A44" },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: SITE_NAME },
       { property: "og:locale", content: "en" },
@@ -168,9 +170,11 @@ function NotFound() {
   return (
     <main className="plain">
       <h1>Page not found</h1>
-      <p>
-        This page does not exist. <a href="/">Go back home</a>, or see the{" "}
-        <a href="/claim-checker">free claim checker</a> and the <a href="/claim-pack">Claim Pack</a>.
+      <p>This page does not exist. Find your flight instead:</p>
+      <p className="btns">
+        <a className="btn solid" href="/flight-status">Search flights</a>{" "}
+        <a className="btn" href="/claim-checker">Check free</a>{" "}
+        <a className="btn" href="/flights">Airports</a>
       </p>
     </main>
   );

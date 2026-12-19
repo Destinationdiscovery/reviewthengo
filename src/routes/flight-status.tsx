@@ -33,7 +33,7 @@ function FlightStatusPage() {
   return (
     <main>
       <div className="wrap board-first">
-        <h1>Daily cancelled and delayed flight tracking</h1>
+        <h1>Daily Cancelled And Delayed Flight Tracking</h1>
         <p className="board-first-sub">
           Check flight times here. Find your flight on today&apos;s delayed
           flights and cancelled flights board, then check if compensation

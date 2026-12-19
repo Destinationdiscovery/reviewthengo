@@ -72,7 +72,7 @@ function PorterFlightCompensation() {
           Europe, the UK, Canada and the USA, then check compensation. This
           page covers Canada flights.
         </p>
-        <p className="notice">
+        <p className="hint">
           Tentative agreement, checked Dec 18, 2026: Porter and ALPA reached a tentative collective agreement on Dec 17, 2026, with no disruption to flights expected. Ratification is pending.
         </p>
       </div>
