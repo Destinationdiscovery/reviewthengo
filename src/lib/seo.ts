@@ -4,6 +4,9 @@
 import { CONTACT_EMAIL, SITE_URL } from "@/lib/site";
 
 export const SITE_NAME = "ReviewThenGo";
+export const SITE_TITLE = "Flight Status & Delay Compensation Checker | ReviewThenGo";
+export const SITE_DESCRIPTION =
+  "Track delayed and cancelled flights today, then check if you qualify for compensation (EU, UK, Canada & US). Free 2-minute check, no account required.";
 export const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 export const OG_IMAGE_ALT =
   "ReviewThenGo: flight delay and cancellation compensation checker for Canada, Europe, the UK and the USA.";
@@ -199,8 +202,7 @@ export const siteGraph = {
       url: SITE_URL,
       logo: `${SITE_URL}/favicon.png`,
       email: CONTACT_EMAIL,
-      description:
-        "Independent flight rules checker for Canada, Europe, the UK and the USA: flight delay and cancellation compensation, each result with its source and the date it was last checked.",
+      description: SITE_DESCRIPTION,
       contactPoint: {
         "@type": "ContactPoint",
         email: CONTACT_EMAIL,
@@ -217,8 +219,7 @@ export const siteGraph = {
       url: SITE_URL,
       name: SITE_NAME,
       inLanguage: "en-CA",
-      description:
-        "Independent flight rules checker for Canada, Europe, the UK and the USA. Flight delay and cancellation compensation rules for Canada APPR, EU261, UK261 and US DOT.",
+      description: SITE_DESCRIPTION,
       publisher: { "@id": `${SITE_URL}/#organization` },
     },
   ],

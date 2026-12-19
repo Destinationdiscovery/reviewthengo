@@ -1,7 +1,7 @@
 {
-  "name": "reviewthengo: travel rules, dated and sourced",
+  "name": "Flight Status & Delay Compensation Checker | ReviewThenGo",
   "short_name": "reviewthengo",
-  "description": "Worldwide travel rules, dated and sourced. Border systems, passenger rights and entry rules, with the source and the date we last checked it.",
+  "description": "Track delayed and cancelled flights today, then check if you qualify for compensation (EU, UK, Canada & US). Free 2-minute check, no account required.",
   "theme_color": "#E7EAE3",
   "background_color": "#E7EAE3",
   "display": "standalone",

@@ -1,15 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import Checker from "@/components/site/Checker";
 import FlightBoard from "@/components/site/FlightBoard";
-import { pageHead } from "@/lib/seo";
+import { pageHead, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/seo";
 import ExplainerVideo from "@/components/site/ExplainerVideo";
 import toolsCss from "../tools.css?url";
 import { isClaimPackCheckoutVisible } from "@/lib/stripe";
 
-const TITLE =
-  "Flight Status: Delayed Flights Today, Cancelled Flights Today | ReviewThenGo";
-const DESCRIPTION =
-  "Daily cancelled and delayed flight tracking. Check flight times and flight status, find your flight, then check flight delayed compensation for Europe, the UK, Canada and the USA (EU261, UK261, APPR, US DOT). Free, about 2 minutes, no email, no account.";
+const TITLE = SITE_TITLE;
+const DESCRIPTION = SITE_DESCRIPTION;
 
 const FAQ = [
   {

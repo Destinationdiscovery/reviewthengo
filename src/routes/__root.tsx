@@ -10,16 +10,18 @@ import {
 } from "@tanstack/react-router";
 
 import { reportLovableError } from "@/lib/lovable-error-reporting";
-import { OG_IMAGE, OG_IMAGE_ALT, SITE_NAME, siteGraph } from "@/lib/seo";
+import {
+  OG_IMAGE,
+  OG_IMAGE_ALT,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  siteGraph,
+} from "@/lib/seo";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
 import appCss from "../styles.css?url";
 import toolsCss from "../tools.css?url";
-
-const SITE_TITLE =
-  "Flight Status: Delayed Flights Today, Cancelled Flights Today | ReviewThenGo";
-const SITE_DESCRIPTION =
-  "Check flight times and flight status for delayed flights today and cancelled flights today, then check flight delayed compensation. Europe, UK, Canada and USA. Free, about 2 minutes, no email, no account.";
 
 const HEAD_LINKS = [
   { rel: "stylesheet", href: appCss },
