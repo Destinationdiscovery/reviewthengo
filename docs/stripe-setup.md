@@ -97,7 +97,7 @@ The owner approved the refund policy in /terms-of-sale: 14 days for failed
 generation/download or our material errors, not airline refusals or change
 of mind after successful download; non-waivable consumer rights remain.
 Tommy confirmed opening real sales. Production checkout visibility is enabled
-in `.env.production.local`; live checkout is on and sandbox checkout is off.
+in `.env.production`; live checkout is on and sandbox checkout is off.
 Lovable Emails is configured for notify.reviewthengo.com, with DNS Active. Claim Pack purchase/download and refund sends now use the
 registered React Email templates and the managed email helper. No local
 email queue, email cron or generic send endpoint is needed. Other legacy
