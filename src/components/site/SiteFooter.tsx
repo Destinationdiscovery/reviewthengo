@@ -1,8 +1,11 @@
+import { useEffect, useState } from "react";
 import { CONTACT_EMAIL } from "@/lib/site";
 import PreferredSourceButton from "@/components/site/PreferredSourceButton";
 import { isClaimPackCheckoutVisible } from "@/lib/stripe";
 
 export default function SiteFooter() {
+  const [onGuide, setOnGuide] = useState(false);
+  useEffect(() => setOnGuide(window.location.pathname === "/free-guide"), []);
   return (
     <footer className="foot">
       <div className="wrap foot-cta">
@@ -10,7 +13,7 @@ export default function SiteFooter() {
           <a className="btn" href="/claim-checker">
             Check my flight, free, about 2 minutes
           </a>
-          <a href="/free-guide">Read the free guide</a>
+          {onGuide ? <a href="#steps">Start at Step 1</a> : <a href="/free-guide">Read the free guide</a>}
         </p>
       </div>
       <div className="wrap cols">
@@ -38,7 +41,7 @@ export default function SiteFooter() {
               <a href="/videos">Watch the short videos</a>
             </li>
             <li>
-              <a href="/free-guide">Free guide</a>
+              {onGuide ? <a href="#steps">Guide Step 1</a> : <a href="/free-guide">Free guide</a>}
             </li>
           </ul>
         </div>
@@ -46,7 +49,7 @@ export default function SiteFooter() {
           <h4>Claim it yourself</h4>
           <ul>
             <li>
-              <a href="/free-guide">Free guide</a>
+              {onGuide ? <a href="#steps">Guide Step 1</a> : <a href="/free-guide">Free guide</a>}
             </li>
             <li>
               <a href="/claim-pack">{isClaimPackCheckoutVisible() ? "Claim Pack, USD 29" : "Claim Pack, coming soon"}</a>

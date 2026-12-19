@@ -1,6 +1,9 @@
+import { useEffect, useState } from "react";
 import AdminLogoTrigger from "./AdminLogin";
 
 export default function SiteHeader() {
+  const [path, setPath] = useState("");
+  useEffect(() => setPath(window.location.pathname), []);
   return (
     <>
       <div className="strip">
@@ -15,7 +18,7 @@ export default function SiteHeader() {
             <a href="/flight-status">Flights</a>
             <a href="/claim-checker">Checker</a>
             <a className="nav-extra" href="/videos">Videos</a>
-            <a href="/free-guide">Guide</a>
+            {path === "/free-guide" ? <a href="#steps" aria-current="page">Guide</a> : <a href="/free-guide">Guide</a>}
           </nav>
         </div>
       </header>

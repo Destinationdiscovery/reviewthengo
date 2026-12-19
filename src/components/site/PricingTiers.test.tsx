@@ -78,10 +78,10 @@ describe("validatePackInputs", () => {
   });
   it("shows seller, conversion fee and refund trust beside Buy", () => {
     render(<PricingTiers checkoutEnabled packInputs={COMPLETE} />);
-    expect(screen.getByText(/Life Hacks is the seller for ReviewThenGo/)).toBeTruthy();
-    expect(screen.getByText(/conversion fee \(we have observed/)).toBeTruthy();
-    expect(screen.getByText(/Refund within 14 days/)).toBeTruthy();
-    expect(screen.getByText(/valid for 7 days and up to 5 downloads/)).toBeTruthy();
+    expect(screen.getByText(/seller for ReviewThenGo/)).toBeTruthy();
+    expect(screen.getAllByText(/Choose US\$29.00 in checkout/)[0]).toBeTruthy();
+    expect(screen.getByText(/14-day refund/)).toBeTruthy();
+    expect(screen.getByText(/7 days, up to 5 downloads/)).toBeTruthy();
   });
 });
 

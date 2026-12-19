@@ -14,6 +14,7 @@ function setDate(value: string) {
 
 function pickCountry(label: string) {
   fireEvent.click(screen.getByRole("button", { name: new RegExp(label) }));
+  setSelect("What happened to your flight? (required)", "delay");
 }
 
 function submit() {
@@ -28,7 +29,7 @@ describe("Checker component", () => {
     setSelect("How late did you arrive at your final destination?", "4to6");
     setSelect("Airline size in Canada", "large");
     setSelect("What cause category did the airline give?", "within");
-    setSelect("How much notice did the airline give you?", "under7");
+    setSelect("How much notice did the airline give you? (required)", "under7");
     submit();
     expect(
       screen.getByText(
@@ -61,7 +62,7 @@ describe("Checker component", () => {
     render(<Checker />);
     pickCountry("USA, US DOT");
     setDate("2026-11-01");
-    setSelect("What happened to your flight?", "bumped");
+    setSelect("What happened to your flight? (required)", "bumped");
     setSelect("Domestic or international flight?", "domestic");
     setSelect("How late did substitute transport get you there?", "1to2");
     submit();
@@ -200,7 +201,7 @@ describe("Checker component", () => {
   it("USA cancellation shows refund questions only, no distance, size, or notice", () => {
     render(<Checker />);
     pickCountry("USA, US DOT");
-    setSelect("What happened to your flight?", "cancel");
+    setSelect("What happened to your flight? (required)", "cancel");
     expect(
       screen.getByLabelText(
         "Did you accept a rebooking, credit, or voucher?",
@@ -209,14 +210,14 @@ describe("Checker component", () => {
     expect(screen.queryByLabelText("Flight distance")).toBeNull();
     expect(screen.queryByLabelText("Airline size in Canada")).toBeNull();
     expect(
-      screen.queryByLabelText("How much notice did the airline give you?"),
+      screen.queryByLabelText("How much notice did the airline give you? (required)"),
     ).toBeNull();
   });
 
   it("result links to the matching video page, no travel insurance", () => {
     render(<Checker />);
     pickCountry("Canada, APPR");
-    setSelect("What happened to your flight?", "cancel");
+    setSelect("What happened to your flight? (required)", "cancel");
     setDate("2026-11-01");
     submit();
     expect(screen.queryByText("Travel insurance help")).toBeNull();
@@ -235,7 +236,7 @@ describe("Checker component", () => {
     setSelect("How late did you arrive at your final destination?", "4to6");
     setSelect("Airline size in Canada", "large");
     setSelect("What cause category did the airline give?", "within");
-    setSelect("How much notice did the airline give you?", "under7");
+    setSelect("How much notice did the airline give you? (required)", "under7");
     submit();
     expect(screen.getByText(/you may be eligible for \$400/)).toBeTruthy();
     setSelect("How late did you arrive at your final destination?", "under3");
@@ -269,7 +270,7 @@ describe("Checker component", () => {
       expect(screen.queryByText(/you may be eligible/)).toBeNull();
       setSelect("Airline size in Canada", "large");
       setSelect("What cause category did the airline give?", "within");
-      setSelect("How much notice did the airline give you?", "under7");
+      setSelect("How much notice did the airline give you? (required)", "under7");
       submit();
       expect(screen.getByText(/you may be eligible for \$700/)).toBeTruthy();
       const pack = container.querySelector('a[href^="/claim-pack?"]');

@@ -183,11 +183,11 @@ function FreeGuide() {
 
       <nav className="guide-contents" aria-label="Guide contents">
         <span>Jump to:</span>
-        <a href="#steps">1. Start here: the steps, in order</a>
-        <a href="#letter">2. What to put in your letter</a>
-        <a href="#model-letter">Model claim letter</a>
-        <a href="#filing-links">Where to file by country</a>
-        <a href="#evidence">3. Evidence checklist</a>
+        <a href="#steps">1. Steps</a>
+        <a href="#letter">2. Letter</a>
+        <a href="#model-letter">Model letter</a>
+        <a href="#filing-links">Where to file</a>
+        <a href="#evidence">3. Evidence</a>
         <a href="#eu">4. Europe, EU261</a>
         <a href="#uk">5. UK, UK261</a>
         <a href="#ca">6. Canada, APPR</a>
@@ -433,6 +433,7 @@ function FreeGuide() {
       </ul>
 
       <h2 id="eu">4. Europe, EU261</h2>
+      <p className="guide-start-cue"><strong>New here?</strong> <a href="#steps">Start at Step 1</a>, then return to this section.</p>
       <p><a className="btn solid" href="/claim-checker?country=eu">Check a Europe flight</a></p>
       <p>
         Flight compensation in Europe is set by EU Regulation 261/2004 (EU261).
@@ -469,6 +470,7 @@ function FreeGuide() {
       </p>
 
       <h2 id="uk">5. UK, UK261</h2>
+      <p className="guide-start-cue"><strong>New here?</strong> <a href="#steps">Start at Step 1</a>, then return to this section.</p>
       <p><a className="btn solid" href="/claim-checker?country=uk">Check a UK flight</a></p>
       <p>
         Flight compensation in the UK is set by UK Regulation 261/2004 as
@@ -519,6 +521,7 @@ function FreeGuide() {
       </p>
 
       <h2 id="ca">6. Canada, APPR</h2>
+      <p className="guide-start-cue"><strong>New here?</strong> <a href="#steps">Start at Step 1</a>, then return to this section.</p>
       <p><a className="btn solid" href="/claim-checker?country=ca">Check a Canada flight</a></p>
       <p>
         Flight compensation in Canada is set by the Air Passenger Protection
@@ -577,6 +580,7 @@ function FreeGuide() {
       </p>
 
       <h2 id="us">7. USA, US DOT</h2>
+      <p className="guide-start-cue"><strong>New here?</strong> <a href="#steps">Start at Step 1</a>, then return to this section.</p>
       <p><a className="btn solid" href="/claim-checker?country=us">Check a USA flight</a></p>
       <p>
         Flight compensation in the USA is set by US Department of Transportation

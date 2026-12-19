@@ -506,6 +506,8 @@ export default function Checker({
   // A result is never shown before the visitor presses Check, not even
   // from a shared link or the board: links only pre-fill the answers.
   const [result, setResult] = useState<CheckerResult | null>(null);
+  const [staleNotice, setStaleNotice] = useState(false);
+  const [issueChosen, setIssueChosen] = useState(() => typeof window !== 'undefined' && ['delay','cancel','bumped'].includes(new URLSearchParams(window.location.search).get('issue') ?? ''));
   const [identity] = useState<FlightIdentity>(initial.identity);
   const resultRef = useRef<HTMLDivElement>(null);
   const pickerRef = useRef<HTMLDivElement>(null);
@@ -513,12 +515,16 @@ export default function Checker({
 
   function set<K extends keyof CheckerInput>(key: K, value: CheckerInput[K]) {
     setInput((f) => ({ ...f, [key]: value }));
+    if (key === "issue") setIssueChosen(true);
     // A stale result must never sit under changed answers.
+    if (result) setStaleNotice(true);
     setResult(null);
   }
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (!issueChosen) { document.getElementById('ck-issue')?.focus(); return; }
+    setStaleNotice(false);
     setResult(checkFlight(input));
     // Bare completion event only. No checker inputs are ever sent.
     trackSiteEvent("checker_result_shown");
@@ -528,6 +534,7 @@ export default function Checker({
   function onCountry(country: Country) {
     setSelectedCountry(country);
     setInput((f) => ({ ...f, country }));
+    if (result) setStaleNotice(true);
     setResult(null);
   }
 
@@ -543,6 +550,14 @@ export default function Checker({
 
   return (
     <div id="checker">
+      {identity.flight || identity.origin || identity.destination ? (
+        <p className="identity-banner" role="status">
+          Checking flight <strong>{identity.flight ?? "from the board"}</strong>
+          {identity.origin || identity.destination ? <>, <strong>{identity.origin ?? "?"} to {identity.destination ?? "?"}</strong></> : null}
+          {input.flightDate ? <>, <strong>{input.flightDate}</strong></> : null}
+          . Confirm below, then press Check my flight.
+        </p>
+      ) : null}
       <div className="card country-picker" ref={pickerRef}>
         <p className="checker-step">Step 1 of 2</p>
         <h2>Where did your flight start?</h2>
@@ -626,35 +641,19 @@ export default function Checker({
         <form className="card tool-form" onSubmit={onSubmit} noValidate>
           <p className="checker-step">Step 2 of 2</p>
           <h2>Check my flight</h2>
-          {identity.flight || identity.origin || identity.destination ? (
-            <p className="board-note" role="status">
-              Checking{" "}
-              {identity.flight ? (
-                <>
-                  flight <strong>{identity.flight}</strong>
-                </>
-              ) : (
-                "your flight"
-              )}
-              {identity.origin || identity.destination
-                ? `, ${identity.origin ?? "?"} to ${identity.destination ?? "?"}`
-                : ""}
-              {input.flightDate ? `, ${input.flightDate}` : ""}. Confirm the
-              answers below match your flight, then press Check my flight.
-            </p>
-          ) : null}
           <p className="hint">{COUNTRY_LABEL[input.country]} questions.</p>
           <p className="hint">
             Free, about 2 minutes, no email, no account, and nothing you type is
             sent or saved.
           </p>
           <div className="fgrid">
-            <Select<Issue>
+            <Select<Issue | "">
               id="ck-issue"
-              label="What happened to your flight?"
-              value={input.issue}
-              onChange={(v) => set("issue", v)}
+              label="What happened to your flight? (required)"
+              value={issueChosen ? input.issue : ""}
+              onChange={(v) => { if (v) set("issue", v); }}
               options={[
+                { value: "", label: "Choose what happened" },
                 { value: "delay", label: "Delayed, I arrived late" },
                 { value: "cancel", label: "Cancelled" },
                 {
@@ -764,7 +763,7 @@ export default function Checker({
             {showNotice ? (
               <Select<Notice>
                 id="ck-notice"
-                label="How much notice did the airline give you?"
+                label="How much notice did the airline give you? (required)"
                 value={input.notice}
                 onChange={(v) => set("notice", v)}
                 options={[
@@ -794,7 +793,7 @@ export default function Checker({
               ]} hint="Over 3,500 km wholly inside pays the middle amount, not the top amount." />
             ) : null}
             {(input.country === "eu" || input.country === "uk") && input.issue === "cancel" && input.notice !== "over14" ? (
-              <Select<Reroute> id="ck-reroute" label="Did rerouting meet the exception times?" value={input.reroute ?? "unsure"} onChange={(v) => set("reroute", v)} options={[
+              <Select<Reroute> id="ck-reroute" label="Did rerouting meet the exception times? (required)" value={input.reroute ?? "unsure"} onChange={(v) => set("reroute", v)} options={[
                 { value: "unsure", label: "Not sure / no rerouting offered" },
                 { value: "exception", label: "Yes: 7 to 14 days notice, left no more than 2h early and arrived under 4h late; or under 7 days, left no more than 1h early and arrived under 2h late" },
                 { value: "none", label: "No, rerouting was outside those times or none was offered" },
@@ -846,6 +845,8 @@ export default function Checker({
               </>
             ) : null}
           </div>
+          {staleNotice ? <p className="note" role="status">Answers changed. Press Check my flight again for a new result.</p> : null}
+          {!issueChosen ? <p className="hint">Choose what happened to your flight first.</p> : null}
           <div className="btns">
             <button className="btn solid" type="submit">
               Check my flight
@@ -855,6 +856,7 @@ export default function Checker({
               type="button"
               onClick={() => {
                 setInput({ ...DEFAULT_INPUT, country: input.country });
+                setIssueChosen(false); setStaleNotice(false);
                 setResult(null);
               }}
             >

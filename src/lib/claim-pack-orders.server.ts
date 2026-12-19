@@ -133,6 +133,9 @@ export async function startClaimPackCheckout(args: {
       return_url: `${args.origin}/checkout-success?session_id={CHECKOUT_SESSION_ID}`,
       // Tax is calculated, collected, filed and remitted for the seller.
       managed_payments: { enabled: true },
+      // Force USD 29 presentment: local-currency adaptive pricing was
+      // observed adding about 4% conversion fee on top of the USD price.
+      adaptive_pricing: { enabled: false },
       metadata,
       payment_intent_data: { description: product.name, metadata },
     } as Stripe.Checkout.SessionCreateParams);

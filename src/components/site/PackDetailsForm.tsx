@@ -95,6 +95,11 @@ const pick = (v: string | null, allowed: string[], aliases: Record<string, strin
   return allowed.includes(value) ? value : "";
 };
 const text = (v: string | null) => (v ?? "").trim().slice(0, 80);
+const AIRLINES: Record<string,string> = {BA:"British Airways",AC:"Air Canada",WS:"WestJet",PD:"Porter Airlines",AF:"Air France",KL:"KLM",LH:"Lufthansa",LX:"SWISS",OS:"Austrian Airlines",IB:"Iberia",VY:"Vueling",U2:"easyJet",FR:"Ryanair",EI:"Aer Lingus",TP:"TAP Air Portugal",SK:"SAS",AY:"Finnair",TK:"Turkish Airlines",EK:"Emirates",QR:"Qatar Airways",AA:"American Airlines",DL:"Delta Air Lines",UA:"United Airlines",WN:"Southwest Airlines",B6:"JetBlue",AS:"Alaska Airlines",F9:"Frontier Airlines",NK:"Spirit Airlines",TS:"Air Transat",WG:"Sunwing Airlines",F8:"Flair Airlines","8P":"Pacific Coastal Airlines",QK:"Air Canada Express",E6:"Eurowings",EW:"Eurowings",SN:"Brussels Airlines",AZ:"ITA Airways",LO:"LOT Polish Airlines",OK:"Czech Airlines",A3:"Aegean Airlines",VS:"Virgin Atlantic",TOM:"TUI Airways",BY:"TUI Airways",LS:"Jet2",MT:"Thomas Cook Airlines"};
+export function airlineFromFlight(flight: string): string {
+  const code = flight.trim().toUpperCase().match(/^[A-Z0-9]{2,3}/)?.[0] ?? "";
+  return AIRLINES[code] ?? (code ? code : "");
+}
 
 export function detailsFromSearch(search: string): Details {
   const q = new URLSearchParams(search);
@@ -105,6 +110,7 @@ export function detailsFromSearch(search: string): Details {
   });
   return {
     ...EMPTY,
+    airline: airlineFromFlight(text(q.get("flight"))),
     flightNumber: text(q.get("flight")),
     flightDate: /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : "",
     departure: text(q.get("origin")),
@@ -379,7 +385,7 @@ export default function PackDetailsForm({
             {d.country !== "" && ((d.issue === "cancel" && d.country !== "us") || (d.country === "ca" && d.issue === "delay")) ? (
               <SelectField<Notice>
                 id="pd-notice"
-                label="How much notice did the airline give you?"
+                label="How much notice did the airline give you? (required)"
                 value={d.notice}
                 onChange={(v) => set("notice", v)}
                 options={[
@@ -407,7 +413,7 @@ export default function PackDetailsForm({
               ]} />
             ) : null}
             {(d.country === "eu" || d.country === "uk") && d.issue === "cancel" && d.notice !== "over14" ? (
-              <SelectField<Reroute> id="pd-reroute" label="Did rerouting meet the exception times?" value={d.reroute} onChange={(v) => set("reroute", v)} options={[
+              <SelectField<Reroute> id="pd-reroute" label="Did rerouting meet the exception times? (required)" value={d.reroute} onChange={(v) => set("reroute", v)} options={[
                 { value: "unsure", label: "Not sure / no rerouting offered" },
                 { value: "exception", label: "Yes, inside exception departure and arrival times" },
                 { value: "none", label: "No, outside those times or none offered" },

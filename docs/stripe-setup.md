@@ -58,9 +58,10 @@ replace that parameter with `automatic_tax: { enabled: true }`.
 
 ## Tommy settings in Lovable / Stripe (currency and seller name)
 
-These are dashboard settings only. The code cannot control them: session
-creation in `src/lib/claim-pack-orders.server.ts` sets no
-`adaptive_pricing` parameter (checked by grep), and the embedded payment
+Session creation in `src/lib/claim-pack-orders.server.ts` now sets
+`adaptive_pricing: { enabled: false }` to force USD 29 presentment.
+If Lovable managed payments overrides that, dashboard setting below is
+the fallback. The embedded payment
 form, including the Pay button and the amount and currency it shows, is
 rendered and controlled by Stripe. Nothing in this repo can change the
 Pay button amount, the currency offered, or the seller name shown.

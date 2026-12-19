@@ -124,11 +124,17 @@ function highlightMissingFields(missing: MissingPackField[]) {
     el.classList.remove("field-error");
     el.removeAttribute("aria-invalid");
   });
+  document.querySelectorAll(".field-inline-error").forEach((el) => el.remove());
   for (const field of missing) {
     const el = document.getElementById(field.id);
     if (el) {
       el.classList.add("field-error");
       el.setAttribute("aria-invalid", "true");
+      const msg = document.createElement("p");
+      msg.className = "field-error field-inline-error";
+      msg.setAttribute("role", "alert");
+      msg.textContent = `Fill in: ${field.label}. Nothing was charged.`;
+      el.insertAdjacentElement("afterend", msg);
     }
   }
   const first = missing[0] ? document.getElementById(missing[0].id) : null;
@@ -144,34 +150,12 @@ function highlightMissingFields(missing: MissingPackField[]) {
 function CheckoutTrust() {
   return (
     <div className="checkout-trust">
+      <p><strong>Choose US$29.00 in checkout.</strong> Do not choose local currency: it may add about 4% conversion fee plus tax.</p>
       <ul>
-        <li>
-          The payment form shows the seller as <strong>Life Hacks</strong>.
-          Life Hacks is the seller for ReviewThenGo.
-        </li>
-        <li>
-          Price is <strong>USD 29</strong>. If checkout offers your local
-          currency instead, it may add a conversion fee (we have observed
-          about 4%) plus any tax. The final total is shown in checkout
-          before you pay. If a USD option is offered, choosing USD avoids
-          the conversion fee.
-        </li>
-        <li>
-          Download from the success page after payment, plus an emailed
-          link valid for 7 days and up to 5 downloads.
-        </li>
-        <li>
-          Refund within 14 days if the pack is faulty or materially wrong
-          because of our error, or delivery fails. No refund for change of
-          mind after a successful download, or because the airline refuses
-          your claim. See the{" "}
-          <a href="/terms-of-sale">terms of sale and refund policy</a>.
-        </li>
-        <li>
-          The email you enter at checkout is for delivery and your receipt.
-          It is separate from the optional email printed on your letters.
-          Postal code is asked for tax and billing.
-        </li>
+        <li>Seller shown as <strong>Life Hacks</strong>, the seller for ReviewThenGo.</li>
+        <li>Download after payment, plus emailed link: 7 days, up to 5 downloads.</li>
+        <li>14-day refund if faulty, materially wrong, or delivery fails. No refund after successful download for change of mind or airline refusal. <a href="/terms-of-sale">Terms</a>.</li>
+        <li>Checkout email gets delivery/receipt. Postal code is for tax.</li>
       </ul>
     </div>
   );
@@ -188,6 +172,7 @@ export default function PricingTiers({
 } = {}) {
   const [busyTier, setBusyTier] = useState<CheckoutTier | null>(null);
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   const [missing, setMissing] = useState<MissingPackField[]>([]);
 
   const [checkout, setCheckout] = useState<{
@@ -199,6 +184,14 @@ export default function PricingTiers({
   useEffect(() => {
     if (checkout) checkoutRef.current?.scrollIntoView({ block: "start" });
   }, [checkout]);
+  useEffect(() => {
+    if (missing.length && validatePackInputs(packInputs).length < missing.length) {
+      const still = validatePackInputs(packInputs);
+      setMissing(still);
+      highlightMissingFields(still);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [packInputs]);
 
   async function buy(tier: CheckoutTier) {
     const missingFields = validatePackInputs(packInputs);
@@ -300,6 +293,7 @@ export default function PricingTiers({
             </ul>
           </div>
         ) : null}
+        {notice ? <p className="note" role="status">{notice}</p> : null}
         {error ? (
           <p className="note" role="alert">
             {error}
@@ -319,8 +313,8 @@ export default function PricingTiers({
               />
             </Suspense>
             <p>
-              <button type="button" onClick={() => setCheckout(null)}>
-                Cancel checkout
+              <button className="btn" type="button" onClick={() => { setCheckout(null); setNotice("Checkout cancelled. Nothing was charged. Your form is still filled in."); }}>
+                Cancel checkout, pay nothing
               </button>
             </p>
           </div>
@@ -333,11 +327,8 @@ export default function PricingTiers({
         ) : null}
         {checkoutEnabled ? (
           <p className="note">
-            Price is USD 29. Local currency at checkout may add a
-            conversion fee (observed about 4%) plus tax; the final total is
-            shown before you pay, and choosing USD if offered avoids the
-            conversion fee. No amount is promised. The airline decides your
-            claim.
+            Choose US$29.00 in checkout. Local currency may add about 4%
+            conversion fee plus tax. No amount is promised.
           </p>
         ) : (
           <p className="note">
