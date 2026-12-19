@@ -4,27 +4,27 @@
  "stats": {
   "Europe": {
    "delayed": 156,
-   "cancelled": 17
+   "cancelled": 18
   },
   "UK": {
-   "delayed": 49,
-   "cancelled": 34
+   "delayed": 55,
+   "cancelled": 36
   },
   "Canada": {
-   "delayed": 6,
-   "cancelled": 0
+   "delayed": 8,
+   "cancelled": 7
   },
   "US": {
-   "delayed": 22,
-   "cancelled": 0
+   "delayed": 89,
+   "cancelled": 47
   }
  },
  "flights": [
   {
    "region": "Europe",
-   "flight": "I21881",
-   "origin": "MAD",
-   "destination": "DUB",
+   "flight": "AM4",
+   "origin": "CDG",
+   "destination": "MEX",
    "date": "2026-12-18",
    "status": "cancelled",
    "delayMinutes": null,
@@ -32,29 +32,19 @@
   },
   {
    "region": "Europe",
-   "flight": "I21882",
+   "flight": "BA811",
+   "origin": "CPH",
+   "destination": "LHR",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "BA833",
    "origin": "DUB",
-   "destination": "MAD",
-   "date": "2026-12-18",
-   "status": "cancelled",
-   "delayMinutes": null,
-   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
-  },
-  {
-   "region": "Europe",
-   "flight": "VL2146",
-   "origin": "MUC",
-   "destination": "STR",
-   "date": "2026-12-18",
-   "status": "cancelled",
-   "delayMinutes": null,
-   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
-  },
-  {
-   "region": "Europe",
-   "flight": "OS553",
-   "origin": "VIE",
-   "destination": "FCO",
+   "destination": "LHR",
    "date": "2026-12-18",
    "status": "cancelled",
    "delayMinutes": null,
@@ -65,16 +55,6 @@
    "flight": "DL231",
    "origin": "FCO",
    "destination": "JFK",
-   "date": "2026-12-18",
-   "status": "cancelled",
-   "delayMinutes": null,
-   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
-  },
-  {
-   "region": "Europe",
-   "flight": "UA3902",
-   "origin": "MUC",
-   "destination": "SFO",
    "date": "2026-12-18",
    "status": "cancelled",
    "delayMinutes": null,
@@ -102,9 +82,9 @@
   },
   {
    "region": "Europe",
-   "flight": "OS554",
-   "origin": "FCO",
-   "destination": "VIE",
+   "flight": "I21881",
+   "origin": "MAD",
+   "destination": "DUB",
    "date": "2026-12-18",
    "status": "cancelled",
    "delayMinutes": null,
@@ -112,9 +92,9 @@
   },
   {
    "region": "Europe",
-   "flight": "BA833",
+   "flight": "I21882",
    "origin": "DUB",
-   "destination": "LHR",
+   "destination": "MAD",
    "date": "2026-12-18",
    "status": "cancelled",
    "delayMinutes": null,
@@ -132,39 +112,9 @@
   },
   {
    "region": "Europe",
-   "flight": "U27103",
-   "origin": "BCN",
-   "destination": "BSL",
-   "date": "2026-12-18",
-   "status": "cancelled",
-   "delayMinutes": null,
-   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
-  },
-  {
-   "region": "Europe",
    "flight": "IB656",
    "origin": "FCO",
    "destination": "MAD",
-   "date": "2026-12-18",
-   "status": "cancelled",
-   "delayMinutes": null,
-   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
-  },
-  {
-   "region": "Europe",
-   "flight": "BA811",
-   "origin": "CPH",
-   "destination": "LHR",
-   "date": "2026-12-18",
-   "status": "cancelled",
-   "delayMinutes": null,
-   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
-  },
-  {
-   "region": "Europe",
-   "flight": "U22522",
-   "origin": "AMS",
-   "destination": "LTN",
    "date": "2026-12-18",
    "status": "cancelled",
    "delayMinutes": null,
@@ -182,9 +132,69 @@
   },
   {
    "region": "Europe",
-   "flight": "AM4",
-   "origin": "CDG",
-   "destination": "MEX",
+   "flight": "OS553",
+   "origin": "VIE",
+   "destination": "FCO",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "OS554",
+   "origin": "FCO",
+   "destination": "VIE",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "U22522",
+   "origin": "AMS",
+   "destination": "LTN",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "U27103",
+   "origin": "BCN",
+   "destination": "BSL",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "UA3902",
+   "origin": "MUC",
+   "destination": "SFO",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "UA761",
+   "origin": "MUC",
+   "destination": "DEN",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue view (full local-day window 2026-12-18) (cancelled flag true and status text Cancelled agree)"
+  },
+  {
+   "region": "Europe",
+   "flight": "VL2146",
+   "origin": "MUC",
+   "destination": "STR",
    "date": "2026-12-18",
    "status": "cancelled",
    "delayMinutes": null,
@@ -192,88 +202,8 @@
   },
   {
    "region": "UK",
-   "flight": "BA511",
-   "origin": "LIS",
-   "destination": "LHR",
-   "date": "2026-12-18",
-   "status": "cancelled",
-   "delayMinutes": null,
-   "source": "londonairports.uk BA Heathrow arrivals complete recorded day 2026-12-18 (status Cancelled)"
-  },
-  {
-   "region": "UK",
-   "flight": "BA347",
-   "origin": "NCE",
-   "destination": "LHR",
-   "date": "2026-12-18",
-   "status": "cancelled",
-   "delayMinutes": null,
-   "source": "londonairports.uk BA Heathrow arrivals complete recorded day 2026-12-18 (status Cancelled)"
-  },
-  {
-   "region": "UK",
-   "flight": "BA493",
-   "origin": "GIB",
-   "destination": "LHR",
-   "date": "2026-12-18",
-   "status": "cancelled",
-   "delayMinutes": null,
-   "source": "londonairports.uk BA Heathrow arrivals complete recorded day 2026-12-18 (status Cancelled)"
-  },
-  {
-   "region": "UK",
-   "flight": "BA463",
-   "origin": "MAD",
-   "destination": "LHR",
-   "date": "2026-12-18",
-   "status": "cancelled",
-   "delayMinutes": null,
-   "source": "londonairports.uk BA Heathrow arrivals complete recorded day 2026-12-18 (status Cancelled)"
-  },
-  {
-   "region": "UK",
-   "flight": "BA1469",
-   "origin": "GLA",
-   "destination": "LHR",
-   "date": "2026-12-18",
-   "status": "cancelled",
-   "delayMinutes": null,
-   "source": "londonairports.uk BA Heathrow arrivals complete recorded day 2026-12-18 (status Cancelled)"
-  },
-  {
-   "region": "UK",
-   "flight": "BA541",
-   "origin": "BLQ",
-   "destination": "LHR",
-   "date": "2026-12-18",
-   "status": "cancelled",
-   "delayMinutes": null,
-   "source": "londonairports.uk BA Heathrow arrivals complete recorded day 2026-12-18 (status Cancelled)"
-  },
-  {
-   "region": "UK",
-   "flight": "BA571",
-   "origin": "LIN",
-   "destination": "LHR",
-   "date": "2026-12-18",
-   "status": "cancelled",
-   "delayMinutes": null,
-   "source": "londonairports.uk BA Heathrow arrivals complete recorded day 2026-12-18 (status Cancelled)"
-  },
-  {
-   "region": "UK",
-   "flight": "BA437",
-   "origin": "AMS",
-   "destination": "LHR",
-   "date": "2026-12-18",
-   "status": "cancelled",
-   "delayMinutes": null,
-   "source": "londonairports.uk BA Heathrow arrivals complete recorded day 2026-12-18 (status Cancelled)"
-  },
-  {
-   "region": "UK",
-   "flight": "BA341",
-   "origin": "NCE",
+   "flight": "BA112",
+   "origin": "JFK",
    "destination": "LHR",
    "date": "2026-12-18",
    "status": "cancelled",
@@ -292,33 +222,33 @@
   },
   {
    "region": "UK",
-   "flight": "BA475",
-   "origin": "BCN",
-   "destination": "LHR",
+   "flight": "BA127",
+   "origin": "LHR",
+   "destination": "DOH",
    "date": "2026-12-18",
    "status": "cancelled",
    "delayMinutes": null,
-   "source": "londonairports.uk BA Heathrow arrivals complete recorded day 2026-12-18 (status Cancelled)"
+   "source": "londonairports.uk BA Heathrow departures complete recorded day 2026-12-18 (status Cancelled)"
   },
   {
    "region": "UK",
-   "flight": "BA755",
-   "origin": "BSL",
-   "destination": "LHR",
+   "flight": "BA143",
+   "origin": "LHR",
+   "destination": "DEL",
    "date": "2026-12-18",
    "status": "cancelled",
    "delayMinutes": null,
-   "source": "londonairports.uk BA Heathrow arrivals complete recorded day 2026-12-18 (status Cancelled)"
+   "source": "londonairports.uk BA Heathrow departures complete recorded day 2026-12-18 (status Cancelled)"
   },
   {
    "region": "UK",
-   "flight": "BA296",
-   "origin": "ORD",
-   "destination": "LHR",
+   "flight": "BA1438",
+   "origin": "LHR",
+   "destination": "EDI",
    "date": "2026-12-18",
    "status": "cancelled",
    "delayMinutes": null,
-   "source": "londonairports.uk BA Heathrow arrivals complete recorded day 2026-12-18 (status Cancelled)"
+   "source": "londonairports.uk BA Heathrow departures complete recorded day 2026-12-18 (status Cancelled)"
   },
   {
    "region": "UK",
@@ -332,8 +262,258 @@
   },
   {
    "region": "UK",
-   "flight": "BA112",
-   "origin": "JFK",
+   "flight": "BA1468",
+   "origin": "LHR",
+   "destination": "GLA",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "londonairports.uk BA Heathrow departures complete recorded day 2026-12-18 (status Cancelled)"
+  },
+  {
+   "region": "UK",
+   "flight": "BA1469",
+   "origin": "GLA",
+   "destination": "LHR",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "londonairports.uk BA Heathrow arrivals complete recorded day 2026-12-18 (status Cancelled)"
+  },
+  {
+   "region": "UK",
+   "flight": "BA2036",
+   "origin": "MCO",
+   "destination": "LGW",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "londonairports.uk BA Gatwick arrivals 2026-12-18 (status Cancelled)"
+  },
+  {
+   "region": "UK",
+   "flight": "BA217",
+   "origin": "LHR",
+   "destination": "IAD",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "londonairports.uk BA Heathrow departures complete recorded day 2026-12-18 (status Cancelled)"
+  },
+  {
+   "region": "UK",
+   "flight": "BA2231",
+   "origin": "LGW",
+   "destination": "BKK",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI history airport-flights EGKK departures 2026-12-18T00:00:00Z/23:59:59Z (resweep, retrieved 2026-12-19 approx 02:08 UTC)"
+  },
+  {
+   "region": "UK",
+   "flight": "BA287",
+   "origin": "LHR",
+   "destination": "SFO",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "londonairports.uk BA Heathrow departures complete recorded day 2026-12-18 (status Cancelled)"
+  },
+  {
+   "region": "UK",
+   "flight": "BA296",
+   "origin": "ORD",
+   "destination": "LHR",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "londonairports.uk BA Heathrow arrivals complete recorded day 2026-12-18 (status Cancelled)"
+  },
+  {
+   "region": "UK",
+   "flight": "BA340",
+   "origin": "LHR",
+   "destination": "NCE",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "londonairports.uk BA Heathrow departures complete recorded day 2026-12-18 (status Cancelled)"
+  },
+  {
+   "region": "UK",
+   "flight": "BA341",
+   "origin": "NCE",
+   "destination": "LHR",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "londonairports.uk BA Heathrow arrivals complete recorded day 2026-12-18 (status Cancelled)"
+  },
+  {
+   "region": "UK",
+   "flight": "BA346",
+   "origin": "LHR",
+   "destination": "NCE",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "londonairports.uk BA Heathrow departures complete recorded day 2026-12-18 (status Cancelled)"
+  },
+  {
+   "region": "UK",
+   "flight": "BA347",
+   "origin": "NCE",
+   "destination": "LHR",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "londonairports.uk BA Heathrow arrivals complete recorded day 2026-12-18 (status Cancelled)"
+  },
+  {
+   "region": "UK",
+   "flight": "BA436",
+   "origin": "LHR",
+   "destination": "AMS",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "londonairports.uk BA Heathrow departures complete recorded day 2026-12-18 (status Cancelled)"
+  },
+  {
+   "region": "UK",
+   "flight": "BA437",
+   "origin": "AMS",
+   "destination": "LHR",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "londonairports.uk BA Heathrow arrivals complete recorded day 2026-12-18 (status Cancelled)"
+  },
+  {
+   "region": "UK",
+   "flight": "BA462",
+   "origin": "LHR",
+   "destination": "MAD",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "londonairports.uk BA Heathrow departures complete recorded day 2026-12-18 (status Cancelled)"
+  },
+  {
+   "region": "UK",
+   "flight": "BA463",
+   "origin": "MAD",
+   "destination": "LHR",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "londonairports.uk BA Heathrow arrivals complete recorded day 2026-12-18 (status Cancelled)"
+  },
+  {
+   "region": "UK",
+   "flight": "BA474",
+   "origin": "LHR",
+   "destination": "BCN",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "londonairports.uk BA Heathrow departures complete recorded day 2026-12-18 (status Cancelled)"
+  },
+  {
+   "region": "UK",
+   "flight": "BA475",
+   "origin": "BCN",
+   "destination": "LHR",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "londonairports.uk BA Heathrow arrivals complete recorded day 2026-12-18 (status Cancelled)"
+  },
+  {
+   "region": "UK",
+   "flight": "BA493",
+   "origin": "GIB",
+   "destination": "LHR",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "londonairports.uk BA Heathrow arrivals complete recorded day 2026-12-18 (status Cancelled)"
+  },
+  {
+   "region": "UK",
+   "flight": "BA510",
+   "origin": "LHR",
+   "destination": "LIS",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "londonairports.uk BA Heathrow departures complete recorded day 2026-12-18 (status Cancelled)"
+  },
+  {
+   "region": "UK",
+   "flight": "BA511",
+   "origin": "LIS",
+   "destination": "LHR",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "londonairports.uk BA Heathrow arrivals complete recorded day 2026-12-18 (status Cancelled)"
+  },
+  {
+   "region": "UK",
+   "flight": "BA540",
+   "origin": "LHR",
+   "destination": "BLQ",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "londonairports.uk BA Heathrow departures complete recorded day 2026-12-18 (status Cancelled)"
+  },
+  {
+   "region": "UK",
+   "flight": "BA541",
+   "origin": "BLQ",
+   "destination": "LHR",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "londonairports.uk BA Heathrow arrivals complete recorded day 2026-12-18 (status Cancelled)"
+  },
+  {
+   "region": "UK",
+   "flight": "BA570",
+   "origin": "LHR",
+   "destination": "LIN",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "londonairports.uk BA Heathrow departures complete recorded day 2026-12-18 (status Cancelled)"
+  },
+  {
+   "region": "UK",
+   "flight": "BA571",
+   "origin": "LIN",
+   "destination": "LHR",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "londonairports.uk BA Heathrow arrivals complete recorded day 2026-12-18 (status Cancelled)"
+  },
+  {
+   "region": "UK",
+   "flight": "BA754",
+   "origin": "LHR",
+   "destination": "BSL",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "londonairports.uk BA Heathrow departures complete recorded day 2026-12-18 (status Cancelled)"
+  },
+  {
+   "region": "UK",
+   "flight": "BA755",
+   "origin": "BSL",
    "destination": "LHR",
    "date": "2026-12-18",
    "status": "cancelled",
@@ -352,46 +532,6 @@
   },
   {
    "region": "UK",
-   "flight": "BA287",
-   "origin": "LHR",
-   "destination": "SFO",
-   "date": "2026-12-18",
-   "status": "cancelled",
-   "delayMinutes": null,
-   "source": "londonairports.uk BA Heathrow departures complete recorded day 2026-12-18 (status Cancelled)"
-  },
-  {
-   "region": "UK",
-   "flight": "BA510",
-   "origin": "LHR",
-   "destination": "LIS",
-   "date": "2026-12-18",
-   "status": "cancelled",
-   "delayMinutes": null,
-   "source": "londonairports.uk BA Heathrow departures complete recorded day 2026-12-18 (status Cancelled)"
-  },
-  {
-   "region": "UK",
-   "flight": "BA346",
-   "origin": "LHR",
-   "destination": "NCE",
-   "date": "2026-12-18",
-   "status": "cancelled",
-   "delayMinutes": null,
-   "source": "londonairports.uk BA Heathrow departures complete recorded day 2026-12-18 (status Cancelled)"
-  },
-  {
-   "region": "UK",
-   "flight": "BA127",
-   "origin": "LHR",
-   "destination": "DOH",
-   "date": "2026-12-18",
-   "status": "cancelled",
-   "delayMinutes": null,
-   "source": "londonairports.uk BA Heathrow departures complete recorded day 2026-12-18 (status Cancelled)"
-  },
-  {
-   "region": "UK",
    "flight": "BA832",
    "origin": "LHR",
    "destination": "DUB",
@@ -399,126 +539,6 @@
    "status": "cancelled",
    "delayMinutes": null,
    "source": "londonairports.uk BA Heathrow departures complete recorded day 2026-12-18 (status Cancelled)"
-  },
-  {
-   "region": "UK",
-   "flight": "BA217",
-   "origin": "LHR",
-   "destination": "IAD",
-   "date": "2026-12-18",
-   "status": "cancelled",
-   "delayMinutes": null,
-   "source": "londonairports.uk BA Heathrow departures complete recorded day 2026-12-18 (status Cancelled)"
-  },
-  {
-   "region": "UK",
-   "flight": "BA1468",
-   "origin": "LHR",
-   "destination": "GLA",
-   "date": "2026-12-18",
-   "status": "cancelled",
-   "delayMinutes": null,
-   "source": "londonairports.uk BA Heathrow departures complete recorded day 2026-12-18 (status Cancelled)"
-  },
-  {
-   "region": "UK",
-   "flight": "BA143",
-   "origin": "LHR",
-   "destination": "DEL",
-   "date": "2026-12-18",
-   "status": "cancelled",
-   "delayMinutes": null,
-   "source": "londonairports.uk BA Heathrow departures complete recorded day 2026-12-18 (status Cancelled)"
-  },
-  {
-   "region": "UK",
-   "flight": "BA436",
-   "origin": "LHR",
-   "destination": "AMS",
-   "date": "2026-12-18",
-   "status": "cancelled",
-   "delayMinutes": null,
-   "source": "londonairports.uk BA Heathrow departures complete recorded day 2026-12-18 (status Cancelled)"
-  },
-  {
-   "region": "UK",
-   "flight": "BA570",
-   "origin": "LHR",
-   "destination": "LIN",
-   "date": "2026-12-18",
-   "status": "cancelled",
-   "delayMinutes": null,
-   "source": "londonairports.uk BA Heathrow departures complete recorded day 2026-12-18 (status Cancelled)"
-  },
-  {
-   "region": "UK",
-   "flight": "BA462",
-   "origin": "LHR",
-   "destination": "MAD",
-   "date": "2026-12-18",
-   "status": "cancelled",
-   "delayMinutes": null,
-   "source": "londonairports.uk BA Heathrow departures complete recorded day 2026-12-18 (status Cancelled)"
-  },
-  {
-   "region": "UK",
-   "flight": "BA540",
-   "origin": "LHR",
-   "destination": "BLQ",
-   "date": "2026-12-18",
-   "status": "cancelled",
-   "delayMinutes": null,
-   "source": "londonairports.uk BA Heathrow departures complete recorded day 2026-12-18 (status Cancelled)"
-  },
-  {
-   "region": "UK",
-   "flight": "BA340",
-   "origin": "LHR",
-   "destination": "NCE",
-   "date": "2026-12-18",
-   "status": "cancelled",
-   "delayMinutes": null,
-   "source": "londonairports.uk BA Heathrow departures complete recorded day 2026-12-18 (status Cancelled)"
-  },
-  {
-   "region": "UK",
-   "flight": "BA474",
-   "origin": "LHR",
-   "destination": "BCN",
-   "date": "2026-12-18",
-   "status": "cancelled",
-   "delayMinutes": null,
-   "source": "londonairports.uk BA Heathrow departures complete recorded day 2026-12-18 (status Cancelled)"
-  },
-  {
-   "region": "UK",
-   "flight": "BA754",
-   "origin": "LHR",
-   "destination": "BSL",
-   "date": "2026-12-18",
-   "status": "cancelled",
-   "delayMinutes": null,
-   "source": "londonairports.uk BA Heathrow departures complete recorded day 2026-12-18 (status Cancelled)"
-  },
-  {
-   "region": "UK",
-   "flight": "BA1438",
-   "origin": "LHR",
-   "destination": "EDI",
-   "date": "2026-12-18",
-   "status": "cancelled",
-   "delayMinutes": null,
-   "source": "londonairports.uk BA Heathrow departures complete recorded day 2026-12-18 (status Cancelled)"
-  },
-  {
-   "region": "UK",
-   "flight": "BA2036",
-   "origin": "MCO",
-   "destination": "LGW",
-   "date": "2026-12-18",
-   "status": "cancelled",
-   "delayMinutes": null,
-   "source": "londonairports.uk BA Gatwick arrivals 2026-12-18 (status Cancelled)"
   },
   {
    "region": "UK",
@@ -531,6 +551,566 @@
    "source": "FlightAware search result TOM124 2026-12-18 status Cancelled + Cancelled Yes; passenger P&O email reports say rescheduled +24h to Dec 19"
   },
   {
+   "region": "UK",
+   "flight": "U22521",
+   "origin": "LTN",
+   "destination": "AMS",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI history airport-flights EGGW departures 2026-12-18T00:00:00Z/23:59:59Z (resweep, retrieved 2026-12-19 approx 02:08 UTC)"
+  },
+  {
+   "region": "Canada",
+   "flight": "8P201",
+   "origin": "YVR",
+   "destination": "YPW",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "8P451",
+   "origin": "YVR",
+   "destination": "YZZ",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC148",
+   "origin": "YYC",
+   "destination": "YYZ",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC181",
+   "origin": "YYZ",
+   "destination": "YVR",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC182",
+   "origin": "YVR",
+   "destination": "YYZ",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC427",
+   "origin": "YUL",
+   "destination": "YYZ",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "QK8376",
+   "origin": "YVR",
+   "destination": "YCG",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "4C4401",
+   "origin": "MIA",
+   "destination": "BOG",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA1032",
+   "origin": "JFK",
+   "destination": "MIA",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA1054",
+   "origin": "MIA",
+   "destination": "BOS",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA1079",
+   "origin": "MIA",
+   "destination": "EWR",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA1120",
+   "origin": "MIA",
+   "destination": "SAN",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA1248",
+   "origin": "MIA",
+   "destination": "CLE",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA1273",
+   "origin": "MIA",
+   "destination": "ATL",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA1314",
+   "origin": "DFW",
+   "destination": "MIA",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA1389",
+   "origin": "MIA",
+   "destination": "LGA",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA1397",
+   "origin": "MIA",
+   "destination": "MCI",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA1405",
+   "origin": "IAH",
+   "destination": "MIA",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA1445",
+   "origin": "MIA",
+   "destination": "ORF",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA1521",
+   "origin": "MIA",
+   "destination": "AUS",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA1629",
+   "origin": "MIA",
+   "destination": "DEN",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA1679",
+   "origin": "MIA",
+   "destination": "DFW",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA1690",
+   "origin": "MIA",
+   "destination": "MSP",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA1747",
+   "origin": "MIA",
+   "destination": "AUS",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA1793",
+   "origin": "DFW",
+   "destination": "MIA",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA1837",
+   "origin": "EWR",
+   "destination": "MIA",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA2013",
+   "origin": "MIA",
+   "destination": "DCA",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA2077",
+   "origin": "MIA",
+   "destination": "JFK",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA2146",
+   "origin": "MIA",
+   "destination": "SAV",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA2236",
+   "origin": "MIA",
+   "destination": "PHL",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA2243",
+   "origin": "MIA",
+   "destination": "MGA",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA2518",
+   "origin": "MIA",
+   "destination": "BHM",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA2529",
+   "origin": "MIA",
+   "destination": "DCA",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA2743",
+   "origin": "MIA",
+   "destination": "DCA",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA2744",
+   "origin": "MIA",
+   "destination": "PIT",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA2795",
+   "origin": "MIA",
+   "destination": "RIC",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA2822",
+   "origin": "MIA",
+   "destination": "CLT",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA3251",
+   "origin": "MIA",
+   "destination": "MCO",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA551",
+   "origin": "MIA",
+   "destination": "IAD",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA953",
+   "origin": "JFK",
+   "destination": "EZE",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AF93",
+   "origin": "MIA",
+   "destination": "CDG",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "B61273",
+   "origin": "JFK",
+   "destination": "CHS",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "B61298",
+   "origin": "DEN",
+   "destination": "JFK",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "B665",
+   "origin": "BOS",
+   "destination": "RSW",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "B6687",
+   "origin": "BOS",
+   "destination": "LAX",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "DL244",
+   "origin": "JFK",
+   "destination": "CTA",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "F91519",
+   "origin": "MIA",
+   "destination": "DEN",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "F93409",
+   "origin": "DTW",
+   "destination": "ATL",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "MQ4149",
+   "origin": "MIA",
+   "destination": "MHH",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "OO4627",
+   "origin": "MSP",
+   "destination": "SLC",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "QX2010",
+   "origin": "SEA",
+   "destination": "FAT",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "UA1010",
+   "origin": "DEN",
+   "destination": "TPA",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "UA269",
+   "origin": "IAH",
+   "destination": "EWR",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "WN3526",
+   "origin": "PHX",
+   "destination": "STL",
+   "date": "2026-12-18",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "B6394",
+   "origin": "DEN",
+   "destination": "BOS",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 1018,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
    "region": "Canada",
    "flight": "AC7267",
    "origin": "SJU",
@@ -541,6 +1121,196 @@
    "source": "FlightAware CLI via Dec 18 2026 evening mockup pull approx 20:15 EST; scheduled arrival 2026-12-18 10:20 UTC estimated/actual 2026-12-19 00:18 UTC; board late field said 881 min - discrepancy flagged reschedule suspect"
   },
   {
+   "region": "US",
+   "flight": "F91375",
+   "origin": "DEN",
+   "destination": "PHX",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 776,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "DL450",
+   "origin": "MIA",
+   "destination": "LAX",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 771,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA2600",
+   "origin": "BOS",
+   "destination": "DFW",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 710,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA3093",
+   "origin": "MIA",
+   "destination": "NAS",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 665,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "CI5265",
+   "origin": "DFW",
+   "destination": "ANC",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 535,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA2670",
+   "origin": "PHX",
+   "destination": "RNO",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 534,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA1406",
+   "origin": "DFW",
+   "destination": "SAT",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 490,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA596",
+   "origin": "DFW",
+   "destination": "AUS",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 448,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA571",
+   "origin": "MIA",
+   "destination": "RDU",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 428,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "DL1789",
+   "origin": "MIA",
+   "destination": "HAV",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 425,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD2494",
+   "origin": "YHZ",
+   "destination": "YOW",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 415,
+   "source": "FlightAware CLI airport-flights CYOW scheduled-arrivals Dec 18 2026"
+  },
+  {
+   "region": "US",
+   "flight": "OO3909",
+   "origin": "DTW",
+   "destination": "AZO",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 410,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA539",
+   "origin": "MIA",
+   "destination": "PUJ",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 407,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA2136",
+   "origin": "DFW",
+   "destination": "AUS",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 405,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "UK",
+   "flight": "CA848",
+   "origin": "LGW",
+   "destination": "PVG",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 398,
+   "source": "FlightAware CLI history airport-flights EGKK departures 2026-12-18T00:00:00Z/23:59:59Z (resweep, retrieved 2026-12-19 approx 02:08 UTC)"
+  },
+  {
+   "region": "US",
+   "flight": "9E4705",
+   "origin": "DTW",
+   "destination": "BTV",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 391,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA1548",
+   "origin": "MIA",
+   "destination": "SJU",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 379,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA1638",
+   "origin": "DFW",
+   "destination": "CHS",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 337,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "UK",
+   "flight": "RR1021",
+   "origin": "STN",
+   "destination": "WMI",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 335,
+   "source": "FlightAware CLI history airport-flights EGSS departures 2026-12-18T00:00:00Z/23:59:59Z (resweep, retrieved 2026-12-19 approx 02:08 UTC)"
+  },
+  {
    "region": "Europe",
    "flight": "I21614",
    "origin": "LPA",
@@ -549,6 +1319,216 @@
    "status": "delayed",
    "delayMinutes": 331,
    "source": "FlightAware CLI airport-flights arrivals/departures Dec 18 2026"
+  },
+  {
+   "region": "US",
+   "flight": "AA1096",
+   "origin": "MIA",
+   "destination": "CLT",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 330,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA2201",
+   "origin": "MIA",
+   "destination": "SXM",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 329,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "DL1514",
+   "origin": "MIA",
+   "destination": "JFK",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 326,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "DL2297",
+   "origin": "MSP",
+   "destination": "PHX",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 305,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA2275",
+   "origin": "MIA",
+   "destination": "BWI",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 287,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA3094",
+   "origin": "MIA",
+   "destination": "SAV",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 274,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA2167",
+   "origin": "MIA",
+   "destination": "CTG",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 269,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA1129",
+   "origin": "MIA",
+   "destination": "MDE",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 266,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA1173",
+   "origin": "MIA",
+   "destination": "BNA",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 266,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "UK",
+   "flight": "RK131",
+   "origin": "STN",
+   "destination": "BFS",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 265,
+   "source": "FlightAware CLI history airport-flights EGSS departures 2026-12-18T00:00:00Z/23:59:59Z (resweep, retrieved 2026-12-19 approx 02:08 UTC)"
+  },
+  {
+   "region": "US",
+   "flight": "DL962",
+   "origin": "JFK",
+   "destination": "ATL",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 263,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "DL2992",
+   "origin": "MIA",
+   "destination": "RDU",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 261,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "UK",
+   "flight": "VY6031",
+   "origin": "LGW",
+   "destination": "FLR",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 250,
+   "source": "FlightAware CLI history airport-flights EGKK departures 2026-12-18T00:00:00Z/23:59:59Z (resweep, retrieved 2026-12-19 approx 02:08 UTC)"
+  },
+  {
+   "region": "UK",
+   "flight": "U2653",
+   "origin": "LTN",
+   "destination": "GLA",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 239,
+   "source": "FlightAware CLI history airport-flights EGGW departures 2026-12-18T00:00:00Z/23:59:59Z (resweep, retrieved 2026-12-19 approx 02:08 UTC)"
+  },
+  {
+   "region": "US",
+   "flight": "AA1468",
+   "origin": "MIA",
+   "destination": "SAT",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 236,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "JJ8191",
+   "origin": "MIA",
+   "destination": "GRU",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 231,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "B62918",
+   "origin": "JFK",
+   "destination": "BOS",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 230,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA2259",
+   "origin": "MIA",
+   "destination": "UIO",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 229,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "PD548",
+   "origin": "MIA",
+   "destination": "YOW",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 229,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA1074",
+   "origin": "MIA",
+   "destination": "BOS",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 226,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "F92940",
+   "origin": "MIA",
+   "destination": "BWI",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 226,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
   },
   {
    "region": "Europe",
@@ -562,6 +1542,46 @@
   },
   {
    "region": "US",
+   "flight": "B61833",
+   "origin": "BOS",
+   "destination": "SFO",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 219,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA2554",
+   "origin": "DFW",
+   "destination": "SMF",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 218,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA2063",
+   "origin": "MIA",
+   "destination": "BGI",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 217,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "DL58",
+   "origin": "BOS",
+   "destination": "LHR",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 215,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
    "flight": "AA867",
    "origin": "STT",
    "destination": "JFK",
@@ -569,6 +1589,26 @@
    "status": "delayed",
    "delayMinutes": 214,
    "source": "FlightAware CLI airport-flights all (KJFK/KORD/KATL) Dec 18 2026 ~20:26 EST; arrival_delay; status: Landed / Taxiing"
+  },
+  {
+   "region": "US",
+   "flight": "AA572",
+   "origin": "DFW",
+   "destination": "ORD",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 211,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA2620",
+   "origin": "DFW",
+   "destination": "IND",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 206,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
   },
   {
    "region": "Europe",
@@ -582,6 +1622,186 @@
   },
   {
    "region": "US",
+   "flight": "AA862",
+   "origin": "DFW",
+   "destination": "SAT",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 205,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "UA1149",
+   "origin": "SFO",
+   "destination": "EWR",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 205,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA410",
+   "origin": "DFW",
+   "destination": "BOS",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 203,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "9E4677",
+   "origin": "DTW",
+   "destination": "MDW",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 202,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA1708",
+   "origin": "MIA",
+   "destination": "EWR",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 202,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA1953",
+   "origin": "JFK",
+   "destination": "DFW",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 202,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA2391",
+   "origin": "PHX",
+   "destination": "ATL",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 201,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA1025",
+   "origin": "MIA",
+   "destination": "MSY",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 199,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA1870",
+   "origin": "MIA",
+   "destination": "SJU",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 199,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA2831",
+   "origin": "MIA",
+   "destination": "XPL",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 198,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "DL2344",
+   "origin": "MIA",
+   "destination": "AUS",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 195,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "MQ4071",
+   "origin": "MIA",
+   "destination": "SRQ",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 192,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "9E5448",
+   "origin": "DTW",
+   "destination": "RIC",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 190,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "DL1386",
+   "origin": "MIA",
+   "destination": "ATL",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 188,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "OH5074",
+   "origin": "DFW",
+   "destination": "DAY",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 188,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA3006",
+   "origin": "DFW",
+   "destination": "ONT",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 187,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "UA2001",
+   "origin": "DEN",
+   "destination": "KOA",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 187,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA2886",
+   "origin": "MIA",
+   "destination": "CLT",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 186,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
    "flight": "OO5530",
    "origin": "ORD",
    "destination": "MSN",
@@ -589,6 +1809,106 @@
    "status": "delayed",
    "delayMinutes": 185,
    "source": "FlightAware CLI airport-flights all (KJFK/KORD/KATL) Dec 18 2026 ~20:26 EST; arrival_delay; status: En Route / Delayed"
+  },
+  {
+   "region": "US",
+   "flight": "UA1444",
+   "origin": "IAH",
+   "destination": "EWR",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 185,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "B62053",
+   "origin": "JFK",
+   "destination": "DJT",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 184,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "LF3698",
+   "origin": "DFW",
+   "destination": "ELD",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 183,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "UK",
+   "flight": "U23319",
+   "origin": "EDI",
+   "destination": "HRG",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 182,
+   "source": "FlightAware CLI history airport-flights EGPH departures 2026-12-18T00:00:00Z/23:59:59Z (resweep, retrieved 2026-12-19 approx 02:08 UTC)"
+  },
+  {
+   "region": "US",
+   "flight": "F92746",
+   "origin": "DEN",
+   "destination": "TPA",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 182,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA1065",
+   "origin": "MIA",
+   "destination": "IND",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 181,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA1570",
+   "origin": "MIA",
+   "destination": "CHS",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 181,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "F91703",
+   "origin": "IAH",
+   "destination": "PHX",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 181,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD2496",
+   "origin": "YHZ",
+   "destination": "YOW",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 180,
+   "source": "FlightAware CLI airport-flights CYOW scheduled-arrivals Dec 18 2026"
+  },
+  {
+   "region": "US",
+   "flight": "AA3117",
+   "origin": "MIA",
+   "destination": "DFW",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 180,
+   "source": "FlightAware CLI airport-flights scheduled-departures Dec 18 2026 (cancelled flag + Cancelled status)"
   },
   {
    "region": "Canada",
@@ -692,9 +2012,9 @@
   },
   {
    "region": "Europe",
-   "flight": "FR4857",
-   "origin": "CTA",
-   "destination": "FCO",
+   "flight": "FR3194",
+   "origin": "RIX",
+   "destination": "BCN",
    "date": "2026-12-18",
    "status": "delayed",
    "delayMinutes": 142,
@@ -702,9 +2022,9 @@
   },
   {
    "region": "Europe",
-   "flight": "FR3194",
-   "origin": "RIX",
-   "destination": "BCN",
+   "flight": "FR4857",
+   "origin": "CTA",
+   "destination": "FCO",
    "date": "2026-12-18",
    "status": "delayed",
    "delayMinutes": 142,
@@ -812,9 +2132,9 @@
   },
   {
    "region": "Europe",
-   "flight": "LW183",
-   "origin": "SOF",
-   "destination": "VIE",
+   "flight": "FR9440",
+   "origin": "MAD",
+   "destination": "LIS",
    "date": "2026-12-18",
    "status": "delayed",
    "delayMinutes": 119,
@@ -822,9 +2142,9 @@
   },
   {
    "region": "Europe",
-   "flight": "FR9440",
-   "origin": "MAD",
-   "destination": "LIS",
+   "flight": "LW183",
+   "origin": "SOF",
+   "destination": "VIE",
    "date": "2026-12-18",
    "status": "delayed",
    "delayMinutes": 119,
@@ -1042,9 +2362,9 @@
   },
   {
    "region": "Europe",
-   "flight": "LH2420",
-   "origin": "MUC",
-   "destination": "ARN",
+   "flight": "FR4546",
+   "origin": "OPO",
+   "destination": "BCN",
    "date": "2026-12-18",
    "status": "delayed",
    "delayMinutes": 102,
@@ -1052,9 +2372,9 @@
   },
   {
    "region": "Europe",
-   "flight": "FR4546",
-   "origin": "OPO",
-   "destination": "BCN",
+   "flight": "LH2420",
+   "origin": "MUC",
+   "destination": "ARN",
    "date": "2026-12-18",
    "status": "delayed",
    "delayMinutes": 102,
@@ -1162,9 +2482,9 @@
   },
   {
    "region": "Europe",
-   "flight": "W62344",
-   "origin": "FCO",
-   "destination": "BUD",
+   "flight": "FR5993",
+   "origin": "MAD",
+   "destination": "STN",
    "date": "2026-12-18",
    "status": "delayed",
    "delayMinutes": 96,
@@ -1172,9 +2492,9 @@
   },
   {
    "region": "Europe",
-   "flight": "FR5993",
-   "origin": "MAD",
-   "destination": "STN",
+   "flight": "W62344",
+   "origin": "FCO",
+   "destination": "BUD",
    "date": "2026-12-18",
    "status": "delayed",
    "delayMinutes": 96,
@@ -1232,8 +2552,8 @@
   },
   {
    "region": "Europe",
-   "flight": "FR9904",
-   "origin": "LIS",
+   "flight": "FR1199",
+   "origin": "ATH",
    "destination": "FCO",
    "date": "2026-12-18",
    "status": "delayed",
@@ -1242,8 +2562,8 @@
   },
   {
    "region": "Europe",
-   "flight": "FR1199",
-   "origin": "ATH",
+   "flight": "FR9904",
+   "origin": "LIS",
    "destination": "FCO",
    "date": "2026-12-18",
    "status": "delayed",
@@ -1302,16 +2622,6 @@
   },
   {
    "region": "US",
-   "flight": "DL1477",
-   "origin": "ORD",
-   "destination": "ATL",
-   "date": "2026-12-18",
-   "status": "delayed",
-   "delayMinutes": 89,
-   "source": "FlightAware CLI airport-flights all (KJFK/KORD/KATL) Dec 18 2026 ~20:26 EST; arrival_delay; status: Landed / Taxiing"
-  },
-  {
-   "region": "US",
    "flight": "AA349",
    "origin": "DEN",
    "destination": "ORD",
@@ -1321,14 +2631,14 @@
    "source": "FlightAware CLI airport-flights all (KJFK/KORD/KATL) Dec 18 2026 ~20:26 EST; arrival_delay; status: En Route / Delayed"
   },
   {
-   "region": "Europe",
-   "flight": "LW707",
-   "origin": "LCA",
-   "destination": "VIE",
+   "region": "US",
+   "flight": "DL1477",
+   "origin": "ORD",
+   "destination": "ATL",
    "date": "2026-12-18",
    "status": "delayed",
-   "delayMinutes": 88,
-   "source": "FlightAware CLI airport-flights arrivals/departures Dec 18 2026"
+   "delayMinutes": 89,
+   "source": "FlightAware CLI airport-flights all (KJFK/KORD/KATL) Dec 18 2026 ~20:26 EST; arrival_delay; status: Landed / Taxiing"
   },
   {
    "region": "Europe",
@@ -1345,6 +2655,16 @@
    "flight": "FR3759",
    "origin": "CPH",
    "destination": "EDI",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 88,
+   "source": "FlightAware CLI airport-flights arrivals/departures Dec 18 2026"
+  },
+  {
+   "region": "Europe",
+   "flight": "LW707",
+   "origin": "LCA",
+   "destination": "VIE",
    "date": "2026-12-18",
    "status": "delayed",
    "delayMinutes": 88,
@@ -1392,9 +2712,9 @@
   },
   {
    "region": "Europe",
-   "flight": "LW4770",
-   "origin": "BLQ",
-   "destination": "VIE",
+   "flight": "FR3877",
+   "origin": "TNG",
+   "destination": "MAD",
    "date": "2026-12-18",
    "status": "delayed",
    "delayMinutes": 84,
@@ -1402,9 +2722,9 @@
   },
   {
    "region": "Europe",
-   "flight": "FR3877",
-   "origin": "TNG",
-   "destination": "MAD",
+   "flight": "LW4770",
+   "origin": "BLQ",
+   "destination": "VIE",
    "date": "2026-12-18",
    "status": "delayed",
    "delayMinutes": 84,
@@ -1472,9 +2792,9 @@
   },
   {
    "region": "Europe",
-   "flight": "VL1660",
-   "origin": "MUC",
-   "destination": "TSR",
+   "flight": "DX3838",
+   "origin": "MAD",
+   "destination": "LUX",
    "date": "2026-12-18",
    "status": "delayed",
    "delayMinutes": 81,
@@ -1482,9 +2802,9 @@
   },
   {
    "region": "Europe",
-   "flight": "DX3838",
-   "origin": "MAD",
-   "destination": "LUX",
+   "flight": "VL1660",
+   "origin": "MUC",
+   "destination": "TSR",
    "date": "2026-12-18",
    "status": "delayed",
    "delayMinutes": 81,
@@ -1552,8 +2872,8 @@
   },
   {
    "region": "UK",
-   "flight": "BA66",
-   "origin": "PHL",
+   "flight": "BA254",
+   "origin": "BGI",
    "destination": "LHR",
    "date": "2026-12-18",
    "status": "delayed",
@@ -1562,8 +2882,8 @@
   },
   {
    "region": "UK",
-   "flight": "BA254",
-   "origin": "BGI",
+   "flight": "BA66",
+   "origin": "PHL",
    "destination": "LHR",
    "date": "2026-12-18",
    "status": "delayed",
@@ -1592,8 +2912,8 @@
   },
   {
    "region": "US",
-   "flight": "AF8",
-   "origin": "CDG",
+   "flight": "AA1624",
+   "origin": "ORD",
    "destination": "JFK",
    "date": "2026-12-18",
    "status": "delayed",
@@ -1602,8 +2922,8 @@
   },
   {
    "region": "US",
-   "flight": "AA1624",
-   "origin": "ORD",
+   "flight": "AF8",
+   "origin": "CDG",
    "destination": "JFK",
    "date": "2026-12-18",
    "status": "delayed",
@@ -1702,9 +3022,9 @@
   },
   {
    "region": "Europe",
-   "flight": "LH2455",
-   "origin": "OSL",
-   "destination": "MUC",
+   "flight": "FR8631",
+   "origin": "BCN",
+   "destination": "TNG",
    "date": "2026-12-18",
    "status": "delayed",
    "delayMinutes": 72,
@@ -1712,9 +3032,9 @@
   },
   {
    "region": "Europe",
-   "flight": "FR8631",
-   "origin": "BCN",
-   "destination": "TNG",
+   "flight": "LH2455",
+   "origin": "OSL",
+   "destination": "MUC",
    "date": "2026-12-18",
    "status": "delayed",
    "delayMinutes": 72,
@@ -1812,9 +3132,9 @@
   },
   {
    "region": "Europe",
-   "flight": "LO320",
-   "origin": "MXP",
-   "destination": "WAW",
+   "flight": "LO195",
+   "origin": "WAW",
+   "destination": "NQZ",
    "date": "2026-12-18",
    "status": "delayed",
    "delayMinutes": 70,
@@ -1822,9 +3142,9 @@
   },
   {
    "region": "Europe",
-   "flight": "LO195",
-   "origin": "WAW",
-   "destination": "NQZ",
+   "flight": "LO320",
+   "origin": "MXP",
+   "destination": "WAW",
    "date": "2026-12-18",
    "status": "delayed",
    "delayMinutes": 70,
@@ -1842,9 +3162,9 @@
   },
   {
    "region": "Europe",
-   "flight": "LW1533",
-   "origin": "BGY",
-   "destination": "VIE",
+   "flight": "IB342",
+   "origin": "ORD",
+   "destination": "MAD",
    "date": "2026-12-18",
    "status": "delayed",
    "delayMinutes": 69,
@@ -1852,9 +3172,9 @@
   },
   {
    "region": "Europe",
-   "flight": "IB342",
-   "origin": "ORD",
-   "destination": "MAD",
+   "flight": "LW1533",
+   "origin": "BGY",
+   "destination": "VIE",
    "date": "2026-12-18",
    "status": "delayed",
    "delayMinutes": 69,
@@ -1882,9 +3202,9 @@
   },
   {
    "region": "Europe",
-   "flight": "FR6609",
-   "origin": "RBA",
-   "destination": "MAD",
+   "flight": "AZ78",
+   "origin": "FCO",
+   "destination": "BCN",
    "date": "2026-12-18",
    "status": "delayed",
    "delayMinutes": 68,
@@ -1892,9 +3212,9 @@
   },
   {
    "region": "Europe",
-   "flight": "AZ78",
-   "origin": "FCO",
-   "destination": "BCN",
+   "flight": "FR6609",
+   "origin": "RBA",
+   "destination": "MAD",
    "date": "2026-12-18",
    "status": "delayed",
    "delayMinutes": 68,
@@ -1952,9 +3272,9 @@
   },
   {
    "region": "Europe",
-   "flight": "RR8803",
-   "origin": "WMI",
-   "destination": "CPH",
+   "flight": "FR2890",
+   "origin": "PMI",
+   "destination": "BCN",
    "date": "2026-12-18",
    "status": "delayed",
    "delayMinutes": 65,
@@ -1972,9 +3292,9 @@
   },
   {
    "region": "Europe",
-   "flight": "FR2890",
-   "origin": "PMI",
-   "destination": "BCN",
+   "flight": "RR8803",
+   "origin": "WMI",
+   "destination": "CPH",
    "date": "2026-12-18",
    "status": "delayed",
    "delayMinutes": 65,
@@ -2002,19 +3322,9 @@
   },
   {
    "region": "Europe",
-   "flight": "I21679",
-   "origin": "MAD",
+   "flight": "FR2889",
+   "origin": "BCN",
    "destination": "PMI",
-   "date": "2026-12-18",
-   "status": "delayed",
-   "delayMinutes": 63,
-   "source": "FlightAware CLI airport-flights arrivals/departures Dec 18 2026"
-  },
-  {
-   "region": "Europe",
-   "flight": "FR993",
-   "origin": "FCO",
-   "destination": "VLC",
    "date": "2026-12-18",
    "status": "delayed",
    "delayMinutes": 63,
@@ -2032,8 +3342,18 @@
   },
   {
    "region": "Europe",
-   "flight": "FR2889",
-   "origin": "BCN",
+   "flight": "FR993",
+   "origin": "FCO",
+   "destination": "VLC",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 63,
+   "source": "FlightAware CLI airport-flights arrivals/departures Dec 18 2026"
+  },
+  {
+   "region": "Europe",
+   "flight": "I21679",
+   "origin": "MAD",
    "destination": "PMI",
    "date": "2026-12-18",
    "status": "delayed",
@@ -2052,19 +3372,9 @@
   },
   {
    "region": "Europe",
-   "flight": "LH2446",
-   "origin": "MUC",
-   "destination": "CPH",
-   "date": "2026-12-18",
-   "status": "delayed",
-   "delayMinutes": 62,
-   "source": "FlightAware CLI airport-flights arrivals/departures Dec 18 2026"
-  },
-  {
-   "region": "Europe",
-   "flight": "H4474",
-   "origin": "DUB",
-   "destination": "RMO",
+   "flight": "DE4413",
+   "origin": "ZRH",
+   "destination": "FRA",
    "date": "2026-12-18",
    "status": "delayed",
    "delayMinutes": 62,
@@ -2082,6 +3392,36 @@
   },
   {
    "region": "Europe",
+   "flight": "FR2061",
+   "origin": "MAD",
+   "destination": "PMI",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 62,
+   "source": "FlightAware CLI airport-flights arrivals/departures Dec 18 2026"
+  },
+  {
+   "region": "Europe",
+   "flight": "H4474",
+   "origin": "DUB",
+   "destination": "RMO",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 62,
+   "source": "FlightAware CLI airport-flights arrivals/departures Dec 18 2026"
+  },
+  {
+   "region": "Europe",
+   "flight": "LH2446",
+   "origin": "MUC",
+   "destination": "CPH",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 62,
+   "source": "FlightAware CLI airport-flights arrivals/departures Dec 18 2026"
+  },
+  {
+   "region": "Europe",
    "flight": "QS1285",
    "origin": "TLV",
    "destination": "PRG",
@@ -2092,29 +3432,9 @@
   },
   {
    "region": "Europe",
-   "flight": "DE4413",
-   "origin": "ZRH",
-   "destination": "FRA",
-   "date": "2026-12-18",
-   "status": "delayed",
-   "delayMinutes": 62,
-   "source": "FlightAware CLI airport-flights arrivals/departures Dec 18 2026"
-  },
-  {
-   "region": "Europe",
    "flight": "U22048",
    "origin": "MAD",
    "destination": "MAN",
-   "date": "2026-12-18",
-   "status": "delayed",
-   "delayMinutes": 62,
-   "source": "FlightAware CLI airport-flights arrivals/departures Dec 18 2026"
-  },
-  {
-   "region": "Europe",
-   "flight": "FR2061",
-   "origin": "MAD",
-   "destination": "PMI",
    "date": "2026-12-18",
    "status": "delayed",
    "delayMinutes": 62,
@@ -2172,16 +3492,6 @@
   },
   {
    "region": "UK",
-   "flight": "EN937",
-   "origin": "LCY",
-   "destination": "FRA",
-   "date": "2026-12-18",
-   "status": "delayed",
-   "delayMinutes": 61,
-   "source": "FlightAware CLI via Dec 18 v2 mockup (arrival delay)"
-  },
-  {
-   "region": "UK",
    "flight": "BA441",
    "origin": "AMS",
    "destination": "LHR",
@@ -2191,24 +3501,14 @@
    "source": "londonairports.uk BA Heathrow arrivals complete recorded day 2026-12-18 (arrival delay)"
   },
   {
-   "region": "Europe",
-   "flight": "FR8446",
-   "origin": "SVQ",
-   "destination": "FCO",
+   "region": "UK",
+   "flight": "EN937",
+   "origin": "LCY",
+   "destination": "FRA",
    "date": "2026-12-18",
    "status": "delayed",
-   "delayMinutes": 60,
-   "source": "FlightAware CLI airport-flights arrivals/departures Dec 18 2026"
-  },
-  {
-   "region": "Europe",
-   "flight": "LH1670",
-   "origin": "MUC",
-   "destination": "CLJ",
-   "date": "2026-12-18",
-   "status": "delayed",
-   "delayMinutes": 60,
-   "source": "FlightAware CLI airport-flights arrivals/departures Dec 18 2026"
+   "delayMinutes": 61,
+   "source": "FlightAware CLI via Dec 18 v2 mockup (arrival delay)"
   },
   {
    "region": "Europe",
@@ -2232,6 +3532,26 @@
   },
   {
    "region": "Europe",
+   "flight": "FR8446",
+   "origin": "SVQ",
+   "destination": "FCO",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 60,
+   "source": "FlightAware CLI airport-flights arrivals/departures Dec 18 2026"
+  },
+  {
+   "region": "Europe",
+   "flight": "LH1670",
+   "origin": "MUC",
+   "destination": "CLJ",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 60,
+   "source": "FlightAware CLI airport-flights arrivals/departures Dec 18 2026"
+  },
+  {
+   "region": "Europe",
    "flight": "OS298",
    "origin": "BRU",
    "destination": "VIE",
@@ -2239,16 +3559,6 @@
    "status": "delayed",
    "delayMinutes": 59,
    "source": "FlightAware CLI airport-flights arrivals/departures Dec 18 2026"
-  },
-  {
-   "region": "UK",
-   "flight": "BA48",
-   "origin": "SEA",
-   "destination": "LHR",
-   "date": "2026-12-18",
-   "status": "delayed",
-   "delayMinutes": 59,
-   "source": "londonairports.uk BA Heathrow arrivals complete recorded day 2026-12-18 (arrival delay)"
   },
   {
    "region": "UK",
@@ -2261,10 +3571,20 @@
    "source": "londonairports.uk BA Heathrow departures complete recorded day 2026-12-18 (DEPARTURE delay, not arrival)"
   },
   {
+   "region": "UK",
+   "flight": "BA48",
+   "origin": "SEA",
+   "destination": "LHR",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 59,
+   "source": "londonairports.uk BA Heathrow arrivals complete recorded day 2026-12-18 (arrival delay)"
+  },
+  {
    "region": "Europe",
-   "flight": "W46204",
-   "origin": "GYD",
-   "destination": "FCO",
+   "flight": "FR3813",
+   "origin": "BLQ",
+   "destination": "MAD",
    "date": "2026-12-18",
    "status": "delayed",
    "delayMinutes": 58,
@@ -2272,9 +3592,9 @@
   },
   {
    "region": "Europe",
-   "flight": "FR3813",
-   "origin": "BLQ",
-   "destination": "MAD",
+   "flight": "W46204",
+   "origin": "GYD",
+   "destination": "FCO",
    "date": "2026-12-18",
    "status": "delayed",
    "delayMinutes": 58,
@@ -2292,9 +3612,9 @@
   },
   {
    "region": "Europe",
-   "flight": "LX919",
-   "origin": "DRS",
-   "destination": "ZRH",
+   "flight": "GQ927",
+   "origin": "BCN",
+   "destination": "ATH",
    "date": "2026-12-18",
    "status": "delayed",
    "delayMinutes": 57,
@@ -2302,9 +3622,9 @@
   },
   {
    "region": "Europe",
-   "flight": "GQ927",
-   "origin": "BCN",
-   "destination": "ATH",
+   "flight": "LX919",
+   "origin": "DRS",
+   "destination": "ZRH",
    "date": "2026-12-18",
    "status": "delayed",
    "delayMinutes": 57,
@@ -2332,9 +3652,9 @@
   },
   {
    "region": "UK",
-   "flight": "BA784",
+   "flight": "BA65",
    "origin": "LHR",
-   "destination": "ARN",
+   "destination": "NBO",
    "date": "2026-12-18",
    "status": "delayed",
    "delayMinutes": 57,
@@ -2342,9 +3662,9 @@
   },
   {
    "region": "UK",
-   "flight": "BA65",
+   "flight": "BA784",
    "origin": "LHR",
-   "destination": "NBO",
+   "destination": "ARN",
    "date": "2026-12-18",
    "status": "delayed",
    "delayMinutes": 57,
@@ -2402,6 +3722,16 @@
   },
   {
    "region": "Europe",
+   "flight": "FR5382",
+   "origin": "MAD",
+   "destination": "MLA",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 54,
+   "source": "FlightAware CLI airport-flights arrivals/departures Dec 18 2026"
+  },
+  {
+   "region": "Europe",
    "flight": "LH772",
    "origin": "MUC",
    "destination": "BKK",
@@ -2422,16 +3752,6 @@
   },
   {
    "region": "Europe",
-   "flight": "FR5382",
-   "origin": "MAD",
-   "destination": "MLA",
-   "date": "2026-12-18",
-   "status": "delayed",
-   "delayMinutes": 54,
-   "source": "FlightAware CLI airport-flights arrivals/departures Dec 18 2026"
-  },
-  {
-   "region": "Europe",
    "flight": "HV6706",
    "origin": "FUE",
    "destination": "AMS",
@@ -2442,9 +3762,9 @@
   },
   {
    "region": "Europe",
-   "flight": "IB441",
+   "flight": "I21677",
    "origin": "MAD",
-   "destination": "BIO",
+   "destination": "PMI",
    "date": "2026-12-18",
    "status": "delayed",
    "delayMinutes": 53,
@@ -2452,9 +3772,9 @@
   },
   {
    "region": "Europe",
-   "flight": "I21677",
+   "flight": "IB441",
    "origin": "MAD",
-   "destination": "PMI",
+   "destination": "BIO",
    "date": "2026-12-18",
    "status": "delayed",
    "delayMinutes": 53,
@@ -2472,16 +3792,6 @@
   },
   {
    "region": "Europe",
-   "flight": "X37104",
-   "origin": "SID",
-   "destination": "MUC",
-   "date": "2026-12-18",
-   "status": "delayed",
-   "delayMinutes": 52,
-   "source": "FlightAware CLI airport-flights arrivals/departures Dec 18 2026"
-  },
-  {
-   "region": "Europe",
    "flight": "FR7079",
    "origin": "OPO",
    "destination": "DUB",
@@ -2495,6 +3805,16 @@
    "flight": "FR814",
    "origin": "DUB",
    "destination": "EDI",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 52,
+   "source": "FlightAware CLI airport-flights arrivals/departures Dec 18 2026"
+  },
+  {
+   "region": "Europe",
+   "flight": "X37104",
+   "origin": "SID",
+   "destination": "MUC",
    "date": "2026-12-18",
    "status": "delayed",
    "delayMinutes": 52,
@@ -2532,9 +3852,9 @@
   },
   {
    "region": "UK",
-   "flight": "BA970",
+   "flight": "BA722",
    "origin": "LHR",
-   "destination": "HAM",
+   "destination": "ZRH",
    "date": "2026-12-18",
    "status": "delayed",
    "delayMinutes": 50,
@@ -2542,9 +3862,9 @@
   },
   {
    "region": "UK",
-   "flight": "BA722",
+   "flight": "BA970",
    "origin": "LHR",
-   "destination": "ZRH",
+   "destination": "HAM",
    "date": "2026-12-18",
    "status": "delayed",
    "delayMinutes": 50,
@@ -2592,19 +3912,9 @@
   },
   {
    "region": "Europe",
-   "flight": "W47548",
-   "origin": "AGP",
-   "destination": "MAD",
-   "date": "2026-12-18",
-   "status": "delayed",
-   "delayMinutes": 48,
-   "source": "FlightAware CLI airport-flights arrivals/departures Dec 18 2026"
-  },
-  {
-   "region": "Europe",
-   "flight": "W46068",
-   "origin": "RZE",
-   "destination": "FCO",
+   "flight": "BA723",
+   "origin": "ZRH",
+   "destination": "LHR",
    "date": "2026-12-18",
    "status": "delayed",
    "delayMinutes": 48,
@@ -2622,9 +3932,19 @@
   },
   {
    "region": "Europe",
-   "flight": "BA723",
-   "origin": "ZRH",
-   "destination": "LHR",
+   "flight": "W46068",
+   "origin": "RZE",
+   "destination": "FCO",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 48,
+   "source": "FlightAware CLI airport-flights arrivals/departures Dec 18 2026"
+  },
+  {
+   "region": "Europe",
+   "flight": "W47548",
+   "origin": "AGP",
+   "destination": "MAD",
    "date": "2026-12-18",
    "status": "delayed",
    "delayMinutes": 48,
@@ -2642,16 +3962,6 @@
   },
   {
    "region": "Europe",
-   "flight": "YW1315",
-   "origin": "MAD",
-   "destination": "MUC",
-   "date": "2026-12-18",
-   "status": "delayed",
-   "delayMinutes": 47,
-   "source": "FlightAware CLI airport-flights arrivals/departures Dec 18 2026"
-  },
-  {
-   "region": "Europe",
    "flight": "4Y1286",
    "origin": "MUC",
    "destination": "LCA",
@@ -2662,9 +3972,9 @@
   },
   {
    "region": "Europe",
-   "flight": "OS368",
-   "origin": "CDG",
-   "destination": "VIE",
+   "flight": "AV10",
+   "origin": "BOG",
+   "destination": "MAD",
    "date": "2026-12-18",
    "status": "delayed",
    "delayMinutes": 47,
@@ -2682,16 +3992,6 @@
   },
   {
    "region": "Europe",
-   "flight": "LO374",
-   "origin": "STR",
-   "destination": "WAW",
-   "date": "2026-12-18",
-   "status": "delayed",
-   "delayMinutes": 47,
-   "source": "FlightAware CLI airport-flights arrivals/departures Dec 18 2026"
-  },
-  {
-   "region": "Europe",
    "flight": "IB334",
    "origin": "MIA",
    "destination": "MAD",
@@ -2702,9 +4002,29 @@
   },
   {
    "region": "Europe",
-   "flight": "AV10",
-   "origin": "BOG",
-   "destination": "MAD",
+   "flight": "LO374",
+   "origin": "STR",
+   "destination": "WAW",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 47,
+   "source": "FlightAware CLI airport-flights arrivals/departures Dec 18 2026"
+  },
+  {
+   "region": "Europe",
+   "flight": "OS368",
+   "origin": "CDG",
+   "destination": "VIE",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 47,
+   "source": "FlightAware CLI airport-flights arrivals/departures Dec 18 2026"
+  },
+  {
+   "region": "Europe",
+   "flight": "YW1315",
+   "origin": "MAD",
+   "destination": "MUC",
    "date": "2026-12-18",
    "status": "delayed",
    "delayMinutes": 47,
@@ -2732,9 +4052,9 @@
   },
   {
    "region": "Europe",
-   "flight": "OS258",
-   "origin": "HAM",
-   "destination": "VIE",
+   "flight": "AF1649",
+   "origin": "BCN",
+   "destination": "CDG",
    "date": "2026-12-18",
    "status": "delayed",
    "delayMinutes": 46,
@@ -2745,16 +4065,6 @@
    "flight": "EK185",
    "origin": "DXB",
    "destination": "BCN",
-   "date": "2026-12-18",
-   "status": "delayed",
-   "delayMinutes": 46,
-   "source": "FlightAware CLI airport-flights arrivals/departures Dec 18 2026"
-  },
-  {
-   "region": "Europe",
-   "flight": "AF1649",
-   "origin": "BCN",
-   "destination": "CDG",
    "date": "2026-12-18",
    "status": "delayed",
    "delayMinutes": 46,
@@ -2781,6 +4091,16 @@
    "source": "FlightAware CLI airport-flights arrivals/departures Dec 18 2026"
   },
   {
+   "region": "Europe",
+   "flight": "OS258",
+   "origin": "HAM",
+   "destination": "VIE",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 46,
+   "source": "FlightAware CLI airport-flights arrivals/departures Dec 18 2026"
+  },
+  {
    "region": "UK",
    "flight": "BA45",
    "origin": "LHR",
@@ -2789,16 +4109,6 @@
    "status": "delayed",
    "delayMinutes": 46,
    "source": "FlightAware CLI history airport-flights EGLL departures 2026-12-18 (arrival delay, estimated while en route)"
-  },
-  {
-   "region": "Europe",
-   "flight": "VY3009",
-   "origin": "LPA",
-   "destination": "BCN",
-   "date": "2026-12-18",
-   "status": "delayed",
-   "delayMinutes": 45,
-   "source": "FlightAware CLI airport-flights arrivals/departures Dec 18 2026"
   },
   {
    "region": "Europe",
@@ -2822,6 +4132,16 @@
   },
   {
    "region": "Europe",
+   "flight": "V72157",
+   "origin": "MAD",
+   "destination": "MPL",
+   "date": "2026-12-18",
+   "status": "delayed",
+   "delayMinutes": 45,
+   "source": "FlightAware CLI airport-flights arrivals/departures Dec 18 2026"
+  },
+  {
+   "region": "Europe",
    "flight": "V72661",
    "origin": "MAD",
    "destination": "LYS",
@@ -2832,9 +4152,9 @@
   },
   {
    "region": "Europe",
-   "flight": "V72157",
-   "origin": "MAD",
-   "destination": "MPL",
+   "flight": "VY3009",
+   "origin": "LPA",
+   "destination": "BCN",
    "date": "2026-12-18",
    "status": "delayed",
    "delayMinutes": 45,

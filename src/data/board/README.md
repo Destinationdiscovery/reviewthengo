@@ -2,8 +2,12 @@
 
 One JSON file per day: `public/data/board/YYYY-MM-DD.json`, listed in
 `public/data/board/index.json` (dates plus the 54 launch airports).
-Day one is Dec 18, 2026: 284 verified delayed or cancelled flights
-(Europe 156 delayed / 17 cancelled, UK 49 / 34, Canada 6 / 0, USA 22 / 0),
+Day one is Dec 18, 2026: 416 verified delayed or cancelled flights
+(Europe 156 delayed / 18 cancelled, UK 55 / 36, Canada 8 / 7, USA 89 / 47),
+Canada/USA merged Dec 18, 2026 evening from the verified Canada/US dataset
+(123 of 124 rows; UA4195 DEN to DEN placeholder record excluded), plus
+Europe/UK resweep new verified rows (Europe 1 cancelled, UK 2 cancelled /
+6 delayed 3h+; unconfirmed and incomplete rows excluded),
 tracked daily from verified flight records. Public wording is
 "Delayed and cancelled flights tracked daily", with no sample language.
 
