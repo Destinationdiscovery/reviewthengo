@@ -33,6 +33,16 @@ const INITIAL_AIRPORTS = (latestIndex.airports ?? []) as Airport[];
 
 const fmt = (m: number | null) => (m == null ? "Cancelled" : `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, "0")}m late`);
 
+/* Delay colour coding (Tommy, Dec 18, 2026): red 1 hour, yellow 2 hours,
+   green 3 or more hours. Colour is never the only signal, the delay text
+   stays in the badge. */
+const badgeClass = (f: Flight) =>
+  f.status === "cancelled" ? "board-badge board-badge-cancelled"
+  : (f.delayMinutes ?? 0) >= 180 ? "board-badge board-badge-3h"
+  : (f.delayMinutes ?? 0) >= 120 ? "board-badge board-badge-2h"
+  : (f.delayMinutes ?? 0) >= 60 ? "board-badge board-badge-1h"
+  : "board-badge board-badge-under1h";
+
 export default function FlightBoard() {
   const [dates, setDates] = useState<string[]>(INITIAL_DATES);
   const [airports, setAirports] = useState<Airport[]>(INITIAL_AIRPORTS);
@@ -97,11 +107,19 @@ export default function FlightBoard() {
       {day && <p className="board-note">{day.label}. Cancelled flights first, then longest delays. Search back as the archive grows, as far as compensation deadlines allow. Times can change, so confirm with your airline.</p>}
       {error && <p>{error}</p>}
 
+      <p className="board-legend">
+        <span className="board-badge board-badge-1h">1h+</span>
+        <span className="board-badge board-badge-2h">2h+</span>
+        <span className="board-badge board-badge-3h">3h+</span>
+        <span className="board-badge board-badge-cancelled">Cancelled</span>
+        <span>Green = 3+ hours, compensation may apply.</span>
+      </p>
+
       <ul className="board-list">
         {flights.slice(0, 60).map((f, i) => (
           <li key={`${f.flight}-${f.origin}-${i}`}>
             <span><strong>{f.flight}</strong> {f.origin} to {f.destination}<br />
-              <span className={f.status === "cancelled" ? "board-cancelled" : "board-delayed"}>{fmt(f.delayMinutes)}</span>
+              <span className={badgeClass(f)}>{fmt(f.delayMinutes)}</span>
               <span className="board-meta"> · {f.region} · {f.date}</span></span>
             <a className="board-check" href="/claim-checker">I was on this flight</a>
           </li>

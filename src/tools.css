@@ -399,8 +399,13 @@ details p { margin-top: 10px; }
 .flight-board .board-note { color: var(--muted); font-size: 14px; margin: 8px 0; }
 .flight-board .board-list { list-style: none; padding: 0; margin: 0; }
 .flight-board .board-list li { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--rule); }
-.flight-board .board-cancelled { color: #b00020; font-weight: 600; }
-.flight-board .board-delayed { color: #8a5a00; font-weight: 600; }
+.flight-board .board-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; margin: 10px 0 4px; }
+.flight-board .board-badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-weight: 700; font-size: 14px; line-height: 1.5; white-space: nowrap; }
+.flight-board .board-badge-1h { background: #c62828; color: #fff; }
+.flight-board .board-badge-2h { background: #f9a825; color: #1a1a1a; }
+.flight-board .board-badge-3h { background: #137333; color: #fff; }
+.flight-board .board-badge-under1h { background: #616161; color: #fff; }
+.flight-board .board-badge-cancelled { background: #4a148c; color: #fff; }
 .flight-board .board-meta { color: var(--muted); }
 .flight-board .board-check { white-space: nowrap; border: 1px solid #137333; color: #137333; border-radius: 6px; padding: 8px 10px; text-decoration: none; font-weight: 600; }
 .flight-board .board-amounts { margin: 18px 0 0; font-size: 17px; }
