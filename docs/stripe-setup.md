@@ -82,9 +82,12 @@ Lovable. Without a token for the build, buying stays closed.
 - Notifications were replayed to the handler with real test events and a
   valid signature, because the preview endpoint only gets new code after the
   change is saved. Real delivery to the endpoint is still to be confirmed.
-- Order email: NOT working. Resend answers 403 because reviewthengo.com is
-  not a verified sending domain. Until fixed, the notification handler
-  reports failure (so it is retried) and buyers rely on the success page.
+- Historical order email failure: Resend rejected the original sender.
+  This was replaced with Lovable Emails. On 19 Dec at 17:40 UTC a fresh
+  4242 purchase completed, the order was marked paid, the success page
+  offered its pack download, and a managed sent event was recorded.
+  Tommy confirmed receipt in Outlook Junk. The email link still needs
+  a buyer-side click check; refund email receipt has not been checked.
 
 ## Go-live checklist
 
@@ -93,25 +96,24 @@ Premium stays Coming Soon and is rejected by the client and server.
 The owner approved the refund policy in /terms-of-sale: 14 days for failed
 generation/download or our material errors, not airline refusals or change
 of mind after successful download; non-waivable consumer rights remain.
-Preview checkout is enabled in `.env.development.local`. Public sales remain
-disabled until email delivery and real notification delivery are checked.
-Lovable Emails is configured for notify.reviewthengo.com, with DNS still
-verifying. Claim Pack purchase/download and refund sends now use the
+Tommy confirmed opening real sales. Production checkout visibility is enabled
+in `.env.production.local`; live checkout is on and sandbox checkout is off.
+Lovable Emails is configured for notify.reviewthengo.com, with DNS Active. Claim Pack purchase/download and refund sends now use the
 registered React Email templates and the managed email helper. No local
 email queue, email cron or generic send endpoint is needed. Other legacy
 email functions still use Resend; do not delete its key until those uses
-are separately replaced. Inbox delivery is not yet tested.
+are separately replaced. Outlook receipt was confirmed in Junk, not Inbox.
 
-- [ ] Sending domain verified so order and refund emails deliver; repeat
-      the test purchase and confirm the email link downloads.
-- [ ] Real notification delivery confirmed on the preview endpoint.
+- [x] Sending domain Active and fresh test purchase email received in Outlook Junk.
+- [ ] Buyer confirms the email download link works, and refund email receipt.
+- [x] Fresh test payment produced a paid order and sent email without replaying events.
 - [x] Terms of sale and refund policy approved by Tommy, linked from /claim-pack.
 - [x] Configure Lovable purchase/download and refund templates, authenticated preview route and per-order sends.
-- [ ] After notify.reviewthengo.com verifies, test purchase and refund email delivery. Public sales stay closed until these checks pass.
+- [x] Purchase email delivery verified after domain verification; owner approved launch.
 - [x] Tommy claims the payments account and finishes go-live in the
       Payments tab; add `charge.refunded` and `charge.dispute.created` to
       the live notification endpoint.
-- [ ] Only with Tommy's confirmation: set `CHECKOUT_TEST_ENABLED=false`,
+- [x] With Tommy's confirmation: set `CHECKOUT_TEST_ENABLED=false`,
       `CHECKOUT_ENABLED=true`, `VITE_CHECKOUT_ENABLED=true` in production
       build env, publish. Live flag no longer opens sandbox (Dec 19 fix:
       separate gates + origin/environment binding, Premium fulfilment
