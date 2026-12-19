@@ -6,7 +6,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import {
   CHECKOUT_PRICE_SPEC,
-  isCheckoutEnabled,
+  isClaimPackCheckoutVisible,
   paymentsEnvironment,
   startCheckout,
   type CheckoutTier,
@@ -73,7 +73,7 @@ export const PRICING_TIERS = [
 ] as const;
 
 export default function PricingTiers({
-  checkoutEnabled = isCheckoutEnabled(),
+  checkoutEnabled = isClaimPackCheckoutVisible(),
   packInputs = {},
 }: {
   /** Override for tests; defaults to the VITE_CHECKOUT_ENABLED build flag. */
@@ -146,6 +146,7 @@ export default function PricingTiers({
               {checkoutEnabled && tier.id === "claim-pack" ? (
                 <p>
                   <button
+                    className="btn solid"
                     type="button"
                     disabled={busyTier !== null}
                     onClick={() => buy(tier.id as CheckoutTier)}
@@ -156,10 +157,10 @@ export default function PricingTiers({
                   </button>
                 </p>
               ) : tier.id === "claim-pack-premium" ? (
-                <p><button type="button" disabled>Coming soon</button></p>
+                <p><button className="btn" type="button" disabled>Coming soon</button></p>
               ) : (
                 <p>
-                  <a href={tier.href}>{tier.cta}</a>
+                  <a className="btn" href={tier.href}>{tier.cta}</a>
                 </p>
               )}
             </div>

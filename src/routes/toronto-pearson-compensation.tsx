@@ -1,3 +1,4 @@
+import ClaimPackCTA from "@/components/site/ClaimPackCTA";
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 
@@ -8,7 +9,7 @@ const DESCRIPTION =
 const FAQ = [
   {
     q: "My flight from Toronto Pearson was cancelled, what do I do?",
-    a: "Keep your booking confirmation, boarding pass, and the cancellation notice, and note when you actually arrived at your final destination, including on any rebooked flight. If you arrived 3 hours or more late and the cancellation was within the airline's control and not needed for safety, you may be eligible for $400, $700, or $1,000 on a large airline under the APPR, depending on how late you arrived. Claim in writing within 1 year of your flight date. The airline decides your claim.",
+    a: "Keep your booking confirmation, boarding pass, and the cancellation notice, and note when you actually arrived at your final destination, including on any rebooked flight. If you arrived 3 hours or more late and the cancellation was within the airline's control and not needed for safety, you may be eligible for CAD 400, CAD 700, or CAD 1,000 on a large airline under the APPR, depending on how late you arrived. Claim in writing within 1 year of your flight date. The airline decides your claim.",
   },
   {
     q: "My Pearson flight was delayed by weather. Can I still claim?",
@@ -88,35 +89,35 @@ function TorontoPearsonCompensation() {
               <tr>
                 <td>Delay or cancellation</td>
                 <td>3 to under 6 hours late</td>
-                <td>$400</td>
-                <td>$125</td>
+                <td>CAD 400</td>
+                <td>CAD 125</td>
               </tr>
               <tr>
                 <td>Delay or cancellation</td>
                 <td>6 to under 9 hours late</td>
-                <td>$700</td>
-                <td>$250</td>
+                <td>CAD 700</td>
+                <td>CAD 250</td>
               </tr>
               <tr>
                 <td>Delay or cancellation</td>
                 <td>9 hours or more late</td>
-                <td>$1,000</td>
-                <td>$500</td>
+                <td>CAD 1,000</td>
+                <td>CAD 500</td>
               </tr>
               <tr>
                 <td>Denied boarding</td>
                 <td>Under 6 hours late</td>
-                <td colSpan={2}>$900</td>
+                <td colSpan={2}>CAD 900</td>
               </tr>
               <tr>
                 <td>Denied boarding</td>
                 <td>6 to under 9 hours late</td>
-                <td colSpan={2}>$1,800</td>
+                <td colSpan={2}>CAD 1,800</td>
               </tr>
               <tr>
                 <td>Denied boarding</td>
                 <td>9 hours or more late</td>
-                <td colSpan={2}>$2,400</td>
+                <td colSpan={2}>CAD 2,400</td>
               </tr>
             </tbody>
           </table>
@@ -169,6 +170,7 @@ function TorontoPearsonCompensation() {
           your flight date and arrival delay. It names the rule, the amount you
           may be eligible for, and your deadline.
         </p>
+        <ClaimPackCTA variant="pair" source="toronto-pearson-compensation" guideHref="/free-guide#ca" />
         <h2 className="s">Frequently asked questions.</h2>
         {FAQ.map((f) => (
           <div key={f.q}>

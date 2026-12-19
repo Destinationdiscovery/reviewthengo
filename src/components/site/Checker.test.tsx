@@ -211,13 +211,13 @@ describe("Checker component", () => {
     ).toBeNull();
   });
 
-  it("result links to travel insurance help and the matching video page", () => {
+  it("result links to the matching video page, no travel insurance", () => {
     render(<Checker />);
     pickCountry("Canada, APPR");
     setSelect("What happened to your flight?", "cancel");
     setDate("2026-11-01");
     submit();
-    expect(screen.getByText("Travel insurance help")).toBeTruthy();
+    expect(screen.queryByText("Travel insurance help")).toBeNull();
     expect(
       screen.getByText(
         "Watch: my flight was cancelled, what happens now",

@@ -61,8 +61,8 @@ replace that parameter with `automatic_tax: { enabled: true }`.
 | Name | Where | Meaning |
 |---|---|---|
 | `VITE_CHECKOUT_ENABLED` | build variable | `true` shows buy buttons and the details form; anything else shows coming soon |
-| `CHECKOUT_ENABLED` | secret | `true` allows real and test checkouts; `false` refuses all real ones |
-| `CHECKOUT_TEST_ENABLED` | secret | `true` allows test-mode checkouts only, for trial runs |
+| `CHECKOUT_ENABLED` | secret | `true` allows LIVE checkouts only (production origin); never opens sandbox |
+| `CHECKOUT_TEST_ENABLED` | secret | `true` allows sandbox checkouts only (preview/localhost origin). Set `false` before live flip |
 | `SITE_URL` | secret | base of the emailed download link |
 | `LOVABLE_API_KEY` | platform-managed secret | Lovable purchase/download and refund emails |
 
@@ -111,8 +111,11 @@ are separately replaced. Inbox delivery is not yet tested.
 - [x] Tommy claims the payments account and finishes go-live in the
       Payments tab; add `charge.refunded` and `charge.dispute.created` to
       the live notification endpoint.
-- [ ] Only with Tommy's confirmation: `CHECKOUT_ENABLED=true`,
-      `VITE_CHECKOUT_ENABLED=true`, publish.
+- [ ] Only with Tommy's confirmation: set `CHECKOUT_TEST_ENABLED=false`,
+      `CHECKOUT_ENABLED=true`, `VITE_CHECKOUT_ENABLED=true` in production
+      build env, publish. Live flag no longer opens sandbox (Dec 19 fix:
+      separate gates + origin/environment binding, Premium fulfilment
+      rejected in webhook).
 - [ ] One real USD 29 purchase, download, refund.
 - [ ] After publishing, delete the unused `create-checkout-session` and
       `stripe-webhook` edge functions that are still deployed (they refuse

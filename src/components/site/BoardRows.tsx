@@ -61,7 +61,7 @@ export function BoardAmounts() {
   return (
     <p className="board-amounts">
       <strong>Delayed 3 hours or more or cancelled?</strong> You may be owed
-      more than a meal voucher. EUR 600 / GBP 520 / CAD 1,000 / USD 2,150.{" "}
+      more than a meal voucher. EUR 600 / GBP 520 / CAD 1,000 / up to USD 2,150 if bumped.{" "}
       <a href="/claim-checker">Check free</a>. No payout is promised. The
       airline decides your claim.
     </p>

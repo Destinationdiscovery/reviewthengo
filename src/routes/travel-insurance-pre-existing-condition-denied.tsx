@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
 

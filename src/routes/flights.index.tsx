@@ -1,3 +1,4 @@
+import ClaimPackCTA from "@/components/site/ClaimPackCTA";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   REGION_ORDER,
@@ -19,7 +20,7 @@ import toolsCss from "../tools.css?url";
 const TITLE =
   "Delayed & Cancelled Flights Today by Airport | Europe, UK, Canada, USA";
 const DESCRIPTION =
-  "Delayed and cancelled flights today at 54 airports across Europe, the UK, Canada and the USA. Pick your departure airport, spot your flight, then check free if compensation may apply: EUR 600, GBP 520, CAD 1,000, USD 2,150.";
+  "Delayed and cancelled flights today at 54 airports across Europe, the UK, Canada and the USA. Pick your departure airport, spot your flight, then check free if compensation may apply: EUR 600, GBP 520, CAD 1,000, up to USD 2,150 if bumped.";
 
 export const Route = createFileRoute("/flights/")({
   head: () =>
@@ -93,6 +94,7 @@ function FlightsIndexPage() {
             No email, no account. No payout is promised. The airline decides
             your claim.
           </p>
+        <ClaimPackCTA variant="pair" source="flights.index" />
         </div>
       </section>
     </main>

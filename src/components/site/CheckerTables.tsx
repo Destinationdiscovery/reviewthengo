@@ -211,6 +211,13 @@ export function ComparisonTable() {
               <td>No fee. You keep the full amount the airline pays.</td>
             </tr>
             <tr>
+              <td><a href="/claim-pack">ReviewThenGo Claim Pack</a></td>
+              <td>USD 29 flat, no percentage</td>
+              <td>Your own costs</td>
+              <td colSpan={3}>Full amount the airline pays, minus the USD 29 pack. No payout promised.</td>
+              <td>Letter, escalation and regulator pack written for your flight. Premium coming soon.</td>
+            </tr>
+            <tr>
               <td>AirHelp</td>
               <td>35% incl. VAT</td>
               <td>Plus 15%, 50% total</td>

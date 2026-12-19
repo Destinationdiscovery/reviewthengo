@@ -6,6 +6,7 @@
 // this page needs no per-airport data of its own.
 
 import { useEffect, useMemo, useState } from "react";
+import ClaimPackCTA from "@/components/site/ClaimPackCTA";
 import { BoardFlightList, BoardLegend } from "@/components/site/BoardRows";
 import FlightSearch from "@/components/site/FlightSearch";
 import {
@@ -124,7 +125,7 @@ export default function AirportPage({ airport }: { airport: LaunchAirport }) {
             <strong>
               Delayed 3 hours or more or cancelled at {airport.iata}?
             </strong>{" "}
-            You may be owed more than a meal voucher. Under {rule.ruleName},{" "}
+            You may be due more than a meal voucher. Under {rule.ruleName},{" "}
             {rule.amounts} may apply per passenger.{" "}
             <a href="/claim-checker">Check free</a>. No payout is promised. The
             airline decides your claim.
@@ -162,6 +163,12 @@ export default function AirportPage({ airport }: { airport: LaunchAirport }) {
               </>
             ) : null}
           </p>
+        </div>
+      </section>
+
+      <section className="band">
+        <div className="wrap">
+          <ClaimPackCTA variant="compact" source="airport-page" />
         </div>
       </section>
 

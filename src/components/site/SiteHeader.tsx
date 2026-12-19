@@ -14,7 +14,6 @@ export default function SiteHeader() {
           <nav aria-label="Primary">
             <a href="/flight-status">Flights</a>
             <a href="/claim-checker">Checker</a>
-            <a className="nav-extra" href="/travel-insurance-help">Insurance</a>
             <a className="nav-extra" href="/videos">Videos</a>
             <a href="/free-guide">Guide</a>
           </nav>

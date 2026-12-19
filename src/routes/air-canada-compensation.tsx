@@ -1,3 +1,4 @@
+import ClaimPackCTA from "@/components/site/ClaimPackCTA";
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 
@@ -8,11 +9,11 @@ const DESCRIPTION =
 const FAQ = [
   {
     q: "My Air Canada flight was cancelled, what do I do?",
-    a: "Keep your booking confirmation, boarding pass, and the cancellation notice, and note when you actually arrived at your final destination, including on any rebooked flight. If you arrived 3 hours or more late and the cancellation was within Air Canada's control and not needed for safety, you may be eligible for $400, $700, or $1,000 under the APPR, depending on how late you arrived. Claim in writing within 1 year of your flight date. The airline decides your claim.",
+    a: "Keep your booking confirmation, boarding pass, and the cancellation notice, and note when you actually arrived at your final destination, including on any rebooked flight. If you arrived 3 hours or more late and the cancellation was within Air Canada's control and not needed for safety, you may be eligible for CAD 400, CAD 700, or CAD 1,000 under the APPR, depending on how late you arrived. Claim in writing within 1 year of your flight date. The airline decides your claim.",
   },
   {
     q: "My Air Canada flight was delayed 3 hours or more, can I claim?",
-    a: "You may be eligible if you arrived 3 hours or more late at your final destination and the delay was within Air Canada's control and not needed for safety. The APPR amounts on a large airline are $400 for 3 to under 6 hours late, $700 for 6 to under 9 hours, and $1,000 for 9 hours or more. Weather and other factors outside the airline's control do not pay cash compensation, though rebooking, care, and in some cases a refund may still apply.",
+    a: "You may be eligible if you arrived 3 hours or more late at your final destination and the delay was within Air Canada's control and not needed for safety. The APPR amounts on a large airline are CAD 400 for 3 to under 6 hours late, CAD 700 for 6 to under 9 hours, and CAD 1,000 for 9 hours or more. Weather and other factors outside the airline's control do not pay cash compensation, though rebooking, care, and in some cases a refund may still apply.",
   },
   {
     q: "How long do I have to claim from Air Canada?",
@@ -84,32 +85,32 @@ function AirCanadaCompensation() {
               <tr>
                 <td>Delay or cancellation</td>
                 <td>3 to under 6 hours late</td>
-                <td>$400</td>
+                <td>CAD 400</td>
               </tr>
               <tr>
                 <td>Delay or cancellation</td>
                 <td>6 to under 9 hours late</td>
-                <td>$700</td>
+                <td>CAD 700</td>
               </tr>
               <tr>
                 <td>Delay or cancellation</td>
                 <td>9 hours or more late</td>
-                <td>$1,000</td>
+                <td>CAD 1,000</td>
               </tr>
               <tr>
                 <td>Denied boarding</td>
                 <td>Under 6 hours late</td>
-                <td>$900</td>
+                <td>CAD 900</td>
               </tr>
               <tr>
                 <td>Denied boarding</td>
                 <td>6 to under 9 hours late</td>
-                <td>$1,800</td>
+                <td>CAD 1,800</td>
               </tr>
               <tr>
                 <td>Denied boarding</td>
                 <td>9 hours or more late</td>
-                <td>$2,400</td>
+                <td>CAD 2,400</td>
               </tr>
             </tbody>
           </table>
@@ -164,6 +165,7 @@ function AirCanadaCompensation() {
           your flight date and arrival delay. It names the rule, the amount you
           may be eligible for, and your deadline.
         </p>
+        <ClaimPackCTA variant="pair" source="air-canada-compensation" guideHref="/free-guide#ca" />
         <h2 className="s">Frequently asked questions.</h2>
         {FAQ.map((f) => (
           <div key={f.q}>

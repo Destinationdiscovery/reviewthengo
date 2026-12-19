@@ -35,9 +35,6 @@ export default function SiteFooter() {
               <a href="/claim-checker">Flight checker: where did your flight start?</a>
             </li>
             <li>
-              <a href="/travel-insurance-help">Travel insurance help</a>
-            </li>
-            <li>
               <a href="/videos">Watch the short videos</a>
             </li>
             <li>
@@ -77,39 +74,6 @@ export default function SiteFooter() {
             </li>
             <li>
               <a href="/disruption-watch">Disruption watch</a>
-            </li>
-            <li>
-              <a href="/travel-insurance-help">Travel insurance help</a>
-            </li>
-            <li>
-              <a href="/travel-insurance-not-working">
-                Travel insurance not working?
-              </a>
-            </li>
-            <li>
-              <a href="/travel-insurance-claim-denied">
-                Travel insurance claim denied?
-              </a>
-            </li>
-            <li>
-              <a href="/travel-insurance-claim-taking-too-long">
-                Claim taking too long?
-              </a>
-            </li>
-            <li>
-              <a href="/travel-insurance-claim-documents">
-                Claim documents checklist
-              </a>
-            </li>
-            <li>
-              <a href="/travel-insurance-pre-existing-condition-denied">
-                Pre-existing condition denied?
-              </a>
-            </li>
-            <li>
-              <a href="/missed-flight-travel-insurance">
-                Missed flight, airline or insurance?
-              </a>
             </li>
             <li>
               <a href="/videos">Watch the short videos</a>

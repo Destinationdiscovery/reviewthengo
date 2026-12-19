@@ -1,3 +1,4 @@
+import ClaimPackCTA from "@/components/site/ClaimPackCTA";
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
@@ -16,11 +17,11 @@ const FAQ = [
   },
   {
     q: "If Porter cancels my flight because of a strike, do I get compensation?",
-    a: "No cash compensation. Under Canada's APPR, a labour disruption at the airline is outside the airline's control, so the $400 to $1,000 compensation amounts do not apply to a strike cancellation. What does apply is rebooking or a refund: Porter must rebook you on its next available flight, or a partner airline's, leaving within 48 hours of your original departure time. If it cannot, you choose a refund of the unused part of your ticket or alternate travel on any airline at no extra cost. Meals and a hotel are not required by the APPR for a disruption outside the airline's control.",
+    a: "No cash compensation. Under Canada's APPR, a labour disruption at the airline is outside the airline's control, so the CAD 400 to CAD 1,000 compensation amounts do not apply to a strike cancellation. What does apply is rebooking or a refund: Porter must rebook you on its next available flight, or a partner airline's, leaving within 48 hours of your original departure time. If it cannot, you choose a refund of the unused part of your ticket or alternate travel on any airline at no extra cost. Meals and a hotel are not required by the APPR for a disruption outside the airline's control.",
   },
   {
     q: "How much compensation does Porter pay for a delayed or cancelled flight?",
-    a: "Porter is a large airline under the APPR, so for a delay or cancellation within Porter's control, not needed for safety, where you were told 14 days or less before departure, you may be eligible for $400 if you arrived 3 to under 6 hours late, $700 at 6 to under 9 hours, and $1,000 at 9 hours or more, per passenger. If you choose a refund instead of travelling on a qualifying cancellation, the APPR sets $400. Denied boarding sets $900, $1,800 or $2,400 by how late you arrive.",
+    a: "Porter is a large airline under the APPR, so for a delay or cancellation within Porter's control, not needed for safety, where you were told 14 days or less before departure, you may be eligible for CAD 400 if you arrived 3 to under 6 hours late, CAD 700 at 6 to under 9 hours, and CAD 1,000 at 9 hours or more, per passenger. If you choose a refund instead of travelling on a qualifying cancellation, the APPR sets CAD 400. Denied boarding sets CAD 900, CAD 1,800 or CAD 2,400 by how late you arrive.",
   },
   {
     q: "My Porter flight was cancelled for crew or maintenance reasons. Can I claim?",
@@ -62,9 +63,9 @@ function PorterFlightCompensation() {
         <p className="lede">
           Porter is a large airline under Canada&apos;s Air Passenger Protection
           Regulations (APPR), so the large-airline amounts apply on flights to,
-          from and within Canada. This page also tracks the Porter pilots&apos;
-          strike vote, with what it would mean for your flight if it ever
-          becomes a strike.
+          from and within Canada. Porter and ALPA reached a tentative
+          agreement on Dec 17, 2026, so no strike disruption is expected;
+          ratification is pending.
         </p>
         <p>
           Checking flight status today? See{" "}
@@ -176,37 +177,37 @@ function PorterFlightCompensation() {
               <tr>
                 <td>Delay or cancellation</td>
                 <td>3 to under 6 hours late</td>
-                <td>$400</td>
+                <td>CAD 400</td>
               </tr>
               <tr>
                 <td>Delay or cancellation</td>
                 <td>6 to under 9 hours late</td>
-                <td>$700</td>
+                <td>CAD 700</td>
               </tr>
               <tr>
                 <td>Delay or cancellation</td>
                 <td>9 hours or more late</td>
-                <td>$1,000</td>
+                <td>CAD 1,000</td>
               </tr>
               <tr>
                 <td>Cancelled, you choose a refund instead</td>
                 <td>Does not travel</td>
-                <td>$400</td>
+                <td>CAD 400</td>
               </tr>
               <tr>
                 <td>Denied boarding</td>
                 <td>Under 6 hours late</td>
-                <td>$900</td>
+                <td>CAD 900</td>
               </tr>
               <tr>
                 <td>Denied boarding</td>
                 <td>6 to under 9 hours late</td>
-                <td>$1,800</td>
+                <td>CAD 1,800</td>
               </tr>
               <tr>
                 <td>Denied boarding</td>
                 <td>9 hours or more late</td>
-                <td>$2,400</td>
+                <td>CAD 2,400</td>
               </tr>
               <tr>
                 <td>Strike or other cause outside Porter&apos;s control</td>
@@ -267,6 +268,7 @@ function PorterFlightCompensation() {
           </a>
         </div>
 
+        <ClaimPackCTA variant="pair" source="porter-flight-compensation" />
         <h2 className="s">Common questions.</h2>
         <div className="faq">
           {FAQ.map((f) => (

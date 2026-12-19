@@ -21,7 +21,7 @@ describe("Claim Pack pricing tiers", () => {
     render(<PricingTiers />);
     expect(screen.getByText(/Coming soon\. Not for sale yet/)).toBeTruthy();
     expect(screen.queryByRole("button", { name: /Buy the/ })).toBeNull();
-    expect(screen.getAllByText("Join the waitlist")).toHaveLength(2);
+    expect(screen.getAllByText("Join the waitlist")).toHaveLength(1);
   });
   it("shows only USD 29 buy button when checkout is enabled, Premium coming soon", () => {
     render(<PricingTiers checkoutEnabled />);

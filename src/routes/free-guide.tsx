@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import ClaimPackCTA from "@/components/site/ClaimPackCTA";
 import { ComparisonTable } from "@/components/site/CheckerTables";
 import { pageHead } from "@/lib/seo";
 
@@ -191,6 +192,8 @@ function FreeGuide() {
         <a href="#ca">6. Canada, APPR</a> · <a href="#us">7. USA, US DOT</a>
       </p>
 
+      <ClaimPackCTA variant="compact" source="free-guide-top" headline="Reading the free guide, or want it done for your flight?" />
+
       <h2 id="steps">1. The steps, in order</h2>
       <ol>
         <li>
@@ -282,6 +285,8 @@ function FreeGuide() {
         match your flight. Then send the letter in writing and keep proof of the
         date you sent it.
       </p>
+
+      <ClaimPackCTA variant="compact" source="free-guide-model-letter" headline="Want this letter written for your exact flight?" />
 
       <h2 id="filing-links">Where to file by country</h2>
       <p>
@@ -669,20 +674,8 @@ function FreeGuide() {
         voucher is not the same as money.
       </p>
 
-      <h2>Travel insurance problem too?</h2>
-      <p>
-        A disrupted trip can mean two claims: the airline claim in this guide,
-        and a travel insurance claim for costs the airline does not pay. If
-        your policy or claim portal is not working, see{" "}
-        <a href="/travel-insurance-not-working">
-          how to fix travel insurance not working
-        </a>
-        . If your insurer denied the claim, see{" "}
-        <a href="/travel-insurance-claim-denied">
-          what to do if your travel insurance claim is denied
-        </a>
-        , with a model appeal letter and free escalation routes.
-      </p>
+
+      <ClaimPackCTA variant="pack" source="free-guide-end" />
 
       <h2>10. What this guide is not</h2>
       <p>

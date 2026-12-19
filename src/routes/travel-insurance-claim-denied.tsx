@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import ClaimPackCTA from "@/components/site/ClaimPackCTA";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import ExplainerVideo from "@/components/site/ExplainerVideo";
 import toolsCss from "../tools.css?url";
@@ -124,6 +125,10 @@ function CopyModelLetter() {
 }
 
 export const Route = createFileRoute("/travel-insurance-claim-denied")({
+  // DORMANT Dec 19 2026: travel insurance removed from site flow until
+  // board/checker/Claim Pack proven. Content below kept for re-adding:
+  // delete this beforeLoad, restore nav/footer/sitemap links.
+  beforeLoad: () => { throw redirect({ href: "/claim-checker", statusCode: 302 }); },
   head: () =>
     pageHead({
       title: TITLE,
@@ -360,6 +365,7 @@ function TravelInsuranceClaimDenied() {
           <a href="/travel-insurance-help">travel insurance help</a>.
         </p>
 
+        <ClaimPackCTA variant="compact" source="travel-insurance-claim-denied" body="Separate from any insurance claim: if the airline delayed or cancelled your flight, the Claim Pack is the airline claim letter, escalation letters and deadline sheet." />
         <h2 className="s">Common questions.</h2>
         <div className="faq">
           {FAQ.map((f) => (

@@ -35,7 +35,7 @@ function Disclaimer() {
       <p>
         A ReviewThenGo Claim Pack is a do it yourself guide. It gives general
         information about flight delay, cancellation, denied boarding, and
-        baggage rules in Canada, the United States, and Europe. It is not legal
+        baggage rules in Europe, the UK, Canada and the USA. It is not legal
         advice.
       </p>
       <p>

@@ -23,13 +23,13 @@ export const Route = createFileRoute("/pack-download")({
 
 const ERROR_COPY: Record<string, string> = {
   invalid_token:
-    "This download link is not valid. Use the link from your order email, or contact support@reviewthengo.com.",
+    "This download link is not valid. Use the link from your order email, or contact reviewthengo@gmail.com.",
   expired:
     "This download link has expired. Reply to your order email and we will send a new one.",
   download_limit_reached:
     "This link has reached its 5 downloads. Reply to your order email if you still need the pack.",
   revoked:
-    "This download link no longer works, for example after a refund. Contact support@reviewthengo.com if you think this is wrong.",
+    "This download link no longer works, for example after a refund. Contact reviewthengo@gmail.com if you think this is wrong.",
   pack_not_ready:
     "Your pack is still being prepared. Wait a few minutes and try again; this attempt did not use one of your downloads.",
 };

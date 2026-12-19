@@ -1,3 +1,4 @@
+import ClaimPackCTA from "@/components/site/ClaimPackCTA";
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import { ComparisonTable } from "@/components/site/CheckerTables";
@@ -111,6 +112,7 @@ function DiyVsClaimsCompany() {
           No amount here is a promise you will get it. The airline decides
           your claim. General information only, not legal advice.
         </p>
+        <ClaimPackCTA variant="pair" source="diy-vs-claims-company" />
       </div>
     </main>
   );

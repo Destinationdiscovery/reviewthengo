@@ -392,3 +392,9 @@ input:focus, select:focus, textarea:focus { outline: 3px solid rgba(10,92,142,.3
   .country-option-photo .country-scope { font-size: 13px; }
   .country-option-photo .country-amount { font-size: 13px; }
 }
+
+/* Claim Pack CTA (shared, Dec 19 2026) */
+.claim-cta-card .claim-cta-photo { width: calc(100% + 56px); max-width: none; height: 130px; object-fit: cover; margin: -28px -28px 4px; border-radius: 16px 16px 0 0; }
+.claim-cta-card { overflow: hidden; }
+.claim-cta-card .btn { margin-top: auto; }
+.claim-cta-compact { margin: 24px 0; }

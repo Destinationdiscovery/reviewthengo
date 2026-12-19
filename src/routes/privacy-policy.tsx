@@ -66,6 +66,20 @@ function PrivacyPolicy() {
         not.
       </p>
 
+      <h2>2b. Claim Pack orders</h2>
+      <p>
+        If you buy the Claim Pack, the flight details you enter on the Claim
+        Pack page are sent to our server so your pack can be written, and are
+        stored with your order. Payment is taken by Stripe through Lovable
+        Payments: your card details go to the payment provider, never to this
+        site, and we receive your email address, the amount and tax paid, and
+        payment references. We use these only to generate and deliver your
+        pack, email your download link (valid 7 days, up to 5 downloads),
+        handle refunds, and keep order records. Download links are stored as
+        hashes, not as usable links. You can ask us to delete your order
+        details, subject to records we must keep for tax and payment disputes.
+      </p>
+
       <h2>3. How we use your information</h2>
       <p>
         We use this information to run and improve the site, to respond to

@@ -46,7 +46,7 @@ export type StartCheckoutResult =
   | { error: string };
 
 function siteUrl(): string {
-  return (process.env["SITE_URL"] ?? "https://reviewthengo.com").replace(/\/+$/, "");
+  return (process.env["SITE_URL"] ?? "https://www.reviewthengo.com").replace(/\/+$/, "");
 }
 
 export async function startClaimPackCheckout(args: {
@@ -55,12 +55,19 @@ export async function startClaimPackCheckout(args: {
   origin: string;
   environment: StripeEnv;
 }): Promise<StartCheckoutResult> {
-  // CHECKOUT_ENABLED opens real sales. CHECKOUT_TEST_ENABLED opens test
-  // payments only, so a test run never opens the door to real money.
+  // CHECKOUT_ENABLED opens LIVE sales only. CHECKOUT_TEST_ENABLED opens
+  // sandbox test payments only. Neither flag opens the other environment,
+  // so flipping live can never let a test card buy a real pack, and the
+  // origin must match the environment (production host = live, preview or
+  // localhost = sandbox).
+  const isProductionOrigin = /^https:\/\/([a-z0-9-]+\.)*reviewthengo\.com$/.test(args.origin);
+  const environmentMatchesOrigin =
+    args.environment === "live" ? isProductionOrigin : !isProductionOrigin;
   const open =
-    isCheckoutEnabled(process.env["CHECKOUT_ENABLED"]) ||
-    (args.environment === "sandbox" &&
-      isCheckoutEnabled(process.env["CHECKOUT_TEST_ENABLED"]));
+    environmentMatchesOrigin &&
+    (args.environment === "live"
+      ? isCheckoutEnabled(process.env["CHECKOUT_ENABLED"])
+      : isCheckoutEnabled(process.env["CHECKOUT_TEST_ENABLED"]));
   if (args.tier !== "claim-pack") return { error: "premium_coming_soon" };
   if (!open) return { error: "checkout_disabled" };
   const spec = CHECKOUT_TIERS[args.tier];
@@ -86,7 +93,8 @@ export async function startClaimPackCheckout(args: {
       !price ||
       price.unit_amount !== spec.amountCents ||
       price.currency !== spec.currency ||
-      !price.active
+      !price.active ||
+      price.type !== "one_time"
     ) {
       console.error(`Price for ${spec.tier} does not match spec ${spec.amountCents} ${spec.currency}`);
       return { error: "checkout_misconfigured" };
@@ -94,6 +102,7 @@ export async function startClaimPackCheckout(args: {
     const productId =
       typeof price.product === "string" ? price.product : price.product.id;
     const product = await stripe.products.retrieve(productId);
+    if (!product.active) return { error: "checkout_misconfigured" };
 
     const packInputsHash = await hashPackInputs(args.packInputs);
     const { data: order, error: orderError } = await supabaseAdmin
@@ -155,7 +164,7 @@ export async function ensurePackFile(orderId: string): Promise<string | null> {
     .select("id, tier, status, pack_inputs, pack_storage_path")
     .eq("id", orderId)
     .maybeSingle();
-  if (!order || order.status !== "paid" || !isCheckoutTier(order.tier)) return null;
+  if (!order || order.status !== "paid" || order.tier !== "claim-pack") return null;
   if (order.pack_storage_path) return order.pack_storage_path;
 
   let bytes: Uint8Array;
@@ -203,6 +212,9 @@ async function fulfilOrder(session: any, env: StripeEnv): Promise<void> {
   if (session.payment_status === "unpaid") return;
 
   const tier = isCheckoutTier(session.metadata?.tier) ? session.metadata.tier : null;
+  // Premium is coming soon and must never be fulfilled, even if a paid
+  // session with Premium metadata somehow exists.
+  if (tier === "claim-pack-premium") return;
   const email: string | null =
     session.customer_details?.email ?? session.customer_email ?? null;
 

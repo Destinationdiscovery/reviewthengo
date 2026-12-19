@@ -35,7 +35,7 @@ function About() {
             ReviewThenGo starts where travellers start: checking flight status
             and flight times. Spot your flight among{" "}
             <a href="/flight-status">delayed and cancelled flights today</a>,
-            then check whether a meal voucher was really all you were owed.
+            then check whether a meal voucher was really all the rule may set.
             The free checker covers the four rule sets that matter most, in
             this order: Europe EU261, UK UK261, Canada APPR and US DOT, with
             the source and the date we last checked each one, and a plain label

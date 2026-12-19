@@ -1,3 +1,4 @@
+import ClaimPackCTA from "@/components/site/ClaimPackCTA";
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 
@@ -122,6 +123,7 @@ function RefundVsCompensation() {
           . The airline decides your claim. General information only, not
           legal advice.
         </p>
+        <ClaimPackCTA variant="pair" source="refund-vs-compensation" />
       </div>
     </main>
   );

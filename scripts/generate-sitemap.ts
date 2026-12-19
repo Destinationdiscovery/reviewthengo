@@ -2,8 +2,8 @@
 // Runs via the predev / prebuild hooks in package.json. No network needed.
 // Order is global and board-first: flight status board, the 54 airport
 // pages, checker, plain language delayed and cancelled flight pages,
-// guide and claim help, then the Canada airline and airport pages, then
-// travel insurance help.
+// guide and claim help, then the Canada airline and airport pages.
+// Travel insurance pages dormant Dec 19 2026, excluded until re-added.
 // When a page content really changes, update its date. Airport pages are
 // read from public/data/board/index.json (the launch airport list the
 // daily sweeps maintain) with the newest board date as lastmod, so they
@@ -35,16 +35,6 @@ const PAGES: { path: string; lastmod: string }[] = [
   { path: "/westjet-flight-compensation", lastmod: "2026-12-18" },
   { path: "/porter-flight-compensation", lastmod: "2026-12-18" },
   { path: "/toronto-pearson-compensation", lastmod: "2026-12-18" },
-  { path: "/travel-insurance-help", lastmod: "2026-12-12" },
-  { path: "/travel-insurance-not-working", lastmod: "2026-12-12" },
-  { path: "/travel-insurance-claim-denied", lastmod: "2026-12-12" },
-  { path: "/travel-insurance-claim-documents", lastmod: "2026-12-12" },
-  {
-    path: "/travel-insurance-pre-existing-condition-denied",
-    lastmod: "2026-12-12",
-  },
-  { path: "/travel-insurance-claim-taking-too-long", lastmod: "2026-12-12" },
-  { path: "/missed-flight-travel-insurance", lastmod: "2026-12-12" },
   { path: "/disclaimer", lastmod: "2026-12-12" },
   { path: "/privacy-policy", lastmod: "2026-12-12" },
   { path: "/terms-of-sale", lastmod: "2026-12-19" },

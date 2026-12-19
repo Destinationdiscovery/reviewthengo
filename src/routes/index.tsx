@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import ClaimPackCTA from "@/components/site/ClaimPackCTA";
 import Checker from "@/components/site/Checker";
 import FlightBoard from "@/components/site/FlightBoard";
 import { pageHead, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/seo";
@@ -250,16 +251,6 @@ function Home() {
               </a>
             </div>
             <div className="tool">
-              <h3>Travel insurance not working, or claim denied?</h3>
-              <p>
-                Fix a policy, portal or silent insurer, or appeal a denied
-                claim with a model letter and free escalation routes.
-              </p>
-              <a className="btn" href="/travel-insurance-help">
-                Travel insurance help
-              </a>
-            </div>
-            <div className="tool">
               <h3>Flying at Christmas?</h3>
               <p>
                 What to do at the airport when a holiday flight goes wrong, and
@@ -295,11 +286,7 @@ function Home() {
             <a href="/do-i-get-money-back-delayed-flight">
               do I get money back for a delayed flight
             </a>{" "}
-            and{" "}
-            <a href="/travel-insurance-claim-denied">
-              travel insurance claim denied, how to appeal
-            </a>
-            .
+.
           </p>
         </div>
       </section>
@@ -318,44 +305,7 @@ function Home() {
             No percentage, no success fee, ever. You keep everything the airline
             pays you.
           </p>
-          <div className="tools pair">
-            <div className="tool">
-              <span className="chip ok">Free</span>
-              <h3>The free guide: how to claim it yourself</h3>
-              <p>
-                The steps, the evidence to gather, what to put in your letter,
-                the amounts and deadlines for Europe, the UK, Canada and the
-                USA, and what to do if the airline refuses or does not reply.
-                Free, on this site, no email, no account.
-              </p>
-              <a className="btn solid" href="/free-guide">
-                Read the free guide
-              </a>
-            </div>
-            <div className="tool">
-              <span className="chip ok">{isClaimPackCheckoutVisible() ? "USD 29" : "Coming soon"}</span>
-              <h3>The Claim Pack</h3>
-              <p>
-                A letter written for your exact flight, the escalation letters,
-                the regulator pack and a deadline sheet. You send it. If the
-                airline pays, the whole amount is yours. We take no percentage,
-                ever.
-              </p>
-              <p>
-                {isClaimPackCheckoutVisible()
-                  ? "USD 29 one time. PDF and editable DOCX. No payout is promised. Premium is coming soon."
-                  : "Coming soon. Public sales stay closed while delivery checks are completed."}
-              </p>
-              <a className="btn" href="/claim-pack">
-                {isClaimPackCheckoutVisible() ? "Get the Claim Pack" : "See what is coming"}
-              </a>
-            </div>
-          </div>
-          <p className="hint">
-            {isClaimPackCheckoutVisible()
-              ? "Claim Pack: USD 29 one time. Premium and the Money Guide are coming soon and not for sale."
-              : "The Claim Pack and the Money Guide are coming soon. Public sales are not open yet."}
-          </p>
+          <ClaimPackCTA variant="pair" source="home" />
         </div>
       </section>
 

@@ -62,7 +62,7 @@ function CheckoutSuccessPage() {
     <main>
       <div className="wrap toolhead">
         <p className="eyebrow">Claim Pack</p>
-        <h1>Thank you. Payment received.</h1>
+        <h1>{status?.status === "paid" ? "Thank you. Payment received." : "Confirming your payment."}</h1>
         {status?.status === "paid" ? (
           <>
             <p className="lede">
@@ -86,7 +86,7 @@ function CheckoutSuccessPage() {
           <p className="lede">
             Your payment is still being confirmed. Your download link will
             arrive by email shortly. If it does not arrive within an hour,
-            contact support@reviewthengo.com and we will sort it out.
+            contact reviewthengo@gmail.com and we will sort it out.
           </p>
         ) : (
           <p className="lede">Confirming your payment, one moment...</p>

@@ -7,10 +7,11 @@
 // email before the result, nothing typed is sent or saved. Result wording
 // comes from src/lib/checker.ts, which uses the exact templates Tommy
 // approved on 9 Dec 2026. Eligible results link to the free guide on this
-// site. The Claim Pack and Money Guide are coming soon and are not for sale,
+// site. The Claim Pack is coming soon and are not for sale,
 // so nothing here sells anything or takes payment.
 
 import { useRef, useState, type FormEvent } from "react";
+import ClaimPackCTA from "@/components/site/ClaimPackCTA";
 import WaitlistForm from "@/components/site/WaitlistForm";
 import { trackSiteEvent } from "@/lib/site";
 import { isClaimPackCheckoutVisible } from "@/lib/stripe";
@@ -291,9 +292,7 @@ export function CheckerResultCard({
               Model claim letter
             </a>
           </div>
-          <p className="hint">
-            <a href="/claim-pack">{isClaimPackCheckoutVisible() ? "Claim Pack (USD 29)" : "Claim Pack (USD 29, coming soon)"}</a> with a letter written for this exact flight. Premium is coming soon and not for sale.
-          </p>
+          <ClaimPackCTA variant="compact" source="checker-eligible" showGuide={false} guideHref={`/free-guide#${result.pack}`} />
         </div>
       ) : result.eligible === false ? (
         <div className="pack-cta">
@@ -326,23 +325,8 @@ export function CheckerResultCard({
           your country while you gather it.
         </p>
       )}
-      <div className="pack-cta">
-        <h3>More free help</h3>
-        <p>
-          A flight problem can also be a travel insurance problem, for prepaid
-          costs the airline does not pay. The two claims are different, and you
-          cannot be paid twice for the same loss.
-        </p>
-        <div className="btns">
-          <a className="btn" href="/travel-insurance-help">
-            Travel insurance help
-          </a>
-          <a className="btn" href={videoPage.href}>
-            {videoPage.label}
-          </a>
-        </div>
-      </div>
-      <WaitlistForm source="checker-result" deadline={result.deadline} />
+      <p className="hint"><a href={videoPage.href}>{videoPage.label}</a></p>
+      {isClaimPackCheckoutVisible() ? null : <WaitlistForm source="checker-result" deadline={result.deadline} />}
       <p className="hint">
         Nothing you type is sent or saved. It runs in your browser.
       </p>

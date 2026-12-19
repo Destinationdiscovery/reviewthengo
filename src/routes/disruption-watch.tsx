@@ -1,3 +1,4 @@
+import ClaimPackCTA from "@/components/site/ClaimPackCTA";
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 
@@ -28,7 +29,7 @@ function DisruptionWatch() {
         <p className="eyebrow">Delayed flights today and cancelled flights today</p>
         <h1>Disruption watch: delayed and cancelled flights</h1>
         <p className="lede">
-          Checked Dec 12, 2026. Strikes, shutdowns, and cancellations that
+          Checked Dec 18, 2026. Strikes, shutdowns, and cancellations that
           affect flights in Europe, the UK, Canada and the USA, listed with
           dates while they are happening. Every item below carries the date it
           was last checked, and past items are labelled as past, so a stale item
@@ -198,10 +199,10 @@ function DisruptionWatch() {
           </a>
         </div>
         <p className="hint">
-          Page checked Dec 18, 2026. Porter item updated Dec 18, 2026,
-          2026. The airline decides your claim. General information only, not
+          Page checked Dec 18, 2026. Porter item updated Dec 18, 2026. The airline decides your claim. General information only, not
           legal advice.
         </p>
+        <ClaimPackCTA variant="compact" source="disruption-watch" />
       </div>
     </main>
   );

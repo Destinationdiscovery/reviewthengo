@@ -1,3 +1,4 @@
+import ClaimPackCTA from "@/components/site/ClaimPackCTA";
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
@@ -12,7 +13,7 @@ const WESTJET_CLAIMS_URL =
 const FAQ = [
   {
     q: "How much compensation does WestJet pay for a delayed flight?",
-    a: "WestJet is a large airline under Canada's APPR. For a delay or cancellation within WestJet's control, not needed for safety, where you were told 14 days or less before departure, you may be eligible for $400 if you arrived 3 to under 6 hours late, $700 at 6 to under 9 hours, and $1,000 at 9 hours or more, per passenger. If you choose a refund instead of travelling on a qualifying cancellation, the APPR sets $400. Denied boarding sets $900, $1,800 or $2,400 by how late you arrive.",
+    a: "WestJet is a large airline under Canada's APPR. For a delay or cancellation within WestJet's control, not needed for safety, where you were told 14 days or less before departure, you may be eligible for CAD 400 if you arrived 3 to under 6 hours late, CAD 700 at 6 to under 9 hours, and CAD 1,000 at 9 hours or more, per passenger. If you choose a refund instead of travelling on a qualifying cancellation, the APPR sets CAD 400. Denied boarding sets CAD 900, CAD 1,800 or CAD 2,400 by how late you arrive.",
   },
   {
     q: "How do I file a WestJet compensation claim?",
@@ -24,7 +25,7 @@ const FAQ = [
   },
   {
     q: "WestJet cancelled my flight because of weather. Do I get compensation?",
-    a: "No cash compensation. Weather is outside the airline's control under the APPR, so the $400 to $1,000 amounts do not apply, and WestJet is not required to provide meals or a hotel. What does apply is rebooking or a refund: WestJet must rebook you on its next available flight, or a partner airline's, leaving within 48 hours of your original departure time, or let you choose a refund of the unused part of your ticket or alternate travel if it cannot. A labour disruption is treated the same way, outside the airline's control.",
+    a: "No cash compensation. Weather is outside the airline's control under the APPR, so the CAD 400 to CAD 1,000 amounts do not apply, and WestJet is not required to provide meals or a hotel. What does apply is rebooking or a refund: WestJet must rebook you on its next available flight, or a partner airline's, leaving within 48 hours of your original departure time, or let you choose a refund of the unused part of your ticket or alternate travel if it cannot. A labour disruption is treated the same way, outside the airline's control.",
   },
   {
     q: "Can I claim expenses as well as compensation from WestJet?",
@@ -87,37 +88,37 @@ function WestJetFlightCompensation() {
               <tr>
                 <td>Delay or cancellation</td>
                 <td>3 to under 6 hours late</td>
-                <td>$400</td>
+                <td>CAD 400</td>
               </tr>
               <tr>
                 <td>Delay or cancellation</td>
                 <td>6 to under 9 hours late</td>
-                <td>$700</td>
+                <td>CAD 700</td>
               </tr>
               <tr>
                 <td>Delay or cancellation</td>
                 <td>9 hours or more late</td>
-                <td>$1,000</td>
+                <td>CAD 1,000</td>
               </tr>
               <tr>
                 <td>Cancelled, you choose a refund instead</td>
                 <td>Does not travel</td>
-                <td>$400</td>
+                <td>CAD 400</td>
               </tr>
               <tr>
                 <td>Denied boarding</td>
                 <td>Under 6 hours late</td>
-                <td>$900</td>
+                <td>CAD 900</td>
               </tr>
               <tr>
                 <td>Denied boarding</td>
                 <td>6 to under 9 hours late</td>
-                <td>$1,800</td>
+                <td>CAD 1,800</td>
               </tr>
               <tr>
                 <td>Denied boarding</td>
                 <td>9 hours or more late</td>
-                <td>$2,400</td>
+                <td>CAD 2,400</td>
               </tr>
             </tbody>
           </table>
@@ -247,6 +248,7 @@ function WestJetFlightCompensation() {
           handy.
         </p>
 
+        <ClaimPackCTA variant="pair" source="westjet-flight-compensation" />
         <h2 className="s">Common questions.</h2>
         <div className="faq">
           {FAQ.map((f) => (

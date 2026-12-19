@@ -1,3 +1,4 @@
+import ClaimPackCTA from "@/components/site/ClaimPackCTA";
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import ExplainerVideo from "@/components/site/ExplainerVideo";
@@ -6,7 +7,7 @@ import toolsCss from "../tools.css?url";
 const TITLE =
   "Delayed or Cancelled Flight Videos: Plain Answers | ReviewThenGo";
 const DESCRIPTION =
-  "Short videos for delayed flights today and cancelled flights today: what happens next, flight delayed compensation, and travel insurance claim denied. Captions and transcripts included.";
+  "Short videos for delayed flights today and cancelled flights today: what happens next and flight delayed compensation. Captions and transcripts included.";
 
 const FAQ = [
   {
@@ -16,10 +17,6 @@ const FAQ = [
   {
     q: "Where do I check my own flight?",
     a: "Spot it on the delayed and cancelled flights today board at reviewthengo.com/flight-status, then use the one flight checker. It asks where did your flight start, Europe, the UK, Canada or the USA, then only that rule's questions. It is free and nothing you type is sent or saved.",
-  },
-  {
-    q: "What if my travel insurance claim was denied?",
-    a: "Watch the appeal video, then read the travel insurance claim denied page for the step by step appeal, a model letter, and the free escalation routes in Europe, the UK, Canada, and the USA.",
   },
 ];
 
@@ -53,19 +50,7 @@ const VIDEOS = [
     transcript:
       "Do I get money back for a delayed flight? Sometimes, yes, and the amount can be more than your ticket. It depends on how late you arrive at your final destination, not just when you took off. In Canada, compensation may apply when you arrive three hours late or more, and the reason was within the airline's control. The longer the delay, the higher it can go. Weather and safety issues can change the answer, so the details matter. You may also be owed meals, a hotel, or a refund if you choose not to travel after a long delay. Keep proof of your actual arrival time, your boarding pass, and every receipt. Then check your delay free at ReviewThenGo.com, before the deadline passes.",
   },
-  {
-    heading: "Watch: travel insurance claim denied, how to appeal",
-    src: "/videos/travel-insurance-claim-denied.mp4",
-    poster: "/videos/travel-insurance-claim-denied-poster.jpg",
-    label: "Video: travel insurance claim denied, how to appeal",
-    durationText: "48 seconds",
-    summary:
-      "Read the exact denial reason, gather proof, appeal point by point, ask for the final decision in writing, then escalate for free.",
-    pageHref: "/travel-insurance-claim-denied",
-    pageLabel: "Read: travel insurance claim denied, what to do",
-    transcript:
-      "Travel insurance claim denied? Do not stop at the first no. Many denials come down to missing paperwork, a deadline, or a policy section that does not fit your facts. Read the denial letter, and find the exact reason and the policy section they used. Then gather your proof: receipts, medical notes, airline messages, booking confirmations, and a simple timeline of what happened. Write a short, calm appeal that answers that reason point by point, and attach the missing documents. Keep copies of everything you send. If the insurer still says no, ask for the final decision in writing. Then you can escalate to the ombudsman or regulator for your country. Start with the free guide at ReviewThenGo.com.",
-  },
+
 ];
 
 export const Route = createFileRoute("/videos")({
@@ -93,7 +78,7 @@ function VideosPage() {
         <h1>Delayed or cancelled? Short videos, plain answers.</h1>
         <p className="lede">
           A meal voucher is not the whole story. Flight cancelled, flight
-          delayed, or travel insurance claim denied? Start with the short video
+          delayed? Start with the short video
           for your problem, then read the full page under it. Where your flight
           started, Europe, the UK, Canada or the USA, decides which rule to
           check. Captions are on screen, transcripts are included, and every
@@ -105,9 +90,6 @@ function VideosPage() {
           </a>
           <a className="btn" href="/claim-checker">
             Check my flight, free
-          </a>
-          <a className="btn" href="/travel-insurance-help">
-            Travel insurance help
           </a>
         </div>
       </div>
@@ -137,11 +119,10 @@ function VideosPage() {
         <p>
           This section grows as new explainers are made, one real question at a
           time. Until then, the{" "}
-          <a href="/free-guide">free guide</a> covers the claim steps in full,
-          and <a href="/travel-insurance-help">travel insurance help</a> covers
-          the insurance side.
+          <a href="/free-guide">free guide</a> covers the claim steps in full.
         </p>
 
+        <ClaimPackCTA variant="pair" source="videos" />
         <h2 className="s">Common questions.</h2>
         <div className="faq">
           {FAQ.map((f) => (
@@ -154,7 +135,7 @@ function VideosPage() {
 
         <p className="hint">
           Videos checked Dec 12, 2026. General information only, not legal
-          advice. The airline or insurer decides your claim, and no video here
+          advice. The airline decides your claim, and no video here
           promises a payout.
         </p>
       </div>
