@@ -1,15 +1,19 @@
 // Claim Pack pricing tiers. Coming soon by default: buy buttons only appear
-// when VITE_CHECKOUT_ENABLED=true at build time, and the
-// create-checkout-session edge function refuses unless its own
-// CHECKOUT_ENABLED secret is also "true". Until both are on, nothing here
+// when VITE_CHECKOUT_ENABLED=true at build time, and the checkout server
+// function refuses unless its own CHECKOUT_ENABLED secret is also "true". Until both are on, nothing here
 // is for sale, there is no checkout, and no payment is taken.
 
-import { useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import {
+  CHECKOUT_PRICE_SPEC,
   isCheckoutEnabled,
+  paymentsEnvironment,
   startCheckout,
   type CheckoutTier,
 } from "@/lib/stripe";
+
+const ClaimPackCheckout = lazy(() => import("./ClaimPackCheckout"));
+
 const CHECKOUT_ERROR_COPY: Record<string, string> = {
   pack_details_invalid:
     "Fill in the required flight details above first, so your pack can be written for your flight. Nothing was charged.",
@@ -70,17 +74,30 @@ export default function PricingTiers({
 }: {
   /** Override for tests; defaults to the VITE_CHECKOUT_ENABLED build flag. */
   checkoutEnabled?: boolean;
-  /** Pack answers collected before checkout, sent to our edge function only. */
+  /** Pack answers collected before checkout, sent to our own server only. */
   packInputs?: Record<string, unknown>;
 } = {}) {
   const [busyTier, setBusyTier] = useState<CheckoutTier | null>(null);
   const [error, setError] = useState("");
 
+  const [checkout, setCheckout] = useState<{
+    tier: CheckoutTier;
+    clientSecret: string;
+  } | null>(null);
+  const checkoutRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (checkout) checkoutRef.current?.scrollIntoView({ block: "start" });
+  }, [checkout]);
+
   async function buy(tier: CheckoutTier) {
     setBusyTier(tier);
     setError("");
+    setCheckout(null);
     try {
-      await startCheckout(tier, packInputs);
+      const clientSecret = await startCheckout(tier, packInputs);
+      setCheckout({ tier, clientSecret });
+      setBusyTier(null);
     } catch (err) {
       setBusyTier(null);
       const code = err instanceof Error ? err.message : "";
@@ -145,6 +162,31 @@ export default function PricingTiers({
         {error ? (
           <p className="note" role="alert">
             {error}
+          </p>
+        ) : null}
+        {checkout ? (
+          <div className="card" ref={checkoutRef} data-testid="claim-pack-checkout">
+            <h3>
+              Secure checkout: {CHECKOUT_PRICE_SPEC[checkout.tier].name},{" "}
+              {CHECKOUT_PRICE_SPEC[checkout.tier].display}
+            </h3>
+            <Suspense fallback={<p className="note">Opening secure checkout...</p>}>
+              <ClaimPackCheckout
+                key={checkout.clientSecret}
+                clientSecret={checkout.clientSecret}
+              />
+            </Suspense>
+            <p>
+              <button type="button" onClick={() => setCheckout(null)}>
+                Cancel checkout
+              </button>
+            </p>
+          </div>
+        ) : null}
+        {checkoutEnabled && paymentsEnvironment() === "sandbox" ? (
+          <p className="note" role="status">
+            Test mode. Payments made here use test cards only and no real
+            money is taken.
           </p>
         ) : null}
         {checkoutEnabled ? (

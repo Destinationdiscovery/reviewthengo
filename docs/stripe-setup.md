@@ -1,213 +1,109 @@
-# ReviewThenGo Stripe checkout setup
+# ReviewThenGo Claim Pack payments
 
-Claim Pack USD 29, Claim Pack Premium USD 99, Stripe Checkout plus Supabase
-edge functions. The code is built key-ready and disabled. Nothing is for
-sale, no checkout is reachable, and no payment can be taken until every
-step below is done and both enable flags are turned on deliberately.
+Claim Pack USD 29, Claim Pack Premium USD 99, one-time, sold through
+Lovable Payments (Stripe, managed by Lovable). There are no payment keys,
+price IDs or webhook secrets to copy anywhere: Lovable provisions them.
+Nothing is for sale until both enable flags are turned on deliberately.
 
-How it works once live:
+## How it works
 
-1. Buyer clicks Buy on /claim-pack. The browser asks the
-   `create-checkout-session` edge function for a Stripe Checkout URL and
-   redirects. Pack answers go to our edge function only; Stripe metadata
-   carries the tier, order ID, and a hash of the answers.
-2. Stripe hosts the payment page. Card details never touch this site.
-3. `stripe-webhook` verifies the Stripe signature, is idempotent on the
-   event ID, marks the order paid, creates a download token (only its hash
-   is stored, 7 days, max 5 downloads), and emails the download link
-   through Resend.
+1. Buyer fills in the flight details on /claim-pack and clicks Buy. The
+   browser calls the `createClaimPackCheckout` server function
+   (`src/lib/payments.functions.ts`). It refuses unless checkout is enabled,
+   the pack can be generated from the answers, and the checker shows the
+   flight as possibly eligible. Pack answers stay in our database; the
+   payment provider gets the tier, order ID and a hash of the answers.
+2. The payment form opens on the page (embedded checkout). Card details
+   never touch this site.
+3. Payment notifications arrive at `/api/public/payments/webhook`
+   (`src/routes/api/public/payments/webhook.ts`). The signature is verified,
+   handling is idempotent on the event ID (`stripe_events`), the order is
+   marked paid, the pack zip (PDF and DOCX) is generated into the private
+   `claim-packs` bucket, a download token is created (hash only, 7 days,
+   max 5 downloads) and the link is emailed through Resend. Logic:
+   `src/lib/claim-pack-orders.server.ts`.
 4. The success page (`/checkout-success`) polls for the paid order and
    shows a download button. The emailed link (`/pack-download`) is the
-   durable copy. `download-pack` checks expiry, count, and revocation,
-   then returns a 10 minute signed URL for the private pack file.
+   durable copy. The `download-pack` edge function checks expiry, count and
+   revocation, then returns a 10 minute signed URL.
 5. A refund or chargeback revokes every download token on the order and
-   emails the buyer on refund.
+   emails the buyer on refund. A later or repeated payment notification
+   never reopens a refunded order.
 
-## Step 1: Stripe account (Tommy only)
+Events used: `checkout.session.completed`,
+`checkout.session.async_payment_succeeded`, `checkout.session.expired`,
+`charge.refunded`, `charge.dispute.created`. The last two were added to the
+test notification endpoint with the payments tool and must be added to the
+live endpoint after go-live.
 
-1. Create the Stripe account at stripe.com in the business name that will
-   receive payouts. Complete identity verification and add the bank
-   account for payouts. Nobody else can do this step.
-2. In Stripe settings, set the public business name, support email
-   (support@reviewthengo.com), statement descriptor, and receipt settings.
-   Turn on email receipts if wanted; our download email is separate.
-3. Stay in test mode (the toggle in the Stripe dashboard) for steps 2 to 7.
-   Test mode has its own products, prices, keys, and webhook secret. Live
-   mode repeats the same setup with live values in step 8.
+## Products
 
-## Step 2: Products and prices, test mode first
-
-In Stripe dashboard, Product catalogue, create two products:
-
-| Product | Price | Type |
+| Product ID | Price ID | Amount |
 |---|---|---|
-| Claim Pack | USD 29.00 | One time |
-| Claim Pack Premium | USD 99.00 | One time |
+| `claim_pack` | `claim_pack_onetime` | USD 29.00 one time |
+| `claim_pack_premium` | `claim_pack_premium_onetime` | USD 99.00 one time |
 
-- Currency USD for both. No recurring price, no trial.
-- Set each product's tax code to a digital goods / electronically supplied
-  services code (Stripe Tax product tax code, for example "Digital goods"
-  or the closest software/services code your accountant confirms). This
-  decides how Stripe Tax treats the sale.
-- After creating each price, copy its price ID (starts with `price_`).
-  Price IDs are not secret, but they still go in Supabase secrets, not in
-  the repo, so test and live can differ without a code change.
-- The edge function checks the price behind each ID is exactly USD 29.00 /
-  USD 99.00 and active before creating a session, so a wrong ID fails
-  closed instead of selling at the wrong amount.
+Tax code on both: `txcd_10503000` (digital documents, downloadable, non
+subscription, permanent rights). Checkout checks the price is exactly the
+spec amount and active before starting, so a changed price fails closed.
 
-Optional, in Stripe settings: enable Adaptive Pricing if local currency
-display at checkout (EUR, GBP, CAD) is wanted, and enable Apple Pay /
-Google Pay under payment methods. Adaptive Pricing also needs the
-`STRIPE_ADAPTIVE_PRICING_ENABLED` secret set to `true`.
+## Tax
 
-## Step 3: Stripe Tax, registrations, filing responsibility
+Checkout sessions use full compliance handling
+(`managed_payments: { enabled: true }`): tax is calculated, collected, filed
+and remitted for the seller for buyers in about 80 countries, with fraud,
+dispute and transaction support handled too. Cost: +3.5% per transaction on
+top of standard fees. Buyers see `LINK.COM*` plus the business name on their
+statement. To switch to calculate-and-collect only (+0.5%, seller files),
+replace that parameter with `automatic_tax: { enabled: true }`.
 
-Stripe Tax calculates tax; it does not register or file for you. With
-Stripe direct, Tommy is the merchant. Before live sales:
+## Flags and secrets
 
-1. Talk to an accountant about where registration is required for digital
-   goods sold to consumers: EU VAT (OSS scheme), UK VAT, Canada GST/HST
-   (and Quebec QST), and US state sales tax nexus. This is the known
-   trade-off of Stripe direct versus a merchant of record.
-2. In Stripe dashboard, Tax settings: set the origin address, default tax
-   code, and add each registration (country/state, registration number,
-   start date) once it exists. Stripe Tax only collects where a
-   registration is active.
-3. Decide filing: Stripe Tax reporting plus accountant filing, or a
-   Stripe filing partner. Set a calendar reminder for each filing period.
-4. Only then set the `STRIPE_AUTOMATIC_TAX_ENABLED` secret to `true`.
-   With it on, checkout collects the billing address and shows tax before
-   payment. With it off, no tax is calculated or shown.
+| Name | Where | Meaning |
+|---|---|---|
+| `VITE_CHECKOUT_ENABLED` | build variable | `true` shows buy buttons and the details form; anything else shows coming soon |
+| `CHECKOUT_ENABLED` | secret | `true` allows real and test checkouts; `false` refuses all real ones |
+| `CHECKOUT_TEST_ENABLED` | secret | `true` allows test-mode checkouts only, for trial runs |
+| `SITE_URL` | secret | base of the emailed download link |
+| `RESEND_API_KEY`, `EMAIL_FROM` | secrets | order and refund emails |
 
-## Step 4: Supabase migration and edge functions
+`VITE_PAYMENTS_CLIENT_TOKEN` (in `.env.development`, test) is written by
+Lovable. Without a token for the build, buying stays closed.
 
-1. Apply the migration `supabase/migrations/20261218220000_claim_pack_orders.sql`
-   to the Supabase project (Lovable/Supabase migration flow, or
-   `supabase db push`). It creates `orders`, `download_tokens`,
-   `stripe_events` (all private, RLS on, no public policies) and the
-   private `claim-packs` storage bucket.
-2. Deploy the three edge functions: `create-checkout-session`,
-   `stripe-webhook`, `download-pack` (Lovable deploy, or
-   `supabase functions deploy <name>`). `supabase/config.toml` already sets
-   `verify_jwt = false` for all three: the webhook authenticates by Stripe
-   signature, checkout creation is gated by the `CHECKOUT_ENABLED` secret,
-   downloads authenticate by token.
+## Test run, 19 Dec 2026 (test mode)
 
-## Step 5: Secrets
+- Card 4242 4242 4242 4242: USD 29 paid, order marked paid, pack generated,
+  zip downloaded from the success page; PDF and DOCX open and carry the
+  buyer's name and flight.
+- Card 4000 0000 0000 0002: declined in the form, no paid order.
+- Refund: order marked refunded, all links revoked, download answers
+  `revoked`. Repeated refund notification acknowledged as duplicate. Payment
+  notification replayed after the refund did not reopen the order.
+- Wrong signature: refused (400).
+- Notifications were replayed to the handler with real test events and a
+  valid signature, because the preview endpoint only gets new code after the
+  change is saved. Real delivery to the endpoint is still to be confirmed.
+- Order email: NOT working. Resend answers 403 because reviewthengo.com is
+  not a verified sending domain. Until fixed, the notification handler
+  reports failure (so it is retried) and buyers rely on the success page.
 
-Set these in Supabase, Edge Functions, Secrets. Names only here; values
-never go in chat, the repo, or any `VITE_` variable.
+## Go-live checklist
 
-| Secret | Value |
-|---|---|
-| `STRIPE_SECRET_KEY` | Stripe secret key for the current mode (test first) |
-| `STRIPE_WEBHOOK_SECRET` | Signing secret of the webhook endpoint from step 6 |
-| `STRIPE_PRICE_CLAIM_PACK` | Price ID of the USD 29 Claim Pack price |
-| `STRIPE_PRICE_PREMIUM` | Price ID of the USD 99 Premium price |
-| `CHECKOUT_ENABLED` | `false` until go-live, then `true` |
-| `STRIPE_AUTOMATIC_TAX_ENABLED` | `true` only after step 3 registrations exist |
-| `STRIPE_ADAPTIVE_PRICING_ENABLED` | `true` only if Adaptive Pricing is on in Stripe |
-| `SITE_URL` | `https://reviewthengo.com` (success, cancel, download links) |
-| `RESEND_API_KEY` | Already used by send-email; confirm it is set |
-| `EMAIL_FROM` | Sender for order email, for example support@reviewthengo.com |
+- [ ] Sending domain verified so order and refund emails deliver; repeat
+      the test purchase and confirm the email link downloads.
+- [ ] Real notification delivery confirmed on the preview endpoint.
+- [ ] Terms of sale and refund policy pages live and linked.
+- [ ] Tommy claims the payments account and finishes go-live in the
+      Payments tab; add `charge.refunded` and `charge.dispute.created` to
+      the live notification endpoint.
+- [ ] Only with Tommy's confirmation: `CHECKOUT_ENABLED=true`,
+      `VITE_CHECKOUT_ENABLED=true`, publish.
+- [ ] One real USD 29 purchase, download, refund.
+- [ ] After publishing, delete the unused `create-checkout-session` and
+      `stripe-webhook` edge functions that are still deployed (they refuse
+      every request).
 
-Already present for other functions and reused: `SUPABASE_URL`,
-`SUPABASE_SERVICE_ROLE_KEY`.
-
-In Lovable, project environment variables (frontend, build time):
-
-| Variable | Value |
-|---|---|
-| `VITE_CHECKOUT_ENABLED` | unset or `false` until go-live, then `true` |
-
-That is the only frontend flag. There is no Stripe publishable key in the
-frontend because Checkout is hosted by Stripe; the browser only follows
-the redirect URL. Never add a secret key as a `VITE_` variable: anything
-`VITE_` is shipped to every visitor.
-
-## Step 6: Webhook endpoint
-
-In Stripe dashboard, Developers, Webhooks, add an endpoint (test mode
-first):
-
-- URL: `https://<supabase-project-ref>.supabase.co/functions/v1/stripe-webhook`
-  (the project ref is in the Supabase project settings; it is the same host
-  the other edge functions use).
-- Events to send, exactly these four:
-  - `checkout.session.completed`
-  - `checkout.session.expired`
-  - `charge.refunded`
-  - `charge.dispute.created`
-- Copy the endpoint signing secret into the `STRIPE_WEBHOOK_SECRET`
-  Supabase secret. Test and live endpoints have different secrets.
-
-## Step 7: Test card flow, end to end in test mode
-
-Set `CHECKOUT_ENABLED=true` in Supabase secrets and
-`VITE_CHECKOUT_ENABLED=true` in a preview build only. Then:
-
-1. Open /claim-pack, click Buy the Claim Pack. Stripe Checkout shows
-   USD 29.00 (plus tax if Stripe Tax is on and a registration covers the
-   test address).
-2. Pay with test card `4242 4242 4242 4242`, any future expiry, any CVC,
-   any postal code. Success page shows the download button; the order
-   email arrives with the download link.
-3. Download from both links. Confirm the pack file opens, the count goes
-   down, and the 6th download on one link is refused.
-4. Repeat for Premium at USD 99.00.
-5. Cancel a checkout: back on /claim-pack, no order paid, no email.
-6. Declined test card `4000 0000 0000 0002`: no download, no paid order.
-7. In Stripe, resend the `checkout.session.completed` webhook event:
-   still one order, one email (idempotency).
-8. Refund the test payment in Stripe: download links stop working, refund
-   email arrives.
-9. Check the `orders` row: tier, email, amount, tax, payment intent ID.
-   Check `download_tokens`: hash only, no readable token.
-10. Mobile check on a phone, including Apple Pay / Google Pay if enabled.
-
-Pack file note: after payment the webhook generates the buyer's pack from
-the answers stored on the order and saves one zip (complete pack as PDF and
-DOCX, plus each document in both formats) to the private `claim-packs`
-bucket, then sets `orders.pack_storage_path`. If that fails, `download-pack`
-retries generation; until the file exists a download answers
-`pack_not_ready` and does not burn a download. Checkout refuses to start
-(`pack_details_invalid` / `pack_not_eligible`) unless the pack can be
-generated from the buyer's answers, so nobody pays for a pack that cannot
-be written.
-
-The edge functions use `supabase/functions/_shared/claimPackBundle.js`, a
-generated copy of `src/lib/claim-pack`. After changing the generator or
-`src/lib/checker.ts`, run `bun run build:pack-bundle` and redeploy the three
-functions. `claim-pack-bundle.test.ts` fails when the bundle is stale.
-
-Bucket note: on Lovable Cloud the `claim-packs` bucket is created with the
-storage tool, not by the migration, so the applied migration is the same
-SQL without the bucket row.
-
-## Step 8: Go-live checklist
-
-- [ ] Accountant confirms tax registrations and filing (step 3).
-- [ ] Terms of sale and refund policy pages live and linked at checkout
-      (30 day refund wording from the Dec 18 spec, no payout guarantee).
-- [ ] Live mode products/prices created (USD 29 / USD 99), live price IDs
-      in `STRIPE_PRICE_CLAIM_PACK` / `STRIPE_PRICE_PREMIUM`.
-- [ ] Live `STRIPE_SECRET_KEY` in Supabase secrets.
-- [ ] Live webhook endpoint created with the four events, live signing
-      secret in `STRIPE_WEBHOOK_SECRET`.
-- [ ] `STRIPE_AUTOMATIC_TAX_ENABLED` matches the registrations in place.
-- [ ] Pack generation proven: test purchase downloads PDF and DOCX.
-- [ ] Set `CHECKOUT_ENABLED=true` (Supabase) and
-      `VITE_CHECKOUT_ENABLED=true` (Lovable), then publish.
-- [ ] Tommy makes one real USD 29 purchase, downloads, refunds it, and
-      confirms the refund email, revoked link, payout, and tax report.
-- [ ] Only then announce. To stop sales fast, set either enable flag back
-      to `false`: frontend flag removes buy buttons on next publish, the
-      Supabase secret stops new sessions immediately.
-
-## Publish click
-
-Code changes reach the live site only when Tommy clicks Publish in
-Lovable. Setting `VITE_CHECKOUT_ENABLED=true` also needs a publish to take
-effect, because it is baked in at build time. Supabase secrets and edge
-functions take effect on deploy, with no publish needed.
+The `download-pack` edge function uses
+`supabase/functions/_shared/claimPackBundle.js`, a generated copy of
+`src/lib/claim-pack`. After changing the generator or `src/lib/checker.ts`,
+run `bun run build:pack-bundle` and redeploy `download-pack`.

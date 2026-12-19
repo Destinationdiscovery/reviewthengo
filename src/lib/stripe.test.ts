@@ -154,6 +154,11 @@ describe("webhook idempotency plan", () => {
     });
   });
 
+  it("fulfils when a delayed payment settles after checkout", () => {
+    expect(
+      planWebhookEvent("checkout.session.async_payment_succeeded", false),
+    ).toEqual({ action: "fulfil_order" });
+  });
   it("maps refund and chargeback to revocation, expiry to expire, rest ignored", () => {
     expect(planWebhookEvent("charge.refunded", false)).toEqual({
       action: "revoke_for_refund",

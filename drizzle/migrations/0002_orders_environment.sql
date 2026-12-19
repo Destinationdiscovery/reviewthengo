@@ -1,0 +1,2 @@
+ALTER TABLE public.orders ADD COLUMN environment text CHECK (environment IS NULL OR environment IN ('sandbox', 'live'));
+COMMENT ON COLUMN public.orders.environment IS 'Payment environment the order was created in: sandbox (test) or live.';

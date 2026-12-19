@@ -1161,6 +1161,7 @@ export type Database = {
           created_at: string
           currency: string | null
           email: string | null
+          environment: string | null
           fulfilment_email_sent_at: string | null
           id: string
           pack_inputs: NonNullable<Json>
@@ -1183,6 +1184,7 @@ export type Database = {
           created_at?: string
           currency?: string | null
           email?: string | null
+          environment?: string | null
           fulfilment_email_sent_at?: string | null
           id?: string
           pack_inputs?: NonNullable<Json>
@@ -1204,6 +1206,7 @@ export type Database = {
           created_at?: string
           currency?: string | null
           email?: string | null
+          environment?: string | null
           fulfilment_email_sent_at?: string | null
           id?: string
           pack_inputs?: NonNullable<Json>

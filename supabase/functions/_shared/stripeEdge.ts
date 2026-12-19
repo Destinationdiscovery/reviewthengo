@@ -1,8 +1,7 @@
-// Deno-only helpers for the Stripe edge functions: clients, CORS, JSON.
-// Secrets are read from Supabase function secrets by name only. No key,
-// price ID, or webhook secret is ever written in this repo.
+// Deno-only helpers for the download-pack edge function: database client,
+// CORS, JSON. Checkout and payment notifications run in the app's own server
+// code (src/lib/claim-pack-orders.server.ts), not here.
 
-import Stripe from "https://esm.sh/stripe@14.21.0?target=deno";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 export const corsHeaders = {
@@ -24,16 +23,6 @@ export function serviceClient() {
     Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
     { auth: { persistSession: false } },
   );
-}
-
-/** Null when STRIPE_SECRET_KEY is not set yet: checkout stays disabled. */
-export function stripeClient(): Stripe | null {
-  const key = Deno.env.get("STRIPE_SECRET_KEY");
-  if (!key) return null;
-  return new Stripe(key, {
-    apiVersion: "2024-06-20",
-    httpClient: Stripe.createFetchHttpClient(),
-  });
 }
 
 export function siteUrl(): string {

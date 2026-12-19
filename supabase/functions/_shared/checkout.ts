@@ -161,6 +161,7 @@ export function planWebhookEvent(
   if (alreadyProcessed) return { action: "duplicate" };
   switch (eventType) {
     case "checkout.session.completed":
+    case "checkout.session.async_payment_succeeded":
       return { action: "fulfil_order" };
     case "checkout.session.expired":
       return { action: "expire_order" };

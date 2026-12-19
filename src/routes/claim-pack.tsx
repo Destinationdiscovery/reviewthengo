@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import PackDetailsForm from "@/components/site/PackDetailsForm";
-import { isCheckoutEnabled } from "@/lib/stripe";
+import { isCheckoutEnabled, paymentsEnvironment } from "@/lib/stripe";
 import WaitlistForm from "@/components/site/WaitlistForm";
 import PricingTiers from "@/components/site/PricingTiers";
 import { pageHead } from "@/lib/seo";
@@ -30,7 +30,8 @@ export const Route = createFileRoute("/claim-pack")({
 
 function ClaimPackPage() {
   // Buy buttons and the details form only exist when checkout is enabled.
-  const checkoutEnabled = isCheckoutEnabled();
+  // Closed as well when this build has no payments token.
+  const checkoutEnabled = isCheckoutEnabled() && paymentsEnvironment() !== null;
   const [packInputs, setPackInputs] = useState<Record<string, unknown>>({});
   return (
     <main>

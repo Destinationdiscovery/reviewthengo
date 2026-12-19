@@ -40,6 +40,7 @@ import { Route as VideosRouteImport } from './routes/videos'
 import { Route as WestjetFlightCompensationRouteImport } from './routes/westjet-flight-compensation'
 import { Route as FlightsIndexRouteImport } from './routes/flights.index'
 import { Route as FlightsAirportRouteImport } from './routes/flights.$airport'
+import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -207,6 +208,12 @@ const FlightsAirportRoute = FlightsAirportRouteImport.update({
   path: '/flights/$airport',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicPaymentsWebhookRoute =
+  ApiPublicPaymentsWebhookRouteImport.update({
+    id: '/api/public/payments/webhook',
+    path: '/api/public/payments/webhook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -240,6 +247,7 @@ export interface FileRoutesByFullPath {
   '/westjet-flight-compensation': typeof WestjetFlightCompensationRoute
   '/flights/$airport': typeof FlightsAirportRoute
   '/flights/': typeof FlightsIndexRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -273,6 +281,7 @@ export interface FileRoutesByTo {
   '/westjet-flight-compensation': typeof WestjetFlightCompensationRoute
   '/flights/$airport': typeof FlightsAirportRoute
   '/flights': typeof FlightsIndexRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -307,6 +316,7 @@ export interface FileRoutesById {
   '/westjet-flight-compensation': typeof WestjetFlightCompensationRoute
   '/flights/$airport': typeof FlightsAirportRoute
   '/flights/': typeof FlightsIndexRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -342,6 +352,7 @@ export interface FileRouteTypes {
     | '/westjet-flight-compensation'
     | '/flights/$airport'
     | '/flights/'
+    | '/api/public/payments/webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -375,6 +386,7 @@ export interface FileRouteTypes {
     | '/westjet-flight-compensation'
     | '/flights/$airport'
     | '/flights'
+    | '/api/public/payments/webhook'
   id:
     | '__root__'
     | '/'
@@ -408,6 +420,7 @@ export interface FileRouteTypes {
     | '/westjet-flight-compensation'
     | '/flights/$airport'
     | '/flights/'
+    | '/api/public/payments/webhook'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -442,6 +455,7 @@ export interface RootRouteChildren {
   WestjetFlightCompensationRoute: typeof WestjetFlightCompensationRoute
   FlightsAirportRoute: typeof FlightsAirportRoute
   FlightsIndexRoute: typeof FlightsIndexRoute
+  ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -663,6 +677,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FlightsAirportRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/payments/webhook': {
+      id: '/api/public/payments/webhook'
+      path: '/api/public/payments/webhook'
+      fullPath: '/api/public/payments/webhook'
+      preLoaderRoute: typeof ApiPublicPaymentsWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -700,6 +721,7 @@ const rootRouteChildren: RootRouteChildren = {
   WestjetFlightCompensationRoute: WestjetFlightCompensationRoute,
   FlightsAirportRoute: FlightsAirportRoute,
   FlightsIndexRoute: FlightsIndexRoute,
+  ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

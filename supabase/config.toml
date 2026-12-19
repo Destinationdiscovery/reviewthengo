@@ -86,15 +86,6 @@ verify_jwt = false
 
 
 
-# Claim Pack Stripe checkout (key-ready, disabled until secrets are set and
-# CHECKOUT_ENABLED=true; see docs/stripe-setup.md). The webhook authenticates
-# by Stripe signature, create-checkout-session is public but gated by the
-# CHECKOUT_ENABLED secret, download-pack authenticates by download token.
-[functions.create-checkout-session]
-verify_jwt = false
-
-[functions.stripe-webhook]
-verify_jwt = false
-
+# Claim Pack downloads authenticate by download token (see docs/stripe-setup.md).
 [functions.download-pack]
 verify_jwt = false
