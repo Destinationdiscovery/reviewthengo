@@ -60,7 +60,7 @@ export default function AdminLogoTrigger() {
         onTouchMove={endPress}
         onContextMenu={(e) => e.preventDefault()}
       >
-        review<span>then</span>go
+        Review<span>Then</span>Go
       </a>
       {open && <AdminLoginModal onClose={() => setOpen(false)} />}
     </>

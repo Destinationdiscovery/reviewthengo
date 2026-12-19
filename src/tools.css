@@ -382,7 +382,9 @@ details p { margin-top: 10px; }
 /* board-first homepage: headline, stats, controls, flights, then explanation */
 .board-first { padding-top: 28px; padding-bottom: 40px; }
 .board-first h1 { font-size: clamp(34px, 6vw, 64px); margin: 0 0 10px; max-width: 18em; }
-.board-first-sub { font-size: 18px; color: var(--muted); margin: 0 0 20px; max-width: 42em; }
+.board-first-sub { font-size: 18px; color: var(--muted); margin: 0 0 10px; max-width: 42em; }
+.board-first-money { font-size: 19px; font-weight: 700; margin: 0 0 20px; }
+.board-first-money a { color: var(--accent); text-underline-offset: 3px; }
 .flight-board .board-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .flight-board .board-stat { position: relative; border-radius: 10px; overflow: hidden; min-height: 118px; color: #fff; }
 .flight-board .board-stat img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }

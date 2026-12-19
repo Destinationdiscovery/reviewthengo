@@ -10,16 +10,13 @@ export default function SiteHeader() {
       </div>
       <header className="top">
         <div className="wrap bar">
-          <a className="mark" href="/">
-            ReviewThenGo
-          </a>
           <AdminLogoTrigger />
           <nav aria-label="Primary">
-            <a href="/flight-status">Delayed &amp; cancelled</a>
-            <a href="/claim-checker">Flight checker</a>
-            <a href="/travel-insurance-help">Travel insurance</a>
-            <a href="/videos">Videos</a>
-            <a href="/free-guide">Free guide</a>
+            <a href="/flight-status">Flights</a>
+            <a href="/claim-checker">Checker</a>
+            <a className="nav-extra" href="/travel-insurance-help">Insurance</a>
+            <a className="nav-extra" href="/videos">Videos</a>
+            <a href="/free-guide">Guide</a>
           </nav>
         </div>
       </header>

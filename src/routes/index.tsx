@@ -60,6 +60,9 @@ function Home() {
           flights today and cancelled flights today in Europe, the UK, Canada
           and the USA.
         </p>
+        <p className="board-first-money">
+          See if you get money back. <a href="#checker">Check free</a>
+        </p>
         <FlightBoard />
         <p className="hint">
           Looking for an older flight, or the full board?{" "}
