@@ -437,7 +437,7 @@ export default function Checker({
     setResult(checkFlight(input));
     // Bare completion event only. No checker inputs are ever sent.
     trackSiteEvent("checker_result_shown");
-    resultRef.current?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+    window.setTimeout(() => resultRef.current?.scrollIntoView?.({ behavior: "smooth", block: "start" }), 0);
   }
 
   function onCountry(country: Country) {
@@ -539,33 +539,6 @@ export default function Checker({
 
       {selectedCountry ? (
       <div className="wrap tool-grid stacked" id="tool">
-        <div className="result" ref={resultRef}>
-          {result ? (
-            <CheckerResultCard result={result} input={input} onChangeCountry={changeCountry} />
-          ) : (
-            <div className="card">
-              <h2>Your result will show here</h2>
-              <p className="note">
-                Answer the questions, press Check my flight, and the checker
-                names the rule that covers your flight, the amount it sets per
-                passenger, and your claim deadline as a calendar date where the
-                rule sets one; for EU261 we show the national time limit for the
-                country you claim in.
-              </p>
-              <p className="note">
-                After your result, read the free guide for your flight and send
-                your claim yourself.
-              </p>
-              <p className="hint">
-                Not sure whether you want a refund or compensation? They are
-                different rights.{" "}
-                <a href="/refund-vs-compensation">Refund vs compensation</a>.
-              </p>
-              <p className="hint">{DISCLAIMER_LINE}</p>
-            </div>
-          )}
-        </div>
-
         <form className="card tool-form" onSubmit={onSubmit} noValidate>
           <p className="checker-step">Step 2 of 2</p>
           <h2>Check my flight</h2>
@@ -800,6 +773,11 @@ export default function Checker({
             Nothing you type is sent or saved. It runs in your browser.
           </p>
         </form>
+        {result ? (
+          <div className="result" ref={resultRef}>
+            <CheckerResultCard result={result} input={input} onChangeCountry={changeCountry} />
+          </div>
+        ) : null}
       </div>
       ) : null}
     </div>

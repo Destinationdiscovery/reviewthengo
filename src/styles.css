@@ -288,7 +288,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid rgba(10,92,142,.3
 .plain { padding-top: 48px; }
 
 /* checker */
-.checker-step { margin: 0 0 6px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; font-size: 13px; }
+.checker-step { margin: 0 0 10px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; font-size: clamp(20px, 3vw, 26px); line-height: 1.1; }
 .country-picker h2, .tool-form h2 { font-size: clamp(26px, 4vw, 36px); letter-spacing: -.02em; margin: 0 0 16px; }
 .country-option .country-amount { font-weight: 800; font-size: 15px; }
 .country-option.active { box-shadow: inset 0 0 0 2px var(--accent), var(--shadow); background: var(--accent-soft); }

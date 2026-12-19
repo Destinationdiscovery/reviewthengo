@@ -89,6 +89,8 @@ describe("Checker component", () => {
     render(<Checker />);
     pickCountry("Canada, APPR");
     expect(screen.getByText("Step 1 of 2")).toBeTruthy();
+    expect(screen.getByText("Step 2 of 2")).toBeTruthy();
+    expect(screen.queryByText("Your result will show here")).toBeNull();
     expect(screen.getByText(/Canada, APPR questions. Question 1 of 6/)).toBeTruthy();
     expect(screen.getByText("Not sure, show both amounts")).toBeTruthy();
     expect(
@@ -96,11 +98,7 @@ describe("Checker component", () => {
         "You can check a flight from up to 1 year ago, the APPR claim deadline.",
       ),
     ).toBeTruthy();
-    expect(
-      screen.getByText(
-        "After your result, read the free guide for your flight and send your claim yourself.",
-      ),
-    ).toBeTruthy();
+
   });
 
   it("Europe result for 2 passengers shows the party total and the CAD approximate", () => {
