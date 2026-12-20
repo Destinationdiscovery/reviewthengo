@@ -3,8 +3,8 @@
  "label": "Delayed and cancelled flights tracked daily",
  "stats": {
   "Europe": {
-   "delayed": 8,
-   "cancelled": 0
+   "delayed": 10,
+   "cancelled": 17
   },
   "UK": {
    "delayed": 0,
@@ -20,6 +20,176 @@
   }
  },
  "flights": [
+  {
+   "region": "Europe",
+   "flight": "AF22",
+   "origin": "CDG",
+   "destination": "LAX",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "EK9903",
+   "origin": "AMS",
+   "destination": "FRA",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "CK206",
+   "origin": "AMS",
+   "destination": "PVG",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "TK6410",
+   "origin": "AMS",
+   "destination": "IST",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "KL855",
+   "origin": "AMS",
+   "destination": "ICN",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "I21569",
+   "origin": "MAD",
+   "destination": "TFN",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "QL2921",
+   "origin": "MAD",
+   "destination": "CCS",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "I21621",
+   "origin": "MAD",
+   "destination": "LPA",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "IB981",
+   "origin": "MAD",
+   "destination": "NAP",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "X57237",
+   "origin": "MAD",
+   "destination": "LCG",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "IB461",
+   "origin": "MAD",
+   "destination": "LCG",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "DL9931",
+   "origin": "FCO",
+   "destination": "JFK",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "VY1149",
+   "origin": "LIS",
+   "destination": "BCN",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "U27635",
+   "origin": "LIS",
+   "destination": "FNC",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "TO7268",
+   "origin": "ORY",
+   "destination": "ALG",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "XK5330",
+   "origin": "ORY",
+   "destination": "AJA",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "LX1839",
+   "origin": "ATH",
+   "destination": "ZRH",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass A evening (cancelled flag + Cancelled status)"
+  },
   {
    "region": "US",
    "flight": "AA1875",
@@ -49,6 +219,26 @@
    "status": "cancelled",
    "delayMinutes": null,
    "source": "FlightAware scheduled-departures residue Dec 19 morning sweep"
+  },
+  {
+   "region": "Europe",
+   "flight": "LH510",
+   "origin": "FRA",
+   "destination": "EZE",
+   "date": "2026-12-19",
+   "status": "delayed",
+   "delayMinutes": 845,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass A evening (arrival delay 45+ min)"
+  },
+  {
+   "region": "Europe",
+   "flight": "DE2288",
+   "origin": "FRA",
+   "destination": "JNB",
+   "date": "2026-12-19",
+   "status": "delayed",
+   "delayMinutes": 705,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass A evening (arrival delay 45+ min)"
   },
   {
    "region": "Europe",
