@@ -13,6 +13,8 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AirCanadaCompensationRouteImport } from './routes/air-canada-compensation'
+import { Route as ArticlesRouteImport } from './routes/articles'
+import { Route as BeforeYouFlyRouteImport } from './routes/before-you-fly'
 import { Route as CheckoutSuccessRouteImport } from './routes/checkout-success'
 import { Route as ChristmasFlightDisruptionRouteImport } from './routes/christmas-flight-disruption'
 import { Route as ClaimCheckerRouteImport } from './routes/claim-checker'
@@ -37,6 +39,7 @@ import { Route as TravelInsuranceClaimTakingTooLongRouteImport } from './routes/
 import { Route as TravelInsuranceHelpRouteImport } from './routes/travel-insurance-help'
 import { Route as TravelInsuranceNotWorkingRouteImport } from './routes/travel-insurance-not-working'
 import { Route as TravelInsurancePreExistingConditionDeniedRouteImport } from './routes/travel-insurance-pre-existing-condition-denied'
+import { Route as TravelIntelRouteImport } from './routes/travel-intel'
 import { Route as VideosRouteImport } from './routes/videos'
 import { Route as WestjetFlightCompensationRouteImport } from './routes/westjet-flight-compensation'
 import { Route as FlightsIndexRouteImport } from './routes/flights.index'
@@ -62,6 +65,16 @@ const AdminRoute = AdminRouteImport.update({
 const AirCanadaCompensationRoute = AirCanadaCompensationRouteImport.update({
   id: '/air-canada-compensation',
   path: '/air-canada-compensation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArticlesRoute = ArticlesRouteImport.update({
+  id: '/articles',
+  path: '/articles',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BeforeYouFlyRoute = BeforeYouFlyRouteImport.update({
+  id: '/before-you-fly',
+  path: '/before-you-fly',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CheckoutSuccessRoute = CheckoutSuccessRouteImport.update({
@@ -194,6 +207,11 @@ const TravelInsurancePreExistingConditionDeniedRoute =
     path: '/travel-insurance-pre-existing-condition-denied',
     getParentRoute: () => rootRouteImport,
   } as any)
+const TravelIntelRoute = TravelIntelRouteImport.update({
+  id: '/travel-intel',
+  path: '/travel-intel',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VideosRoute = VideosRouteImport.update({
   id: '/videos',
   path: '/videos',
@@ -233,6 +251,8 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
   '/air-canada-compensation': typeof AirCanadaCompensationRoute
+  '/articles': typeof ArticlesRoute
+  '/before-you-fly': typeof BeforeYouFlyRoute
   '/checkout-success': typeof CheckoutSuccessRoute
   '/christmas-flight-disruption': typeof ChristmasFlightDisruptionRoute
   '/claim-checker': typeof ClaimCheckerRoute
@@ -257,6 +277,7 @@ export interface FileRoutesByFullPath {
   '/travel-insurance-help': typeof TravelInsuranceHelpRoute
   '/travel-insurance-not-working': typeof TravelInsuranceNotWorkingRoute
   '/travel-insurance-pre-existing-condition-denied': typeof TravelInsurancePreExistingConditionDeniedRoute
+  '/travel-intel': typeof TravelIntelRoute
   '/videos': typeof VideosRoute
   '/westjet-flight-compensation': typeof WestjetFlightCompensationRoute
   '/flights/$airport': typeof FlightsAirportRoute
@@ -269,6 +290,8 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
   '/air-canada-compensation': typeof AirCanadaCompensationRoute
+  '/articles': typeof ArticlesRoute
+  '/before-you-fly': typeof BeforeYouFlyRoute
   '/checkout-success': typeof CheckoutSuccessRoute
   '/christmas-flight-disruption': typeof ChristmasFlightDisruptionRoute
   '/claim-checker': typeof ClaimCheckerRoute
@@ -293,6 +316,7 @@ export interface FileRoutesByTo {
   '/travel-insurance-help': typeof TravelInsuranceHelpRoute
   '/travel-insurance-not-working': typeof TravelInsuranceNotWorkingRoute
   '/travel-insurance-pre-existing-condition-denied': typeof TravelInsurancePreExistingConditionDeniedRoute
+  '/travel-intel': typeof TravelIntelRoute
   '/videos': typeof VideosRoute
   '/westjet-flight-compensation': typeof WestjetFlightCompensationRoute
   '/flights/$airport': typeof FlightsAirportRoute
@@ -306,6 +330,8 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
   '/air-canada-compensation': typeof AirCanadaCompensationRoute
+  '/articles': typeof ArticlesRoute
+  '/before-you-fly': typeof BeforeYouFlyRoute
   '/checkout-success': typeof CheckoutSuccessRoute
   '/christmas-flight-disruption': typeof ChristmasFlightDisruptionRoute
   '/claim-checker': typeof ClaimCheckerRoute
@@ -330,6 +356,7 @@ export interface FileRoutesById {
   '/travel-insurance-help': typeof TravelInsuranceHelpRoute
   '/travel-insurance-not-working': typeof TravelInsuranceNotWorkingRoute
   '/travel-insurance-pre-existing-condition-denied': typeof TravelInsurancePreExistingConditionDeniedRoute
+  '/travel-intel': typeof TravelIntelRoute
   '/videos': typeof VideosRoute
   '/westjet-flight-compensation': typeof WestjetFlightCompensationRoute
   '/flights/$airport': typeof FlightsAirportRoute
@@ -344,6 +371,8 @@ export interface FileRouteTypes {
     | '/about'
     | '/admin'
     | '/air-canada-compensation'
+    | '/articles'
+    | '/before-you-fly'
     | '/checkout-success'
     | '/christmas-flight-disruption'
     | '/claim-checker'
@@ -368,6 +397,7 @@ export interface FileRouteTypes {
     | '/travel-insurance-help'
     | '/travel-insurance-not-working'
     | '/travel-insurance-pre-existing-condition-denied'
+    | '/travel-intel'
     | '/videos'
     | '/westjet-flight-compensation'
     | '/flights/$airport'
@@ -380,6 +410,8 @@ export interface FileRouteTypes {
     | '/about'
     | '/admin'
     | '/air-canada-compensation'
+    | '/articles'
+    | '/before-you-fly'
     | '/checkout-success'
     | '/christmas-flight-disruption'
     | '/claim-checker'
@@ -404,6 +436,7 @@ export interface FileRouteTypes {
     | '/travel-insurance-help'
     | '/travel-insurance-not-working'
     | '/travel-insurance-pre-existing-condition-denied'
+    | '/travel-intel'
     | '/videos'
     | '/westjet-flight-compensation'
     | '/flights/$airport'
@@ -416,6 +449,8 @@ export interface FileRouteTypes {
     | '/about'
     | '/admin'
     | '/air-canada-compensation'
+    | '/articles'
+    | '/before-you-fly'
     | '/checkout-success'
     | '/christmas-flight-disruption'
     | '/claim-checker'
@@ -440,6 +475,7 @@ export interface FileRouteTypes {
     | '/travel-insurance-help'
     | '/travel-insurance-not-working'
     | '/travel-insurance-pre-existing-condition-denied'
+    | '/travel-intel'
     | '/videos'
     | '/westjet-flight-compensation'
     | '/flights/$airport'
@@ -453,6 +489,8 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AdminRoute: typeof AdminRoute
   AirCanadaCompensationRoute: typeof AirCanadaCompensationRoute
+  ArticlesRoute: typeof ArticlesRoute
+  BeforeYouFlyRoute: typeof BeforeYouFlyRoute
   CheckoutSuccessRoute: typeof CheckoutSuccessRoute
   ChristmasFlightDisruptionRoute: typeof ChristmasFlightDisruptionRoute
   ClaimCheckerRoute: typeof ClaimCheckerRoute
@@ -477,6 +515,7 @@ export interface RootRouteChildren {
   TravelInsuranceHelpRoute: typeof TravelInsuranceHelpRoute
   TravelInsuranceNotWorkingRoute: typeof TravelInsuranceNotWorkingRoute
   TravelInsurancePreExistingConditionDeniedRoute: typeof TravelInsurancePreExistingConditionDeniedRoute
+  TravelIntelRoute: typeof TravelIntelRoute
   VideosRoute: typeof VideosRoute
   WestjetFlightCompensationRoute: typeof WestjetFlightCompensationRoute
   FlightsAirportRoute: typeof FlightsAirportRoute
@@ -513,6 +552,20 @@ declare module '@tanstack/react-router' {
       path: '/air-canada-compensation'
       fullPath: '/air-canada-compensation'
       preLoaderRoute: typeof AirCanadaCompensationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/articles': {
+      id: '/articles'
+      path: '/articles'
+      fullPath: '/articles'
+      preLoaderRoute: typeof ArticlesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/before-you-fly': {
+      id: '/before-you-fly'
+      path: '/before-you-fly'
+      fullPath: '/before-you-fly'
+      preLoaderRoute: typeof BeforeYouFlyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/checkout-success': {
@@ -683,6 +736,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TravelInsurancePreExistingConditionDeniedRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/travel-intel': {
+      id: '/travel-intel'
+      path: '/travel-intel'
+      fullPath: '/travel-intel'
+      preLoaderRoute: typeof TravelIntelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/videos': {
       id: '/videos'
       path: '/videos'
@@ -733,6 +793,8 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AdminRoute: AdminRoute,
   AirCanadaCompensationRoute: AirCanadaCompensationRoute,
+  ArticlesRoute: ArticlesRoute,
+  BeforeYouFlyRoute: BeforeYouFlyRoute,
   CheckoutSuccessRoute: CheckoutSuccessRoute,
   ChristmasFlightDisruptionRoute: ChristmasFlightDisruptionRoute,
   ClaimCheckerRoute: ClaimCheckerRoute,
@@ -759,6 +821,7 @@ const rootRouteChildren: RootRouteChildren = {
   TravelInsuranceNotWorkingRoute: TravelInsuranceNotWorkingRoute,
   TravelInsurancePreExistingConditionDeniedRoute:
     TravelInsurancePreExistingConditionDeniedRoute,
+  TravelIntelRoute: TravelIntelRoute,
   VideosRoute: VideosRoute,
   WestjetFlightCompensationRoute: WestjetFlightCompensationRoute,
   FlightsAirportRoute: FlightsAirportRoute,
