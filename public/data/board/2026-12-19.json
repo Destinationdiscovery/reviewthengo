@@ -8,15 +8,15 @@
   },
   "UK": {
    "delayed": 0,
-   "cancelled": 0
+   "cancelled": 1
   },
   "Canada": {
-   "delayed": 2,
-   "cancelled": 0
+   "delayed": 3,
+   "cancelled": 11
   },
   "US": {
-   "delayed": 12,
-   "cancelled": 3
+   "delayed": 21,
+   "cancelled": 39
   }
  },
  "flights": [
@@ -221,6 +221,516 @@
    "source": "FlightAware scheduled-departures residue Dec 19 morning sweep"
   },
   {
+   "region": "UK",
+   "flight": "BA728",
+   "origin": "LHR",
+   "destination": "GVA",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "AA2589",
+   "origin": "YYZ",
+   "destination": "MIA",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC137",
+   "origin": "YYZ",
+   "destination": "YYC",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD139",
+   "origin": "YYZ",
+   "destination": "YHU",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "B61420",
+   "origin": "ATL",
+   "destination": "JFK",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "9E4981",
+   "origin": "ATL",
+   "destination": "VPS",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "9E5115",
+   "origin": "ATL",
+   "destination": "MDT",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "9E5430",
+   "origin": "ATL",
+   "destination": "VPS",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "9E5307",
+   "origin": "ATL",
+   "destination": "VPS",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "9E4881",
+   "origin": "ATL",
+   "destination": "MDT",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "F94026",
+   "origin": "ATL",
+   "destination": "MCO",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "8P451",
+   "origin": "YVR",
+   "destination": "YZZ",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "QK8270",
+   "origin": "YVR",
+   "destination": "YLW",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "8P455",
+   "origin": "YVR",
+   "destination": "YZZ",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA2244",
+   "origin": "DFW",
+   "destination": "BNA",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "F92220",
+   "origin": "DFW",
+   "destination": "SJU",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "AA1348",
+   "origin": "YUL",
+   "destination": "MIA",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "RV1636",
+   "origin": "YUL",
+   "destination": "MCO",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "UA3877",
+   "origin": "DEN",
+   "destination": "MLB",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "F91901",
+   "origin": "ORD",
+   "destination": "MCO",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA2033",
+   "origin": "ORD",
+   "destination": "MIA",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "OO5016",
+   "origin": "ORD",
+   "destination": "CMX",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "SK944",
+   "origin": "ORD",
+   "destination": "CPH",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "B61012",
+   "origin": "ORD",
+   "destination": "BOS",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "DL951",
+   "origin": "LAX",
+   "destination": "JFK",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "B68424",
+   "origin": "LAX",
+   "destination": "BOS",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "UA3900",
+   "origin": "LAX",
+   "destination": "GIG",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "B61124",
+   "origin": "LAX",
+   "destination": "JFK",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD2339",
+   "origin": "YOW",
+   "destination": "EWR",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "B61601",
+   "origin": "JFK",
+   "destination": "FLL",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "DL713",
+   "origin": "JFK",
+   "destination": "LAX",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "B6519",
+   "origin": "JFK",
+   "destination": "ATL",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "B6871",
+   "origin": "JFK",
+   "destination": "SLC",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "B6223",
+   "origin": "JFK",
+   "destination": "LAX",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "9E5559",
+   "origin": "JFK",
+   "destination": "LGA",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "B61701",
+   "origin": "JFK",
+   "destination": "FLL",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "DL230",
+   "origin": "JFK",
+   "destination": "FCO",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "B61185",
+   "origin": "JFK",
+   "destination": "RDU",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD420",
+   "origin": "YWG",
+   "destination": "YYZ",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA1464",
+   "origin": "CLT",
+   "destination": "BWI",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "WN2453",
+   "origin": "LAS",
+   "destination": "SMF",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "WN2447",
+   "origin": "LAS",
+   "destination": "SJC",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "QK8273",
+   "origin": "YLW",
+   "destination": "YVR",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA1671",
+   "origin": "MCO",
+   "destination": "MIA",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA1585",
+   "origin": "MCO",
+   "destination": "ORD",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "B6233",
+   "origin": "MCO",
+   "destination": "SJU",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "F93507",
+   "origin": "MCO",
+   "destination": "ATL",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "RV1641",
+   "origin": "MCO",
+   "destination": "YUL",
+   "date": "2026-12-19",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA127",
+   "origin": "DFW",
+   "destination": "LAX",
+   "date": "2026-12-19",
+   "status": "delayed",
+   "delayMinutes": 1409,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "AA980",
+   "origin": "ORD",
+   "destination": "SLC",
+   "date": "2026-12-19",
+   "status": "delayed",
+   "delayMinutes": 904,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (arrival delay 45+ min)"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD585",
+   "origin": "YYZ",
+   "destination": "MCO",
+   "date": "2026-12-19",
+   "status": "delayed",
+   "delayMinutes": 864,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (arrival delay 45+ min)"
+  },
+  {
    "region": "Europe",
    "flight": "LH510",
    "origin": "FRA",
@@ -231,6 +741,36 @@
    "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass A evening (arrival delay 45+ min)"
   },
   {
+   "region": "US",
+   "flight": "AA3321",
+   "origin": "LAS",
+   "destination": "MIA",
+   "date": "2026-12-19",
+   "status": "delayed",
+   "delayMinutes": 819,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "OH5278",
+   "origin": "DFW",
+   "destination": "MYR",
+   "date": "2026-12-19",
+   "status": "delayed",
+   "delayMinutes": 748,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "UA1239",
+   "origin": "LAX",
+   "destination": "ACV",
+   "date": "2026-12-19",
+   "status": "delayed",
+   "delayMinutes": 713,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (arrival delay 45+ min)"
+  },
+  {
    "region": "Europe",
    "flight": "DE2288",
    "origin": "FRA",
@@ -239,6 +779,46 @@
    "status": "delayed",
    "delayMinutes": 705,
    "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass A evening (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "AA2464",
+   "origin": "CLT",
+   "destination": "SMF",
+   "date": "2026-12-19",
+   "status": "delayed",
+   "delayMinutes": 680,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "AA30",
+   "origin": "LAX",
+   "destination": "JFK",
+   "date": "2026-12-19",
+   "status": "delayed",
+   "delayMinutes": 451,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "BR607",
+   "origin": "ORD",
+   "destination": "KIX",
+   "date": "2026-12-19",
+   "status": "delayed",
+   "delayMinutes": 349,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "AA2363",
+   "origin": "DFW",
+   "destination": "SEA",
+   "date": "2026-12-19",
+   "status": "delayed",
+   "delayMinutes": 182,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-19 Pass B morning Dec 20 2026 (arrival delay 45+ min)"
   },
   {
    "region": "Europe",
