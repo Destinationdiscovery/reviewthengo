@@ -20,15 +20,32 @@ In enhanced measurement settings, turn OFF "Page changes based on browser
 history events" (pageviews are sent manually; leaving it on double-counts
 SPA navigations), keep scrolls/outbound clicks/file downloads on.
 
-Events (no personal data, no checker inputs):
-- checker_start {country}: first country pick in the checker
-- checker_result_shown: result displayed after Check
+Events (no personal data, no typed checker details such as date, flight,
+route, price or passengers; broad fixed categories only):
+- checker_view {entry, country, prefilled}: checker entered the viewport
+  (entry = direct, preloaded_country or board; country = none if unpicked)
+- checker_start {country, entry}: first interaction, once per mount
+  (country pick, any Step 2 answer, or Check). Board/shared/country-link
+  arrivals count here too; previously start only fired on a first country
+  pick, so preloaded arrivals never counted.
+- checker_step2 {country, entry}: Step 2 reached, once per mount
+- checker_validation_error {country, entry, first_error}: Check pressed
+  with a required answer missing
+- checker_result_shown {country, issue, eligible, flag, entry}: result
+  displayed after Check (eligible = yes/no/unclear; flag = cancelled,
+  bumped, under3h, delay_unsure or 3h_plus). Re-running after changing
+  answers fires again, so results can exceed starts for one visitor.
 - board_search_click {result_kind, region}: search result opened
 - board_filter {filter}: board range/status filter used
 - claim_cta_click {source, destination}: Claim Pack / free guide CTA clicks
 - waitlist_click {source}
 
-Mark checker_result_shown and claim_cta_click as key events in GA4 Admin.
+Funnel in GA4 Explore: checker_view, checker_start, checker_step2,
+checker_result_shown, then claim_cta_click. Custom parameters (country,
+entry, issue, eligible, flag, source, destination) need custom dimensions
+registered in GA4 Admin before they appear in standard reports; they show
+in Realtime/DebugView immediately. Mark checker_result_shown and
+claim_cta_click as key events in GA4 Admin.
 Outbound clicks, scrolls, and file downloads are GA4 enhanced measurement;
 confirm they are on in GA4 Admin > Data streams. Purchase/Buy tracking is
 Lovable checkout territory, not set here.

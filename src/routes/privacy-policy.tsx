@@ -44,9 +44,12 @@ function PrivacyPolicy() {
       <p>
         The free checker runs in your browser. What you type into it, such as
         flight dates, airlines, and delay details, is not sent to us and is not
-        saved. It is gone when you close or reload the page. We record only an
-        anonymous count that the checker was used, never what you typed or which
-        answers you chose. If you copy your result, it goes to your own device.
+        saved. It is gone when you close or reload the page. We record only
+        anonymous counts of checker stages reached, with broad categories
+        such as the country rule, the issue type, and whether the result
+        said compensation may apply. We never record your flight date,
+        flight number, route, ticket price, passenger count, or anything
+        else you type. If you copy your result, it goes to your own device.
       </p>
 
       <h2>2a. Optional waitlist by email</h2>

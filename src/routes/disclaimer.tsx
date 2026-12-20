@@ -90,8 +90,9 @@ function Disclaimer() {
       <h2>6. Your information</h2>
       <p>
         What you type into the checker stays in your browser and is not sent to
-        us or saved. The site records anonymous counts of how often the checker
-        is used. See the <a href="/privacy-policy">privacy policy</a>.
+        us or saved. The site records anonymous counts of checker stages
+        reached, with broad categories only. See the{" "}
+        <a href="/privacy-policy">privacy policy</a>.
       </p>
 
       <h2>7. Other websites</h2>

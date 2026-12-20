@@ -358,10 +358,10 @@ export function CheckerResultCard({
             above.
           </p>
           <div className="btns">
-            <a className="btn solid" href={`/free-guide#${result.pack}`}>
+            <a className="btn solid" href={`/free-guide#${result.pack}`} onClick={() => trackSiteEvent("claim_cta_click", { source: "checker-eligible", destination: "free-guide" })}>
               Read the free guide
             </a>
-            <a className="btn" href="/free-guide#model-letter">
+            <a className="btn" href="/free-guide#model-letter" onClick={() => trackSiteEvent("claim_cta_click", { source: "checker-eligible", destination: "model-letter" })}>
               Model claim letter
             </a>
           </div>
@@ -382,7 +382,7 @@ export function CheckerResultCard({
             <a className="btn solid" href="/refund-vs-compensation">
               Refund vs compensation
             </a>
-            <a className="btn" href={`/free-guide#${result.pack}`}>
+            <a className="btn" href={`/free-guide#${result.pack}`} onClick={() => trackSiteEvent("claim_cta_click", { source: "checker-not-eligible", destination: "free-guide" })}>
               Read the free guide
             </a>
           </div>
@@ -394,7 +394,7 @@ export function CheckerResultCard({
       ) : (
         <p className="hint">
           Add the missing information above and run the checker again, or{" "}
-          <a href={`/free-guide#${result.pack}`}>read the free guide</a> for
+          <a href={`/free-guide#${result.pack}`} onClick={() => trackSiteEvent("claim_cta_click", { source: "checker-unclear", destination: "free-guide" })}>read the free guide</a> for
           your country while you gather it.
         </p>
       )}
@@ -523,17 +523,69 @@ export default function Checker({
   // lands on Step 2. Change reopens the picker.
   const [step1Open, setStep1Open] = useState(!(initial.fromBoard && initial.selectedCountry));
   const step2Ref = useRef<HTMLDivElement>(null);
+  // Checker funnel, each stage once per checker mount. Start used to
+  // fire only on a first country pick, so board arrivals, shared links
+  // and country links (country already selected) never counted as a
+  // start even when the visitor completed Step 2.
+  const funnelRef = useRef({ view: false, start: false, step2: false });
+  const checkerRootRef = useRef<HTMLDivElement>(null);
+  const entry = initial.fromBoard
+    ? "board"
+    : initial.selectedCountry
+      ? "preloaded_country"
+      : "direct";
+  function trackStart(country: Country) {
+    if (funnelRef.current.start) return;
+    funnelRef.current.start = true;
+    trackSiteEvent("checker_start", { country, entry });
+  }
+  function trackStep2(country: Country) {
+    if (funnelRef.current.step2) return;
+    funnelRef.current.step2 = true;
+    trackSiteEvent("checker_step2", { country, entry });
+  }
   const resultRef = useRef<HTMLDivElement>(null);
   const pickerRef = useRef<HTMLDivElement>(null);
   const countrySelectRef = useRef<HTMLSelectElement>(null);
 
   useEffect(() => {
+    // checker_view means the checker actually entered the viewport,
+    // not merely that the homepage (checker below the board) loaded.
+    const fireView = () => {
+      if (funnelRef.current.view) return;
+      funnelRef.current.view = true;
+      trackSiteEvent("checker_view", {
+        entry,
+        country: initial.selectedCountry ?? "none",
+        prefilled: initial.preloaded.length ? "yes" : "no",
+      });
+      // Preloaded country means Step 2 is already on screen.
+      if (initial.selectedCountry) trackStep2(initial.selectedCountry);
+    };
+    let observer: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver === "function" && checkerRootRef.current) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            fireView();
+            observer?.disconnect();
+          }
+        },
+        { threshold: 0.05 },
+      );
+      observer.observe(checkerRootRef.current);
+    } else {
+      fireView();
+    }
     if (initial.fromBoard) step2Ref.current?.scrollIntoView?.({ block: "start" });
-    // Landing position only, once on mount.
+    return () => observer?.disconnect();
+    // Landing position and funnel view only, once on mount.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   function set<K extends keyof CheckerInput>(key: K, value: CheckerInput[K]) {
+    trackStart(input.country);
+    trackStep2(input.country);
     setInput((f) => ({ ...f, [key]: value }));
     setFieldErrors((e) => { const n = { ...e }; delete n[key as string]; return n; });
     setChosenUnsure((c) => ({ ...c, [key as string]: value === "unsure" }));
@@ -545,6 +597,8 @@ export default function Checker({
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    trackStart(input.country);
+    trackStep2(input.country);
     const errs: Record<string,string> = {};
     if (!issueChosen) errs['issue'] = "Choose what happened to your flight.";
     if (!input.flightDate) errs['flightDate'] = "Enter your flight date so we can work out your deadline.";
@@ -558,16 +612,47 @@ export default function Checker({
     for (const k of Object.keys(errs)) if (chosenUnsure[k]) delete errs[k];
     setFieldErrors(errs);
     const firstId = errs['issue'] ? "ck-issue" : errs['flightDate'] ? "ck-date" : errs['delay'] ? "ck-delay" : errs['distance'] ? "ck-distance" : errs['notice'] ? "ck-notice" : errs['reroute'] ? "ck-reroute" : null;
-    if (firstId) { document.getElementById(firstId)?.focus(); return; }
+    if (firstId) {
+      trackSiteEvent("checker_validation_error", {
+        country: input.country,
+        entry,
+        first_error: firstId.replace("ck-", ""),
+      });
+      document.getElementById(firstId)?.focus();
+      return;
+    }
     setStaleNotice(false);
-    setResult(checkFlight(input));
-    // Bare completion event only. No checker inputs are ever sent.
-    trackSiteEvent("checker_result_shown");
+    const checked = checkFlight(input);
+    setResult(checked);
+    // Broad categories only: never date, flight, route, price or
+    // passenger count. Flag mirrors the badge on the result card.
+    trackSiteEvent("checker_result_shown", {
+      country: input.country,
+      issue: issueChosen ? input.issue : "none",
+      eligible:
+        checked.eligible === true
+          ? "yes"
+          : checked.eligible === "unclear"
+            ? "unclear"
+            : "no",
+      flag:
+        input.issue === "cancel"
+          ? "cancelled"
+          : input.issue === "bumped"
+            ? "bumped"
+            : input.delay === "under3"
+              ? "under3h"
+              : input.delay === "unsure"
+                ? "delay_unsure"
+                : "3h_plus",
+      entry,
+    });
     window.setTimeout(() => resultRef.current?.scrollIntoView?.({ behavior: "smooth", block: "start" }), 0);
   }
 
   function onCountry(country: Country) {
-    if (!selectedCountry) trackSiteEvent("checker_start", { country });
+    trackStart(country);
+    trackStep2(country);
     setSelectedCountry(country);
     if (initial.fromBoard) setStep1Open(false);
     setInput((f) => ({ ...f, country }));
@@ -593,7 +678,7 @@ export default function Checker({
   const showUsa = input.country === "us";
 
   return (
-    <div id="checker">
+    <div id="checker" ref={checkerRootRef}>
       {identity.flight || identity.origin || identity.destination ? (
         <div className="identity-banner" role="status" aria-label="Flight being checked">
           Your flight from the board: <strong>{identity.flight ?? "flight"}</strong>

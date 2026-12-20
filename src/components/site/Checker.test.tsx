@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import Checker from "@/components/site/Checker";
 
 function setSelect(label: string, value: string) {
@@ -311,6 +311,50 @@ describe("Checker component", () => {
       }
     } finally {
       window.history.pushState({}, "", "/");
+    }
+  });
+
+  it("preloaded board arrival fires view, start, step2 and result once, categories only", () => {
+    const gtag = vi.fn();
+    (window as unknown as { gtag?: unknown }).gtag = gtag;
+    window.history.pushState(
+      {},
+      "",
+      "/claim-checker?country=eu&issue=cancel&date=2026-12-18&delay=4to6&distance=long&intra=no&from=board&flight=AM4&origin=CDG&destination=MEX",
+    );
+    try {
+      render(<Checker />);
+      setSelect("How much notice did the airline give you? (required)", "under7");
+      setSelect("Did rerouting meet the exception times? (required)", "none");
+      submit();
+      const events = gtag.mock.calls
+        .filter((c) => c[0] === "event")
+        .map((c) => [c[1], c[2]]);
+      expect(events).toContainEqual([
+        "checker_view",
+        { entry: "board", country: "eu", prefilled: "yes" },
+      ]);
+      expect(events.filter(([n]) => n === "checker_start")).toEqual([
+        ["checker_start", { country: "eu", entry: "board" }],
+      ]);
+      expect(events.filter(([n]) => n === "checker_step2")).toEqual([
+        ["checker_step2", { country: "eu", entry: "board" }],
+      ]);
+      expect(events).toContainEqual([
+        "checker_result_shown",
+        {
+          country: "eu",
+          issue: "cancel",
+          eligible: "yes",
+          flag: "cancelled",
+          entry: "board",
+        },
+      ]);
+      // No typed details in any event payload.
+      expect(JSON.stringify(events)).not.toMatch(/2026-12-18|AM4|CDG|MEX/);
+    } finally {
+      window.history.pushState({}, "", "/");
+      delete (window as unknown as { gtag?: unknown }).gtag;
     }
   });
 });

@@ -3,20 +3,28 @@ export const SITE_URL = "https://www.reviewthengo.com";
 // Shown in the footer, the privacy page and the structured data.
 export const CONTACT_EMAIL = "reviewthengo@gmail.com";
 
-// Fire a Google Analytics event if the tag has loaded. Callers must never
-// pass personal data or checker inputs, only fixed event names and fixed
-// source labels, so these events can be marked as key events in GA.
+// Fire a Google Analytics event. Callers must never pass personal data
+// or typed checker details (dates, flights, prices, passengers), only
+// fixed event names and broad fixed categories such as country, issue
+// type and result category, so these can be marked as key events in GA.
+// If the root-shell stub is somehow absent, recreate the same dataLayer
+// queue instead of dropping the event: gtag.js drains it when it loads.
 export function trackSiteEvent(
   name: string,
   params?: Record<string, string>,
 ) {
   if (typeof window === "undefined") return;
-  const gtag = (
-    window as unknown as {
-      gtag?: (...args: unknown[]) => void;
-    }
-  ).gtag;
-  if (typeof gtag === "function") gtag("event", name, params ?? {});
+  const w = window as unknown as {
+    dataLayer?: unknown[];
+    gtag?: (...args: unknown[]) => void;
+  };
+  if (typeof w.gtag !== "function") {
+    w.dataLayer = w.dataLayer || [];
+    w.gtag = (...args: unknown[]) => {
+      w.dataLayer?.push(args);
+    };
+  }
+  w.gtag("event", name, params ?? {});
 }
 
 let lastPageView: string | null = null;
