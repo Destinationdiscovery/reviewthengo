@@ -54,31 +54,14 @@ function Home() {
   return (
     <main>
       <section className="wrap board-first" id="flight-board">
-        <h1>Delayed Or Cancelled? You May Be Owed Money Back</h1>
+        <h1>Check If You Are Owed Money From The Airlines</h1>
         <p className="board-first-sub">
-          Find your flight on the latest daily board of delayed and cancelled
-          flights in Europe, the UK, Canada and the USA, then check free if
-          compensation applies. Daily cancelled and delayed flight tracking,
-          with the money part nobody at the airport tells you.
-        </p>
-        <p className="board-first-money">
-          Delayed 3 hours or more, cancelled, or bumped? The rule may set up
-          to EUR 600 in Europe, GBP 520 in the UK, CAD 1,000 in Canada, or
-          USD 2,150 in the USA if bumped, per passenger.{" "}
-          <a href="#checker">Check free</a>
-        </p>
-        <p className="hint" aria-label="On this page">
-          On this page: <a href="#flight-board">Latest board</a> ·{" "}
-          <a href="#meal-voucher">More than a meal voucher</a> ·{" "}
-          <a href="#checker">Free checker</a> ·{" "}
-          <a href="#how-it-works">How it works</a> ·{" "}
-          <a href="#faq">Questions</a>
+          Use the checker and guides to get back the money you may be owed.
         </p>
         <FlightBoard variant="home" />
         <p className="hint">
-          Looking for an older flight? Your flight may still qualify even if
-          it is not on the board. <a href="#checker">Check it free.</a> Free,
-          about 2 minutes. No email, no account.
+          Older flight? Use the compensation checker to see if you may be
+          eligible for compensation.
         </p>
       </section>
 

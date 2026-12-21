@@ -111,10 +111,9 @@ export default function FlightSearch({
         {label}
       </label>
       <p className="board-note" style={{ marginTop: 0 }}>
-        {hint} Flight results come from the board archive,{" "}
-        {formatBoardDate(BOARD_DATES[0] ?? "")} to{" "}
-        {formatBoardDate(BOARD_DATES[BOARD_DATES.length - 1] ?? "")}. An older
-        flight can still qualify: <a href="/claim-checker">check it free</a>.
+        {hint} Older flight? Use the{" "}
+        <a href="/claim-checker">compensation checker</a> to see if you may
+        be eligible for compensation.
       </p>
       <div className="flight-search-bar">
         <span aria-hidden="true" className="flight-search-icon">⌕</span>

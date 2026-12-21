@@ -1,7 +1,7 @@
 import ClaimPackCTA from "@/components/site/ClaimPackCTA";
 import { createFileRoute } from "@tanstack/react-router";
 import FlightBoard from "@/components/site/FlightBoard";
-import { LATEST_DAY, formatBoardDate } from "@/lib/board";
+import { LATEST_DAY } from "@/lib/board";
 import { pageHead } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
 
@@ -38,18 +38,9 @@ function FlightStatusPage() {
         <p className="hint" aria-label="Breadcrumb">
           <a href="/">Home</a> / Flight status
         </p>
-        <h1>Flight Status: Latest Delayed And Cancelled Flights</h1>
+        <h1>Check If You Are Owed Money From The Airlines</h1>
         <p className="board-first-sub">
-          The full daily board. Latest board: {formatBoardDate(LATEST_DAY.date)}.
-          Search by city, airport code, or flight number, filter Delayed /
-          Cancelled / All, pick a departure airport or region, or open a past
-          date in the archive. Then check if compensation applies.
-        </p>
-        <p className="hint" aria-label="On this page">
-          On this page: <a href="#full-board">Full board</a> ·{" "}
-          <a href="/flights">Airports</a> ·{" "}
-          <a href="/claim-checker">Free checker</a> ·{" "}
-          <a href="#claim-it">Claim it yourself</a>
+          Use the checker and guides to get back the money you may be owed.
         </p>
       </div>
       <div className="wrap" id="full-board" style={{ marginBottom: 48 }}>

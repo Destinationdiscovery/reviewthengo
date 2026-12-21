@@ -69,7 +69,7 @@ export default function FlightBoard({
   const [airport, setAirport] = useState("");
   const [region, setRegion] = useState("");
   const [day, setDay] = useState<BoardDay | null>(LATEST_DAY);
-  const [latestDay, setLatestDay] = useState<BoardDay>(LATEST_DAY);
+  const [, setLatestDay] = useState<BoardDay>(LATEST_DAY);
   const [error, setError] = useState("");
   // Latest archived day first. The archive range is one tap away.
   const [range, setRange] = useState<"week" | "day">("day");
@@ -88,7 +88,7 @@ export default function FlightBoard({
     fetch(`/data/board/${date}.json`).then((r) => {
       if (!r.ok) throw new Error("none");
       return r.json();
-    }).then(setDay).catch(() => { setDay(null); setError("No board archived for that date yet. The archive starts Dec 18, 2026 and grows daily. You can still check a past flight in the free checker."); });
+    }).then(setDay).catch(() => { setDay(null); setError("No board for that date yet. Older flight? Use the compensation checker to see if you may be eligible for compensation."); });
   }, [date]);
 
   const latestDate = dates[dates.length - 1] ?? LATEST_DAY.date;
@@ -97,7 +97,6 @@ export default function FlightBoard({
   useEffect(() => {
     if (day && day.date === latestDate) setLatestDay(day);
   }, [day, latestDate]);
-  const isLatest = range === "day" && date === latestDate;
 
   // Counts follow the current range, region and airport, before the status
   // filter, so each toggle shows what picking it would give.
@@ -136,7 +135,7 @@ export default function FlightBoard({
     ? weekRangeLabel()
     : day ? formatBoardDate(day.date) : formatBoardDate(date ?? "");
   const scopeLabel = [
-    range === "week" ? rangeLabel : `${isLatest ? "Latest board, " : ""}${rangeLabel}`,
+    rangeLabel,
     region ? REGIONS.find((r) => r.key === region)?.label : "all regions",
     airport ? `departing ${airport}` : "all departure airports",
   ].join(" · ");
@@ -144,14 +143,6 @@ export default function FlightBoard({
 
   return (
     <section className="flight-board" aria-label="Daily cancelled and delayed flight tracking">
-      <p className="board-first-money" style={{ marginBottom: 12 }}>
-        Latest board: {formatBoardDate(latestDate)} ·{" "}
-        {latestDay.flights.length} verified flights (
-        {latestDay.flights.filter((f) => f.status === "cancelled").length}{" "}
-        cancelled ·{" "}
-        {latestDay.flights.filter((f) => f.status === "delayed").length}{" "}
-        delayed)
-      </p>
       <FlightSearch />
       <BoardAmounts />
 
@@ -163,28 +154,25 @@ export default function FlightBoard({
             {f.label} ({statusCounts[f.key]})
           </button>
         ))}
-        <span className="board-range-label">Counts: {scopeLabel}</span>
       </div>
 
       <div className="board-range" role="group" aria-label="Board range">
         <button type="button" aria-pressed={range === "day"}
           className={range === "day" ? "search-chip active" : "search-chip"}
           onClick={() => { setRange("day"); setDate(latestDate); trackSiteEvent("board_filter", { filter: "range_latest_day" }); }}>
-          Latest day ({formatBoardDate(latestDate)})
+          Latest day
         </button>
         <button type="button" aria-pressed={range === "week"}
           className={range === "week" ? "search-chip active" : "search-chip"}
           onClick={() => { setRange("week"); trackSiteEvent("board_filter", { filter: "range_week" }); }}>
-          {WEEK_DATES.length >= 7 ? "This week" : `Since ${WEEK_DATES[0] ? formatBoardDate(WEEK_DATES[0]) : ""}`}
+          {WEEK_DATES.length >= 7 ? "This week" : "Past days"}
         </button>
-        <span className="board-range-label">
-          Showing {rangeLabel} · verified flights only
-        </span>
+        <span className="board-range-label">Verified flights only</span>
       </div>
 
       <p className="board-note">
-        Region counts below are for {rangeLabel}. Tap a region card to filter
-        the rows to that region; tap it again to clear.
+        Tap a region card to filter the rows to that region; tap it again to
+        clear.
       </p>
       <div className="board-stats">
         {REGIONS.map((r) => (
@@ -212,7 +200,6 @@ export default function FlightBoard({
               <strong>{r.label}{region === r.key ? " · showing" : ""}</strong>
               <div className="board-stat-num">{stats?.[r.key]?.delayed ?? 0} delayed</div>
               <div>{stats?.[r.key]?.cancelled ?? 0} cancelled</div>
-              <div>{rangeLabel}</div>
             </div>
           </button>
         ))}
@@ -242,15 +229,13 @@ export default function FlightBoard({
         </p>
       ) : null}
       <p className="board-note">
-        The board archive begins Dec 18, 2026, so flights before that date
-        are not listed here. Older flight?{" "}
-        <a href="/claim-checker">Check an older flight in the free checker</a>,
-        it works for flights from before the archive started.
+        Older flight? Use the{" "}
+        <a href="/claim-checker">compensation checker</a> to see if you may
+        be eligible for compensation.
       </p>
 
       {day && range === "day" && (
         <p className="board-note">
-          {isLatest ? "Latest board" : "Board"} for {formatBoardDate(day.date)}.
           Longest delays first, cancelled flights mixed in. Use the Delayed /
           Cancelled / All toggle above to see one kind only. Times can change,
           so confirm with your airline.

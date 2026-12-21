@@ -10,7 +10,6 @@ import {
 import {
   LAUNCH_AIRPORTS,
   LATEST_DAY,
-  formatBoardDate,
   weekRangeLabel,
   weeklyAirportCounts,
 } from "@/lib/board";
@@ -58,7 +57,7 @@ function FlightsIndexPage() {
         <h1>Delayed &amp; Cancelled Flights Today By Airport</h1>
         <p className="board-first-sub">
           Pick your departure airport. Spot your flight, then see if you get
-          money back. Latest board: {formatBoardDate(LATEST_DAY.date)}. Airport
+          money back. Airport
           card counts are verified rows {weekRangeLabel().toLowerCase()}, not
           one day only; an airport with none listed still may have had
           disrupted flights, so check your flight either way.
