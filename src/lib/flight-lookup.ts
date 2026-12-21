@@ -6,10 +6,20 @@
 // external flight check, and no paid API is used. The day file is
 // fetched and matched in the browser, so the flight number itself is
 // never sent anywhere. A flight that is not found may still qualify;
-// the calculator below then runs on the traveller's own answers.
+// the checker then runs on the traveller's own answers.
 
 import { distanceBandForRoute, intraEuForRoute } from "@/lib/airport-coords";
 import type { Country, DelayBand, Distance, Issue } from "@/lib/checker";
+
+// First day in the verified board archive. Flights before this date
+// are not in the lookup and will not be added to it, so the checker
+// date-gates them with a final message instead of a predictable
+// not-found. The claim itself can still be checked by hand.
+export const ARCHIVE_START = "2026-12-18";
+
+export function isBeforeArchive(date: string): boolean {
+  return Boolean(date) && date < ARCHIVE_START;
+}
 
 export type ArchivedFlight = {
   region: string;
@@ -92,7 +102,9 @@ export type LookupOutcome =
   | { kind: "error" };
 
 // Fetch the archive index, then only the requested day file. A date
-// outside the archive is an honest not-found, never an external check.
+// before ARCHIVE_START is date-gated by the caller and never fetched;
+// a date outside the archive is an honest not-found, never an
+// external check.
 export async function lookupArchivedFlight(
   flightNumber: string,
   date: string,

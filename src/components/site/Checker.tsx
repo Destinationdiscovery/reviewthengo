@@ -1,18 +1,20 @@
-// Free claim checker for ReviewThenGo.
+// Flight compensation checker for ReviewThenGo: delayed, cancelled,
+// or bumped. One name everywhere, no calculator or lookup naming.
 //
-// One checker that starts where the flight started: Europe, the UK, Canada
-// or the USA, in that order, then only that rule's questions appear. Plain
-// place name first, rule acronym second, for travellers who never knew a
-// compensation rule existed. Six questions at most, instant result, no gate, no
-// email before the result, nothing typed is sent or saved. Result wording
-// comes from src/lib/checker.ts, which uses the exact templates Tommy
-// approved on 9 Dec 2026. Eligible results link to the free guide on this
-// site. The Claim Pack is coming soon and are not for sale,
-// so nothing here sells anything or takes payment.
+// Step 1 picks the rule that covers the flight, not only where it took
+// off: inbound flights can fall under the arrival rule (into Europe on
+// a European airline, into the UK on a UK or EU airline, to or from
+// Canada). Then only that rule's questions appear. Plain place name
+// first, rule acronym second. Instant result, no gate, no email before
+// the result, nothing typed is sent or saved. Result wording comes
+// from src/lib/checker.ts, which uses the exact templates Tommy
+// approved on 9 Dec 2026. The free guide is the primary next step on
+// an eligible result; the Claim Pack link is quieter, and copy, print
+// and change-country utilities sit below both. The optional archive
+// flight search is demoted below the checker and date-gated to
+// Dec 18, 2026 onward, the start of the verified board archive.
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import ClaimPackCTA from "@/components/site/ClaimPackCTA";
-import WaitlistForm from "@/components/site/WaitlistForm";
 import { trackSiteEvent } from "@/lib/site";
 import { isClaimPackCheckoutVisible } from "@/lib/stripe";
 import {
@@ -35,6 +37,8 @@ import {
   type DeniedDelay,
 } from "@/lib/checker";
 import {
+  ARCHIVE_START,
+  isBeforeArchive,
   lookupArchivedFlight,
   normalizeFlightNumber,
   prefillForArchivedFlight,
@@ -200,11 +204,19 @@ export function CheckerResultCard({
   input,
   identity,
   onChangeCountry,
+  onFocusMissing,
+  onPassengersChange,
 }: {
   result: CheckerResult;
   input: CheckerInput;
   identity?: FlightIdentity;
   onChangeCountry?: () => void;
+  // Recovery for an unclear result: highlight and focus the missing
+  // question instead of leaving a not-sure dead end.
+  onFocusMissing?: (field: string) => void;
+  // Passengers are asked here, after eligibility, only to total the
+  // party amount. Changing the count never clears the result.
+  onPassengersChange?: (n: number) => void;
 }) {
   const [copied, setCopied] = useState(false);
 
@@ -294,6 +306,31 @@ export function CheckerResultCard({
             <strong>Per passenger:</strong> {perPassenger}
             .
           </p>
+          {onPassengersChange ? (
+            <div className="field">
+              <label htmlFor="ck-passengers">
+                How many passengers are claiming?
+              </label>
+              <input
+                id="ck-passengers"
+                type="number"
+                min={1}
+                max={9}
+                step={1}
+                value={input.passengers}
+                onChange={(e) => {
+                  const n = Number.parseInt(e.target.value, 10);
+                  onPassengersChange(
+                    Number.isInteger(n) ? Math.min(9, Math.max(1, n)) : 1,
+                  );
+                }}
+              />
+              <p className="hint">
+                1 to 9. Asked only now, after the check, to total your party
+                amount.
+              </p>
+            </div>
+          ) : null}
           {input.passengers > 1 ? (
             <p className="note">
               <strong>For your party of {input.passengers}:</strong>{" "}
@@ -303,6 +340,13 @@ export function CheckerResultCard({
           ) : null}
         </div>
       ) : null}
+      {result.eligible === "unclear" && result.conditionalAmount ? (
+        <p className="note">
+          <strong>If that missing answer is in your favour,</strong> the
+          amount could be {result.conditionalAmount} per passenger. That is
+          conditional, not a promise. The airline decides your claim.
+        </p>
+      ) : null}
       <p className="note">Rule: {result.rule}</p>
       <p className="note">What still has to be true: {result.condition}</p>
       <p className="note">
@@ -310,23 +354,6 @@ export function CheckerResultCard({
       </p>
       <p className="note">
         <strong>Next step.</strong> {result.nextStep}
-      </p>
-      <div className="btns">
-        <button className="btn" type="button" onClick={copyLink}>
-          {copied ? "Link copied" : "Copy result link"}
-        </button>
-        <button className="btn" type="button" onClick={() => window.print()}>
-          Print result
-        </button>
-        {onChangeCountry ? (
-          <button className="btn" type="button" onClick={onChangeCountry}>
-            Change country
-          </button>
-        ) : null}
-      </div>
-      <p className="hint">
-        Nothing you type is sent or saved. The result link only carries the
-        answers you typed, in the address itself.
       </p>
       {result.eligible === true ? (
         <div className="pack-cta">
@@ -347,7 +374,20 @@ export function CheckerResultCard({
               Model claim letter
             </a>
           </div>
-          <ClaimPackCTA variant="compact" source="checker-eligible" showGuide={false} guideHref={`/free-guide#${result.pack}`} packHref={buildClaimPackHref(input, identity)} />
+          <p className="note">
+            Prefer the letter written for your exact flight?{" "}
+            <a href={buildClaimPackHref(input, identity)} onClick={() => trackSiteEvent("claim_cta_click", { source: "checker-eligible", destination: "claim-pack" })}>
+              {isClaimPackCheckoutVisible() ? "Get the Claim Pack" : "See the Claim Pack"}
+            </a>
+            .
+          </p>
+          <p className="hint">
+            Privacy: that Claim Pack link carries your checker answers and
+            flight details in the web address itself, so the pack page can
+            pre-fill them and you do not retype anything. Anyone with that
+            link could see those answers, so do not share it if you do not
+            want to. Nothing is sent or saved by the checker itself.
+          </p>
         </div>
       ) : result.eligible === false ? (
         <div className="pack-cta">
@@ -374,16 +414,42 @@ export function CheckerResultCard({
           </p>
         </div>
       ) : (
-        <p className="hint">
-          Add the missing information above and run the checker again, or{" "}
-          <a href={`/free-guide#${result.pack}`} onClick={() => trackSiteEvent("claim_cta_click", { source: "checker-unclear", destination: "free-guide" })}>read the free guide</a> for
-          your country while you gather it.
-        </p>
+        <div className="pack-cta">
+          <p>
+            One answer is missing. Add it and run the checker again for a
+            clear result, or read the free guide for your country while you
+            gather it.
+          </p>
+          <div className="btns">
+            {result.missingField && onFocusMissing ? (
+              <button className="btn solid" type="button" onClick={() => onFocusMissing(result.missingField as string)}>
+                Answer the missing question
+              </button>
+            ) : null}
+            <a className="btn" href={`/free-guide#${result.pack}`} onClick={() => trackSiteEvent("claim_cta_click", { source: "checker-unclear", destination: "free-guide" })}>
+              Read the free guide
+            </a>
+          </div>
+        </div>
       )}
       <p className="hint"><a href={videoPage.href}>{videoPage.label}</a></p>
-      {isClaimPackCheckoutVisible() ? null : <WaitlistForm source="checker-result" deadline={result.deadline} />}
+      <div className="btns">
+        <button className="btn" type="button" onClick={copyLink}>
+          {copied ? "Link copied" : "Copy result link"}
+        </button>
+        <button className="btn" type="button" onClick={() => window.print()}>
+          Print result
+        </button>
+        {onChangeCountry ? (
+          <button className="btn" type="button" onClick={onChangeCountry}>
+            Change country
+          </button>
+        ) : null}
+      </div>
       <p className="hint">
-        Nothing you type is sent or saved. It runs in your browser.
+        Nothing you type is sent or saved. It runs in your browser. The
+        result link only carries the answers you typed, in the address
+        itself, so anyone with that link could see them.
       </p>
       <p className="hint">{DISCLAIMER_LINE}</p>
     </div>
@@ -506,14 +572,17 @@ export default function Checker({
   // the rule), so Step 1 collapses to a confirmed summary and the page
   // lands on Step 2. Change reopens the picker.
   const [step1Open, setStep1Open] = useState(!(initial.fromBoard && initial.selectedCountry));
-  // Flight-number lookup in our verified board archive (coverage from
-  // Dec 18, 2026). Found flights prefill Step 2; not-found is honest
-  // about coverage and the calculator runs on the traveller's answers.
+  // Optional flight-number search in our verified board archive,
+  // demoted below the checker and date-gated to Dec 18, 2026 onward.
+  // Found flights prefill Step 2; a pre-archive date gets a plain
+  // final message, and both that and not-found offer a Continue
+  // button carrying the typed date and flight into the checker.
   const [lookupFlight, setLookupFlight] = useState("");
   const [lookupDate, setLookupDate] = useState("");
   const [lookupBusy, setLookupBusy] = useState(false);
   const [lookupMsg, setLookupMsg] = useState<string | null>(null);
   const [lookupMatches, setLookupMatches] = useState<ArchivedFlight[]>([]);
+  const [lookupContinue, setLookupContinue] = useState(false);
   const [lookupIndex, setLookupIndex] = useState<BoardIndex | null>(null);
   const step2Ref = useRef<HTMLDivElement>(null);
   // Checker funnel, each stage once per checker mount. Start used to
@@ -539,7 +608,7 @@ export default function Checker({
   }
   const resultRef = useRef<HTMLDivElement>(null);
   const pickerRef = useRef<HTMLDivElement>(null);
-  const countrySelectRef = useRef<HTMLSelectElement>(null);
+
 
   useEffect(() => {
     // checker_view means the checker actually entered the viewport,
@@ -618,6 +687,13 @@ export default function Checker({
     setStaleNotice(false);
     const checked = checkFlight(input);
     setResult(checked);
+    // Highlight the missing question right away so a not-sure answer
+    // is recoverable: the result card's recovery button focuses it.
+    if (checked.eligible === "unclear" && checked.missingField) {
+      setFieldErrors({
+        [checked.missingField]: "This answer is needed to finish the check.",
+      });
+    }
     // Broad categories only: never date, flight, route, price or
     // passenger count. Flag mirrors the badge on the result card.
     trackSiteEvent("checker_result_shown", {
@@ -658,20 +734,83 @@ export default function Checker({
     setStep1Open(true);
     window.setTimeout(() => {
       pickerRef.current?.scrollIntoView?.({ behavior: "smooth", block: "start" });
-      countrySelectRef.current?.focus();
+      pickerRef.current
+        ?.querySelector<HTMLButtonElement>(".country-option")
+        ?.focus();
     }, 0);
+  }
+
+  // Recovery from an unclear result: highlight the missing question
+  // and put the cursor in it.
+  function focusMissing(field: string) {
+    setFieldErrors((e) => ({
+      ...e,
+      [field]: "This answer is needed to finish the check.",
+    }));
+    const id =
+      field === "flightDate"
+        ? "ck-date"
+        : field === "delay"
+          ? input.country === "ca" && input.issue === "cancel"
+            ? "ck-carefund"
+            : "ck-delay"
+          : field === "distance"
+            ? "ck-distance"
+            : field === "notice"
+              ? "ck-notice"
+              : field === "reroute"
+                ? "ck-reroute"
+                : field === "cause"
+                  ? "ck-cause"
+                  : field === "intraRegion"
+                    ? "ck-intra"
+                    : field === "usTrip"
+                      ? "ck-ustrip"
+                      : field === "acceptedRebooking"
+                        ? "ck-rebook"
+                        : null;
+    if (!id) return;
+    window.setTimeout(() => {
+      const el = document.getElementById(id);
+      el?.scrollIntoView?.({ behavior: "smooth", block: "center" });
+      el?.focus();
+    }, 0);
+  }
+
+  // Party size is asked after eligibility, on the result. It only
+  // totals the amount, so it never clears the result.
+  function onPassengersChange(n: number) {
+    setInput((f) => ({ ...f, passengers: n }));
   }
 
   async function onLookup() {
     const flight = normalizeFlightNumber(lookupFlight);
     if (!flight || !lookupDate) {
-      setLookupMsg("Enter your flight number and flight date, then press Find my flight.");
+      setLookupMsg("Enter your flight number and flight date, then press Search our records.");
       setLookupMatches([]);
+      setLookupContinue(false);
+      return;
+    }
+    // Date gate: our records start Dec 18, 2026. An older flight
+    // cannot be found here, so say that plainly and finally instead
+    // of running a search that is bound to fail. The claim itself
+    // can still be checked with the traveller's own answers.
+    if (isBeforeArchive(lookupDate)) {
+      trackSiteEvent("flight_lookup", {
+        result: "not_found",
+        age_bucket: "before_archive",
+      });
+      setLookupMatches([]);
+      setLookupMsg(
+        `Our records start Dec 18, 2026, so a flight on ${lookupDate} is not in them and older flights are not in this search. That is the final answer from our records, not from the airline: it does not mean the flight did not happen or cannot qualify. Continue to the checker and answer with what you remember.`,
+      );
+      setLookupContinue(true);
       return;
     }
     setLookupBusy(true);
     setLookupMsg(null);
     setLookupMatches([]);
+    setLookupContinue(false);
     const out = await lookupArchivedFlight(flight, lookupDate);
     setLookupBusy(false);
     // Broad categories only: never the flight number, exact date, route
@@ -693,17 +832,17 @@ export default function Checker({
           : "archive_range",
     });
     if (out.kind === "error") {
-      setLookupMsg("We could not search our records just now. You can still answer the questions below and check compensation.");
+      setLookupMsg("We could not search our records just now. You can still continue to the checker and answer with what you remember.");
+      setLookupContinue(true);
       return;
     }
     setLookupIndex(out.index);
     const first = out.index.dates[0] ?? "2026-12-18";
     if (out.kind === "not-found") {
       setLookupMsg(
-        `Not in our records yet. Our verified board archive starts ${first} and is a verified sample, not every flight, so a flight from before then, or one we did not capture, will not appear. That does not mean it did not happen or cannot qualify. Answer the questions below with what you remember and check compensation.`,
+        `Not in our records. Our verified board archive starts ${first} (Dec 18, 2026) and is a verified sample, not every flight, so a flight we did not capture will not appear. That does not mean it did not happen or cannot qualify. Continue to the checker and answer with what you remember.`,
       );
-      // Carry the date they typed into the calculator.
-      setInput((f) => ({ ...f, flightDate: lookupDate }));
+      setLookupContinue(true);
       return;
     }
     setLookupMatches(out.matches);
@@ -712,6 +851,28 @@ export default function Checker({
         ? "Found in our verified records. Use this flight to pre-fill the questions below, then answer the ones only you know."
         : "Found more than one flight with that number that day. Pick yours.",
     );
+  }
+
+  // Carry the typed date and flight number into the checker so
+  // nothing already entered is typed again, then land on the step
+  // that still needs answers.
+  function continueFromLookup() {
+    const flight = normalizeFlightNumber(lookupFlight);
+    if (lookupDate)
+      setInput((f) => ({ ...f, flightDate: lookupDate }));
+    if (flight)
+      setIdentity((cur) => ({ ...cur, flight }));
+    window.setTimeout(() => {
+      if (selectedCountry) {
+        step2Ref.current?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+        document.getElementById("ck-issue")?.focus();
+      } else {
+        pickerRef.current?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+        pickerRef.current
+          ?.querySelector<HTMLButtonElement>(".country-option")
+          ?.focus();
+      }
+    }, 0);
   }
 
   function useArchivedFlight(f: ArchivedFlight) {
@@ -753,61 +914,21 @@ export default function Checker({
     <div id="checker" ref={checkerRootRef}>
       {identity.flight || identity.origin || identity.destination ? (
         <div className="identity-banner" role="status" aria-label="Flight being checked">
-          Your flight from the board: <strong>{identity.flight ?? "flight"}</strong>
+          Flight being checked: <strong>{identity.flight ?? "flight"}</strong>
           {identity.origin || identity.destination ? <>, <strong>{identity.origin ?? "?"} to {identity.destination ?? "?"}</strong></> : null}
           {input.flightDate ? <>, <strong>{input.flightDate}</strong></> : null}
-          . Step 1 is done and the flight details are pre-filled below.
-          Check them, answer the questions only you know, then press Check compensation.
+          {identity.origin || identity.destination
+            ? ". Step 1 is done and the flight details are pre-filled below. Check them, answer the questions only you know, then press Check compensation."
+            : selectedCountry
+              ? ". Answer the questions below, then press Check compensation."
+              : ". Pick the rule that covers it below, then answer the questions."}
         </div>
       ) : null}
-      <div className="card">
-        <p className="checker-step">Find my flight</p>
-        <h2>Was your flight delayed or cancelled?</h2>
-        <p className="hint">
-          Enter your flight number and date and we will search our verified
-          board archive. Coverage starts Dec 18, 2026 and grows daily; it is
-          a verified sample, not every flight. Older flights will not be in
-          our records yet, but you can still check compensation below with
-          your own answers. Your flight number is matched in your browser
-          and is not sent or saved.
-        </p>
-        <div className="fgrid">
-          <div className="field">
-            <label htmlFor="ck-lookup-flight">Flight number</label>
-            <input id="ck-lookup-flight" type="text" autoComplete="off"
-              placeholder="for example AC123" value={lookupFlight}
-              onChange={(e) => setLookupFlight(e.target.value)} />
-          </div>
-          <div className="field">
-            <label htmlFor="ck-lookup-date">Flight date</label>
-            <input id="ck-lookup-date" type="date" value={lookupDate}
-              onChange={(e) => setLookupDate(e.target.value)} />
-          </div>
-        </div>
-        <div className="btns">
-          <button className="btn solid" type="button" onClick={onLookup} disabled={lookupBusy}>
-            {lookupBusy ? "Searching our records" : "Find my flight"}
-          </button>
-        </div>
-        {lookupMsg ? <p className="note" role="status">{lookupMsg}</p> : null}
-        {lookupMatches.map((f) => (
-          <p className="note" key={`${f.flight}-${f.origin}-${f.destination}-${f.date}`}>
-            <strong>{f.flight}</strong>, {f.origin} to {f.destination}, {f.date}:{" "}
-            {f.status === "cancelled"
-              ? "verified cancelled in our records."
-              : `verified delayed${f.delayMinutes != null ? `, ${Math.floor(f.delayMinutes / 60)}h ${String(f.delayMinutes % 60).padStart(2, "0")}m late` : ""} in our records.`}{" "}
-            <button className="btn" type="button" onClick={() => useArchivedFlight(f)}>
-              Use this flight
-            </button>
-          </p>
-        ))}
-      </div>
       {!step1Open && selectedCountry ? (
         <div className="card country-picker country-picker-collapsed">
           <p className="checker-step">Step 1 of 2, done</p>
           <p className="note">
-            Your flight started in <strong>{COUNTRY_CARD[selectedCountry].name}</strong>,
-            so we check it under <strong>{COUNTRY_LABEL[selectedCountry]}</strong>.
+            We check this flight under <strong>{COUNTRY_LABEL[selectedCountry]}</strong>.
           </p>
           <button className="btn" type="button" onClick={changeCountry}>
             Change country
@@ -816,34 +937,17 @@ export default function Checker({
       ) : (
       <div className="card country-picker" ref={pickerRef}>
         <p className="checker-step">Step 1 of 2</p>
-        <h2>Where did your flight start?</h2>
-        <div className="field">
-          <label className="sr-only" htmlFor="ck-country">
-            Where did your flight start?
-          </label>
-          <select
-            id="ck-country"
-            ref={countrySelectRef}
-            value={selectedCountry ?? ""}
-            onChange={(e) => {
-              const v = e.target.value as Country | "";
-              if (v) onCountry(v);
-            }}
-          >
-            <option value="">Choose where your flight started</option>
-            {COUNTRIES.map((c) => (
-              <option key={c} value={c}>
-                {COUNTRY_LABEL[c]}
-              </option>
-            ))}
-          </select>
-          <p className="hint">
-            Not sure which rule covers you? Pick where your flight took off.
-            We will name the rule for you. A flight can touch more than one
-            country, but you claim under one rule for the same delay, not two.
-          </p>
-        </div>
-        <div className="country-options" role="group" aria-label="Choose where your flight started">
+        <h2>Flight compensation checker</h2>
+        <p className="note">
+          Delayed, cancelled, or bumped? Which rule covers your flight?
+        </p>
+        <p className="hint">
+          Usually pick where your flight took off. Flew into Europe on a
+          European airline? Pick Europe. Into the UK on a UK or EU airline?
+          Pick UK. To, from, or within Canada? Pick Canada. You claim under
+          one rule for the same delay, not two.
+        </p>
+        <div className="country-options" role="group" aria-label="Which rule covers your flight?">
           {COUNTRIES.map((c) => (
             <button
               key={c}
@@ -874,20 +978,16 @@ export default function Checker({
           ))}
         </div>
         {selectedCountry ? (
-          <div className="selected-country">
-            <p>
-              Checking under <strong>{COUNTRY_LABEL[selectedCountry]}</strong>.
-              Only that rule&apos;s questions are shown below.
-            </p>
-            <button className="btn" type="button" onClick={changeCountry}>
-              Change country
-            </button>
-          </div>
+          <p className="note">
+            Checking under <strong>{COUNTRY_LABEL[selectedCountry]}</strong>.
+            Only that rule&apos;s questions are shown below. Tap another card
+            to change rule.
+          </p>
         ) : (
           <p className="note">
-            Choose where your flight started above and the questions for that
-            rule will appear here. Free, about 2 minutes, no email, no account, and nothing you
-            type is sent or saved.
+            Pick a card above and the questions for that rule will appear
+            below. Free, about 2 minutes, no email, no account, and nothing
+            you type is sent or saved.
           </p>
         )}
       </div>
@@ -897,8 +997,15 @@ export default function Checker({
       <div className="wrap tool-grid stacked" id="checker-step-2" ref={step2Ref}>
         <form className="card tool-form" onSubmit={onSubmit} noValidate>
           <p className="checker-step">Step 2 of 2</p>
-          <h2>Check compensation</h2>
+          <h2>Your flight details</h2>
           <p className="hint">{COUNTRY_LABEL[input.country]} questions.</p>
+          {input.country === "us" ? (
+            <p className="note">
+              USA: a delay alone has no fixed payment. A refund may apply if
+              your flight was cancelled or significantly changed and you
+              chose not to travel, and bumped flights have set amounts.
+            </p>
+          ) : null}
           <p className="hint">
             Free, about 2 minutes, no email, no account, and nothing you type is
             sent or saved.
@@ -973,30 +1080,6 @@ export default function Checker({
                 ]}
               />
             )}
-            <div className="field">
-              <label htmlFor="ck-passengers">
-                How many passengers are claiming?
-              </label>
-              <input
-                id="ck-passengers"
-                type="number"
-                min={1}
-                max={9}
-                step={1}
-                value={input.passengers}
-                onChange={(e) => {
-                  const n = Number.parseInt(e.target.value, 10);
-                  set(
-                    "passengers",
-                    Number.isInteger(n) ? Math.min(9, Math.max(1, n)) : 1,
-                  );
-                }}
-              />
-              <p className="hint">
-                1 to 9. The result shows the amount per passenger and the total
-                for your party.{prefilled("passengers") ? ` ${prefilled("passengers")}` : ""}
-              </p>
-            </div>
             {showDistance ? (
               <Select<Distance | "">
                 id="ck-distance"
@@ -1011,7 +1094,7 @@ export default function Checker({
                   { value: "medium", label: "1,500 to 3,500 km" },
                   { value: "long", label: "Over 3,500 km" },
                 ]}
-                hint={`EU and UK amounts depend on distance.${prefilled("distance") ? ` Worked out from ${identity.origin ?? "your departure airport"} to ${identity.destination ?? "your destination"}. Change it if it is wrong.` : ""}`}
+                hint={`EU and UK amounts depend on distance. Examples: London to Paris is up to 1,500 km, London to Athens is 1,500 to 3,500 km, London to New York is over 3,500 km.${prefilled("distance") ? ` Worked out from ${identity.origin ?? "your departure airport"} to ${identity.destination ?? "your destination"}. Change it if it is wrong.` : ""}`}
               />
             ) : null}
             {showSize ? (
@@ -1025,7 +1108,7 @@ export default function Checker({
                   { value: "large", label: "Large airline" },
                   { value: "small", label: "Small airline" },
                 ]}
-                hint="The Canadian Transportation Agency sets which airlines are large or small."
+                hint="Large includes Air Canada and WestJet. Most other Canadian airlines are small. Not sure? Choose Not sure and we show both amounts."
               />
             ) : null}
             {showNotice ? (
@@ -1040,13 +1123,22 @@ export default function Checker({
                   { value: "unsure", label: "Not sure" },
                   { value: "atAirport", label: "At the airport / under 1 hour before" },
                   { value: "under7", label: "Under 7 days" },
-                  { value: "7to14", label: "7 to 14 days" },
-                  { value: "over14", label: "14 days or more" },
+                  input.country === "ca"
+                    ? { value: "7to14" as const, label: "7 to 14 days (exactly 14 counts here)" }
+                    : { value: "7to14" as const, label: "7 days to under 14 days" },
+                  input.country === "ca"
+                    ? { value: "over14" as const, label: "More than 14 days" }
+                    : { value: "over14" as const, label: "14 days or more" },
                 ]}
+                hint={
+                  input.country === "ca"
+                    ? "Told at the airport counts as under 7 days. Canada pays when you were informed 14 days or less before departure, so exactly 14 days still counts."
+                    : "Told at the airport counts as under 7 days. Europe and the UK pay only with less than 14 days notice, so exactly 14 days is 14 days or more."
+                }
               />
             ) : null}
             {input.country === "ca" ? (
-              <Select<Cause> id="ck-cause" label="What cause category did the airline give?" value={input.cause ?? "unsure"} onChange={(v) => set("cause", v)} options={[
+              <Select<Cause> id="ck-cause" label="What cause category did the airline give?" error={fieldErrors['cause']} value={input.cause ?? "unsure"} onChange={(v) => set("cause", v)} options={[
                 { value: "unsure", label: "Not sure / no category given" },
                 { value: "within", label: "Within airline control, not safety (for example crew or maintenance)" },
                 { value: "safety", label: "Within control but required for safety" },
@@ -1075,12 +1167,12 @@ export default function Checker({
               ]} hint="A qualifying refund case pays a flat $400 large / $125 small minimum." />
             ) : null}
             {input.country === "eu" && input.distance === "long" ? (
-              <Select<string> id="ck-intra" label="Were both airports inside the EU?" value={input.intraRegion === null || input.intraRegion === undefined ? "" : input.intraRegion ? "yes" : "no"} onChange={(v) => set("intraRegion", v === "" ? null : v === "yes")} options={[
+              <Select<string> id="ck-intra" label="Were both airports inside the EU?" error={fieldErrors['intraRegion']} value={input.intraRegion === null || input.intraRegion === undefined ? "" : input.intraRegion ? "yes" : "no"} onChange={(v) => set("intraRegion", v === "" ? null : v === "yes")} options={[
                 { value: "", label: "Not sure" }, { value: "yes", label: "Yes, both inside" }, { value: "no", label: "No" },
               ]} hint="Over 3,500 km wholly inside pays the middle amount, not the top amount." />
             ) : null}
             {(input.country === "eu" || input.country === "uk") && input.issue === "cancel" && input.notice !== "over14" ? (
-              <Select<string> id="ck-reroute" label="Were you rerouted? (required)" error={fieldErrors['reroute']}
+              <Select<string> id="ck-reroute" label="Were you put on another flight? (required)" error={fieldErrors['reroute']}
                 value={input.reroute === "exception" ? "exception" : input.reroute === "none" && input.delay === "3to4" ? "half" : input.reroute === "none" ? "none" : chosenUnsure['reroute'] ? "unsure" : ""}
                 onChange={(v) => {
                   if (v === "exception") { set("reroute", "exception"); set("delay", "unsure"); }
@@ -1089,14 +1181,14 @@ export default function Checker({
                   else if (v === "unsure") { set("reroute", "unsure"); set("delay", "unsure"); }
                 }} options={[
                 { value: "", label: "Choose one" },
-                { value: "none", label: "No rerouting, or rerouted and arrived 4+ hours late" },
-                ...(input.distance === "long" ? [{ value: "half", label: "Rerouted, arrived 3 to under 4 hours late" }] : []),
-                { value: "exception", label: "Rerouted inside the exception times: 7 to 14 days notice, left no more than 2h early and arrived under 4h late; or under 7 days, left no more than 1h early and arrived under 2h late" },
+                { value: "none", label: "No, or I was put on another flight and arrived 4+ hours late" },
+                ...(input.distance === "long" ? [{ value: "half", label: "Yes, and I arrived 3 to under 4 hours late" }] : []),
+                { value: "exception", label: "Yes, and it left and arrived close to the original times" },
                 { value: "unsure", label: "Not sure" },
-              ]} hint="No arrival-time question for a cancelled flight. This only checks the rerouting exception, and on flights over 3,500 km whether half pay applies." />
+              ]} hint={`Close to the original times means: ${input.notice === "7to14" ? "with 7 days to under 14 days notice, the new flight left no more than 2 hours early and arrived under 4 hours late" : "with under 7 days notice (including at the airport), the new flight left no more than 1 hour early and arrived under 2 hours late"}. If that happened, cancellation compensation is generally not payable. No arrival-time question for a cancelled flight.`} />
             ) : null}
             {input.country === "us" && input.issue === "bumped" ? (<>
-              <Select<UsTrip> id="ck-ustrip" label="Domestic or international flight?" value={input.usTrip ?? "unsure"} onChange={(v) => set("usTrip", v)} options={[
+              <Select<UsTrip> id="ck-ustrip" label="Domestic or international flight?" error={fieldErrors['usTrip']} value={input.usTrip ?? "unsure"} onChange={(v) => set("usTrip", v)} options={[
                 { value: "unsure", label: "Not sure" }, { value: "domestic", label: "Domestic (inside USA)" }, { value: "international", label: "International" },
               ]} />
               <Select<DeniedDelay> id="ck-denieddelay" label="How late did substitute transport get you there?" value={input.deniedDelay ?? "unsure"} onChange={(v) => set("deniedDelay", v)} options={[
@@ -1122,6 +1214,7 @@ export default function Checker({
                 <Select<string>
                   id="ck-rebook"
                   label="Did you accept a rebooking, credit, or voucher?"
+                  error={fieldErrors['acceptedRebooking']}
                   value={
                     input.acceptedRebooking === null
                       ? ""
@@ -1165,11 +1258,59 @@ export default function Checker({
         </form>
         {result ? (
           <div className="result" ref={resultRef}>
-            <CheckerResultCard result={result} input={input} identity={identity} onChangeCountry={changeCountry} />
+            <CheckerResultCard result={result} input={input} identity={identity} onChangeCountry={changeCountry} onFocusMissing={focusMissing} onPassengersChange={onPassengersChange} />
           </div>
         ) : null}
       </div>
       ) : null}
+      <div className="card">
+        <p className="checker-step">Optional, recent flights only</p>
+        <h2>Find a recent flight in our records</h2>
+        <p className="hint">
+          Only for flights on or after Dec 18, 2026, when our verified
+          board archive starts. It is a verified sample, not every flight,
+          and older flights are not in this search. The checker above
+          works for any flight, with your own answers. Your flight number
+          is matched in your browser and is not sent or saved.
+        </p>
+        <div className="fgrid">
+          <div className="field">
+            <label htmlFor="ck-lookup-flight">Flight number</label>
+            <input id="ck-lookup-flight" type="text" autoComplete="off"
+              placeholder="for example AC123" value={lookupFlight}
+              onChange={(e) => setLookupFlight(e.target.value)} />
+          </div>
+          <div className="field">
+            <label htmlFor="ck-lookup-date">Flight date</label>
+            <input id="ck-lookup-date" type="date" min={ARCHIVE_START} value={lookupDate}
+              onChange={(e) => setLookupDate(e.target.value)} />
+          </div>
+        </div>
+        <div className="btns">
+          <button className="btn" type="button" onClick={onLookup} disabled={lookupBusy}>
+            {lookupBusy ? "Searching our records" : "Search our records"}
+          </button>
+        </div>
+        {lookupMsg ? <p className="note" role="status">{lookupMsg}</p> : null}
+        {lookupContinue ? (
+          <div className="btns">
+            <button className="btn solid" type="button" onClick={continueFromLookup}>
+              Continue to the checker
+            </button>
+          </div>
+        ) : null}
+        {lookupMatches.map((f) => (
+          <p className="note" key={`${f.flight}-${f.origin}-${f.destination}-${f.date}`}>
+            <strong>{f.flight}</strong>, {f.origin} to {f.destination}, {f.date}:{" "}
+            {f.status === "cancelled"
+              ? "verified cancelled in our records."
+              : `verified delayed${f.delayMinutes != null ? `, ${Math.floor(f.delayMinutes / 60)}h ${String(f.delayMinutes % 60).padStart(2, "0")}m late` : ""} in our records.`}{" "}
+            <button className="btn" type="button" onClick={() => useArchivedFlight(f)}>
+              Use this flight
+            </button>
+          </p>
+        ))}
+      </div>
     </div>
   );
 }

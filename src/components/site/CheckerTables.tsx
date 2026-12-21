@@ -16,7 +16,7 @@ export function AmountTable() {
         <table>
           <thead>
             <tr>
-              <th scope="col">Rule</th>
+              <th scope="col">Country and rule</th>
               <th scope="col">Distance or delay</th>
               <th scope="col">Per passenger</th>
               <th scope="col">Family of 4</th>
@@ -24,109 +24,109 @@ export function AmountTable() {
           </thead>
           <tbody>
             <tr>
-              <td>EU261</td>
+              <td>Europe (EU261)</td>
               <td>Up to 1,500 km</td>
               <td>EUR 250</td>
               <td>EUR 1,000</td>
             </tr>
             <tr>
-              <td>EU261</td>
+              <td>Europe (EU261)</td>
               <td>1,500 to 3,500 km</td>
               <td>EUR 400</td>
               <td>EUR 1,600</td>
             </tr>
             <tr>
-              <td>EU261</td>
+              <td>Europe (EU261)</td>
               <td>Over 3,500 km</td>
               <td>EUR 600</td>
               <td>EUR 2,400</td>
             </tr>
             <tr>
-              <td>EU261</td>
+              <td>Europe (EU261)</td>
               <td>Over 3,500 km, arrived 3 to 4 hours late</td>
               <td>EUR 300</td>
               <td>EUR 1,200</td>
             </tr>
             <tr>
-              <td>UK261</td>
+              <td>United Kingdom (UK261)</td>
               <td>Up to 1,500 km</td>
               <td>GBP 220</td>
               <td>GBP 880</td>
             </tr>
             <tr>
-              <td>UK261</td>
+              <td>United Kingdom (UK261)</td>
               <td>1,500 to 3,500 km</td>
               <td>GBP 350</td>
               <td>GBP 1,400</td>
             </tr>
             <tr>
-              <td>UK261</td>
+              <td>United Kingdom (UK261)</td>
               <td>Over 3,500 km</td>
               <td>GBP 520</td>
               <td>GBP 2,080</td>
             </tr>
             <tr>
-              <td>UK261</td>
+              <td>United Kingdom (UK261)</td>
               <td>Over 3,500 km, arrived 3 to 4 hours late</td>
               <td>GBP 260</td>
               <td>GBP 1,040</td>
             </tr>
             <tr>
-              <td>APPR, large airline</td>
+              <td>Canada (APPR), large airline</td>
               <td>Arrived 3 to 6 hours late</td>
               <td>CAD 400</td>
               <td>CAD 1,600</td>
             </tr>
             <tr>
-              <td>APPR, large airline</td>
+              <td>Canada (APPR), large airline</td>
               <td>Arrived 6 to 9 hours late</td>
               <td>CAD 700</td>
               <td>CAD 2,800</td>
             </tr>
             <tr>
-              <td>APPR, large airline</td>
+              <td>Canada (APPR), large airline</td>
               <td>Arrived 9 or more hours late</td>
               <td>CAD 1,000</td>
               <td>CAD 4,000</td>
             </tr>
             <tr>
-              <td>APPR, small airline</td>
+              <td>Canada (APPR), small airline</td>
               <td>Arrived 3 to 6 hours late</td>
               <td>CAD 125</td>
               <td>CAD 500</td>
             </tr>
             <tr>
-              <td>APPR, small airline</td>
+              <td>Canada (APPR), small airline</td>
               <td>Arrived 6 to 9 hours late</td>
               <td>CAD 250</td>
               <td>CAD 1,000</td>
             </tr>
             <tr>
-              <td>APPR, small airline</td>
+              <td>Canada (APPR), small airline</td>
               <td>Arrived 9 or more hours late</td>
               <td>CAD 500</td>
               <td>CAD 2,000</td>
             </tr>
             <tr>
-              <td>APPR, denied boarding</td>
+              <td>Canada (APPR), denied boarding</td>
               <td>Arrived under 6 hours late</td>
               <td>CAD 900</td>
               <td>CAD 3,600</td>
             </tr>
             <tr>
-              <td>APPR, denied boarding</td>
+              <td>Canada (APPR), denied boarding</td>
               <td>Arrived 6 to 9 hours late</td>
               <td>CAD 1,800</td>
               <td>CAD 7,200</td>
             </tr>
             <tr>
-              <td>APPR, denied boarding</td>
+              <td>Canada (APPR), denied boarding</td>
               <td>Arrived 9 or more hours late</td>
               <td>CAD 2,400</td>
               <td>CAD 9,600</td>
             </tr>
             <tr>
-              <td>US DOT, denied boarding</td>
+              <td>USA (US DOT), denied boarding</td>
               <td>
                 Shorter arrival delay, 1 to 2 hours late on a domestic flight
               </td>
@@ -134,7 +134,7 @@ export function AmountTable() {
               <td>Depends on your fare</td>
             </tr>
             <tr>
-              <td>US DOT, denied boarding</td>
+              <td>USA (US DOT), denied boarding</td>
               <td>
                 Longer arrival delay, over 2 hours late on a domestic flight
               </td>
@@ -215,7 +215,7 @@ export function ComparisonTable() {
               <td>USD 29 flat, no percentage</td>
               <td>Your own costs</td>
               <td colSpan={3}>Full amount the airline pays, minus the USD 29 pack. No payout promised.</td>
-              <td>Letter, escalation and regulator pack written for your flight. Premium coming soon.</td>
+              <td>Letter, escalation and regulator pack written for your flight.</td>
             </tr>
             <tr>
               <td>AirHelp</td>
@@ -328,7 +328,7 @@ export function WorkedExamplesTable() {
           <thead>
             <tr>
               <th scope="col">Trip</th>
-              <th scope="col">Rule</th>
+              <th scope="col">Country and rule</th>
               <th scope="col">Result</th>
               <th scope="col">Note</th>
               <th scope="col">Try it</th>
@@ -337,7 +337,7 @@ export function WorkedExamplesTable() {
           <tbody>
             <tr>
               <td>Paris to New York, Nov 15, 2026, arrived 5 hours late</td>
-              <td>EU261</td>
+              <td>Europe (EU261)</td>
               <td>
                 Based on the information you entered, you may be eligible for
                 EUR 600, with a deadline of the national limit in your country,
@@ -360,7 +360,7 @@ export function WorkedExamplesTable() {
                 Toronto to Calgary, Nov 12, 2026, cancelled, rebooked flight
                 arrived 9 or more hours late, large airline
               </td>
-              <td>APPR</td>
+              <td>Canada (APPR)</td>
               <td>
                 Based on the information you entered, you may be eligible for
                 $1,000, with a deadline of November 12, 2027 to submit.
@@ -381,7 +381,7 @@ export function WorkedExamplesTable() {
                 New York to Chicago, Nov 18, 2026, involuntarily bumped, arrived
                 6 to 9 hours late
               </td>
-              <td>US DOT</td>
+              <td>USA (US DOT)</td>
               <td>
                 Based on the information you entered, you may be eligible for
                 400% of your one-way fare, up to $2,150 USD, with no separate
@@ -403,7 +403,7 @@ export function WorkedExamplesTable() {
                 London to Boston, Nov 10, 2026, missed connection, arrived 6 to
                 9 hours late
               </td>
-              <td>UK261</td>
+              <td>United Kingdom (UK261)</td>
               <td>
                 Based on the information you entered, you may be eligible for
                 GBP 520, with a deadline of November 10, 2032 to submit.
@@ -425,7 +425,7 @@ export function WorkedExamplesTable() {
                 Toronto to Montreal, Nov 20, 2026, arrived under 3 hours late,
                 large airline
               </td>
-              <td>APPR</td>
+              <td>Canada (APPR)</td>
               <td>
                 Sorry, it appears you are not eligible based on the information
                 you entered. Reason: your flight arrived less than 3 hours late.

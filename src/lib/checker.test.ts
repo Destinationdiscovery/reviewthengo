@@ -322,3 +322,46 @@ describe("checker, no generic defaults", () => {
     expect(r.deadline).toContain("does not extend");
   });
 });
+
+describe("checker, Dec 20 2026 flow fixes", () => {
+  it("Canada exactly 14 days notice still counts, more than 14 does not", () => {
+    // Exactly 14 is the "7to14" band for Canada; the form label says so.
+    const exact = checkFlight(input({ country: "ca", issue: "cancel", notice: "7to14", delay: "4to6", size: "large" }), TODAY);
+    expect(exact.eligible).toBe(true);
+    expect(exact.amountValue).toBe(400);
+    const over = checkFlight(input({ country: "ca", issue: "cancel", notice: "over14", delay: "4to6", size: "large" }), TODAY);
+    expect(over.eligible).toBe(false);
+    expect(over.sentence).toContain("more than 14 days");
+  });
+  it("Europe and UK exactly 14 days is 14 days or more, under 14 can pay", () => {
+    expect(checkFlight(input({ country: "eu", issue: "cancel", notice: "7to14", distance: "medium" }), TODAY).eligible).toBe(true);
+    expect(checkFlight(input({ country: "eu", issue: "cancel", notice: "over14", distance: "medium" }), TODAY).eligible).toBe(false);
+    expect(checkFlight(input({ country: "uk", issue: "cancel", notice: "7to14", distance: "medium" }), TODAY).eligible).toBe(true);
+    expect(checkFlight(input({ country: "uk", issue: "cancel", notice: "over14", distance: "medium" }), TODAY).eligible).toBe(false);
+  });
+  it("not sure answers give a conditional amount and name the missing field", () => {
+    const cause = checkFlight(input({ country: "ca", cause: "unsure", delay: "4to6", size: "large" }), TODAY);
+    expect(cause.eligible).toBe("unclear");
+    expect(cause.missingField).toBe("cause");
+    expect(cause.conditionalAmount).toContain("$400");
+    const notice = checkFlight(input({ country: "ca", notice: "unsure", delay: "4to6", size: "large" }), TODAY);
+    expect(notice.missingField).toBe("notice");
+    expect(notice.conditionalAmount).toContain("$400");
+    const delay = checkFlight(input({ country: "ca", delay: "unsure", size: "large" }), TODAY);
+    expect(delay.missingField).toBe("delay");
+    expect(delay.conditionalAmount).toContain("$400 to $1,000");
+    const distance = checkFlight(input({ country: "eu", delay: "9plus", distance: "unsure" }), TODAY);
+    expect(distance.missingField).toBe("distance");
+    expect(distance.conditionalAmount).toContain("250 to 600 euros");
+    const reroute = checkFlight(input({ country: "eu", issue: "cancel", notice: "under7", reroute: "unsure", distance: "medium" }), TODAY);
+    expect(reroute.missingField).toBe("reroute");
+    expect(reroute.conditionalAmount).toContain("400 euros");
+    const ukDistance = checkFlight(input({ country: "uk", delay: "9plus", distance: "unsure" }), TODAY);
+    expect(ukDistance.conditionalAmount).toContain("220 to 520 pounds");
+  });
+  it("no conditional amount when another answer already rules compensation out", () => {
+    const r = checkFlight(input({ country: "ca", cause: "unsure", notice: "over14", delay: "4to6", size: "large" }), TODAY);
+    expect(r.eligible).toBe("unclear");
+    expect(r.conditionalAmount).toBeNull();
+  });
+});

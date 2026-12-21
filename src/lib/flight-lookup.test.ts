@@ -1,6 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 import {
+  ARCHIVE_START,
   findArchivedFlights,
+  isBeforeArchive,
   lookupArchivedFlight,
   normalizeFlightNumber,
   prefillForArchivedFlight,
@@ -54,5 +56,16 @@ describe("flight-number lookup in the board archive", () => {
     const out = await lookupArchivedFlight("am 4", "2026-12-18", fetchFn);
     expect(out.kind).toBe("found");
     if (out.kind === "found") expect(out.matches).toEqual([am4]);
+  });
+});
+
+describe("archive date gate", () => {
+  it("Dec 18, 2026 is the first archive day, earlier dates are gated", () => {
+    expect(ARCHIVE_START).toBe("2026-12-18");
+    expect(isBeforeArchive("2026-06-18")).toBe(true);
+    expect(isBeforeArchive("2026-12-17")).toBe(true);
+    expect(isBeforeArchive("2026-12-18")).toBe(false);
+    expect(isBeforeArchive("2026-12-19")).toBe(false);
+    expect(isBeforeArchive("")).toBe(false);
   });
 });

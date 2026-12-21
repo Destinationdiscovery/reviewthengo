@@ -111,11 +111,13 @@ describe("Checker component", () => {
     setSelect("How late did you arrive at your final destination? (required)", "9plus");
     setSelect("Flight distance (required)", "long");
     setSelect("Were both airports inside the EU?", "no");
+    // Passengers are not asked before eligibility.
+    expect(screen.queryByLabelText("How many passengers are claiming?")).toBeNull();
+    submit();
     const passengers = screen.getByLabelText(
       "How many passengers are claiming?",
     ) as HTMLInputElement;
     fireEvent.change(passengers, { target: { value: "2" } });
-    submit();
     expect(screen.getByText("Per passenger:")).toBeTruthy();
     expect(screen.getByText("For your party of 2:")).toBeTruthy();
     expect(screen.queryByText(/about CAD|Bank of Canada/)).toBeNull();
@@ -152,8 +154,13 @@ describe("Checker component", () => {
   it("asks for country first and shows no flight questions until one is picked", () => {
     render(<Checker />);
     expect(
-      screen.getByLabelText("Where did your flight start?"),
+      screen.getByRole("heading", { name: "Flight compensation checker" }),
     ).toBeTruthy();
+    expect(
+      screen.getByRole("group", { name: "Which rule covers your flight?" }),
+    ).toBeTruthy();
+    expect(screen.getByText(/Flew into Europe on a/)).toBeTruthy();
+    expect(screen.queryByLabelText("Where did your flight start?")).toBeNull();
     expect(
       screen.getByText(
         "Flights to, from, and within Canada, including connecting flights.",
@@ -170,13 +177,12 @@ describe("Checker component", () => {
     ).toBeNull();
   });
 
-  it("dropdown selection shows only that regime's questions, and change country switches regime", () => {
+  it("card selection shows only that regime's questions, and tapping another card switches regime", () => {
     render(<Checker />);
-    setSelect("Where did your flight start?", "ca");
+    fireEvent.click(screen.getByRole("button", { name: /Canada, APPR/ }));
     expect(screen.getByLabelText("Airline size in Canada")).toBeTruthy();
     expect(screen.queryByLabelText("Flight distance (required)")).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Change country" }));
-    setSelect("Where did your flight start?", "eu");
+    fireEvent.click(screen.getByRole("button", { name: /Europe, EU261/ }));
     expect(screen.getByLabelText("Flight distance (required)")).toBeTruthy();
     expect(screen.queryByLabelText("Airline size in Canada")).toBeNull();
   });
@@ -224,7 +230,7 @@ describe("Checker component", () => {
         "Watch: my flight was cancelled, what happens now",
       ),
     ).toBeTruthy();
-    expect(screen.getAllByRole("button", { name: "Change country" })).toHaveLength(2);
+    expect(screen.getAllByRole("button", { name: "Change country" })).toHaveLength(1);
   });
 
   it("changing any answer clears the result until Check is pressed again", () => {
@@ -261,17 +267,17 @@ describe("Checker component", () => {
     try {
       render(<Checker />);
       expect(screen.getByText("Step 1 of 2, done")).toBeTruthy();
-      expect(screen.queryByRole("heading", { name: "Where did your flight start?" })).toBeNull();
+      expect(screen.queryByRole("heading", { name: "Flight compensation checker" })).toBeNull();
       expect(screen.getByText(/Step 1 is done and the flight details are pre-filled/)).toBeTruthy();
       expect((screen.getByLabelText("What happened to your flight? (required)") as HTMLSelectElement).value).toBe("cancel");
       expect((screen.getByLabelText("Flight date (required)") as HTMLInputElement).value).toBe("2026-12-18");
       expect((screen.getByLabelText("Flight distance (required)") as HTMLSelectElement).value).toBe("long");
       expect(screen.getByText(/Worked out from CDG to MEX/)).toBeTruthy();
-      expect((screen.getByLabelText("How many passengers are claiming?") as HTMLInputElement).value).toBe("1");
+      expect(screen.queryByLabelText("How many passengers are claiming?")).toBeNull();
       expect((screen.getByLabelText("How much notice did the airline give you? (required)") as HTMLSelectElement).value).toBe("");
       // Change country reopens the full Step 1 picker.
       fireEvent.click(screen.getAllByRole("button", { name: "Change country" })[0]!);
-      expect(screen.getByRole("heading", { name: "Where did your flight start?" })).toBeTruthy();
+      expect(screen.getByRole("heading", { name: "Flight compensation checker" })).toBeTruthy();
     } finally {
       window.history.pushState({}, "", "/");
     }
@@ -285,7 +291,7 @@ describe("Checker component", () => {
     );
     try {
       const { container } = render(<Checker />);
-      expect(screen.getAllByText(/Your flight from the board/).length).toBeGreaterThan(0);
+      expect(screen.getAllByText(/Flight being checked/).length).toBeGreaterThan(0);
       expect(screen.getByText("AC123")).toBeTruthy();
       expect(screen.getByText(/YYZ to YVR/)).toBeTruthy();
       expect(screen.queryByText(/you may be eligible/)).toBeNull();
@@ -321,7 +327,7 @@ describe("Checker component", () => {
     try {
       render(<Checker />);
       setSelect("How much notice did the airline give you? (required)", "under7");
-      setSelect("Were you rerouted? (required)", "none");
+      setSelect("Were you put on another flight? (required)", "none");
       submit();
       const events = gtag.mock.calls
         .filter((c) => c[0] === "event")
@@ -363,10 +369,10 @@ describe("Checker component", () => {
     setSelect("Flight distance (required)", "long");
     setSelect("Were both airports inside the EU?", "no");
     setSelect("How much notice did the airline give you? (required)", "atAirport");
-    setSelect("Were you rerouted? (required)", "none");
+    setSelect("Were you put on another flight? (required)", "none");
     submit();
     expect(screen.getByText(/you may be eligible for 600 euros/)).toBeTruthy();
-    setSelect("Were you rerouted? (required)", "half");
+    setSelect("Were you put on another flight? (required)", "half");
     submit();
     expect(screen.getByText(/you may be eligible for 300 euros/)).toBeTruthy();
   });
@@ -399,7 +405,7 @@ describe("Checker component", () => {
       render(<Checker />);
       fireEvent.change(screen.getByLabelText("Flight number"), { target: { value: "am 4" } });
       fireEvent.change(screen.getByLabelText("Flight date"), { target: { value: "2026-12-18" } });
-      fireEvent.click(screen.getByRole("button", { name: "Find my flight" }));
+      fireEvent.click(screen.getByRole("button", { name: "Search our records" }));
       await waitFor(() => expect(screen.getByText(/verified cancelled in our records/)).toBeTruthy());
       const lookupEvents = gtag.mock.calls
         .filter((c) => c[0] === "event" && c[1] === "flight_lookup")
@@ -419,20 +425,27 @@ describe("Checker component", () => {
     }
   });
 
-  it("flight-number lookup is honest when a 6-month-old flight is not in records", async () => {
+  it("pre-archive flight gets a final message and Continue carries date and flight, with no search", async () => {
     const gtag = vi.fn();
     (window as unknown as { gtag?: unknown }).gtag = gtag;
-    vi.stubGlobal("fetch", vi.fn(async () => ({
+    const fetchMock = vi.fn(async () => ({
       ok: true, json: async () => ({ dates: ["2026-12-18", "2026-12-19"], airports: [] }),
-    })));
+    }));
+    vi.stubGlobal("fetch", fetchMock);
     try {
       render(<Checker />);
       fireEvent.change(screen.getByLabelText("Flight number"), { target: { value: "AC123" } });
       fireEvent.change(screen.getByLabelText("Flight date"), { target: { value: "2026-06-18" } });
-      fireEvent.click(screen.getByRole("button", { name: "Find my flight" }));
-      await waitFor(() => expect(screen.getByText(/Not in our records yet/)).toBeTruthy());
-      expect(screen.getByText(/archive starts 2026-12-18/)).toBeTruthy();
-      expect(screen.getByText(/does not mean it did not happen or cannot qualify/)).toBeTruthy();
+      fireEvent.click(screen.getByRole("button", { name: "Search our records" }));
+      await waitFor(() => expect(screen.getByText(/Our records start Dec 18, 2026/)).toBeTruthy());
+      expect(screen.getByText(/final answer from our records/)).toBeTruthy();
+      expect(screen.getByText(/does not mean the flight did not happen or cannot qualify/)).toBeTruthy();
+      expect(fetchMock).not.toHaveBeenCalled();
+      fireEvent.click(screen.getByRole("button", { name: "Continue to the checker" }));
+      expect(screen.getByText(/Flight being checked/)).toBeTruthy();
+      expect(screen.getByText("AC123")).toBeTruthy();
+      pickCountry("Canada, APPR");
+      expect((screen.getByLabelText("Flight date (required)") as HTMLInputElement).value).toBe("2026-06-18");
       const lookupEvents = gtag.mock.calls
         .filter((c) => c[0] === "event" && c[1] === "flight_lookup")
         .map((c) => [c[1], c[2]]);
@@ -445,5 +458,59 @@ describe("Checker component", () => {
       vi.unstubAllGlobals();
       delete (window as unknown as { gtag?: unknown }).gtag;
     }
+  });
+
+  it("Canada notice labels put exactly 14 days in the paying band, Europe labels do not", () => {
+    render(<Checker />);
+    pickCountry("Canada, APPR");
+    expect(screen.getByText("7 to 14 days (exactly 14 counts here)")).toBeTruthy();
+    expect(screen.getByText("More than 14 days")).toBeTruthy();
+    expect(screen.getByText(/exactly 14 days still counts/)).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: /Europe, EU261/ }));
+    setSelect("What happened to your flight? (required)", "cancel");
+    expect(screen.getByText("7 days to under 14 days")).toBeTruthy();
+    expect(screen.getByText("14 days or more")).toBeTruthy();
+    expect(screen.getByText(/Told at the airport counts as under 7 days/)).toBeTruthy();
+  });
+
+  it("USA selection warns up front that a delay alone has no fixed payment", () => {
+    render(<Checker />);
+    pickCountry("USA, US DOT");
+    expect(screen.getByText(/a delay alone has no fixed payment/)).toBeTruthy();
+  });
+
+  it("not sure distance shows a conditional range and recovery focuses the missing field", async () => {
+    render(<Checker />);
+    pickCountry("Europe, EU261");
+    setDate("2026-11-01");
+    setSelect("How late did you arrive at your final destination? (required)", "9plus");
+    setSelect("Flight distance (required)", "unsure");
+    submit();
+    expect(screen.getByText("Need more information")).toBeTruthy();
+    expect(screen.getByText(/250 to 600 euros, depending on flight distance/)).toBeTruthy();
+    expect(screen.getByText("This answer is needed to finish the check.")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Answer the missing question" }));
+    await waitFor(() => expect(document.activeElement?.id).toBe("ck-distance"));
+  });
+
+  it("eligible result puts the free guide first, pack link quieter with privacy note, no waitlist", () => {
+    const { container } = render(<Checker />);
+    pickCountry("Canada, APPR");
+    setDate("2026-11-01");
+    setSelect("How late did you arrive at your final destination? (required)", "4to6");
+    setSelect("Airline size in Canada", "large");
+    setSelect("What cause category did the airline give?", "within");
+    setSelect("How much notice did the airline give you?", "under7");
+    submit();
+    const guide = screen.getByText("Read the free guide");
+    expect(guide.className).toContain("solid");
+    const pack = container.querySelector('a[href^="/claim-pack?"]');
+    expect(pack).toBeTruthy();
+    expect(pack?.className ?? "").not.toContain("solid");
+    expect(screen.getByText(/carries your checker answers and/)).toBeTruthy();
+    expect(screen.queryByText(/waitlist/i)).toBeNull();
+    // Utilities sit below the guide and pack actions in the card.
+    const text = container.textContent ?? "";
+    expect(text.indexOf("Read the free guide")).toBeLessThan(text.indexOf("Copy result link"));
   });
 });

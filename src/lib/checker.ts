@@ -42,6 +42,12 @@ export type AirlineSize = "large" | "small" | "unsure";
 // "atAirport" (told at the airport / under 1 hour before) sits inside
 // the under-7-days band for every rule: under 14 days, and the EU/UK
 // rerouting exception uses the under-7-days timing for it.
+// Exactly 14 days sits in different bands by rule, and the form labels
+// say so per rule: Canada APPR pays when informed 14 days or less
+// before departure, so exactly 14 is "7to14" and "over14" means more
+// than 14. EU261/UK261 pay only with less than 14 days notice, so
+// exactly 14 is "over14" (14 days or more) and "7to14" means 7 days
+// to under 14 days. The band names are kept for shared-link compatibility.
 export type Notice = "atAirport" | "under7" | "7to14" | "over14" | "unsure";
 export type Cause = "within" | "safety" | "outside" | "unsure";
 export type Reroute = "exception" | "none" | "unsure";
@@ -101,6 +107,14 @@ export type CheckerResult = {
   // two amounts. Never changes eligibility, amounts, or deadlines.
   amountValue: number | null;
   amountCurrency: AmountCurrency | null;
+  // Unclear results only: the amount that could apply per passenger if
+  // the missing answer turns out in the traveller's favour, so a
+  // "not sure" is a conditional range, not a dead end. Null when no
+  // honest conditional amount can be stated.
+  conditionalAmount?: string | null;
+  // Unclear results only: which checker question is missing, so the
+  // component can highlight and focus that field for recovery.
+  missingField?: string | null;
 };
 
 export const DISCLAIMER_LINE =
@@ -197,7 +211,9 @@ function unclearResult(
   input: CheckerInput,
   missing: string,
   deadline: string,
+  missingField: string | null = null,
 ): CheckerResult {
+  const conditional = conditionalAmountFor(input);
   return {
     eligible: "unclear",
     headline: "Need more information",
@@ -210,7 +226,82 @@ function unclearResult(
     pack: input.country,
     amountValue: null,
     amountCurrency: null,
+    conditionalAmount: conditional,
+    missingField,
   };
+}
+
+// The per-passenger amount that could apply if the missing answer
+// turns out in the traveller's favour, from the answers already
+// given. A range when the missing answer sets the amount. Never a
+// promise: the component labels it conditional and the airline decides.
+function conditionalAmountFor(input: CheckerInput): string | null {
+  if (input.country === "ca") {
+    // More than 14 days notice ends APPR compensation whatever the
+    // missing answer is, so no conditional amount is honest there.
+    if (input.issue !== "bumped" && input.notice === "over14") return null;
+    if (input.issue === "bumped") {
+      return input.delay === "unsure" || input.delay === "notravel"
+        ? "$900 to $2,400, depending on how late you arrived"
+        : CA_DENIED[input.delay as Exclude<DelayBand, "unsure" | "notravel">];
+    }
+    if (input.acceptedRebooking === false || input.delay === "notravel") {
+      return input.size === "large"
+        ? "$400 (large airline)"
+        : input.size === "small"
+          ? "$125 (small airline)"
+          : "$400 for a large airline, $125 for a small airline";
+    }
+    if (input.delay === "under3") return null;
+    if (input.delay === "unsure") {
+      return input.size === "large"
+        ? "$400 to $1,000 (large airline), depending on how late you arrived"
+        : input.size === "small"
+          ? "$125 to $500 (small airline), depending on how late you arrived"
+          : "$125 to $1,000, depending on airline size and how late you arrived";
+    }
+    const [large, small] =
+      CA_AMOUNTS[input.delay as Exclude<DelayBand, "under3" | "unsure" | "notravel">];
+    return input.size === "large"
+      ? `${large} (large airline)`
+      : input.size === "small"
+        ? `${small} (small airline)`
+        : `${large} for a large airline, ${small} for a small airline`;
+  }
+  if (input.country === "eu" || input.country === "uk") {
+    if (input.issue === "cancel" && input.notice === "over14") return null;
+    if (input.issue === "delay" && input.delay === "under3") return null;
+    const amounts = input.country === "eu" ? EU_AMOUNTS : UK_AMOUNTS;
+    if (input.distance === "unsure") {
+      return input.country === "eu"
+        ? "250 to 600 euros, depending on flight distance"
+        : "220 to 520 pounds, depending on flight distance";
+    }
+    if (input.country === "eu" && input.distance === "long") {
+      if (input.intraRegion === true) return "400 euros";
+      if (input.intraRegion === null || input.intraRegion === undefined)
+        return "400 euros if both airports were inside the EU, otherwise 600 euros (300 euros if you arrived 3 to 4 hours late)";
+      if (input.delay === "3to4" || input.delay === "3to6") return "300 euros";
+      if (input.delay === "unsure")
+        return "300 euros if you arrived 3 to 4 hours late, 600 euros if later";
+    }
+    if (input.country === "uk" && input.distance === "long") {
+      if (input.delay === "3to4" || input.delay === "3to6") return "260 pounds";
+      if (input.delay === "unsure")
+        return "260 pounds if you arrived 3 to 4 hours late, 520 pounds if later";
+    }
+    return amounts[input.distance as Exclude<Distance, "unsure">];
+  }
+  // USA
+  if (input.issue === "bumped")
+    return "200% of your one-way fare, up to $1,075, or 400% up to $2,150, depending on the flight and how late substitute transport got you there";
+  if (input.issue === "cancel") {
+    const price = input.ticketPrice.trim();
+    return price
+      ? `a refund of $${price}`
+      : "a refund of the price of the unused part of your ticket";
+  }
+  return null;
 }
 
 const CA_AMOUNTS: Record<Exclude<DelayBand, "under3" | "unsure" | "notravel">, [string, string]> = {
@@ -301,6 +392,7 @@ function canada(input: CheckerInput, today: string): CheckerResult {
       input,
       "The APPR cause category the airline gave: within its control, within its control but required for safety, or outside its control such as weather. Compensation depends on that category.",
       deadline,
+      "cause",
     );
   }
   if (input.delay === "unsure" && input.acceptedRebooking !== false && !(input.issue !== "bumped" && input.notice === "over14")) {
@@ -311,6 +403,7 @@ function canada(input: CheckerInput, today: string): CheckerResult {
       input,
       "How late you arrived at your final destination. APPR compensation starts at 3 hours late, and the amount depends on the delay band.",
       deadline,
+      "delay",
     );
   }
   if (input.issue === "bumped") {
@@ -328,7 +421,7 @@ function canada(input: CheckerInput, today: string): CheckerResult {
     return notEligibleResult(input, "You were informed more than 14 days before departure, so APPR inconvenience compensation is not payable. Rebooking or a refund may still apply.", rerun);
   }
   if (input.notice === "unsure" || input.notice === undefined) {
-    return unclearResult(input, "When the airline informed you of the delay or cancellation. APPR compensation requires notice 14 days or less before departure.", deadline);
+    return unclearResult(input, "When the airline informed you of the delay or cancellation. APPR compensation requires notice 14 days or less before departure, so exactly 14 days still counts.", deadline, "notice");
   }
   if (input.acceptedRebooking === false || input.delay === "notravel") {
     const flat = input.size === "small" ? "$125 (small airline)" : input.size === "large" ? "$400 (large airline)" : "$400 for a large airline, $125 for a small airline";
@@ -400,18 +493,18 @@ function europe(input: CheckerInput, today: string): CheckerResult {
     return notEligibleResult(input, "The rerouting offered met the EU261 timing exception for the notice you were given, so cancellation compensation is generally not payable. Care, rebooking, or a refund may still apply.", rerun);
   }
   if (input.issue === "cancel" && input.notice !== "over14" && (input.reroute === "unsure" || input.reroute === undefined)) {
-    return unclearResult(input, "Whether any rerouting departed and arrived inside the EU261 exception times for your notice period. That timing can remove cancellation compensation.", deadline);
+    return unclearResult(input, "Whether any rerouting departed and arrived inside the EU261 exception times for your notice period. That timing can remove cancellation compensation.", deadline, "reroute");
   }
   if (input.distance === "unsure") {
-    return unclearResult(input, "Your flight distance: up to 1,500 km, 1,500 to 3,500 km, or over 3,500 km. The EU261 amount depends on distance.", deadline);
+    return unclearResult(input, "Your flight distance: up to 1,500 km, 1,500 to 3,500 km, or over 3,500 km. The EU261 amount depends on distance.", deadline, "distance");
   }
   if (input.delay === "unsure" && (input.issue === "delay" || input.distance === "long")) {
     // Delay decides the 3 hour line, and on a flight over 3,500 km it
     // also decides half pay versus the full amount.
-    return unclearResult(input, "How late you arrived at your final destination. EU261 compensation starts at 3 hours late, and on a flight over 3,500 km the amount depends on whether you arrived 3 to 4 hours late or later.", deadline);
+    return unclearResult(input, "How late you arrived at your final destination. EU261 compensation starts at 3 hours late, and on a flight over 3,500 km the amount depends on whether you arrived 3 to 4 hours late or later.", deadline, "delay");
   }
   if (input.distance === "long" && (input.intraRegion === null || input.intraRegion === undefined)) {
-    return unclearResult(input, "Whether both airports were inside the EU. A flight over 3,500 km wholly inside the EU pays 400 euros, not 600.", deadline);
+    return unclearResult(input, "Whether both airports were inside the EU. A flight over 3,500 km wholly inside the EU pays 400 euros, not 600.", deadline, "intraRegion");
   }
   const intraLong = input.distance === "long" && input.intraRegion === true;
   const halfPay = !intraLong && input.distance === "long" && (input.delay === "3to4" || input.delay === "3to6");
@@ -461,13 +554,13 @@ function uk(input: CheckerInput, today: string): CheckerResult {
     return notEligibleResult(input, "The rerouting offered met the UK261 timing exception for the notice you were given, so cancellation compensation is generally not payable. Care, rebooking, or a refund may still apply.", rerun);
   }
   if (input.issue === "cancel" && input.notice !== "over14" && (input.reroute === "unsure" || input.reroute === undefined)) {
-    return unclearResult(input, "Whether any rerouting departed and arrived inside the UK261 exception times for your notice period. That timing can remove cancellation compensation.", deadline);
+    return unclearResult(input, "Whether any rerouting departed and arrived inside the UK261 exception times for your notice period. That timing can remove cancellation compensation.", deadline, "reroute");
   }
   if (input.distance === "unsure") {
-    return unclearResult(input, "Your flight distance: up to 1,500 km, 1,500 to 3,500 km, or over 3,500 km. The UK261 amount depends on distance.", deadline);
+    return unclearResult(input, "Your flight distance: up to 1,500 km, 1,500 to 3,500 km, or over 3,500 km. The UK261 amount depends on distance.", deadline, "distance");
   }
   if (input.delay === "unsure" && (input.issue === "delay" || input.distance === "long")) {
-    return unclearResult(input, "How late you arrived at your final destination. UK261 compensation starts at 3 hours late, and on a flight over 3,500 km the amount depends on whether you arrived 3 to 4 hours late or later.", deadline);
+    return unclearResult(input, "How late you arrived at your final destination. UK261 compensation starts at 3 hours late, and on a flight over 3,500 km the amount depends on whether you arrived 3 to 4 hours late or later.", deadline, "delay");
   }
   // UK261 is distance only, no intra-UK middle band (SI 2019/278).
   const halfPay = input.distance === "long" && (input.delay === "3to4" || input.delay === "3to6");
@@ -495,7 +588,7 @@ function usa(input: CheckerInput): CheckerResult {
     // airline must pay at the airport, so the deadline slot says that plainly
     // instead of inventing a date.
     if (!input.usTrip || input.usTrip === "unsure" || !input.deniedDelay || input.deniedDelay === "unsure") {
-      return unclearResult(input, "Whether the flight was domestic or international, and how late substitute transport got you there: under 1 hour, 1 to 2, 2 to 4, or over 4 hours. DOT denied boarding pay depends on both.", "no separate submit deadline, the airline must pay denied boarding compensation at the airport");
+      return unclearResult(input, "Whether the flight was domestic or international, and how late substitute transport got you there: under 1 hour, 1 to 2, 2 to 4, or over 4 hours. DOT denied boarding pay depends on both.", "no separate submit deadline, the airline must pay denied boarding compensation at the airport", "usTrip");
     }
     if (input.deniedDelay === "under1") {
       return notEligibleResult(input, "Substitute transport got you there under 1 hour late, so DOT denied boarding compensation is not payable.", rerun);
@@ -525,6 +618,7 @@ function usa(input: CheckerInput): CheckerResult {
       input,
       "Whether you accepted a rebooking, credit, or voucher, and the price of the unused part of your ticket.",
       refundDeadline,
+      "acceptedRebooking",
     );
   }
   if (input.acceptedRebooking) {
@@ -564,6 +658,7 @@ export function checkFlight(
       input,
       "Your flight date, so we can work out the deadline.",
       deadline,
+      "flightDate",
     );
   }
   switch (input.country) {
