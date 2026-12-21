@@ -1,7 +1,8 @@
 {
  "dates": [
   "2026-12-18",
-  "2026-12-19"
+  "2026-12-19",
+  "2026-12-20"
  ],
  "days": [
   {
@@ -4711,6 +4712,318 @@
      "date": "2026-12-19",
      "status": "delayed",
      "delayMinutes": 45
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "label": "Delayed and cancelled flights tracked daily",
+   "stats": {
+    "Europe": {
+     "delayed": 2,
+     "cancelled": 12
+    },
+    "UK": {
+     "delayed": 1,
+     "cancelled": 3
+    },
+    "Canada": {
+     "delayed": 2,
+     "cancelled": 6
+    },
+    "US": {
+     "delayed": 0,
+     "cancelled": 6
+    }
+   },
+   "flights": [
+    {
+     "region": "UK",
+     "flight": "BA11",
+     "origin": "LHR",
+     "destination": "SIN",
+     "date": "2026-12-20",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "Europe",
+     "flight": "DL133",
+     "origin": "AMS",
+     "destination": "DTW",
+     "date": "2026-12-20",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "Europe",
+     "flight": "TK6412",
+     "origin": "AMS",
+     "destination": "IST",
+     "date": "2026-12-20",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "UK",
+     "flight": "BA2037",
+     "origin": "LGW",
+     "destination": "MCO",
+     "date": "2026-12-20",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "Europe",
+     "flight": "I21609",
+     "origin": "MAD",
+     "destination": "LPA",
+     "date": "2026-12-20",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "Europe",
+     "flight": "IB961",
+     "origin": "MAD",
+     "destination": "TOS",
+     "date": "2026-12-20",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "Europe",
+     "flight": "I21671",
+     "origin": "MAD",
+     "destination": "PMI",
+     "date": "2026-12-20",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "Europe",
+     "flight": "LA709",
+     "origin": "MAD",
+     "destination": "GRU",
+     "date": "2026-12-20",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "UK",
+     "flight": "CJ7317",
+     "origin": "STN",
+     "destination": "CMF",
+     "date": "2026-12-20",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "Europe",
+     "flight": "I21672",
+     "origin": "PMI",
+     "destination": "MAD",
+     "date": "2026-12-20",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "Europe",
+     "flight": "LY844",
+     "origin": "ATH",
+     "destination": "TLV",
+     "date": "2026-12-20",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "Europe",
+     "flight": "OS265",
+     "origin": "VIE",
+     "destination": "STR",
+     "date": "2026-12-20",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "Europe",
+     "flight": "EW2759",
+     "origin": "VIE",
+     "destination": "STR",
+     "date": "2026-12-20",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "Europe",
+     "flight": "OS719",
+     "origin": "VIE",
+     "destination": "RMO",
+     "date": "2026-12-20",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "Europe",
+     "flight": "SK943",
+     "origin": "CPH",
+     "destination": "ORD",
+     "date": "2026-12-20",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "Canada",
+     "flight": "PD2615",
+     "origin": "YYZ",
+     "destination": "BOS",
+     "date": "2026-12-20",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "Canada",
+     "flight": "AC446",
+     "origin": "YYZ",
+     "destination": "YOW",
+     "date": "2026-12-20",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "Canada",
+     "flight": "AC741",
+     "origin": "YYZ",
+     "destination": "SFO",
+     "date": "2026-12-20",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "Canada",
+     "flight": "PD209",
+     "origin": "YYZ",
+     "destination": "YHZ",
+     "date": "2026-12-20",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "Canada",
+     "flight": "AC418",
+     "origin": "YYZ",
+     "destination": "YUL",
+     "date": "2026-12-20",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "Canada",
+     "flight": "RV2072",
+     "origin": "YYZ",
+     "destination": "YYT",
+     "date": "2026-12-20",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "F92298",
+     "origin": "ATL",
+     "destination": "PHL",
+     "date": "2026-12-20",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "9E5503",
+     "origin": "ATL",
+     "destination": "XNA",
+     "date": "2026-12-20",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "F93014",
+     "origin": "ATL",
+     "destination": "FLL",
+     "date": "2026-12-20",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "DL8851",
+     "origin": "ATL",
+     "destination": "MEM",
+     "date": "2026-12-20",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "DL8847",
+     "origin": "ATL",
+     "destination": "DTW",
+     "date": "2026-12-20",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "9E5013",
+     "origin": "ATL",
+     "destination": "HPN",
+     "date": "2026-12-20",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "UK",
+     "flight": "PK702",
+     "origin": "MAN",
+     "destination": "ISB",
+     "date": "2026-12-20",
+     "status": "delayed",
+     "delayMinutes": 750
+    },
+    {
+     "region": "Europe",
+     "flight": "W46022",
+     "origin": "BCN",
+     "destination": "FCO",
+     "date": "2026-12-20",
+     "status": "delayed",
+     "delayMinutes": 695
+    },
+    {
+     "region": "Europe",
+     "flight": "W47155",
+     "origin": "FCO",
+     "destination": "CTA",
+     "date": "2026-12-20",
+     "status": "delayed",
+     "delayMinutes": 265
+    },
+    {
+     "region": "Canada",
+     "flight": "PD443",
+     "origin": "YYZ",
+     "destination": "YYJ",
+     "date": "2026-12-20",
+     "status": "delayed",
+     "delayMinutes": 141
+    },
+    {
+     "region": "Canada",
+     "flight": "PD107",
+     "origin": "YYZ",
+     "destination": "YUL",
+     "date": "2026-12-20",
+     "status": "delayed",
+     "delayMinutes": 140
     }
    ]
   }
