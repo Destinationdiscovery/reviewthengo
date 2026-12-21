@@ -62,7 +62,6 @@ export default function FlightBoard({
 }: {
   variant?: "home" | "status";
 }) {
-  const rowCap = variant === "home" ? 12 : 60;
   const [dates, setDates] = useState<string[]>(BOARD_DATES);
   const [airports, setAirports] = useState(LAUNCH_AIRPORTS);
   const [date, setDate] = useState(BOARD_DATES[BOARD_DATES.length - 1]);
@@ -139,7 +138,6 @@ export default function FlightBoard({
     region ? REGIONS.find((r) => r.key === region)?.label : "all regions",
     airport ? `departing ${airport}` : "all departure airports",
   ].join(" · ");
-  const shown = flights.slice(0, rowCap);
 
   return (
     <section className="flight-board" aria-label="Daily cancelled and delayed flight tracking">
@@ -252,19 +250,10 @@ export default function FlightBoard({
 
       <BoardLegend />
 
-      <BoardFlightList flights={shown} />
+      <BoardFlightList flights={flights} />
       {flights.length === 0 && <p>No flights on the board for that region, airport and status filter in this range. <a href="/claim-checker">Check your flight free</a> either way.</p>}
-      {flights.length > 0 && (
-        <p className="board-note">
-          Showing {shown.length} of {flights.length}{" "}
-          {status === "all" ? "" : `${STATUS_FILTERS.find((f) => f.key === status)?.label.toLowerCase()} `}
-          flights · {scopeLabel}.
-          {flights.length > rowCap
-            ? variant === "home"
-              ? " The full board has every row."
-              : " Pick a region or departure airport to narrow the list."
-            : ""}
-        </p>
+      {flights.length > 5 && (
+        <p className="board-note">Scroll inside the box to see all {flights.length} flights.</p>
       )}
       <BoardCheckerCta checkerHref={variant === "home" ? "#checker" : "/claim-checker"} />
       {variant === "home" && (

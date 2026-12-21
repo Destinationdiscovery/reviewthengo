@@ -47,6 +47,11 @@ export function BoardLegend() {
 
 export function BoardFlightList({ flights }: { flights: Flight[] }) {
   return (
+    <div
+      className="board-scroll"
+      tabIndex={0}
+      aria-label={`Delayed and cancelled flights, ${flights.length} total. Scroll to see more.`}
+    >
     <ul className="board-list">
       {flights.map((f, i) => {
         const airline = airlineNameForFlight(f.flight);
@@ -72,6 +77,7 @@ export function BoardFlightList({ flights }: { flights: Flight[] }) {
         );
       })}
     </ul>
+    </div>
   );
 }
 
