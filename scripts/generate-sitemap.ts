@@ -15,19 +15,19 @@ import { airportPath, type LaunchAirport } from "../src/lib/airport-pages";
 
 const SITE = "https://www.reviewthengo.com";
 const PAGES: { path: string; lastmod: string }[] = [
-  { path: "/", lastmod: "2026-12-18" },
-  { path: "/flight-status", lastmod: "2026-12-18" },
+  { path: "/", lastmod: "2026-12-21" },
+  { path: "/flight-status", lastmod: "2026-12-21" },
   { path: "/flights", lastmod: "2026-12-18" },
-  { path: "/claim-checker", lastmod: "2026-12-18" },
+  { path: "/claim-checker", lastmod: "2026-12-21" },
   { path: "/my-flight-was-cancelled", lastmod: "2026-12-18" },
   { path: "/do-i-get-money-back-delayed-flight", lastmod: "2026-12-18" },
   { path: "/christmas-flight-disruption", lastmod: "2026-12-18" },
   { path: "/disruption-watch", lastmod: "2026-12-18" },
-  { path: "/free-guide", lastmod: "2026-12-18" },
+  { path: "/free-guide", lastmod: "2026-12-21" },
   { path: "/refund-vs-compensation", lastmod: "2026-12-18" },
   { path: "/diy-vs-claims-company", lastmod: "2026-12-18" },
-  { path: "/videos", lastmod: "2026-12-18" },
-  { path: "/claim-pack", lastmod: "2026-12-18" },
+  // Videos page hidden Dec 21 2026, excluded until re-added.
+  { path: "/claim-pack", lastmod: "2026-12-21" },
   { path: "/about", lastmod: "2026-12-18" },
   // Canada airline and airport pages. Legitimate Canada search pages,
   // listed after the global board, checker and guide pages.

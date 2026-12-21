@@ -271,8 +271,7 @@ function Home() {
             transcript="My flight was cancelled. What happens now? First, do not just walk away, and do not rebook yourself before you ask. In Canada, the airline usually has to offer you a choice. Rebooking on the next available flight, even on another airline in some cases, or a refund if you no longer want to travel. Do not accept a voucher before you know your options, because a voucher can be worth less than cash. Ask about meals, a hotel, and transport if you are stuck overnight. Compensation may also apply, depending on why it was cancelled and how late you finally arrive. Keep your boarding pass, receipts, screenshots, and every message from the airline. Then check your flight free at ReviewThenGo.com. It takes about a minute, and it tells you your deadline."
           />
           <p className="hint" style={{ textAlign: "center" }}>
-            The video uses a Canada example. The board and checker cover Europe, the UK, Canada and the USA. More short videos in the{" "}
-            <a href="/videos">video section</a>:{" "}
+            The video uses a Canada example. The board and checker cover Europe, the UK, Canada and the USA.{" "}
             <a href="/do-i-get-money-back-delayed-flight">
               do I get money back for a delayed flight
             </a>{" "}
