@@ -19,6 +19,7 @@ import { Route as CheckoutSuccessRouteImport } from './routes/checkout-success'
 import { Route as ChristmasFlightDisruptionRouteImport } from './routes/christmas-flight-disruption'
 import { Route as ClaimCheckerRouteImport } from './routes/claim-checker'
 import { Route as ClaimPackRouteImport } from './routes/claim-pack'
+import { Route as ConnectionCheckRouteImport } from './routes/connection-check'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as DisruptionWatchRouteImport } from './routes/disruption-watch'
 import { Route as DiyVsClaimsCompanyRouteImport } from './routes/diy-vs-claims-company'
@@ -42,6 +43,7 @@ import { Route as TravelInsurancePreExistingConditionDeniedRouteImport } from '.
 import { Route as TravelIntelRouteImport } from './routes/travel-intel'
 import { Route as VideosRouteImport } from './routes/videos'
 import { Route as WestjetFlightCompensationRouteImport } from './routes/westjet-flight-compensation'
+import { Route as ArticlesSplatRouteImport } from './routes/articles.$'
 import { Route as FlightsIndexRouteImport } from './routes/flights.index'
 import { Route as FlightsAirportRouteImport } from './routes/flights.$airport'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
@@ -96,6 +98,11 @@ const ClaimCheckerRoute = ClaimCheckerRouteImport.update({
 const ClaimPackRoute = ClaimPackRouteImport.update({
   id: '/claim-pack',
   path: '/claim-pack',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConnectionCheckRoute = ConnectionCheckRouteImport.update({
+  id: '/connection-check',
+  path: '/connection-check',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DisclaimerRoute = DisclaimerRouteImport.update({
@@ -223,6 +230,11 @@ const WestjetFlightCompensationRoute =
     path: '/westjet-flight-compensation',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ArticlesSplatRoute = ArticlesSplatRouteImport.update({
+  id: '/$',
+  path: '/$',
+  getParentRoute: () => ArticlesRoute,
+} as any)
 const FlightsIndexRoute = FlightsIndexRouteImport.update({
   id: '/flights/',
   path: '/flights/',
@@ -251,12 +263,13 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
   '/air-canada-compensation': typeof AirCanadaCompensationRoute
-  '/articles': typeof ArticlesRoute
+  '/articles': typeof ArticlesRouteWithChildren
   '/before-you-fly': typeof BeforeYouFlyRoute
   '/checkout-success': typeof CheckoutSuccessRoute
   '/christmas-flight-disruption': typeof ChristmasFlightDisruptionRoute
   '/claim-checker': typeof ClaimCheckerRoute
   '/claim-pack': typeof ClaimPackRoute
+  '/connection-check': typeof ConnectionCheckRoute
   '/disclaimer': typeof DisclaimerRoute
   '/disruption-watch': typeof DisruptionWatchRoute
   '/diy-vs-claims-company': typeof DiyVsClaimsCompanyRoute
@@ -280,6 +293,7 @@ export interface FileRoutesByFullPath {
   '/travel-intel': typeof TravelIntelRoute
   '/videos': typeof VideosRoute
   '/westjet-flight-compensation': typeof WestjetFlightCompensationRoute
+  '/articles/$': typeof ArticlesSplatRoute
   '/flights/$airport': typeof FlightsAirportRoute
   '/flights/': typeof FlightsIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
@@ -290,12 +304,13 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
   '/air-canada-compensation': typeof AirCanadaCompensationRoute
-  '/articles': typeof ArticlesRoute
+  '/articles': typeof ArticlesRouteWithChildren
   '/before-you-fly': typeof BeforeYouFlyRoute
   '/checkout-success': typeof CheckoutSuccessRoute
   '/christmas-flight-disruption': typeof ChristmasFlightDisruptionRoute
   '/claim-checker': typeof ClaimCheckerRoute
   '/claim-pack': typeof ClaimPackRoute
+  '/connection-check': typeof ConnectionCheckRoute
   '/disclaimer': typeof DisclaimerRoute
   '/disruption-watch': typeof DisruptionWatchRoute
   '/diy-vs-claims-company': typeof DiyVsClaimsCompanyRoute
@@ -319,6 +334,7 @@ export interface FileRoutesByTo {
   '/travel-intel': typeof TravelIntelRoute
   '/videos': typeof VideosRoute
   '/westjet-flight-compensation': typeof WestjetFlightCompensationRoute
+  '/articles/$': typeof ArticlesSplatRoute
   '/flights/$airport': typeof FlightsAirportRoute
   '/flights': typeof FlightsIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
@@ -330,12 +346,13 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
   '/air-canada-compensation': typeof AirCanadaCompensationRoute
-  '/articles': typeof ArticlesRoute
+  '/articles': typeof ArticlesRouteWithChildren
   '/before-you-fly': typeof BeforeYouFlyRoute
   '/checkout-success': typeof CheckoutSuccessRoute
   '/christmas-flight-disruption': typeof ChristmasFlightDisruptionRoute
   '/claim-checker': typeof ClaimCheckerRoute
   '/claim-pack': typeof ClaimPackRoute
+  '/connection-check': typeof ConnectionCheckRoute
   '/disclaimer': typeof DisclaimerRoute
   '/disruption-watch': typeof DisruptionWatchRoute
   '/diy-vs-claims-company': typeof DiyVsClaimsCompanyRoute
@@ -359,6 +376,7 @@ export interface FileRoutesById {
   '/travel-intel': typeof TravelIntelRoute
   '/videos': typeof VideosRoute
   '/westjet-flight-compensation': typeof WestjetFlightCompensationRoute
+  '/articles/$': typeof ArticlesSplatRoute
   '/flights/$airport': typeof FlightsAirportRoute
   '/flights/': typeof FlightsIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
@@ -377,6 +395,7 @@ export interface FileRouteTypes {
     | '/christmas-flight-disruption'
     | '/claim-checker'
     | '/claim-pack'
+    | '/connection-check'
     | '/disclaimer'
     | '/disruption-watch'
     | '/diy-vs-claims-company'
@@ -400,6 +419,7 @@ export interface FileRouteTypes {
     | '/travel-intel'
     | '/videos'
     | '/westjet-flight-compensation'
+    | '/articles/$'
     | '/flights/$airport'
     | '/flights/'
     | '/api/public/payments/webhook'
@@ -416,6 +436,7 @@ export interface FileRouteTypes {
     | '/christmas-flight-disruption'
     | '/claim-checker'
     | '/claim-pack'
+    | '/connection-check'
     | '/disclaimer'
     | '/disruption-watch'
     | '/diy-vs-claims-company'
@@ -439,6 +460,7 @@ export interface FileRouteTypes {
     | '/travel-intel'
     | '/videos'
     | '/westjet-flight-compensation'
+    | '/articles/$'
     | '/flights/$airport'
     | '/flights'
     | '/api/public/payments/webhook'
@@ -455,6 +477,7 @@ export interface FileRouteTypes {
     | '/christmas-flight-disruption'
     | '/claim-checker'
     | '/claim-pack'
+    | '/connection-check'
     | '/disclaimer'
     | '/disruption-watch'
     | '/diy-vs-claims-company'
@@ -478,6 +501,7 @@ export interface FileRouteTypes {
     | '/travel-intel'
     | '/videos'
     | '/westjet-flight-compensation'
+    | '/articles/$'
     | '/flights/$airport'
     | '/flights/'
     | '/api/public/payments/webhook'
@@ -489,12 +513,13 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AdminRoute: typeof AdminRoute
   AirCanadaCompensationRoute: typeof AirCanadaCompensationRoute
-  ArticlesRoute: typeof ArticlesRoute
+  ArticlesRoute: typeof ArticlesRouteWithChildren
   BeforeYouFlyRoute: typeof BeforeYouFlyRoute
   CheckoutSuccessRoute: typeof CheckoutSuccessRoute
   ChristmasFlightDisruptionRoute: typeof ChristmasFlightDisruptionRoute
   ClaimCheckerRoute: typeof ClaimCheckerRoute
   ClaimPackRoute: typeof ClaimPackRoute
+  ConnectionCheckRoute: typeof ConnectionCheckRoute
   DisclaimerRoute: typeof DisclaimerRoute
   DisruptionWatchRoute: typeof DisruptionWatchRoute
   DiyVsClaimsCompanyRoute: typeof DiyVsClaimsCompanyRoute
@@ -594,6 +619,13 @@ declare module '@tanstack/react-router' {
       path: '/claim-pack'
       fullPath: '/claim-pack'
       preLoaderRoute: typeof ClaimPackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/connection-check': {
+      id: '/connection-check'
+      path: '/connection-check'
+      fullPath: '/connection-check'
+      preLoaderRoute: typeof ConnectionCheckRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/disclaimer': {
@@ -757,6 +789,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WestjetFlightCompensationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/articles/$': {
+      id: '/articles/$'
+      path: '/$'
+      fullPath: '/articles/$'
+      preLoaderRoute: typeof ArticlesSplatRouteImport
+      parentRoute: typeof ArticlesRoute
+    }
     '/flights/': {
       id: '/flights/'
       path: '/flights'
@@ -788,17 +827,30 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface ArticlesRouteChildren {
+  ArticlesSplatRoute: typeof ArticlesSplatRoute
+}
+
+const ArticlesRouteChildren: ArticlesRouteChildren = {
+  ArticlesSplatRoute: ArticlesSplatRoute,
+}
+
+const ArticlesRouteWithChildren = ArticlesRoute._addFileChildren(
+  ArticlesRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AdminRoute: AdminRoute,
   AirCanadaCompensationRoute: AirCanadaCompensationRoute,
-  ArticlesRoute: ArticlesRoute,
+  ArticlesRoute: ArticlesRouteWithChildren,
   BeforeYouFlyRoute: BeforeYouFlyRoute,
   CheckoutSuccessRoute: CheckoutSuccessRoute,
   ChristmasFlightDisruptionRoute: ChristmasFlightDisruptionRoute,
   ClaimCheckerRoute: ClaimCheckerRoute,
   ClaimPackRoute: ClaimPackRoute,
+  ConnectionCheckRoute: ConnectionCheckRoute,
   DisclaimerRoute: DisclaimerRoute,
   DisruptionWatchRoute: DisruptionWatchRoute,
   DiyVsClaimsCompanyRoute: DiyVsClaimsCompanyRoute,
