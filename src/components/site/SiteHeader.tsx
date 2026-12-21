@@ -30,7 +30,7 @@ export default function SiteHeader() {
               whiteSpace: "normal",
             }}
           >
-            <a href="/flight-status" aria-current={current("/flight-status")}>Flights</a>
+            <a href="/" aria-current={current("/")}>Home</a>
             <a href="/flights" aria-current={current("/flights")}>Airports</a>
             <a href="/claim-checker" aria-current={current("/claim-checker")}>Checker</a>
             <a href="/claim-pack" aria-current={current("/claim-pack")}>Claim Pack</a>
