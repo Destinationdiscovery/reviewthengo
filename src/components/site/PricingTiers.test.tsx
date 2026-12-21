@@ -24,10 +24,10 @@ describe("Claim Pack pricing tiers", () => {
     expect(screen.queryByRole("button", { name: /Buy the/ })).toBeNull();
     expect(screen.getAllByText("Join the waitlist")).toHaveLength(1);
   });
-  it("shows only USD 29 buy button when checkout is enabled, Premium coming soon", () => {
+  it("shows only $29 buy button when checkout is enabled, Premium coming soon", () => {
     render(<PricingTiers checkoutEnabled />);
     expect(
-      screen.getByRole("button", { name: "Buy the Claim Pack: USD 29" }),
+      screen.getByRole("button", { name: "Buy the Claim Pack: $29 one time fee" }),
     ).toBeTruthy();
     expect(screen.queryByRole("button", { name: /Premium/ })).toBeNull();
     expect(screen.getByText(/Claim Pack Premium: Coming soon/)).toBeTruthy();
@@ -68,7 +68,7 @@ describe("validatePackInputs", () => {
         <PricingTiers checkoutEnabled packInputs={{}} />
       </>,
     );
-    fireEvent.click(screen.getByRole("button", { name: "Buy the Claim Pack: USD 29" }));
+    fireEvent.click(screen.getByRole("button", { name: "Buy the Claim Pack: $29 one time fee" }));
     expect(screen.getByText(/Before checkout, fill in these required fields/)).toBeTruthy();
     expect(screen.getByRole("link", { name: "Your full name" })).toBeTruthy();
     const name = document.getElementById("pd-name")!;
@@ -76,10 +76,10 @@ describe("validatePackInputs", () => {
     expect(name.getAttribute("aria-invalid")).toBe("true");
     expect(document.activeElement).toBe(name);
   });
-  it("shows US$29 and refund trust beside Buy, no seller or conversion copy", () => {
+  it("shows $29 and refund trust beside Buy, no seller or conversion copy", () => {
     render(<PricingTiers checkoutEnabled packInputs={COMPLETE} />);
     expect(screen.queryByText(/Life Hacks|local currency|conversion fee/)).toBeNull();
-    expect(screen.getAllByText(/US\$29 one time/)[0]).toBeTruthy();
+    expect(screen.getAllByText(/\$29 one time fee/)[0]).toBeTruthy();
     expect(screen.getByText(/14-day refund/)).toBeTruthy();
     expect(screen.getByText(/7 days, up to 5 downloads/)).toBeTruthy();
   });

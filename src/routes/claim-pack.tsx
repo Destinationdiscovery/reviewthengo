@@ -8,9 +8,9 @@ import { pageHead } from "@/lib/seo";
 import { CONTACT_EMAIL } from "@/lib/site";
 import toolsCss from "../tools.css?url";
 
-const TITLE = "Flight Compensation Claim Pack: USD 29 | ReviewThenGo";
+const TITLE = "Flight Compensation Claim Pack: $29 One Time Fee | ReviewThenGo";
 const DESCRIPTION =
-  "Prepare a personalised flight compensation claim letter, escalation letters and deadline sheet in PDF and DOCX. USD 29 one time. Premium coming soon.";
+  "Prepare a personalised flight compensation claim letter, escalation letters and deadline sheet in PDF and DOCX. $29 one time fee.";
 
 export const Route = createFileRoute("/claim-pack")({
   head: () =>
@@ -29,266 +29,110 @@ export const Route = createFileRoute("/claim-pack")({
 });
 
 function ClaimPackPage() {
-  // Buy buttons and the details form only exist when checkout is enabled.
-  // Closed as well when this build has no payments token.
   const checkoutEnabled = isClaimPackCheckoutVisible();
   const [packInputs, setPackInputs] = useState<Record<string, unknown>>({});
   return (
     <main>
-      <div className="wrap toolhead">
-        <p className="eyebrow">The pack</p>
-        <h1>The Claim Pack. USD 29.</h1>
-        <p className="lede">
-          The Claim Pack helps you prepare a flight delayed compensation claim
-          yourself, wherever your flight started: Europe, the UK, Canada or
-          the USA. You
-          answer questions about your flight. You get a
-          personalised letter, the escalation letters, the regulator pack and a
-          deadline sheet. You send it. If the airline pays, the whole amount is
-          yours. We take no percentage, ever.
-        </p>
-        <p className="lede">
-          <strong>USA flights:</strong> there is no fixed payment for a delay
-          alone. A USA pack is for a cancellation or significant change where
-          you chose not to travel (refund), or for denied boarding. If your
-          USA flight was only delayed, do not buy this pack for that delay;
-          read the <a href="/free-guide#us">USA section of the free guide</a>{" "}
-          first.
-        </p>
-        <p className="lede">
-          Honest count: 6 letter fields (your name, airline, flight number,
-          flight date, departure and destination) plus 3 eligibility answers
-          (where your flight started, what happened, and how late you
-          arrived; Europe and UK flights also need the flight distance).
-          The eligibility questions sit below the letter fields, prefilled if
-          you came from the checker, so checkout only starts when your flight
-          may be eligible. Optional letter details are collapsed at the end
-          of the form; skip any of them.
-        </p>
-        <p className="lede">
-          <strong>
-            {checkoutEnabled
-              ? "Claim Pack: USD 29 one time. Premium is coming soon and not for sale."
-              : "Claim Pack sales are opening soon. Premium is coming soon and not for sale."}
-          </strong>{" "}
-          {checkoutEnabled
-            ? "Download your personalised PDF and editable DOCX after payment. General information templates only. The airline decides your claim."
-            : "Public checkout stays closed until our delivery checks are complete. No payment is taken."}
-        </p>
-        <p className="hint">
-          Checking flight status today? See{" "}
-          <a href="/flight-status">delayed and cancelled flights today</a>.
-          Not sure if you may be eligible for anything?{" "}
-          <a href="/claim-checker">Check first, free, 2 minutes.</a> Ready to
-          file now? <a href="/free-guide">Read the free guide</a>, it shows you
-          how to file a claim yourself, step by step.
-        </p>
-        {!checkoutEnabled ? <div id="waitlist"><WaitlistForm source="claim-pack" /></div> : null}
-      </div>
-
-      <section className="band">
-        <div className="wrap">
-          <h2 className="s">What is in the pack.</h2>
-          <p className="sub">
-            1 pack, 8 documents, 18 files: each of the 8 documents below in
-            PDF and editable DOCX (16 files), plus the complete pack in PDF
-            and DOCX (2 files). No account, no password, no subscription.
-          </p>
-          <p className="sub">
-            Free or paid? The <a href="/free-guide#model-letter">free guide</a>{" "}
-            gives you a model letter with square brackets to fill in yourself,
-            plus the steps and amounts. The pack is that work done from the
-            details you enter below: the letter filled in for your flight,
-            both escalation letters, the regulator pack, your deadline as a
-            calendar date, and where to send it. Read the model letter first
-            if you want to see the wording style before you pay.
-          </p>
-          <div className="tools">
-            <div className="tool">
-              <h3>Personalised claim letter</h3>
-              <p>
-                Written for your exact flight from the details you entered, with
-                where to send it: your airline's official claim page.
-              </p>
+      <section className="pack-hero">
+        <div className="wrap pack-hero-grid">
+          <div>
+            <p className="eyebrow">Europe · UK · Canada · USA</p>
+            <h1>Your flight claim, written for you. No 35% cut.</h1>
+            <p className="lede">
+              Answer a few questions about your flight. Get your personal claim
+              letter, the follow-up letters if the airline says no or goes
+              quiet, and exactly where to send them. $29 one time fee. If the
+              airline pays, the whole amount is yours.
+            </p>
+            <div className="pack-chips">
+              <span>8 documents</span><span>PDF and editable DOCX</span>
+              <span>No account</span><span>Download after payment</span>
             </div>
-            <div className="tool">
-              <h3>Evidence checklist</h3>
-              <p>
-                What to attach, in what order, and what to do if a receipt or
-                boarding pass is missing.
-              </p>
+            <div className="btns">
+              <a className="btn solid" href="#build-pack">Build my Claim Pack: $29 one time fee</a>
+              <a className="btn" href="/claim-checker">Check my flight free first</a>
             </div>
-            <div className="tool">
-              <h3>Escalation letter 1: no reply</h3>
-              <p>
-                What to send if the airline does not reply in time, or its
-                first reply does not deal with your claim.
-              </p>
+            <p className="hint">No payout promised. The airline decides your claim.</p>
+          </div>
+          <div className="pack-sample" aria-label="Sample Claim Pack contents">
+            <div className="pack-letter">
+              <strong>SAMPLE CLAIM LETTER</strong>
+              <p>Dear Airline Claims Team,</p>
+              <p>My flight was cancelled. Under the rule that covers this flight, compensation may apply per passenger.</p>
+              <p>Flight, route, date, amount, deadline and where to send it are filled in for you.</p>
             </div>
-            <div className="tool">
-              <h3>Escalation letter 2: final letter</h3>
-              <p>
-                The final letter before the regulator, if the airline refuses,
-                offers less than the rule sets, or offers a voucher instead
-                of money.
-              </p>
-            </div>
-            <div className="tool">
-              <h3>Regulator complaint pack</h3>
-              <p>
-                The complaint route for your country: EU national enforcement
-                body, UK CAA, Canada CTA, or US DOT.
-              </p>
-            </div>
-            <div className="tool">
-              <h3>Deadline sheet, with airline directory</h3>
-              <p>
-                Your claim deadline as a calendar date where the rule sets
-                one. Its appendix is the airline claims directory: official
-                claim pages for 41 airlines, checked December 20, 2026, so
-                you know where to send it. Your claim letter also names your
-                airline&apos;s page where we could match it.
-              </p>
-            </div>
-            <div className="tool">
-              <h3>Common refusal replies</h3>
-              <p>
-                The most common refusal wordings for your rule, and the sourced
-                reply to each.
-              </p>
-            </div>
-            <div className="tool">
-              <h3>One-page rule summary</h3>
-              <p>
-                A one page summary of the rule your pack relies on, with its
-                official source and the date we last checked it.
-              </p>
-            </div>
+            <p className="pack-price">$29 one time fee</p>
+            <ul>
+              <li>Personal claim letter</li>
+              <li>2 follow-up letters</li>
+              <li>Regulator complaint pack</li>
+              <li>Deadline sheet and airline directory</li>
+            </ul>
           </div>
         </div>
       </section>
 
-      {checkoutEnabled ? (
-        <section className="band" aria-label="Download, refund and support">
-          <div className="wrap">
-            <div className="card">
-              <h2 className="s">Before you fill anything in.</h2>
-              <ul>
-                <li>
-                  Download straight after payment, plus an emailed link valid
-                  for 7 days and up to 5 downloads. Keep your own copy.
-                </li>
-                <li>
-                  14-day refund if the pack is faulty, materially wrong
-                  because of our error, or delivery fails. No refund after a
-                  successful download for change of mind, and no refund
-                  because an airline refuses your claim: no outcome is
-                  promised. Full <a href="/terms-of-sale">terms of sale</a>.
-                </li>
-                <li>
-                  Spotted a typo? Every document is also an editable DOCX, so
-                  you can fix your own details before sending. If the error
-                  is ours, email us within 14 days under the refund term
-                  above.
-                </li>
-                <li>
-                  Questions before or after buying:{" "}
-                  <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We
-                  can help with using the pack; we cannot review your case or
-                  file for you.
-                </li>
-              </ul>
-            </div>
+      <section className="band">
+        <div className="wrap">
+          <h2 className="s">Three ways to claim.</h2>
+          <div className="tools">
+            <div className="tool"><h3>Free guide</h3><p><strong>Free.</strong></p><p>Model letter with brackets. You fill it in and work out the rest.</p><p><a className="btn" href="/free-guide">Read the free guide</a></p></div>
+            <div className="tool pack-hot"><h3>Claim Pack</h3><p><strong>$29 one time fee.</strong></p><p>Paperwork filled in for your flight. You send it. No percentage.</p><p>On a EUR 600 claim, a claims company keeps about EUR 210.</p></div>
+            <div className="tool"><h3>Claims company</h3><p><strong>About 35%.</strong></p><p>They file and chase. If the airline pays, they keep about 35%.</p></div>
           </div>
-        </section>
-      ) : null}
-      {checkoutEnabled ? <PackDetailsForm onChange={setPackInputs} /> : null}
+          <p className="note">Examples only. No amount is promised. The airline decides your claim.</p>
+        </div>
+      </section>
+
+      <section className="band">
+        <div className="wrap">
+          <h2 className="s">How it works.</h2>
+          <div className="tools">
+            <div className="tool"><h3>1. Answer questions</h3><p>Where your flight started, what happened, and how late you arrived.</p></div>
+            <div className="tool"><h3>2. Download pack</h3><p>PDF and editable DOCX straight after payment, plus emailed link.</p></div>
+            <div className="tool"><h3>3. Send letter</h3><p>Use your airline official claim page named in your letter.</p></div>
+            <div className="tool"><h3>4. Follow up</h3><p>Use escalation and regulator letters if ignored or refused.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <div id="build-pack">
+        {checkoutEnabled ? <PackDetailsForm onChange={setPackInputs} /> : (
+          <section className="band"><div className="wrap"><div id="waitlist"><WaitlistForm source="claim-pack" /></div></div></section>
+        )}
+      </div>
       <PricingTiers checkoutEnabled={checkoutEnabled} packInputs={packInputs} />
 
       <section className="band">
         <div className="wrap">
-          <h2 className="s">What a done-for-you service keeps.</h2>
-          <div className="card">
-            <table>
-              <caption>
-                Typical done-for-you claims service compared with the Claim Pack
-              </caption>
-              <thead>
-                <tr>
-                  <th scope="col">Service</th>
-                  <th scope="col">What it keeps</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Typical done-for-you claims service</td>
-                  <td>
-                    Around 35% of the payout, EUR 210 on a EUR 600 claim.
-                  </td>
-                </tr>
-                <tr>
-                  <td>ReviewThenGo Claim Pack</td>
-                  <td>
-                    USD 29 flat. No percentage,
-                    ever.
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-            <p className="note">
-              On a EUR 600 EU261 amount, a 35% fee would be EUR 210 of it. On
-              a CAD 1,000 APPR amount, it would be CAD 350. No amount is
-              promised. The airline decides your claim.
-            </p>
+          <h2 className="s">What is inside.</h2>
+          <p className="sub">8 documents, each in PDF and editable DOCX, plus complete pack in both formats. 18 files total. No account, no password, no subscription.</p>
+          <div className="tools">
+            <div className="tool"><h3>Send it</h3><p>Personalised claim letter, evidence checklist, deadline sheet, and airline claims directory for 41 airlines.</p></div>
+            <div className="tool"><h3>Chase it</h3><p>Escalation letter if airline goes quiet, plus common refusal replies.</p></div>
+            <div className="tool"><h3>Escalate it</h3><p>Final letter, regulator complaint pack, and one-page rule summary.</p></div>
           </div>
         </div>
       </section>
 
       <section className="band">
         <div className="wrap">
-          <h2 className="s">Please read this.</h2>
-          <div className="hint">
-            <p>
-              A ReviewThenGo Claim Pack is a do it yourself guide. It gives
-              general information about flight delay, cancellation, denied
-              boarding, and baggage rules in Europe, the UK, Canada, and the
-              United States. It is not legal advice.
-            </p>
-            <p>
-              ReviewThenGo is not a law firm. We are not a claims company. We
-              are not a travel agency. We do not file your claim for you. We do
-              not review your specific case.
-            </p>
-            <p>
-              We do not guarantee that you will get any payment, refund, or
-              reply from an airline. Any amount shown is only what the rule may
-              allow for the details you entered. It is not a promise you will
-              get that amount.
-            </p>
-            <p>
-              Rules change. Check the official regulation and your airline
-              tariff before you file. The version date on your pack shows when
-              it was last checked. Read the full{" "}
-              <a href="/disclaimer">disclaimer</a> and the{" "}
-              <a href="/terms-of-sale">terms of sale and refund policy</a>.
-            </p>
-          </div>
+          <h2 className="s">Questions.</h2>
+          <div className="faq-item"><h3>Why pay if the guide is free?</h3><p>Guide gives you brackets to fill in. Pack fills paperwork in for your flight and adds follow-ups, regulator route, deadline date, and where to send it.</p></div>
+          <div className="faq-item"><h3>Does the pack guarantee payment?</h3><p>No. We promise the documents, delivery, and a refund if we get the pack materially wrong or delivery fails. The airline decides your claim.</p></div>
+          <div className="faq-item"><h3>My USA flight was only delayed. Should I buy?</h3><p>No. There is no fixed payment for a USA delay alone. Read the <a href="/free-guide#us">USA section of the free guide</a> first.</p></div>
+          <div className="faq-item"><h3>What if the airline refuses?</h3><p>Use the refusal replies, final letter, then regulator complaint pack.</p></div>
+          <div className="faq-item"><h3>What about refunds and typos?</h3><p>14-day refund if pack is faulty, materially wrong because of our error, or delivery fails. No refund after successful download for change of mind or airline refusal. Every document is editable DOCX, so you can fix your own details. Full <a href="/terms-of-sale">terms of sale</a>.</p></div>
+          <div className="faq-item"><h3>Do you file or review my case?</h3><p>No. Questions about using the pack: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We cannot review your case or file for you. Premium is coming soon and not for sale.</p></div>
         </div>
       </section>
 
-      <section className="band">
+      <section className="band pack-final">
         <div className="wrap">
-          <h2 className="s">What this is not.</h2>
-          <p className="sub">
-            Not a filing service. It does not decide whether you may be eligible
-            for anything. It is not legal advice. It cannot promise payment.
-          </p>
-          <p className="sub">
-            Meanwhile, the <a href="/free-guide">free guide</a> shows you how to
-            file a claim yourself, with the steps, the evidence to gather, the
-            amounts and deadlines by country, and what to do if the airline
-            refuses or does not reply.
-          </p>
+          <h2 className="s">Ready to send your claim?</h2>
+          <p className="sub">Letter, follow-ups, deadline, regulator route. $29 one time fee. No percentage. No account.</p>
+          <div className="btns"><a className="btn solid" href="#build-pack">Build my Claim Pack: $29 one time fee</a><a className="btn" href="/claim-checker">Check my flight free first</a></div>
+          <p className="note">General information templates only, not legal advice and not a filing service. No payment is promised. Rules change. Read the <a href="/disclaimer">disclaimer</a> and <a href="/terms-of-sale">terms of sale</a>.</p>
         </div>
       </section>
     </main>

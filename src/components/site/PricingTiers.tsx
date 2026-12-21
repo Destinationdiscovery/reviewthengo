@@ -43,7 +43,7 @@ export const PRICING_TIERS = [
   {
     id: "claim-pack",
     name: "Claim Pack",
-    price: "USD 29",
+    price: "$29 one time fee",
     tagline: "Best deal. One flat price, no percentage.",
     features: [
       "Personalised claim letter for your exact flight",
@@ -150,7 +150,7 @@ function highlightMissingFields(missing: MissingPackField[]) {
 function CheckoutTrust() {
   return (
     <div className="checkout-trust">
-      <p><strong>US$29 one time.</strong></p>
+      <p><strong>$29 one time fee.</strong></p>
       <ul>
         <li>Download after payment, plus emailed link: 7 days, up to 5 downloads.</li>
         <li>14-day refund if faulty, materially wrong, or delivery fails. No refund after successful download for change of mind or airline refusal. <a href="/terms-of-sale">Terms</a>.</li>
@@ -326,12 +326,12 @@ export default function PricingTiers({
         ) : null}
         {checkoutEnabled ? (
           <p className="note">
-            US$29 one time. No amount is promised.
+            $29 one time fee. No amount is promised.
           </p>
         ) : (
           <p className="note">
             Coming soon. Not for sale yet, no checkout on this site, and no
-            payment is taken. Price is US$29.
+            payment is taken. Price is $29 one time fee.
           </p>
         )}
       </div>
