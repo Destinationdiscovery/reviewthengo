@@ -699,6 +699,24 @@ export default function Checker({
     setLookupMatches([]);
     const out = await lookupArchivedFlight(flight, lookupDate);
     setLookupBusy(false);
+    // Broad categories only: never the flight number, exact date, route
+    // or airline. age_bucket shows demand for flights older than the
+    // archive without sending the typed date. On error the archive index
+    // may be unavailable, so the bucket is unknown rather than guessed.
+    const firstDate = out.kind === "error" ? undefined : out.index.dates[0];
+    trackSiteEvent("flight_lookup", {
+      result:
+        out.kind === "found"
+          ? "found"
+          : out.kind === "not-found"
+            ? "not_found"
+            : "error",
+      age_bucket: !firstDate
+        ? "unknown"
+        : lookupDate < firstDate
+          ? "before_archive"
+          : "archive_range",
+    });
     if (out.kind === "error") {
       setLookupMsg("We could not search our records just now. You can still answer the questions below and check compensation.");
       return;

@@ -35,6 +35,13 @@ route, price or passengers; broad fixed categories only):
   displayed after Check (eligible = yes/no/unclear; flag = cancelled,
   bumped, under3h, delay_unsure or 3h_plus). Re-running after changing
   answers fires again, so results can exceed starts for one visitor.
+- flight_lookup {result, age_bucket}: Find my flight lookup completed
+  with a flight number and date entered (result = found, not_found or
+  error; age_bucket = before_archive when the typed date is before the
+  archive index first date, archive_range otherwise, or unknown on error
+  when the archive index is unavailable). Never sends the flight number,
+  exact date, route or airline. before_archive counts demand for flights
+  older than the archive.
 - board_search_click {result_kind, region}: search result opened
 - board_filter {filter}: board range/status filter used
 - claim_cta_click {source, destination}: Claim Pack / free guide CTA clicks
@@ -42,9 +49,11 @@ route, price or passengers; broad fixed categories only):
 
 Funnel in GA4 Explore: checker_view, checker_start, checker_step2,
 checker_result_shown, then claim_cta_click. Custom parameters (country,
-entry, issue, eligible, flag, source, destination) need custom dimensions
-registered in GA4 Admin before they appear in standard reports; they show
-in Realtime/DebugView immediately. Mark checker_result_shown and
+entry, issue, eligible, flag, source, destination, result, age_bucket)
+need custom dimensions registered in GA4 Admin before they appear in
+standard reports; they show in Realtime/DebugView immediately. In
+particular, flight_lookup result and age_bucket need GA4 custom
+dimensions registered for standard reports. Mark checker_result_shown and
 claim_cta_click as key events in GA4 Admin.
 Outbound clicks, scrolls, and file downloads are GA4 enhanced measurement;
 confirm they are on in GA4 Admin > Data streams. Purchase/Buy tracking is

@@ -391,6 +391,8 @@ describe("Checker component", () => {
   });
 
   it("flight-number lookup finds a verified archived flight and pre-fills Step 2", async () => {
+    const gtag = vi.fn();
+    (window as unknown as { gtag?: unknown }).gtag = gtag;
     const fetchMock = vi.fn(async (url: string) => ({
       ok: true,
       json: async () => url.includes("index")
@@ -404,14 +406,27 @@ describe("Checker component", () => {
       fireEvent.change(screen.getByLabelText("Flight date"), { target: { value: "2026-12-18" } });
       fireEvent.click(screen.getByRole("button", { name: "Find my flight" }));
       await waitFor(() => expect(screen.getByText(/verified cancelled in our records/)).toBeTruthy());
+      const lookupEvents = gtag.mock.calls
+        .filter((c) => c[0] === "event" && c[1] === "flight_lookup")
+        .map((c) => [c[1], c[2]]);
+      expect(lookupEvents).toEqual([
+        ["flight_lookup", { result: "found", age_bucket: "archive_range" }],
+      ]);
+      // Broad categories only: no flight, date or route values.
+      expect(JSON.stringify(lookupEvents)).not.toMatch(/AM4|2026-12-18|CDG|MEX/i);
       fireEvent.click(screen.getByRole("button", { name: "Use this flight" }));
       expect(screen.getByText(/Step 1 of 2, done/)).toBeTruthy();
       expect(screen.queryByLabelText("How late did you arrive at your final destination? (required)")).toBeNull();
       expect((screen.getByLabelText("Flight distance (required)") as HTMLSelectElement).value).toBe("long");
-    } finally { vi.unstubAllGlobals(); }
+    } finally {
+      vi.unstubAllGlobals();
+      delete (window as unknown as { gtag?: unknown }).gtag;
+    }
   });
 
   it("flight-number lookup is honest when a 6-month-old flight is not in records", async () => {
+    const gtag = vi.fn();
+    (window as unknown as { gtag?: unknown }).gtag = gtag;
     vi.stubGlobal("fetch", vi.fn(async () => ({
       ok: true, json: async () => ({ dates: ["2026-12-18", "2026-12-19"], airports: [] }),
     })));
@@ -423,6 +438,17 @@ describe("Checker component", () => {
       await waitFor(() => expect(screen.getByText(/Not in our records yet/)).toBeTruthy());
       expect(screen.getByText(/archive starts 2026-12-18/)).toBeTruthy();
       expect(screen.getByText(/does not mean it did not happen or cannot qualify/)).toBeTruthy();
-    } finally { vi.unstubAllGlobals(); }
+      const lookupEvents = gtag.mock.calls
+        .filter((c) => c[0] === "event" && c[1] === "flight_lookup")
+        .map((c) => [c[1], c[2]]);
+      expect(lookupEvents).toEqual([
+        ["flight_lookup", { result: "not_found", age_bucket: "before_archive" }],
+      ]);
+      // Broad categories only: no flight or date values.
+      expect(JSON.stringify(lookupEvents)).not.toMatch(/AC123|2026-06-18/);
+    } finally {
+      vi.unstubAllGlobals();
+      delete (window as unknown as { gtag?: unknown }).gtag;
+    }
   });
 });
