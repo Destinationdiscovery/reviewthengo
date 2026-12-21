@@ -1,8 +1,8 @@
 # ReviewThenGo
 
-> Check flight status for delayed flights today and cancelled flights today, spot your flight on the disruption board, then check flight delayed compensation free. Most passengers who only got a meal voucher never learn that a separate fixed amount may apply per passenger. ReviewThenGo covers flights starting in Europe (EU261), the UK (UK261), Canada (APPR) and the USA (US DOT), in that order. Where did your flight start? Answer only that rule's questions, about 2 minutes, no email, no account, checker answers are not sent or saved. A free guide then shows how to file the claim yourself and keep 100 percent of any amount the airline pays. The Claim Pack is coming soon and is not for sale yet. General information, not legal advice. No payout is promised. The airline decides every claim.
+> Check flight status for delayed flights today and cancelled flights today, spot your flight on the disruption board, then check flight delayed compensation free. Most passengers who only got a meal voucher never learn that a separate fixed amount may apply per passenger. ReviewThenGo covers flights starting in Europe (EU261), the UK (UK261), Canada (APPR) and the USA (US DOT), in that order. Where did your flight start? Answer only that rule's questions, about 2 minutes, no email, no account, checker answers are not sent or saved. A free guide then shows how to file the claim yourself and keep 100 percent of any amount the airline pays. The Claim Pack is live for a $29 one time fee: 8 documents, PDF and editable DOCX, your claim paperwork filled in for your flight, follow-up letters if the airline says no or goes quiet, and exactly where to send them. No 35 percent cut. Check your flight free first. General information, not legal advice. No payout is promised. The airline decides every claim.
 
-Last updated: December 18, 2026. Contact: reviewthengo@gmail.com. Full text version with amounts and deadlines: https://www.reviewthengo.com/llms-full.txt
+Last updated: December 21, 2026. Contact: reviewthengo@gmail.com. Full text version with amounts and deadlines: https://www.reviewthengo.com/llms-full.txt
 
 ## Start here: flight status and flight times
 
@@ -25,13 +25,21 @@ Last updated: December 18, 2026. Contact: reviewthengo@gmail.com. Full text vers
 - [Free guide: how to claim flight compensation yourself](https://www.reviewthengo.com/free-guide): steps, evidence, where to file by country, amounts and deadlines for Europe, the UK, Canada and the USA, model letter, airline filing links, what to do if the airline refuses.
 - [Refund versus compensation](https://www.reviewthengo.com/refund-vs-compensation): a refund returns your ticket price, compensation is a separate fixed amount. The USA has no fixed delay payment, refunds only, plus denied boarding compensation.
 - [Claim it yourself or pay a company](https://www.reviewthengo.com/diy-vs-claims-company): flight delayed compensation fee comparison, what a claims company share costs on real amounts.
-- [Claim Pack](https://www.reviewthengo.com/claim-pack): coming soon, not for sale yet, optional email waitlist. No checkout and no payment is taken.
-- [Videos](https://www.reviewthengo.com/videos): short explainer videos with transcripts, cancelled flight, delayed flight money back, insurance claim denied appeal.
+- [Claim Pack](https://www.reviewthengo.com/claim-pack): live, $29 one time fee, 8 documents in PDF and editable DOCX, claim letter filled in for your flight, follow-up and escalation letters, where to send them, download after payment, no account. The middle path between doing it all yourself and giving a claims company about 35 percent. No payout is promised. The airline decides every claim.
 
 ## Disruption pages
 
 - [Christmas flight disruption](https://www.reviewthengo.com/christmas-flight-disruption): delayed and cancelled flights at Christmas, what to do at the airport, and claim deadlines by country. Some last-Christmas claims expire sooner than others, Canada gives 1 year, so check your own deadline.
 - [Disruption Watch](https://www.reviewthengo.com/disruption-watch): dated disruption items by region, checked December 12, 2026, with what to do next and a link to check your flight.
+
+## Airline compensation pages
+
+- [Ryanair flight compensation](https://www.reviewthengo.com/ryanair-flight-compensation): Europe and UK amounts, filing route, FAQs.
+- [easyJet flight compensation](https://www.reviewthengo.com/easyjet-flight-compensation): Europe and UK amounts, filing route, FAQs.
+- [British Airways flight compensation](https://www.reviewthengo.com/british-airways-flight-compensation): UK and Europe amounts, filing route, FAQs.
+- [Lufthansa flight compensation](https://www.reviewthengo.com/lufthansa-flight-compensation): Europe amounts, filing route, FAQs.
+- [Air France flight compensation](https://www.reviewthengo.com/air-france-flight-compensation): Europe amounts, filing route, FAQs.
+- [KLM flight compensation](https://www.reviewthengo.com/klm-flight-compensation): Europe amounts, filing route, FAQs.
 
 ## Canada airline and airport pages
 
@@ -41,16 +49,6 @@ These four pages are for Canada flights under the APPR. For a flight that starte
 - [WestJet flight compensation](https://www.reviewthengo.com/westjet-flight-compensation): Canada APPR amounts and filing route.
 - [Porter flight compensation](https://www.reviewthengo.com/porter-flight-compensation): Canada APPR amounts and filing route. Read the dated status note on that page before quoting any strike status.
 - [Toronto Pearson compensation](https://www.reviewthengo.com/toronto-pearson-compensation): which rule covers flights through Pearson.
-
-## Travel insurance help
-
-- [Travel insurance help](https://www.reviewthengo.com/travel-insurance-help): hub for the six pages below.
-- [How to fix travel insurance not working](https://www.reviewthengo.com/travel-insurance-not-working): six problem types and fixes.
-- [Travel insurance claim denied: how to appeal](https://www.reviewthengo.com/travel-insurance-claim-denied): denial reasons, evidence checklist, model appeal letter, escalation ladder by country, with video and transcript.
-- [Travel insurance claim documents](https://www.reviewthengo.com/travel-insurance-claim-documents): document checklist by claim type.
-- [Pre-existing condition denied](https://www.reviewthengo.com/travel-insurance-pre-existing-condition-denied): stability periods, disclosure, appeal evidence.
-- [Claim taking too long](https://www.reviewthengo.com/travel-insurance-claim-taking-too-long): timelines, escalation, ombudsman routes.
-- [Missed flight and travel insurance](https://www.reviewthengo.com/missed-flight-travel-insurance): when a missed departure or connection is covered.
 
 ## Reference
 
