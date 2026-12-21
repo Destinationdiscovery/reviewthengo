@@ -34,7 +34,6 @@ export default function SiteHeader() {
             <a href="/flights" aria-current={current("/flights")}>Airports</a>
             <a href="/claim-checker" aria-current={current("/claim-checker")}>Checker</a>
             <a href="/claim-pack" aria-current={current("/claim-pack")}>Claim Pack</a>
-            <a href="/videos" aria-current={current("/videos")}>Videos</a>
             {path === "/free-guide" ? <a href="#steps" aria-current="page">Guide</a> : <a href="/free-guide">Guide</a>}
           </nav>
         </div>

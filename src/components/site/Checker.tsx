@@ -253,8 +253,8 @@ export function CheckerResultCard({
             label: "Watch: do I get money back for a delayed flight?",
           }
         : {
-            href: "/videos",
-            label: "Watch the short explainer videos",
+            href: "/free-guide",
+            label: "Read the free guide",
           };
   const partyTotal = showTotals
     ? formatMoney(

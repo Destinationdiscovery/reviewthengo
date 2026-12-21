@@ -43,7 +43,6 @@ export default function SiteFooter() {
               <a href="/claim-checker">Flight checker: where did your flight start?</a>
             </li>
             <li>
-              <a href="/videos">Watch the short videos</a>
             </li>
             <li>
               {onGuide ? <a href="#steps">Guide Step 1</a> : <a href="/free-guide">Free guide</a>}

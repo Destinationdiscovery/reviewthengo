@@ -1,5 +1,5 @@
 import ClaimPackCTA from "@/components/site/ClaimPackCTA";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import ExplainerVideo from "@/components/site/ExplainerVideo";
 import toolsCss from "../tools.css?url";
@@ -53,6 +53,7 @@ const VIDEOS = [
 ];
 
 export const Route = createFileRoute("/videos")({
+  beforeLoad: () => { throw redirect({ to: "/" }); },
   head: () =>
     pageHead({
       title: TITLE,
