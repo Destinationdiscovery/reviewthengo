@@ -1,7 +1,7 @@
 {
-  "name": "Flight Status & Delay Compensation Checker | ReviewThenGo",
+  "name": "Free Delayed & Cancelled Flight Checker | ReviewThenGo",
   "short_name": "reviewthengo",
-  "description": "Track delayed and cancelled flights today, then check if you qualify for compensation (EU, UK, Canada & US). Free 2-minute check, no account required.",
+  "description": "Was your flight delayed or cancelled? Check free if you are owed money. Free 2-minute compensation checker for Europe, UK, Canada & US, no account.",
   "theme_color": "#E7EAE3",
   "background_color": "#E7EAE3",
   "display": "standalone",

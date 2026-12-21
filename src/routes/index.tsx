@@ -43,7 +43,7 @@ export const Route = createFileRoute("/")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/",
-      modified: "2026-12-18",
+      modified: "2026-12-21",
       css: toolsCss,
       faq: FAQ,
     }),

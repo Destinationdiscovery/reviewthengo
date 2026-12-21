@@ -4,9 +4,9 @@
 import { CONTACT_EMAIL, SITE_URL } from "@/lib/site";
 
 export const SITE_NAME = "ReviewThenGo";
-export const SITE_TITLE = "Flight Status & Delay Compensation Checker | ReviewThenGo";
+export const SITE_TITLE = "Free Delayed & Cancelled Flight Checker | ReviewThenGo";
 export const SITE_DESCRIPTION =
-  "Track delayed and cancelled flights today, then check if you qualify for compensation (EU, UK, Canada & US). Free 2-minute check, no account required.";
+  "Was your flight delayed or cancelled? Check free if you are owed money. Free 2-minute compensation checker for Europe, UK, Canada & US, no account.";
 export const OG_IMAGE = `${SITE_URL}/og-image-2026.jpg`;
 export const OG_IMAGE_ALT =
   "ReviewThenGo: Daily Cancelled And Delayed Flight Tracking. Was your flight delayed or cancelled? Check if you are owed money free at ReviewThenGo.com.";
@@ -117,7 +117,7 @@ export function pageHead(o: Options) {
     graph.push({
       "@type": "WebApplication",
       "@id": `${url}#application`,
-      name: SITE_NAME + " flight compensation checker",
+      name: SITE_NAME + " free delayed and cancelled flight checker",
       url,
       applicationCategory: "FinanceApplication",
       operatingSystem: "Any web browser",
@@ -221,6 +221,7 @@ export const siteGraph = {
       "@id": `${SITE_URL}/#website`,
       url: SITE_URL,
       name: SITE_NAME,
+      alternateName: "ReviewThenGo free delayed and cancelled flight checker",
       inLanguage: "en-CA",
       description: SITE_DESCRIPTION,
       publisher: { "@id": `${SITE_URL}/#organization` },
