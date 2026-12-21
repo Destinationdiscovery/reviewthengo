@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import Checker from "@/components/site/Checker";
 
@@ -18,7 +18,7 @@ function pickCountry(label: string) {
 }
 
 function submit() {
-  fireEvent.click(screen.getByRole("button", { name: "Check my flight" }));
+  fireEvent.click(screen.getByRole("button", { name: "Check compensation" }));
 }
 
 describe("Checker component", () => {
@@ -171,7 +171,7 @@ describe("Checker component", () => {
     ).toBeTruthy();
     expect(screen.queryByLabelText("Flight date (required)")).toBeNull();
     expect(
-      screen.queryByRole("button", { name: "Check my flight" }),
+      screen.queryByRole("button", { name: "Check compensation" }),
     ).toBeNull();
   });
 
@@ -388,5 +388,41 @@ describe("Checker component", () => {
     setSelect("How much notice did the airline give you? (required)", "under7");
     submit();
     expect(screen.getByText(/you may be eligible for \$400 \(large airline\)/)).toBeTruthy();
+  });
+
+  it("flight-number lookup finds a verified archived flight and pre-fills Step 2", async () => {
+    const fetchMock = vi.fn(async (url: string) => ({
+      ok: true,
+      json: async () => url.includes("index")
+        ? { dates: ["2026-12-18"], airports: [{ iata: "CDG", region: "Europe" }] }
+        : { flights: [{ region: "Europe", flight: "AM4", origin: "CDG", destination: "MEX", date: "2026-12-18", status: "cancelled", delayMinutes: null }] },
+    }));
+    vi.stubGlobal("fetch", fetchMock);
+    try {
+      render(<Checker />);
+      fireEvent.change(screen.getByLabelText("Flight number"), { target: { value: "am 4" } });
+      fireEvent.change(screen.getByLabelText("Flight date"), { target: { value: "2026-12-18" } });
+      fireEvent.click(screen.getByRole("button", { name: "Find my flight" }));
+      await waitFor(() => expect(screen.getByText(/verified cancelled in our records/)).toBeTruthy());
+      fireEvent.click(screen.getByRole("button", { name: "Use this flight" }));
+      expect(screen.getByText(/Step 1 of 2, done/)).toBeTruthy();
+      expect(screen.queryByLabelText("How late did you arrive at your final destination? (required)")).toBeNull();
+      expect((screen.getByLabelText("Flight distance (required)") as HTMLSelectElement).value).toBe("long");
+    } finally { vi.unstubAllGlobals(); }
+  });
+
+  it("flight-number lookup is honest when a 6-month-old flight is not in records", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => ({
+      ok: true, json: async () => ({ dates: ["2026-12-18", "2026-12-19"], airports: [] }),
+    })));
+    try {
+      render(<Checker />);
+      fireEvent.change(screen.getByLabelText("Flight number"), { target: { value: "AC123" } });
+      fireEvent.change(screen.getByLabelText("Flight date"), { target: { value: "2026-06-18" } });
+      fireEvent.click(screen.getByRole("button", { name: "Find my flight" }));
+      await waitFor(() => expect(screen.getByText(/Not in our records yet/)).toBeTruthy());
+      expect(screen.getByText(/archive starts 2026-12-18/)).toBeTruthy();
+      expect(screen.getByText(/does not mean it did not happen or cannot qualify/)).toBeTruthy();
+    } finally { vi.unstubAllGlobals(); }
   });
 });

@@ -34,6 +34,13 @@ import {
   type UsTrip,
   type DeniedDelay,
 } from "@/lib/checker";
+import {
+  lookupArchivedFlight,
+  normalizeFlightNumber,
+  prefillForArchivedFlight,
+  type ArchivedFlight,
+  type BoardIndex,
+} from "@/lib/flight-lookup";
 
 const COUNTRIES: Country[] = ["eu", "uk", "ca", "us"];
 
@@ -519,11 +526,20 @@ export default function Checker({
   const [fieldErrors, setFieldErrors] = useState<Record<string,string>>({});
   const [chosenUnsure, setChosenUnsure] = useState<Record<string,boolean>>({});
   const [issueChosen, setIssueChosen] = useState(() => typeof window !== 'undefined' && ['delay','cancel','bumped'].includes(new URLSearchParams(window.location.search).get('issue') ?? ''));
-  const [identity] = useState<FlightIdentity>(initial.identity);
+  const [identity, setIdentity] = useState<FlightIdentity>(initial.identity);
   // Board arrivals already answered Step 1 (the flight's origin sets
   // the rule), so Step 1 collapses to a confirmed summary and the page
   // lands on Step 2. Change reopens the picker.
   const [step1Open, setStep1Open] = useState(!(initial.fromBoard && initial.selectedCountry));
+  // Flight-number lookup in our verified board archive (coverage from
+  // Dec 18, 2026). Found flights prefill Step 2; not-found is honest
+  // about coverage and the calculator runs on the traveller's answers.
+  const [lookupFlight, setLookupFlight] = useState("");
+  const [lookupDate, setLookupDate] = useState("");
+  const [lookupBusy, setLookupBusy] = useState(false);
+  const [lookupMsg, setLookupMsg] = useState<string | null>(null);
+  const [lookupMatches, setLookupMatches] = useState<ArchivedFlight[]>([]);
+  const [lookupIndex, setLookupIndex] = useState<BoardIndex | null>(null);
   const step2Ref = useRef<HTMLDivElement>(null);
   // Checker funnel, each stage once per checker mount. Start used to
   // fire only on a first country pick, so board arrivals, shared links
@@ -671,6 +687,66 @@ export default function Checker({
     }, 0);
   }
 
+  async function onLookup() {
+    const flight = normalizeFlightNumber(lookupFlight);
+    if (!flight || !lookupDate) {
+      setLookupMsg("Enter your flight number and flight date, then press Find my flight.");
+      setLookupMatches([]);
+      return;
+    }
+    setLookupBusy(true);
+    setLookupMsg(null);
+    setLookupMatches([]);
+    const out = await lookupArchivedFlight(flight, lookupDate);
+    setLookupBusy(false);
+    if (out.kind === "error") {
+      setLookupMsg("We could not search our records just now. You can still answer the questions below and check compensation.");
+      return;
+    }
+    setLookupIndex(out.index);
+    const first = out.index.dates[0] ?? "2026-12-18";
+    if (out.kind === "not-found") {
+      setLookupMsg(
+        `Not in our records yet. Our verified board archive starts ${first} and is a verified sample, not every flight, so a flight from before then, or one we did not capture, will not appear. That does not mean it did not happen or cannot qualify. Answer the questions below with what you remember and check compensation.`,
+      );
+      // Carry the date they typed into the calculator.
+      setInput((f) => ({ ...f, flightDate: lookupDate }));
+      return;
+    }
+    setLookupMatches(out.matches);
+    setLookupMsg(
+      out.matches.length === 1
+        ? "Found in our verified records. Use this flight to pre-fill the questions below, then answer the ones only you know."
+        : "Found more than one flight with that number that day. Pick yours.",
+    );
+  }
+
+  function useArchivedFlight(f: ArchivedFlight) {
+    const pre = prefillForArchivedFlight(f, lookupIndex);
+    trackStart(pre.country);
+    trackStep2(pre.country);
+    setSelectedCountry(pre.country);
+    setStep1Open(false);
+    setIssueChosen(true);
+    setIdentity({ flight: f.flight, origin: f.origin, destination: f.destination });
+    setInput((cur) => ({
+      ...cur,
+      country: pre.country,
+      issue: pre.issue,
+      flightDate: pre.flightDate,
+      delay: pre.delay,
+      distance: pre.distance,
+      intraRegion: pre.intraRegion,
+      reroute: "unsure",
+      notice: "unsure",
+    }));
+    setChosenUnsure({});
+    setFieldErrors({});
+    if (result) setStaleNotice(true);
+    setResult(null);
+    window.setTimeout(() => step2Ref.current?.scrollIntoView?.({ behavior: "smooth", block: "start" }), 0);
+  }
+
   const prefilled = (key: string) =>
     initial.fromBoard && initial.preloaded.includes(key)
       ? "Pre-filled from your flight. Change it if it is wrong."
@@ -688,9 +764,51 @@ export default function Checker({
           {identity.origin || identity.destination ? <>, <strong>{identity.origin ?? "?"} to {identity.destination ?? "?"}</strong></> : null}
           {input.flightDate ? <>, <strong>{input.flightDate}</strong></> : null}
           . Step 1 is done and the flight details are pre-filled below.
-          Check them, answer the questions only you know, then press Check my flight.
+          Check them, answer the questions only you know, then press Check compensation.
         </div>
       ) : null}
+      <div className="card">
+        <p className="checker-step">Find my flight</p>
+        <h2>Was your flight delayed or cancelled?</h2>
+        <p className="hint">
+          Enter your flight number and date and we will search our verified
+          board archive. Coverage starts Dec 18, 2026 and grows daily; it is
+          a verified sample, not every flight. Older flights will not be in
+          our records yet, but you can still check compensation below with
+          your own answers. Your flight number is matched in your browser
+          and is not sent or saved.
+        </p>
+        <div className="fgrid">
+          <div className="field">
+            <label htmlFor="ck-lookup-flight">Flight number</label>
+            <input id="ck-lookup-flight" type="text" autoComplete="off"
+              placeholder="for example AC123" value={lookupFlight}
+              onChange={(e) => setLookupFlight(e.target.value)} />
+          </div>
+          <div className="field">
+            <label htmlFor="ck-lookup-date">Flight date</label>
+            <input id="ck-lookup-date" type="date" value={lookupDate}
+              onChange={(e) => setLookupDate(e.target.value)} />
+          </div>
+        </div>
+        <div className="btns">
+          <button className="btn solid" type="button" onClick={onLookup} disabled={lookupBusy}>
+            {lookupBusy ? "Searching our records" : "Find my flight"}
+          </button>
+        </div>
+        {lookupMsg ? <p className="note" role="status">{lookupMsg}</p> : null}
+        {lookupMatches.map((f) => (
+          <p className="note" key={`${f.flight}-${f.origin}-${f.destination}-${f.date}`}>
+            <strong>{f.flight}</strong>, {f.origin} to {f.destination}, {f.date}:{" "}
+            {f.status === "cancelled"
+              ? "verified cancelled in our records."
+              : `verified delayed${f.delayMinutes != null ? `, ${Math.floor(f.delayMinutes / 60)}h ${String(f.delayMinutes % 60).padStart(2, "0")}m late` : ""} in our records.`}{" "}
+            <button className="btn" type="button" onClick={() => useArchivedFlight(f)}>
+              Use this flight
+            </button>
+          </p>
+        ))}
+      </div>
       {!step1Open && selectedCountry ? (
         <div className="card country-picker country-picker-collapsed">
           <p className="checker-step">Step 1 of 2, done</p>
@@ -786,7 +904,7 @@ export default function Checker({
       <div className="wrap tool-grid stacked" id="checker-step-2" ref={step2Ref}>
         <form className="card tool-form" onSubmit={onSubmit} noValidate>
           <p className="checker-step">Step 2 of 2</p>
-          <h2>Check my flight</h2>
+          <h2>Check compensation</h2>
           <p className="hint">{COUNTRY_LABEL[input.country]} questions.</p>
           <p className="hint">
             Free, about 2 minutes, no email, no account, and nothing you type is
@@ -1030,11 +1148,11 @@ export default function Checker({
               </>
             ) : null}
           </div>
-          {staleNotice ? <p className="note" role="status">Answers changed. Press Check my flight again for a new result.</p> : null}
+          {staleNotice ? <p className="note" role="status">Answers changed. Press Check compensation again for a new result.</p> : null}
           {!issueChosen ? <p className="hint">Choose what happened to your flight first.</p> : null}
           <div className="btns">
             <button className="btn solid" type="submit">
-              Check my flight
+              Check compensation
             </button>
             <button
               className="btn"
