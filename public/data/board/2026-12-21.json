@@ -1,0 +1,594 @@
+{
+ "date": "2026-12-21",
+ "label": "Delayed and cancelled flights tracked daily",
+ "stats": {
+  "Europe": {
+   "delayed": 3,
+   "cancelled": 0
+  },
+  "UK": {
+   "delayed": 11,
+   "cancelled": 0
+  },
+  "Canada": {
+   "delayed": 24,
+   "cancelled": 2
+  },
+  "US": {
+   "delayed": 16,
+   "cancelled": 1
+  }
+ },
+ "flights": [
+  {
+   "region": "Canada",
+   "flight": "QK8376",
+   "origin": "YVR",
+   "destination": "YCG",
+   "date": "2026-12-21",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD2259",
+   "origin": "YTZ",
+   "destination": "YOW",
+   "date": "2026-12-21",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "US",
+   "flight": "DL629",
+   "origin": "ATL",
+   "destination": "SEA",
+   "date": "2026-12-21",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD2535",
+   "origin": "YTZ",
+   "destination": "YHU",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 152,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "UK",
+   "flight": "EAG3629",
+   "origin": "GLA",
+   "destination": "BHD",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 133,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "US",
+   "flight": "AS418",
+   "origin": "SEA",
+   "destination": "MCI",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 123,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD1282",
+   "origin": "YEG",
+   "destination": "YOW",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 113,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD2492",
+   "origin": "YHZ",
+   "destination": "YOW",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 106,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "UK",
+   "flight": "BA862",
+   "origin": "LHR",
+   "destination": "PRG",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 98,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "US",
+   "flight": "DL807",
+   "origin": "JFK",
+   "destination": "LAS",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 98,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "UK",
+   "flight": "U22015",
+   "origin": "MAN",
+   "destination": "ALC",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 95,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "Europe",
+   "flight": "FR852",
+   "origin": "LIS",
+   "destination": "TSF",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 90,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "UK",
+   "flight": "AT819",
+   "origin": "MAN",
+   "destination": "CMN",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 90,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "US",
+   "flight": "AA1979",
+   "origin": "ORD",
+   "destination": "LAX",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 90,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "US",
+   "flight": "PT5813",
+   "origin": "CLT",
+   "destination": "ROA",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 88,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "US",
+   "flight": "OO3081",
+   "origin": "SEA",
+   "destination": "PDX",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 87,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "US",
+   "flight": "OH5181",
+   "origin": "IAH",
+   "destination": "DFW",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 87,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD2210",
+   "origin": "YOW",
+   "destination": "YTZ",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 85,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD2493",
+   "origin": "YOW",
+   "destination": "YHZ",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 85,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "Canada",
+   "flight": "F8659",
+   "origin": "YHZ",
+   "destination": "YYZ",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 84,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD2415",
+   "origin": "YTZ",
+   "destination": "BNA",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 84,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "US",
+   "flight": "OH5096",
+   "origin": "IAH",
+   "destination": "DCA",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 82,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "Canada",
+   "flight": "WS485",
+   "origin": "YWG",
+   "destination": "YEG",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 80,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "Europe",
+   "flight": "IB985",
+   "origin": "MAD",
+   "destination": "LGW",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 79,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "US",
+   "flight": "OO3391",
+   "origin": "SEA",
+   "destination": "RDM",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 79,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD559",
+   "origin": "YHZ",
+   "destination": "MCO",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 78,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "Canada",
+   "flight": "WR3348",
+   "origin": "YLW",
+   "destination": "YEG",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 78,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "Canada",
+   "flight": "WS1852",
+   "origin": "YVR",
+   "destination": "OGG",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 75,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC1100",
+   "origin": "YVR",
+   "destination": "YQR",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 73,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "US",
+   "flight": "SY234",
+   "origin": "EWR",
+   "destination": "MSP",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 71,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "Europe",
+   "flight": "IB619",
+   "origin": "MAD",
+   "destination": "GVA",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 70,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "UK",
+   "flight": "U22231",
+   "origin": "MAN",
+   "destination": "PRG",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 70,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD555",
+   "origin": "YHZ",
+   "destination": "FLL",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 70,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD441",
+   "origin": "YYZ",
+   "destination": "YYJ",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 69,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "US",
+   "flight": "WN3831",
+   "origin": "SEA",
+   "destination": "SJC",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 68,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "UK",
+   "flight": "EAG3637",
+   "origin": "BHX",
+   "destination": "BHD",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 67,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "UK",
+   "flight": "FR5756",
+   "origin": "BHX",
+   "destination": "KRK",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 65,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "Canada",
+   "flight": "WS2302",
+   "origin": "YEG",
+   "destination": "CUN",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 65,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "Canada",
+   "flight": "WS2114",
+   "origin": "YEG",
+   "destination": "PVR",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 65,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC138",
+   "origin": "YYC",
+   "destination": "YYZ",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 64,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "Canada",
+   "flight": "F82152",
+   "origin": "YUL",
+   "destination": "POP",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 62,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "UK",
+   "flight": "BA189",
+   "origin": "LHR",
+   "destination": "EWR",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 61,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD2513",
+   "origin": "YTZ",
+   "destination": "YQB",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 57,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "US",
+   "flight": "OH5286",
+   "origin": "CLT",
+   "destination": "ORF",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 57,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "US",
+   "flight": "AS405",
+   "origin": "SEA",
+   "destination": "OKC",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 56,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "US",
+   "flight": "OO4688",
+   "origin": "DEN",
+   "destination": "FAR",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 54,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "UK",
+   "flight": "EA3555",
+   "origin": "EDI",
+   "destination": "DUB",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 52,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "US",
+   "flight": "DL1576",
+   "origin": "ATL",
+   "destination": "MCO",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 52,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "Canada",
+   "flight": "WS237",
+   "origin": "YWG",
+   "destination": "YYC",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 50,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "Canada",
+   "flight": "QK8399",
+   "origin": "YQB",
+   "destination": "YYZ",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 48,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "US",
+   "flight": "AA1912",
+   "origin": "DFW",
+   "destination": "ABQ",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 48,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "UK",
+   "flight": "W64558",
+   "origin": "LGW",
+   "destination": "LCA",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 46,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "UK",
+   "flight": "U23934",
+   "origin": "EDI",
+   "destination": "MXP",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 46,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "Canada",
+   "flight": "WS2242",
+   "origin": "YYC",
+   "destination": "PVR",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 45,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD539",
+   "origin": "YOW",
+   "destination": "RSW",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 45,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD795",
+   "origin": "YOW",
+   "destination": "CUN",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 45,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "US",
+   "flight": "WN2439",
+   "origin": "LAS",
+   "destination": "SFO",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 45,
+   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  }
+ ]
+}
