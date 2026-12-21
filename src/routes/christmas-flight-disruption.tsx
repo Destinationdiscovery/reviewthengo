@@ -36,7 +36,7 @@ export const Route = createFileRoute("/christmas-flight-disruption")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/christmas-flight-disruption",
-      modified: "2026-12-18",
+      modified: "2026-12-21",
       css: toolsCss,
       crumbs: [
         { name: "Home", path: "/" },
@@ -63,6 +63,7 @@ function ChristmasFlightDisruption() {
           the USA: what to do at the airport, how to choose between a new flight
           and a refund, and what to keep. Print it or save it before you travel.
         </p>
+        <p><strong>Was your flight delayed or cancelled? Check if you are owed money free.</strong> A family of 4 can mean EUR 2,400 in Europe, GBP 2,080 in the UK, or CAD 4,000 in Canada when conditions are met. A meal voucher or hotel is care, not compensation. No payout is promised, the airline decides.</p>
         <p>
           Checking flight status or flight times today? See{" "}
           <a href="/flight-status">delayed and cancelled flights today</a> on
@@ -262,6 +263,8 @@ function ChristmasFlightDisruption() {
           </a>
         </div>
 
+        <h2 className="s">Check your airline and airport.</h2>
+        <p>Airline pages: <a href="/porter-flight-compensation">Porter</a>, <a href="/westjet-flight-compensation">WestJet</a>, <a href="/air-canada-compensation">Air Canada</a>, <a href="/ryanair-flight-compensation">Ryanair</a>, <a href="/easyjet-flight-compensation">easyJet</a>, <a href="/british-airways-flight-compensation">British Airways</a>, <a href="/american-airlines-flight-compensation">American Airlines</a>, <a href="/delta-flight-compensation">Delta</a> and <a href="/united-flight-compensation">United</a>. Airport pages: <a href="/flights">delayed and cancelled flights by airport</a>, including <a href="/flights/toronto-pearson-yyz">Toronto Pearson</a> and <a href="/flights/london-heathrow-lhr">London Heathrow</a>.</p>
         <ClaimPackCTA variant="pair" source="christmas-flight-disruption" />
         <h2 className="s">Common questions.</h2>
         <div className="faq">

@@ -170,6 +170,8 @@ export default function AirportPage({ airport }: { airport: LaunchAirport }) {
             <a href="/do-i-get-money-back-delayed-flight">
               Do I get money back for a delayed flight?
             </a>
+            {" "}·{" "}
+            {airport.region === "USA" ? (<><a href="/american-airlines-flight-compensation">American Airlines compensation</a> · <a href="/delta-flight-compensation">Delta compensation</a> · <a href="/united-flight-compensation">United compensation</a></>) : airport.region === "Canada" ? (<><a href="/porter-flight-compensation">Porter compensation</a> · <a href="/westjet-flight-compensation">WestJet compensation</a> · <a href="/air-canada-compensation">Air Canada compensation</a></>) : (<><a href="/ryanair-flight-compensation">Ryanair compensation</a> · <a href="/easyjet-flight-compensation">easyJet compensation</a> · <a href="/british-airways-flight-compensation">British Airways compensation</a> · <a href="/lufthansa-flight-compensation">Lufthansa compensation</a></>)}
             {airport.iata === "YYZ" ? (
               <>
                 {" "}

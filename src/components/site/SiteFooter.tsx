@@ -94,6 +94,9 @@ export default function SiteFooter() {
             <li><a href="/lufthansa-flight-compensation">Lufthansa compensation</a></li>
             <li><a href="/air-france-flight-compensation">Air France compensation</a></li>
             <li><a href="/klm-flight-compensation">KLM compensation</a></li>
+            <li><a href="/american-airlines-flight-compensation">American Airlines compensation</a></li>
+            <li><a href="/delta-flight-compensation">Delta compensation</a></li>
+            <li><a href="/united-flight-compensation">United compensation</a></li>
             <li>
               <a href="/diy-vs-claims-company">DIY vs claims company</a>
             </li>

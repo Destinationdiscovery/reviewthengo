@@ -12,6 +12,18 @@ const DESCRIPTION = SITE_DESCRIPTION;
 
 const FAQ = [
   {
+    q: "Am I owed money if my flight was delayed 3 hours?",
+    a: "Maybe. Europe, UK and Canada departures can set fixed compensation per passenger when you arrive 3 hours or more late and conditions are met: up to EUR 600, GBP 520 or CAD 1,000 on a large airline. A USA departure has no fixed delay payment. Was your flight delayed or cancelled? Check if you are owed money free with the checker. No payout is promised, the airline decides.",
+  },
+  {
+    q: "How much money can a family of 4 claim for a delayed flight?",
+    a: "Compensation is per passenger, children included. Top amounts can mean EUR 2,400 in Europe, GBP 2,080 in the UK, or CAD 4,000 in Canada for a family of 4 when conditions are met. A meal voucher is not compensation.",
+  },
+  {
+    q: "How long do I have to claim flight compensation?",
+    a: "Canada gives 1 year from the flight date. Europe deadlines are set by national law, often 2 to 6 years. The UK sets no fixed airline filing deadline, so file as soon as possible. USA refunds and denied boarding follow USA rules. The checker names your deadline.",
+  },
+  {
     q: "I only got a meal voucher. Is that all I get?",
     a: "No. A meal voucher is care while you wait, not compensation. Compensation is separate money the rule for your flight may set for the delay itself, per passenger, children included. Depending on where your flight started, the top amounts are EUR 600 in Europe, GBP 520 in the UK, CAD 1,000 in Canada, and up to USD 2,150 in the USA if you were bumped. Run the free checker to see if your flight qualifies. The airline decides your claim.",
   },

@@ -440,6 +440,15 @@ export function CheckerResultCard({
         <button className="btn" type="button" onClick={() => window.print()}>
           Print result
         </button>
+        <a className="btn" href={`mailto:?subject=${encodeURIComponent("Flight claim deadline reminder")}&body=${encodeURIComponent(`Was your flight delayed or cancelled? Check if you are owed money free.
+
+Deadline: ${result.deadline}
+Result: ${result.sentence}
+Reopen your checker result: ${typeof window !== "undefined" ? resultLink(input, identity) : "https://www.reviewthengo.com/claim-checker"}
+
+No payout is promised. The airline decides your claim.`)}`}>
+          Email myself a deadline reminder
+        </a>
         {onChangeCountry ? (
           <button className="btn" type="button" onClick={onChangeCountry}>
             Change country
@@ -447,7 +456,7 @@ export function CheckerResultCard({
         ) : null}
       </div>
       <p className="hint">
-        Nothing you type is sent or saved. It runs in your browser. The
+        Nothing you type is sent or saved. It runs in your browser. The email reminder opens your own email app; we do not collect your email address. The
         result link only carries the answers you typed, in the address
         itself, so anyone with that link could see them.
       </p>
@@ -1253,7 +1262,7 @@ export default function Checker({
             </button>
           </div>
           <p className="hint">
-            Nothing you type is sent or saved. It runs in your browser.
+            Nothing you type is sent or saved. It runs in your browser. The email reminder opens your own email app; we do not collect your email address.
           </p>
         </form>
         {result ? (

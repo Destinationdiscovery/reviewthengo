@@ -603,6 +603,7 @@ function FreeGuide() {
       <h2 id="us">7. USA, US DOT</h2>
       <p className="guide-start-cue"><strong>New here?</strong> <a href="#steps">Start at Step 1</a>, then return to this section.</p>
       <p><a className="btn solid" href="/claim-checker?country=us">Check a USA flight</a></p>
+      <p>Airline pages for USA departures: <a href="/american-airlines-flight-compensation">American Airlines compensation</a>, <a href="/delta-flight-compensation">Delta compensation</a> and <a href="/united-flight-compensation">United compensation</a>. Departing Europe or the UK on those airlines? Fixed Europe or UK amounts may apply instead.</p>
       <p>
         Flight compensation in the USA is set by US Department of Transportation
         (DOT) rules. They work differently from the other three rules: there is

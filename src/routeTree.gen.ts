@@ -14,6 +14,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AirCanadaCompensationRouteImport } from './routes/air-canada-compensation'
 import { Route as AirFranceFlightCompensationRouteImport } from './routes/air-france-flight-compensation'
+import { Route as AmericanAirlinesFlightCompensationRouteImport } from './routes/american-airlines-flight-compensation'
 import { Route as ArticlesRouteImport } from './routes/articles'
 import { Route as BeforeYouFlyRouteImport } from './routes/before-you-fly'
 import { Route as BritishAirwaysFlightCompensationRouteImport } from './routes/british-airways-flight-compensation'
@@ -22,6 +23,7 @@ import { Route as ChristmasFlightDisruptionRouteImport } from './routes/christma
 import { Route as ClaimCheckerRouteImport } from './routes/claim-checker'
 import { Route as ClaimPackRouteImport } from './routes/claim-pack'
 import { Route as ConnectionCheckRouteImport } from './routes/connection-check'
+import { Route as DeltaFlightCompensationRouteImport } from './routes/delta-flight-compensation'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as DisruptionWatchRouteImport } from './routes/disruption-watch'
 import { Route as DiyVsClaimsCompanyRouteImport } from './routes/diy-vs-claims-company'
@@ -47,6 +49,7 @@ import { Route as TravelInsuranceHelpRouteImport } from './routes/travel-insuran
 import { Route as TravelInsuranceNotWorkingRouteImport } from './routes/travel-insurance-not-working'
 import { Route as TravelInsurancePreExistingConditionDeniedRouteImport } from './routes/travel-insurance-pre-existing-condition-denied'
 import { Route as TravelIntelRouteImport } from './routes/travel-intel'
+import { Route as UnitedFlightCompensationRouteImport } from './routes/united-flight-compensation'
 import { Route as VideosRouteImport } from './routes/videos'
 import { Route as WestjetFlightCompensationRouteImport } from './routes/westjet-flight-compensation'
 import { Route as ArticlesSplatRouteImport } from './routes/articles.$'
@@ -79,6 +82,12 @@ const AirFranceFlightCompensationRoute =
   AirFranceFlightCompensationRouteImport.update({
     id: '/air-france-flight-compensation',
     path: '/air-france-flight-compensation',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AmericanAirlinesFlightCompensationRoute =
+  AmericanAirlinesFlightCompensationRouteImport.update({
+    id: '/american-airlines-flight-compensation',
+    path: '/american-airlines-flight-compensation',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ArticlesRoute = ArticlesRouteImport.update({
@@ -121,6 +130,11 @@ const ClaimPackRoute = ClaimPackRouteImport.update({
 const ConnectionCheckRoute = ConnectionCheckRouteImport.update({
   id: '/connection-check',
   path: '/connection-check',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeltaFlightCompensationRoute = DeltaFlightCompensationRouteImport.update({
+  id: '/delta-flight-compensation',
+  path: '/delta-flight-compensation',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DisclaimerRoute = DisclaimerRouteImport.update({
@@ -260,6 +274,12 @@ const TravelIntelRoute = TravelIntelRouteImport.update({
   path: '/travel-intel',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UnitedFlightCompensationRoute =
+  UnitedFlightCompensationRouteImport.update({
+    id: '/united-flight-compensation',
+    path: '/united-flight-compensation',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const VideosRoute = VideosRouteImport.update({
   id: '/videos',
   path: '/videos',
@@ -305,6 +325,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRoute
   '/air-canada-compensation': typeof AirCanadaCompensationRoute
   '/air-france-flight-compensation': typeof AirFranceFlightCompensationRoute
+  '/american-airlines-flight-compensation': typeof AmericanAirlinesFlightCompensationRoute
   '/articles': typeof ArticlesRouteWithChildren
   '/before-you-fly': typeof BeforeYouFlyRoute
   '/british-airways-flight-compensation': typeof BritishAirwaysFlightCompensationRoute
@@ -313,6 +334,7 @@ export interface FileRoutesByFullPath {
   '/claim-checker': typeof ClaimCheckerRoute
   '/claim-pack': typeof ClaimPackRoute
   '/connection-check': typeof ConnectionCheckRoute
+  '/delta-flight-compensation': typeof DeltaFlightCompensationRoute
   '/disclaimer': typeof DisclaimerRoute
   '/disruption-watch': typeof DisruptionWatchRoute
   '/diy-vs-claims-company': typeof DiyVsClaimsCompanyRoute
@@ -338,6 +360,7 @@ export interface FileRoutesByFullPath {
   '/travel-insurance-not-working': typeof TravelInsuranceNotWorkingRoute
   '/travel-insurance-pre-existing-condition-denied': typeof TravelInsurancePreExistingConditionDeniedRoute
   '/travel-intel': typeof TravelIntelRoute
+  '/united-flight-compensation': typeof UnitedFlightCompensationRoute
   '/videos': typeof VideosRoute
   '/westjet-flight-compensation': typeof WestjetFlightCompensationRoute
   '/articles/$': typeof ArticlesSplatRoute
@@ -352,6 +375,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminRoute
   '/air-canada-compensation': typeof AirCanadaCompensationRoute
   '/air-france-flight-compensation': typeof AirFranceFlightCompensationRoute
+  '/american-airlines-flight-compensation': typeof AmericanAirlinesFlightCompensationRoute
   '/articles': typeof ArticlesRouteWithChildren
   '/before-you-fly': typeof BeforeYouFlyRoute
   '/british-airways-flight-compensation': typeof BritishAirwaysFlightCompensationRoute
@@ -360,6 +384,7 @@ export interface FileRoutesByTo {
   '/claim-checker': typeof ClaimCheckerRoute
   '/claim-pack': typeof ClaimPackRoute
   '/connection-check': typeof ConnectionCheckRoute
+  '/delta-flight-compensation': typeof DeltaFlightCompensationRoute
   '/disclaimer': typeof DisclaimerRoute
   '/disruption-watch': typeof DisruptionWatchRoute
   '/diy-vs-claims-company': typeof DiyVsClaimsCompanyRoute
@@ -385,6 +410,7 @@ export interface FileRoutesByTo {
   '/travel-insurance-not-working': typeof TravelInsuranceNotWorkingRoute
   '/travel-insurance-pre-existing-condition-denied': typeof TravelInsurancePreExistingConditionDeniedRoute
   '/travel-intel': typeof TravelIntelRoute
+  '/united-flight-compensation': typeof UnitedFlightCompensationRoute
   '/videos': typeof VideosRoute
   '/westjet-flight-compensation': typeof WestjetFlightCompensationRoute
   '/articles/$': typeof ArticlesSplatRoute
@@ -400,6 +426,7 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/air-canada-compensation': typeof AirCanadaCompensationRoute
   '/air-france-flight-compensation': typeof AirFranceFlightCompensationRoute
+  '/american-airlines-flight-compensation': typeof AmericanAirlinesFlightCompensationRoute
   '/articles': typeof ArticlesRouteWithChildren
   '/before-you-fly': typeof BeforeYouFlyRoute
   '/british-airways-flight-compensation': typeof BritishAirwaysFlightCompensationRoute
@@ -408,6 +435,7 @@ export interface FileRoutesById {
   '/claim-checker': typeof ClaimCheckerRoute
   '/claim-pack': typeof ClaimPackRoute
   '/connection-check': typeof ConnectionCheckRoute
+  '/delta-flight-compensation': typeof DeltaFlightCompensationRoute
   '/disclaimer': typeof DisclaimerRoute
   '/disruption-watch': typeof DisruptionWatchRoute
   '/diy-vs-claims-company': typeof DiyVsClaimsCompanyRoute
@@ -433,6 +461,7 @@ export interface FileRoutesById {
   '/travel-insurance-not-working': typeof TravelInsuranceNotWorkingRoute
   '/travel-insurance-pre-existing-condition-denied': typeof TravelInsurancePreExistingConditionDeniedRoute
   '/travel-intel': typeof TravelIntelRoute
+  '/united-flight-compensation': typeof UnitedFlightCompensationRoute
   '/videos': typeof VideosRoute
   '/westjet-flight-compensation': typeof WestjetFlightCompensationRoute
   '/articles/$': typeof ArticlesSplatRoute
@@ -449,6 +478,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/air-canada-compensation'
     | '/air-france-flight-compensation'
+    | '/american-airlines-flight-compensation'
     | '/articles'
     | '/before-you-fly'
     | '/british-airways-flight-compensation'
@@ -457,6 +487,7 @@ export interface FileRouteTypes {
     | '/claim-checker'
     | '/claim-pack'
     | '/connection-check'
+    | '/delta-flight-compensation'
     | '/disclaimer'
     | '/disruption-watch'
     | '/diy-vs-claims-company'
@@ -482,6 +513,7 @@ export interface FileRouteTypes {
     | '/travel-insurance-not-working'
     | '/travel-insurance-pre-existing-condition-denied'
     | '/travel-intel'
+    | '/united-flight-compensation'
     | '/videos'
     | '/westjet-flight-compensation'
     | '/articles/$'
@@ -496,6 +528,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/air-canada-compensation'
     | '/air-france-flight-compensation'
+    | '/american-airlines-flight-compensation'
     | '/articles'
     | '/before-you-fly'
     | '/british-airways-flight-compensation'
@@ -504,6 +537,7 @@ export interface FileRouteTypes {
     | '/claim-checker'
     | '/claim-pack'
     | '/connection-check'
+    | '/delta-flight-compensation'
     | '/disclaimer'
     | '/disruption-watch'
     | '/diy-vs-claims-company'
@@ -529,6 +563,7 @@ export interface FileRouteTypes {
     | '/travel-insurance-not-working'
     | '/travel-insurance-pre-existing-condition-denied'
     | '/travel-intel'
+    | '/united-flight-compensation'
     | '/videos'
     | '/westjet-flight-compensation'
     | '/articles/$'
@@ -543,6 +578,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/air-canada-compensation'
     | '/air-france-flight-compensation'
+    | '/american-airlines-flight-compensation'
     | '/articles'
     | '/before-you-fly'
     | '/british-airways-flight-compensation'
@@ -551,6 +587,7 @@ export interface FileRouteTypes {
     | '/claim-checker'
     | '/claim-pack'
     | '/connection-check'
+    | '/delta-flight-compensation'
     | '/disclaimer'
     | '/disruption-watch'
     | '/diy-vs-claims-company'
@@ -576,6 +613,7 @@ export interface FileRouteTypes {
     | '/travel-insurance-not-working'
     | '/travel-insurance-pre-existing-condition-denied'
     | '/travel-intel'
+    | '/united-flight-compensation'
     | '/videos'
     | '/westjet-flight-compensation'
     | '/articles/$'
@@ -591,6 +629,7 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   AirCanadaCompensationRoute: typeof AirCanadaCompensationRoute
   AirFranceFlightCompensationRoute: typeof AirFranceFlightCompensationRoute
+  AmericanAirlinesFlightCompensationRoute: typeof AmericanAirlinesFlightCompensationRoute
   ArticlesRoute: typeof ArticlesRouteWithChildren
   BeforeYouFlyRoute: typeof BeforeYouFlyRoute
   BritishAirwaysFlightCompensationRoute: typeof BritishAirwaysFlightCompensationRoute
@@ -599,6 +638,7 @@ export interface RootRouteChildren {
   ClaimCheckerRoute: typeof ClaimCheckerRoute
   ClaimPackRoute: typeof ClaimPackRoute
   ConnectionCheckRoute: typeof ConnectionCheckRoute
+  DeltaFlightCompensationRoute: typeof DeltaFlightCompensationRoute
   DisclaimerRoute: typeof DisclaimerRoute
   DisruptionWatchRoute: typeof DisruptionWatchRoute
   DiyVsClaimsCompanyRoute: typeof DiyVsClaimsCompanyRoute
@@ -624,6 +664,7 @@ export interface RootRouteChildren {
   TravelInsuranceNotWorkingRoute: typeof TravelInsuranceNotWorkingRoute
   TravelInsurancePreExistingConditionDeniedRoute: typeof TravelInsurancePreExistingConditionDeniedRoute
   TravelIntelRoute: typeof TravelIntelRoute
+  UnitedFlightCompensationRoute: typeof UnitedFlightCompensationRoute
   VideosRoute: typeof VideosRoute
   WestjetFlightCompensationRoute: typeof WestjetFlightCompensationRoute
   FlightsAirportRoute: typeof FlightsAirportRoute
@@ -667,6 +708,13 @@ declare module '@tanstack/react-router' {
       path: '/air-france-flight-compensation'
       fullPath: '/air-france-flight-compensation'
       preLoaderRoute: typeof AirFranceFlightCompensationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/american-airlines-flight-compensation': {
+      id: '/american-airlines-flight-compensation'
+      path: '/american-airlines-flight-compensation'
+      fullPath: '/american-airlines-flight-compensation'
+      preLoaderRoute: typeof AmericanAirlinesFlightCompensationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/articles': {
@@ -723,6 +771,13 @@ declare module '@tanstack/react-router' {
       path: '/connection-check'
       fullPath: '/connection-check'
       preLoaderRoute: typeof ConnectionCheckRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/delta-flight-compensation': {
+      id: '/delta-flight-compensation'
+      path: '/delta-flight-compensation'
+      fullPath: '/delta-flight-compensation'
+      preLoaderRoute: typeof DeltaFlightCompensationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/disclaimer': {
@@ -900,6 +955,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TravelIntelRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/united-flight-compensation': {
+      id: '/united-flight-compensation'
+      path: '/united-flight-compensation'
+      fullPath: '/united-flight-compensation'
+      preLoaderRoute: typeof UnitedFlightCompensationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/videos': {
       id: '/videos'
       path: '/videos'
@@ -970,6 +1032,8 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRoute,
   AirCanadaCompensationRoute: AirCanadaCompensationRoute,
   AirFranceFlightCompensationRoute: AirFranceFlightCompensationRoute,
+  AmericanAirlinesFlightCompensationRoute:
+    AmericanAirlinesFlightCompensationRoute,
   ArticlesRoute: ArticlesRouteWithChildren,
   BeforeYouFlyRoute: BeforeYouFlyRoute,
   BritishAirwaysFlightCompensationRoute: BritishAirwaysFlightCompensationRoute,
@@ -978,6 +1042,7 @@ const rootRouteChildren: RootRouteChildren = {
   ClaimCheckerRoute: ClaimCheckerRoute,
   ClaimPackRoute: ClaimPackRoute,
   ConnectionCheckRoute: ConnectionCheckRoute,
+  DeltaFlightCompensationRoute: DeltaFlightCompensationRoute,
   DisclaimerRoute: DisclaimerRoute,
   DisruptionWatchRoute: DisruptionWatchRoute,
   DiyVsClaimsCompanyRoute: DiyVsClaimsCompanyRoute,
@@ -1005,6 +1070,7 @@ const rootRouteChildren: RootRouteChildren = {
   TravelInsurancePreExistingConditionDeniedRoute:
     TravelInsurancePreExistingConditionDeniedRoute,
   TravelIntelRoute: TravelIntelRoute,
+  UnitedFlightCompensationRoute: UnitedFlightCompensationRoute,
   VideosRoute: VideosRoute,
   WestjetFlightCompensationRoute: WestjetFlightCompensationRoute,
   FlightsAirportRoute: FlightsAirportRoute,
