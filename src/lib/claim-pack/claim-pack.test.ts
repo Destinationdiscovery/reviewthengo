@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_INPUT } from "@/lib/checker";
 import { generateClaimPack, type ClaimPackInput } from "@/lib/claim-pack";
+import { AIRLINE_CLAIM_ROUTES, matchAirlineClaimRoute } from "@/lib/claim-pack/airlines";
 
 const TODAY = "2026-12-18";
 
@@ -252,5 +253,43 @@ describe("claim pack generator, all regions and tiers", () => {
         }),
       ),
     ).toThrow(/must match flightDate/);
+  });
+});
+
+describe("airline claims directory", () => {
+  it("has at least 40 airlines with official https pages", () => {
+    expect(AIRLINE_CLAIM_ROUTES.length).toBeGreaterThanOrEqual(40);
+    for (const route of AIRLINE_CLAIM_ROUTES) {
+      expect(route.url.startsWith("https://")).toBe(true);
+      expect(route.url).not.toContain("airhelp");
+    }
+  });
+
+  it("matches by name, alias, code and flight number prefix", () => {
+    expect(matchAirlineClaimRoute("Aeromexico", "AM4")?.name).toBe("Aeromexico");
+    expect(matchAirlineClaimRoute("Example Air", "AM4")?.name).toBe("Aeromexico");
+    expect(matchAirlineClaimRoute("AC", "AC123")?.name).toBe("Air Canada");
+    expect(matchAirlineClaimRoute("easy jet", "U2123")?.name).toBe("easyJet");
+    expect(matchAirlineClaimRoute("Example Air", "EX123")).toBeNull();
+  });
+
+  it("matched pack tells the buyer where to send it and carries the directory, still 8 documents", () => {
+    const pack = generateClaimPack(base({ airline: "Aeromexico", flightNumber: "AM4" }));
+    expect(pack.documents).toHaveLength(8);
+    const letter = pack.documents.find((doc) => doc.id === "claim-letter");
+    expect(letter?.plainText).toContain("Where to send it");
+    expect(letter?.plainText).toContain("https://aeromexico.com/en-us/contact-us");
+    const sheet = pack.documents.find((doc) => doc.id === "deadline-sheet");
+    expect(sheet?.plainText).toContain("Appendix: airline claims directory");
+    expect(sheet?.plainText).toContain("Air Canada (AC):");
+    expect(sheet?.plainText).toContain("December 20, 2026");
+  });
+
+  it("unmatched airline gets generic instructions plus the directory", () => {
+    const pack = generateClaimPack(base({}));
+    const letter = pack.documents.find((doc) => doc.id === "claim-letter");
+    expect(letter?.plainText).toContain("could not match");
+    const sheet = pack.documents.find((doc) => doc.id === "deadline-sheet");
+    expect(sheet?.plainText).toContain("Appendix: airline claims directory");
   });
 });

@@ -8,6 +8,11 @@
 
 import { DISCLAIMER_LINE, type CheckerResult } from "../checker";
 import { REGION_RULES, type RegionRules } from "./rules";
+import {
+  AIRLINE_CLAIM_ROUTES,
+  AIRLINE_DIRECTORY_CHECKED,
+  matchAirlineClaimRoute,
+} from "./airlines";
 import type {
   ClaimPackInput,
   PackBlock,
@@ -153,6 +158,71 @@ function enclosures(ctx: PackContext): string {
   return `I am enclosing copies of: ${docs.join(", ")}. Delete anything in this list that you are not enclosing, and add anything else you are sending. Never send your only original of anything.`;
 }
 
+
+function whereToSend(ctx: PackContext): PackBlock[] {
+  const route = matchAirlineClaimRoute(ctx.input.airline, ctx.input.flightNumber);
+  if (route) {
+    return [
+      h2("Where to send it"),
+      p(
+        `Send this claim to ${route.name} through its official page: ` +
+          `${route.url} ${route.note} Paste or upload this letter there ` +
+          "and keep the same facts and amounts in both. If the form gives " +
+          "you a reference number, write it on the deadline sheet in this pack.",
+      ),
+      ...(route.postal
+        ? [p(`By post instead: ${route.postal}. Keep proof of posting and a copy of everything you send.`)]
+        : []),
+      p(
+        `Link checked ${AIRLINE_DIRECTORY_CHECKED} on the airline's own ` +
+          "website. Before you type anything, check the address bar shows " +
+          "the airline's own site, not a claims company lookalike. Filing " +
+          "direct with the airline is free. The full airline directory is " +
+          "at the end of the deadline sheet in this pack.",
+      ),
+    ];
+  }
+  return [
+    h2("Where to send it"),
+    p(
+      `We could not match "${ctx.input.airline}" to an airline in our ` +
+        "directory, so send this letter to the airline that operated your " +
+        "flight through the customer relations or claims page on its own " +
+        "official website, by email, or by post to its customer relations " +
+        "address. If the airline gives you its own claim form, use that " +
+        "form as well or instead, and keep the same facts and amounts in both.",
+    ),
+    p(
+      "The full airline directory, with official claim pages checked " +
+        `${AIRLINE_DIRECTORY_CHECKED}, is at the end of the deadline sheet ` +
+        "in this pack. Filing direct with the airline is free; check the " +
+        "address bar shows the airline's own site before you type anything.",
+    ),
+  ];
+}
+
+function airlineDirectory(): PackBlock[] {
+  return [
+    h2("Appendix: airline claims directory"),
+    p(
+      "Official customer relations and compensation claim pages on each " +
+        `airline's own website, checked ${AIRLINE_DIRECTORY_CHECKED}. Use ` +
+        "the page for the airline that operated your flight. If a link has " +
+        "moved, search the airline's own site for claims, compensation, " +
+        "passenger rights or customer relations. Never pay a third party " +
+        "to file for you, and check the address bar before typing bank or " +
+        "booking details.",
+    ),
+    bullets(
+      AIRLINE_CLAIM_ROUTES.map(
+        (route) =>
+          `${route.name} (${route.code}): ${route.url}` +
+          (route.postal ? ` Postal: ${route.postal}.` : ""),
+      ),
+    ),
+  ];
+}
+
 function claimLetter(ctx: PackContext): PackDocument {
   const { input } = ctx;
   return makeDoc(
@@ -169,6 +239,7 @@ function claimLetter(ctx: PackContext): PackDocument {
           "its own claim form, use that form as well or instead, and keep the " +
           "same facts and amounts in both.",
       ),
+      ...whereToSend(ctx),
       ...senderBlock(ctx),
       p(`To: ${input.airline}, Customer Relations / Claims Department`),
       p(`Subject: Claim for flight compensation, ${flightLine(ctx)}`),
@@ -406,6 +477,7 @@ function deadlineSheet(ctx: PackContext): PackDocument {
       "Log every reply and every deadline. Do not rely on memory. If the " +
         "airline asks for more information, reply in writing and keep a copy.",
     ),
+    ...airlineDirectory(),
   ]);
 }
 

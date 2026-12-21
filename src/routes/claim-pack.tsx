@@ -78,15 +78,16 @@ function ClaimPackPage() {
         <div className="wrap">
           <h2 className="s">What is in the pack.</h2>
           <p className="sub">
-            1 pack, 8 documents, 3 letters, 1 deadline sheet, PDF and editable
-            DOCX, no account, no password, no subscription.
+            1 pack, 8 documents, 18 files: every document in PDF and editable
+            DOCX, plus the complete pack in PDF and DOCX. No account, no
+            password, no subscription.
           </p>
           <div className="tools">
             <div className="tool">
               <h3>Personalised claim letter</h3>
               <p>
-                Written for your exact flight from the details you entered. If the
-                airline has its own claim form, use that form as well.
+                Written for your exact flight from the details you entered, with
+                where to send it: your airline's official claim page.
               </p>
             </div>
             <div className="tool">
@@ -110,9 +111,16 @@ function ClaimPackPage() {
             <div className="tool">
               <h3>Deadline sheet</h3>
               <p>
-                Your claim deadline as a calendar date where the rule sets one;
-                for EU261, the national time limit for the country you claim in,
-                and what to do before it.
+                Your claim deadline as a calendar date where the rule sets one,
+                plus an appendix directory of official airline claim pages.
+              </p>
+            </div>
+            <div className="tool">
+              <h3>Airline claims directory</h3>
+              <p>
+                Where to send it: official claim pages for 41 airlines,
+                checked December 20, 2026, in the deadline sheet appendix.
+                Your claim letter names your airline's page.
               </p>
             </div>
             <div className="tool">
@@ -123,7 +131,7 @@ function ClaimPackPage() {
               </p>
             </div>
             <div className="tool">
-              <h3>The rule, in plain language</h3>
+              <h3>One-page rule summary</h3>
               <p>
                 A one page summary of the rule your pack relies on, with its
                 official source and the date we last checked it.
