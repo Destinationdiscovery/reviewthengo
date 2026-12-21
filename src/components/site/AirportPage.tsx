@@ -8,7 +8,6 @@
 import { useEffect, useMemo, useState } from "react";
 import ClaimPackCTA from "@/components/site/ClaimPackCTA";
 import { BoardFlightList, BoardLegend } from "@/components/site/BoardRows";
-import FlightSearch from "@/components/site/FlightSearch";
 import {
   airportFaq,
   airportPath,
@@ -22,8 +21,6 @@ import {
   LATEST_DAY,
   airportCounts,
   flightsForAirport,
-  formatBoardDate,
-  weekRangeLabel,
   weeklyAirportCounts,
   type BoardDay,
 } from "@/lib/board";
@@ -68,8 +65,6 @@ export default function AirportPage({ airport }: { airport: LaunchAirport }) {
     () => airportCounts(day, airport.iata),
     [day, airport.iata],
   );
-  const boardDate = formatBoardDate(day.date);
-  const week = weeklyAirportCounts(airport.iata);
   const img = airport.region === "Europe" ? "/img/board/europe.jpg" : airport.region === "UK" ? "/img/board/uk.jpg" : airport.region === "Canada" ? "/img/board/canada.jpg" : "/img/board/usa.jpg";
   const sameRegion = LAUNCH_AIRPORTS.filter(
     (a) => a.region === airport.region && a.iata !== airport.iata,
@@ -86,46 +81,23 @@ export default function AirportPage({ airport }: { airport: LaunchAirport }) {
           {name} ({airport.iata}) Delayed &amp; Cancelled Flights Today
         </h1>
         <p className="board-first-sub">
-          {airport.airport_name}, {airport.city}, {airport.country}. Latest
-          board: {boardDate}. Spot your flight on the daily delayed and
-          cancelled board, then see if you get money back.
+          Spot your flight below, then check if you may be owed money.
         </p>
         <p className="board-first-money">
           Delayed 3 hours or more or cancelled at {airport.iata}? Under{" "}
           {rule.ruleName}, {rule.amounts} may apply per passenger.{" "}
           <a href="/claim-checker">Check free</a>
         </p>
-        <p className="hint" aria-label="On this page">
-          On this page: <a href="#flights-today">Flights today</a> ·{" "}
-          <a href="#what-may-apply">What may apply</a> ·{" "}
-          <a href="#questions">Questions</a> ·{" "}
-          <a href="#other-airports">Other {regionLabel(airport.region)} airports</a>
-        </p>
-
         <div className="flight-board">
-          <FlightSearch />
-          <div className="airport-card" style={{ marginBottom: 16 }}>
-            <img src={img} alt="" />
-            <div className="airport-card-shade" />
-            <a href="/flights">
-              <strong>{name} ({airport.iata})</strong>
-              <span>{weekRangeLabel()}: {week.cancelled} cancelled · {week.delayed} delayed departing {airport.iata}, verified. Rows below are the latest board day only.</span>
-            </a>
-          </div>
           {counts.total > 0 ? (
             <p className="board-note">
-              On the {boardDate} board: {counts.cancelled} cancelled and{" "}
-              {counts.delayed} delayed flights departing {airport.iata}
-              {counts.delayed3h > 0
-                ? `, ${counts.delayed3h} of them delayed 3 hours or more`
-                : ""}
-              . Longest delays first, cancelled flights mixed in. Times can change,
-              so confirm with your airline.
+              Longest delays first, cancelled flights mixed in. Times can
+              change, so confirm with your airline.
             </p>
           ) : (
             <p className="board-note">
               No verified delayed or cancelled flights departing {airport.iata}{" "}
-              are on the current board ({boardDate}). That does not mean every{" "}
+              are listed. That does not mean every{" "}
               {name} flight ran on time: the board lists verified rows tracked
               daily, not every flight. Confirm live status with your airline,
               see the{" "}
@@ -149,24 +121,20 @@ export default function AirportPage({ airport }: { airport: LaunchAirport }) {
                   {f.label}
                 </button>
               ))}
-              <span className="board-range-label">
-                Counts: {boardDate} board, departing {airport.iata}
-              </span>
             </div>
           )}
           <BoardLegend />
           <BoardFlightList flights={flights} />
           {counts.total > 0 && flights.length === 0 && (
             <p>
-              No {status} flights departing {airport.iata} on the {boardDate}{" "}
-              board. <a href="/claim-checker">Check your flight free</a> either
+              No {status} flights departing {airport.iata} listed.{" "}
+              <a href="/claim-checker">Check your flight free</a> either
               way.
             </p>
           )}
-          {flights.length > 0 && (
+          {flights.length > 5 && (
             <p className="board-note">
-              Showing {flights.length} of {counts.total} flights · {boardDate}{" "}
-              board, departing {airport.iata}.
+              Scroll inside the box to see all {flights.length} flights.
             </p>
           )}
 
@@ -189,10 +157,10 @@ export default function AirportPage({ airport }: { airport: LaunchAirport }) {
           </h2>
           <p className="sub">{rule.summary}</p>
           <p className="sub">
-            Deadline: {rule.deadline}. The board archive starts Dec 18, 2026 and
-            grows daily, so you can search back for your flight date on the{" "}
-            <a href="/flight-status">full board</a> as far as compensation
-            deadlines allow. General information only, not legal advice.
+            Deadline: {rule.deadline}. Older flight? Use the{" "}
+            <a href="/claim-checker">compensation checker</a> to see if you
+            may be eligible for compensation. General information only, not
+            legal advice.
           </p>
           <p className="hint">
             <a href="/my-flight-was-cancelled">
@@ -249,7 +217,7 @@ export default function AirportPage({ airport }: { airport: LaunchAirport }) {
                   <a href={airportPath(a)}>
                     <strong>{a.city} ({a.iata})</strong>
                     <span>{shortAirportName(a)} delayed &amp; cancelled flights</span>
-                    <span className="airport-card-counts">{c.total > 0 ? `${c.cancelled} cancelled · ${c.delayed} delayed (${weekRangeLabel().toLowerCase()})` : `None listed ${weekRangeLabel().toLowerCase()}, check anyway`}</span>
+                    <span className="airport-card-counts">{c.total > 0 ? `${c.cancelled} cancelled · ${c.delayed} delayed` : "None listed, check anyway"}</span>
                   </a>
                 </li>
               );

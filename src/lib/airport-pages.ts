@@ -168,7 +168,7 @@ export function airportFaq(airport: LaunchAirport): { q: string; a: string }[] {
     },
     {
       q: `How long do I have to claim for a flight from ${name}?`,
-      a: `For ${rule.ruleName}, ${rule.deadline}. The board archive grows one day at a time so you can search back for your flight date, and the checker names your deadline. General information only, not legal advice.`,
+      a: `For ${rule.ruleName}, ${rule.deadline}. Older flight? Use the compensation checker to see if you may be eligible for compensation, and the checker names your deadline. General information only, not legal advice.`,
     },
     {
       q: `My ${airport.iata} flight is not on the board. Can I still check it?`,

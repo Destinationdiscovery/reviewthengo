@@ -10,7 +10,6 @@ import {
 import {
   LAUNCH_AIRPORTS,
   LATEST_DAY,
-  weekRangeLabel,
   weeklyAirportCounts,
 } from "@/lib/board";
 import { pageHead } from "@/lib/seo";
@@ -112,10 +111,6 @@ function FlightsIndexPage() {
         <section className="band" key={region} id={region.toLowerCase()}>
           <div className="wrap">
             <h2 className="s">{regionLabel(region)} airports</h2>
-            <p className="hint">
-              Counts on each card: cancelled and delayed verified rows{" "}
-              {weekRangeLabel().toLowerCase()}.
-            </p>
             <ul className="airport-cards">
               {shownAirports.filter((a) => a.region === region).map((a) => {
                 const counts = weeklyAirportCounts(a.iata);
@@ -129,8 +124,8 @@ function FlightsIndexPage() {
                       <span>{shortAirportName(a)} delayed &amp; cancelled flights</span>
                       <span className="airport-card-counts">
                         {counts.total > 0
-                          ? `${counts.cancelled} cancelled · ${counts.delayed} delayed (${weekRangeLabel().toLowerCase()})`
-                          : `None listed ${weekRangeLabel().toLowerCase()}, check anyway`}
+                          ? `${counts.cancelled} cancelled · ${counts.delayed} delayed`
+                          : "None listed, check anyway"}
                       </span>
                     </a>
                   </li>

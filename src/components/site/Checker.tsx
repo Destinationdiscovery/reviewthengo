@@ -802,7 +802,7 @@ export default function Checker({
       });
       setLookupMatches([]);
       setLookupMsg(
-        `Our records start Dec 18, 2026, so a flight on ${lookupDate} is not in them and older flights are not in this search. That is the final answer from our records, not from the airline: it does not mean the flight did not happen or cannot qualify. Continue to the checker and answer with what you remember.`,
+        `That flight is not in our records. That does not mean it did not happen or cannot qualify. Continue to the checker and answer with what you remember.`,
       );
       setLookupContinue(true);
       return;
@@ -840,7 +840,7 @@ export default function Checker({
     const first = out.index.dates[0] ?? "2026-12-18";
     if (out.kind === "not-found") {
       setLookupMsg(
-        `Not in our records. Our verified board archive starts ${first} (Dec 18, 2026) and is a verified sample, not every flight, so a flight we did not capture will not appear. That does not mean it did not happen or cannot qualify. Continue to the checker and answer with what you remember.`,
+        `Not in our records. Our board is a verified sample, not every flight, so a flight we did not capture will not appear. That does not mean it did not happen or cannot qualify. Continue to the checker and answer with what you remember.`,
       );
       setLookupContinue(true);
       return;
@@ -1267,8 +1267,7 @@ export default function Checker({
         <p className="checker-step">Optional, recent flights only</p>
         <h2>Find a recent flight in our records</h2>
         <p className="hint">
-          Only for flights on or after Dec 18, 2026, when our verified
-          board archive starts. It is a verified sample, not every flight,
+          Our board is a verified sample, not every flight,
           and older flights are not in this search. The checker above
           works for any flight, with your own answers. Your flight number
           is matched in your browser and is not sent or saved.

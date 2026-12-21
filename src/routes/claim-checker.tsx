@@ -110,7 +110,6 @@ export function ClaimCheckerPage() {
             <div className="tool"><h3>Canada</h3><p><strong>Large airline: CAD 400, 700 or 1,000.</strong></p><p><strong>Small airline: CAD 125, 250 or 500.</strong></p><p>Arrival delays of 3, 6 and 9 hours, when conditions are met.</p><p>Denied boarding: <strong>CAD 900, 1,800 or 2,400</strong>.</p></div>
             <div className="tool"><h3>USA</h3><p><strong>No fixed delay payment.</strong> Refunds only.</p><p>Denied boarding: <strong>200% or 400%</strong> of your one-way fare, up to <strong>USD 1,075 or 2,150</strong>.</p></div>
           </div>
-          <p className="sub">Amounts checked Dec 10, 2026. This page updated Dec 18, 2026.</p>
         </div>
       </section>
       <section className="band">

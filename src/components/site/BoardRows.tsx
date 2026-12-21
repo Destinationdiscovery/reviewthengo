@@ -12,7 +12,6 @@ import {
   badgeClass,
   checkerHrefForFlight,
   fmtDelay,
-  formatBoardDate,
   type Flight,
 } from "@/lib/board";
 
@@ -66,8 +65,7 @@ export function BoardFlightList({ flights }: { flights: Flight[] }) {
               <span className={badgeClass(f)}>{fmtDelay(f.delayMinutes)}</span>
               <span className="board-meta">
                 {" "}
-                · {f.region === "US" ? "USA" : f.region} ·{" "}
-                {formatBoardDate(f.date)}
+                · {f.region === "US" ? "USA" : f.region}
               </span>
             </span>
             <a className="board-check" href={checkerHrefForFlight(f)}>

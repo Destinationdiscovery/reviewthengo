@@ -437,7 +437,7 @@ describe("Checker component", () => {
       fireEvent.change(screen.getByLabelText("Flight number"), { target: { value: "AC123" } });
       fireEvent.change(screen.getByLabelText("Flight date"), { target: { value: "2026-06-18" } });
       fireEvent.click(screen.getByRole("button", { name: "Search our records" }));
-      await waitFor(() => expect(screen.getByText(/Our records start Dec 18, 2026/)).toBeTruthy());
+      await waitFor(() => expect(screen.getByText(/That flight is not in our records/)).toBeTruthy());
       expect(screen.getByText(/final answer from our records/)).toBeTruthy();
       expect(screen.getByText(/does not mean the flight did not happen or cannot qualify/)).toBeTruthy();
       expect(fetchMock).not.toHaveBeenCalled();

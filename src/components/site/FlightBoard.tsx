@@ -134,7 +134,6 @@ export default function FlightBoard({
     ? weekRangeLabel()
     : day ? formatBoardDate(day.date) : formatBoardDate(date ?? "");
   const scopeLabel = [
-    rangeLabel,
     region ? REGIONS.find((r) => r.key === region)?.label : "all regions",
     airport ? `departing ${airport}` : "all departure airports",
   ].join(" · ");
@@ -158,7 +157,7 @@ export default function FlightBoard({
         <button type="button" aria-pressed={range === "day"}
           className={range === "day" ? "search-chip active" : "search-chip"}
           onClick={() => { setRange("day"); setDate(latestDate); trackSiteEvent("board_filter", { filter: "range_latest_day" }); }}>
-          Latest day
+          Current
         </button>
         <button type="button" aria-pressed={range === "week"}
           className={range === "week" ? "search-chip active" : "search-chip"}
@@ -178,7 +177,7 @@ export default function FlightBoard({
             key={r.key}
             type="button"
             aria-pressed={region === r.key}
-            aria-label={`Filter rows to ${r.label}: ${stats?.[r.key]?.delayed ?? 0} delayed, ${stats?.[r.key]?.cancelled ?? 0} cancelled, ${rangeLabel}`}
+            aria-label={`Filter rows to ${r.label}: ${stats?.[r.key]?.delayed ?? 0} delayed, ${stats?.[r.key]?.cancelled ?? 0} cancelled`}
             className="board-stat"
             style={{
               border: region === r.key ? "3px solid var(--accent, #E8641E)" : "none",
@@ -212,7 +211,7 @@ export default function FlightBoard({
             ))}
           </select>
         </label>
-        <label>Board date
+        <label>Date
           <input type="date" value={date} min={dates[0]} max={latestDate}
             onChange={(e) => { setDate(e.target.value); setRange("day"); }} />
         </label>
@@ -241,9 +240,8 @@ export default function FlightBoard({
       )}
       {range === "week" && (
         <p className="board-note">
-          {rangeLabel}. Longest delays first, cancelled flights mixed in.
-          Each row shows its own date. Times can change, so confirm with your
-          airline.
+          Longest delays first, cancelled flights mixed in. Times can
+          change, so confirm with your airline.
         </p>
       )}
       {error && <p>{error}</p>}

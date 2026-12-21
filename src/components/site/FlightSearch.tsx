@@ -59,7 +59,7 @@ export default function FlightSearch({
           key: `a-${a.iata}`,
           href: airportPath(a),
           title: `${a.city} (${a.iata})`,
-          sub: `${shortAirportName(a)} · ${regionLabel(a.region)}${c.total ? ` · ${c.cancelled} cancelled, ${c.delayed} delayed on the board since ${formatBoardDate(BOARD_DATES[0] ?? "")}` : " · none listed on the board yet, check anyway"}`,
+          sub: `${shortAirportName(a)} · ${regionLabel(a.region)}${c.total ? ` · ${c.cancelled} cancelled, ${c.delayed} delayed` : " · none listed on the board yet, check anyway"}`,
         };
       });
     const flights: Result[] = q
@@ -78,7 +78,7 @@ export default function FlightSearch({
               key: `f-${f.flight}-${f.origin}-${f.date}`,
               href: checkerHrefForFlight(f),
               title: `${f.flight}${airline ? ` · ${airline}` : ""}  ${from ? `${from.city} (${f.origin})` : f.origin} to ${to ? `${to.city} (${f.destination})` : f.destination}`,
-              sub: `${formatBoardDate(f.date)} · I was on this flight, check free`,
+              sub: "I was on this flight, check free",
               badge: badgeClass(f),
               badgeText: fmtDelay(f.delayMinutes),
             };
@@ -152,7 +152,7 @@ export default function FlightSearch({
         <label className="flight-search-date">
           Flight date
           <select value={date} onChange={(e) => setDate(e.target.value)}>
-            <option value="">Any archived date (flights only)</option>
+            <option value="">Any date (flights only)</option>
             {BOARD_DATES.map((d) => (
               <option key={d} value={d}>{formatBoardDate(d)}</option>
             ))}
