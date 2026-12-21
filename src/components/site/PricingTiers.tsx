@@ -111,7 +111,7 @@ export function validatePackInputs(
   requireText("pd-to", "Final destination airport or city", packInputs["arrival"]);
   requireChoice("pd-country", "Where your flight started", checker["country"], ["eu", "uk", "ca", "us"]);
   requireChoice("pd-issue", "What happened to your flight", checker["issue"], ["delay", "cancel", "bumped"]);
-  requireChoice("pd-delay", "How late you arrived", checker["delay"], ["under3", "3to4", "4to6", "3to6", "6to9", "9plus"]);
+  requireChoice("pd-delay", "How late you arrived", checker["delay"], ["under3", "3to4", "4to6", "3to6", "6to9", "9plus", "notravel"]);
   if (country === "eu" || country === "uk") {
     requireChoice("pd-distance", "Flight distance", checker["distance"], ["short", "medium", "long"]);
   }

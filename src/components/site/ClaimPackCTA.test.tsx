@@ -15,5 +15,7 @@ describe("Claim Pack CTA", () => {
     expect(screen.getByText("Get the Claim Pack: USD 29")).toBeTruthy();
     expect(screen.getByText(/Premium is coming soon/)).toBeTruthy();
     expect(screen.getByText(/no payout promised/i)).toBeTruthy();
+    expect(screen.getByText(/model letter to fill in; the pack fills it in/)).toBeTruthy();
+    expect(screen.queryByText(/exact flight/)).toBeNull();
   });
 });

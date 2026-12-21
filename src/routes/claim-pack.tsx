@@ -5,6 +5,7 @@ import { isClaimPackCheckoutVisible } from "@/lib/stripe";
 import WaitlistForm from "@/components/site/WaitlistForm";
 import PricingTiers from "@/components/site/PricingTiers";
 import { pageHead } from "@/lib/seo";
+import { CONTACT_EMAIL } from "@/lib/site";
 import toolsCss from "../tools.css?url";
 
 const TITLE = "Flight Compensation Claim Pack: USD 29 | ReviewThenGo";
@@ -47,11 +48,22 @@ function ClaimPackPage() {
           yours. We take no percentage, ever.
         </p>
         <p className="lede">
-          Only 6 required fields write your letter: your name, airline,
-          flight number, flight date, departure and destination. The
-          eligibility questions from the free checker sit below them,
-          prefilled if you came from the checker, and optional letter
-          details are tucked away in case you want them printed.
+          <strong>USA flights:</strong> there is no fixed payment for a delay
+          alone. A USA pack is for a cancellation or significant change where
+          you chose not to travel (refund), or for denied boarding. If your
+          USA flight was only delayed, do not buy this pack for that delay;
+          read the <a href="/free-guide#us">USA section of the free guide</a>{" "}
+          first.
+        </p>
+        <p className="lede">
+          Honest count: 6 letter fields (your name, airline, flight number,
+          flight date, departure and destination) plus 3 eligibility answers
+          (where your flight started, what happened, and how late you
+          arrived; Europe and UK flights also need the flight distance).
+          The eligibility questions sit below the letter fields, prefilled if
+          you came from the checker, so checkout only starts when your flight
+          may be eligible. Optional letter details are collapsed at the end
+          of the form; skip any of them.
         </p>
         <p className="lede">
           <strong>
@@ -78,9 +90,18 @@ function ClaimPackPage() {
         <div className="wrap">
           <h2 className="s">What is in the pack.</h2>
           <p className="sub">
-            1 pack, 8 documents, 18 files: every document in PDF and editable
-            DOCX, plus the complete pack in PDF and DOCX. No account, no
-            password, no subscription.
+            1 pack, 8 documents, 18 files: each of the 8 documents below in
+            PDF and editable DOCX (16 files), plus the complete pack in PDF
+            and DOCX (2 files). No account, no password, no subscription.
+          </p>
+          <p className="sub">
+            Free or paid? The <a href="/free-guide#model-letter">free guide</a>{" "}
+            gives you a model letter with square brackets to fill in yourself,
+            plus the steps and amounts. The pack is that work done from the
+            details you enter below: the letter filled in for your flight,
+            both escalation letters, the regulator pack, your deadline as a
+            calendar date, and where to send it. Read the model letter first
+            if you want to see the wording style before you pay.
           </p>
           <div className="tools">
             <div className="tool">
@@ -98,8 +119,19 @@ function ClaimPackPage() {
               </p>
             </div>
             <div className="tool">
-              <h3>Escalation letters</h3>
-              <p>What to send if the airline refuses or does not reply.</p>
+              <h3>Escalation letter 1: no reply</h3>
+              <p>
+                What to send if the airline does not reply in time, or its
+                first reply does not deal with your claim.
+              </p>
+            </div>
+            <div className="tool">
+              <h3>Escalation letter 2: final letter</h3>
+              <p>
+                The final letter before the regulator, if the airline refuses,
+                offers less than the rule sets, or offers a voucher instead
+                of money.
+              </p>
             </div>
             <div className="tool">
               <h3>Regulator complaint pack</h3>
@@ -109,22 +141,17 @@ function ClaimPackPage() {
               </p>
             </div>
             <div className="tool">
-              <h3>Deadline sheet</h3>
+              <h3>Deadline sheet, with airline directory</h3>
               <p>
-                Your claim deadline as a calendar date where the rule sets one,
-                plus an appendix directory of official airline claim pages.
+                Your claim deadline as a calendar date where the rule sets
+                one. Its appendix is the airline claims directory: official
+                claim pages for 41 airlines, checked December 20, 2026, so
+                you know where to send it. Your claim letter also names your
+                airline&apos;s page where we could match it.
               </p>
             </div>
             <div className="tool">
-              <h3>Airline claims directory</h3>
-              <p>
-                Where to send it: official claim pages for 41 airlines,
-                checked December 20, 2026, in the deadline sheet appendix.
-                Your claim letter names your airline's page.
-              </p>
-            </div>
-            <div className="tool">
-              <h3>What the airline will say</h3>
+              <h3>Common refusal replies</h3>
               <p>
                 The most common refusal wordings for your rule, and the sourced
                 reply to each.
@@ -141,6 +168,40 @@ function ClaimPackPage() {
         </div>
       </section>
 
+      {checkoutEnabled ? (
+        <section className="band" aria-label="Download, refund and support">
+          <div className="wrap">
+            <div className="card">
+              <h2 className="s">Before you fill anything in.</h2>
+              <ul>
+                <li>
+                  Download straight after payment, plus an emailed link valid
+                  for 7 days and up to 5 downloads. Keep your own copy.
+                </li>
+                <li>
+                  14-day refund if the pack is faulty, materially wrong
+                  because of our error, or delivery fails. No refund after a
+                  successful download for change of mind, and no refund
+                  because an airline refuses your claim: no outcome is
+                  promised. Full <a href="/terms-of-sale">terms of sale</a>.
+                </li>
+                <li>
+                  Spotted a typo? Every document is also an editable DOCX, so
+                  you can fix your own details before sending. If the error
+                  is ours, email us within 14 days under the refund term
+                  above.
+                </li>
+                <li>
+                  Questions before or after buying:{" "}
+                  <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We
+                  can help with using the pack; we cannot review your case or
+                  file for you.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      ) : null}
       {checkoutEnabled ? <PackDetailsForm onChange={setPackInputs} /> : null}
       <PricingTiers checkoutEnabled={checkoutEnabled} packInputs={packInputs} />
 

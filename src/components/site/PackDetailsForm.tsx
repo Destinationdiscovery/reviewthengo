@@ -282,11 +282,20 @@ export default function PackDetailsForm({
       <div className="wrap">
         <h2 className="s">Your flight details.</h2>
         <p className="sub">
-          Only 6 required fields write your letter. Below them are the
-          eligibility questions from the checker, prefilled if you came from
-          it, so we only start checkout when your flight may be eligible.
-          Optional letter details are tucked away at the end. No amount is
-          promised. The airline decides your claim.
+          6 letter fields, plus 3 eligibility answers below them (where your
+          flight started, what happened, how late you arrived; Europe and UK
+          flights also need the distance). Eligibility answers are prefilled
+          if you came from the checker, so checkout only starts when your
+          flight may be eligible. Optional letter details are collapsed at
+          the end; skip any of them. No amount is promised. The airline
+          decides your claim.
+        </p>
+        <p className="hint">
+          Came from the checker? Your checker answers travelled in this
+          page&apos;s web address, which is why they are prefilled; check
+          them, and do not share that link if you would rather keep your
+          flight details to yourself. Nothing on this form is sent anywhere
+          until you start checkout.
         </p>
         <form
           className="card tool-form"
@@ -312,12 +321,67 @@ export default function PackDetailsForm({
             </p>
           ) : null}
 
-          <h3>Eligibility questions</h3>
+          <h3>Eligibility questions (3 required answers)</h3>
           <p className="hint">
             These check the rule for your flight before checkout. Choose an
             answer for each one shown; &ldquo;not sure&rdquo; will not start
-            checkout.
+            checkout, and nothing is charged while you work it out.
           </p>
+          {d.country === "us" && d.issue === "delay" ? (
+            <p className="hint" role="note">
+              <strong>USA delay alone:</strong> there is no fixed payment for
+              a delay alone in the USA, so checkout will not start for this
+              combination and you should not buy a pack for it. If the flight
+              was cancelled or significantly changed and you chose not to
+              travel, choose &ldquo;Cancelled&rdquo; above. Otherwise read
+              the <a href="/free-guide#us">USA section of the free guide</a>{" "}
+              for what a delayed USA flight can still get.
+            </p>
+          ) : null}
+          {d.country !== "" && d.issue !== "" &&
+          (d.delay === "unsure" || d.delay === "" ||
+            ((d.country === "eu" || d.country === "uk") &&
+              (d.distance === "unsure" || d.distance === "")) ||
+            (d.notice === "unsure" &&
+              ((d.issue === "cancel" && d.country !== "us") ||
+                (d.country === "ca" && d.issue === "delay"))) ||
+            (d.reroute === "unsure" && d.issue === "cancel" &&
+              (d.country === "eu" || d.country === "uk"))) ? (
+            <div className="hint" role="note">
+              <p>
+                <strong>Not sure yet? That is fine, and nothing is charged.</strong>{" "}
+                Checkout only starts once the answers above are settled, so
+                check the one you are unsure of, then come back:
+              </p>
+              <ul>
+                <li>
+                  How late: compare the scheduled arrival on your booking
+                  with when you actually arrived at your final destination
+                  (airline app, boarding pass, or your own messages from
+                  that day). Arrival time counts, not departure.
+                </li>
+                <li>
+                  Distance: the route distance between your departure and
+                  final destination airports; the free checker explains the
+                  bands.
+                </li>
+                <li>
+                  Notice and rerouting: the date and times in the
+                  airline&apos;s cancellation email or text, and the
+                  replacement flight it offered.
+                </li>
+              </ul>
+              <p>
+                Still unsure? Run the{" "}
+                <a href="/claim-checker">free checker</a>: it shows what may
+                apply under each answer, so you can see whether the pack is
+                worth it before paying. Or read your country section in the{" "}
+                <a href="/free-guide">free guide</a> and file yourself for
+                free. If the settled answer means no fixed payment may
+                apply, do not buy the pack.
+              </p>
+            </div>
+          ) : null}
           <div className="fgrid">
             <SelectField<Country | "">
               id="pd-country"
@@ -386,7 +450,7 @@ export default function PackDetailsForm({
             {d.country === "ca" ? (
               <SelectField<AirlineSize>
                 id="pd-size"
-                label="Airline size in Canada"
+                label="Airline size in Canada (optional, affects the amount shown)"
                 value={d.size}
                 onChange={(v) => set("size", v)}
                 options={[
@@ -412,18 +476,18 @@ export default function PackDetailsForm({
               />
             ) : null}
             {d.country === "ca" ? (<>
-              <SelectField<Cause> id="pd-cause" label="APPR cause category" value={d.cause} onChange={(v) => set("cause", v)} options={[
+              <SelectField<Cause> id="pd-cause" label="APPR cause category (optional, affects eligibility)" value={d.cause} onChange={(v) => set("cause", v)} options={[
                 { value: "unsure", label: "Not sure / no category given" },
                 { value: "within", label: "Within control, not safety" },
                 { value: "safety", label: "Within control but required for safety" },
                 { value: "outside", label: "Outside control, for example weather" },
               ]} />
-              {d.issue !== "bumped" && d.issue !== "" ? <SelectField<"" | "yes" | "no"> id="pd-carefund" label="Rebooking or refund?" value={d.acceptedRebooking} onChange={(v) => set("acceptedRebooking", v)} options={[
+              {d.issue !== "bumped" && d.issue !== "" ? <SelectField<"" | "yes" | "no"> id="pd-carefund" label="Rebooking or refund? (optional)" value={d.acceptedRebooking} onChange={(v) => set("acceptedRebooking", v)} options={[
                 { value: "", label: "Not sure / not decided" }, { value: "yes", label: "Accepted rebooking" }, { value: "no", label: "Chose a refund instead" },
               ]} /> : null}
             </>) : null}
             {d.country === "eu" && d.distance === "long" ? (
-              <SelectField<"" | "yes" | "no"> id="pd-intra" label="Were both airports inside the EU?" value={d.intraRegion} onChange={(v) => set("intraRegion", v)} options={[
+              <SelectField<"" | "yes" | "no"> id="pd-intra" label="Were both airports inside the EU? (optional, affects the amount)" value={d.intraRegion} onChange={(v) => set("intraRegion", v)} options={[
                 { value: "", label: "Not sure" }, { value: "yes", label: "Yes, both inside EU" }, { value: "no", label: "No" },
               ]} />
             ) : null}
@@ -435,10 +499,10 @@ export default function PackDetailsForm({
               ]} />
             ) : null}
             {d.country === "us" && d.issue === "bumped" ? (<>
-              <SelectField<UsTrip> id="pd-ustrip" label="Domestic or international?" value={d.usTrip} onChange={(v) => set("usTrip", v)} options={[
+              <SelectField<UsTrip> id="pd-ustrip" label="Domestic or international? (optional, affects the amount)" value={d.usTrip} onChange={(v) => set("usTrip", v)} options={[
                 { value: "unsure", label: "Not sure" }, { value: "domestic", label: "Domestic" }, { value: "international", label: "International" },
               ]} />
-              <SelectField<DeniedDelay> id="pd-denieddelay" label="Substitute transport arrival delay" value={d.deniedDelay} onChange={(v) => set("deniedDelay", v)} options={[
+              <SelectField<DeniedDelay> id="pd-denieddelay" label="Substitute transport arrival delay (optional, affects the amount)" value={d.deniedDelay} onChange={(v) => set("deniedDelay", v)} options={[
                 { value: "unsure", label: "Not sure" }, { value: "under1", label: "1 hour or less" }, { value: "1to2", label: "Over 1 to under 2 hours" }, { value: "2to4", label: "2 to under 4 hours" }, { value: "4plus", label: "4 hours or more" },
               ]} />
             </>) : null}
@@ -447,7 +511,7 @@ export default function PackDetailsForm({
                 <TextField id="pd-price" label="Price of the unused part of your ticket, in dollars (optional)" value={d.ticketPrice} onChange={(v) => set("ticketPrice", v)} />
                 <SelectField<"" | "yes" | "no">
                   id="pd-rebook"
-                  label="Did you accept a rebooking, credit, or voucher?"
+                  label="Did you accept a rebooking, credit, or voucher? (optional, affects a refund claim)"
                   value={d.acceptedRebooking}
                   onChange={(v) => set("acceptedRebooking", v)}
                   options={[
@@ -461,7 +525,7 @@ export default function PackDetailsForm({
           </div>
 
           <details>
-            <summary>Optional letter details</summary>
+            <summary>Optional letter details (9 fields, skip any)</summary>
             <p className="hint">
               Only if you want them printed in your letters. The email here
               goes on the letter; it is not the checkout email that receives
@@ -472,24 +536,29 @@ export default function PackDetailsForm({
               <TextField id="pd-address" label="Postal address to print on your letters (optional)" value={d.address} onChange={(v) => set("address", v)} />
               <TextField
                 id="pd-others"
-                label="Other passengers claiming with you (optional)"
+                label="Other passengers claiming with you (optional, but name everyone claiming)"
                 value={d.otherPassengers}
                 onChange={(v) => set("otherPassengers", v)}
                 hint={d.passengerCount > 1
                   ? `Checker total: ${d.passengerCount} passengers. Full names of the other ${d.passengerCount - 1}, separated by commas.`
                   : "Full names, separated by commas."}
               />
-              <TextField id="pd-booking" label="Booking reference (optional)" value={d.bookingReference} onChange={(v) => set("bookingReference", v)} />
-              <TextField id="pd-reason" label="Reason the airline gave, in its words (optional)" value={d.airlineReason} onChange={(v) => set("airlineReason", v)} />
+              <TextField id="pd-booking" label="Booking reference (optional, helps the airline find you)" value={d.bookingReference} onChange={(v) => set("bookingReference", v)} />
+              <TextField id="pd-reason" label="Reason the airline gave, in its words (optional, helps your letter)" value={d.airlineReason} onChange={(v) => set("airlineReason", v)} />
               <TextField id="pd-sched" label="Scheduled arrival time (optional)" value={d.scheduledArrival} onChange={(v) => set("scheduledArrival", v)} hint="For example 14:30 on the flight date." />
               <TextField id="pd-actual" label="Actual arrival time (optional)" value={d.actualArrival} onChange={(v) => set("actualArrival", v)} />
-              <TextField id="pd-expenses" label="Out of pocket expenses, one per line as item: amount (optional)" value={d.expenses} onChange={(v) => set("expenses", v)} hint="For example Hotel: CAD 180. Keep receipts." />
+              <TextField id="pd-expenses" label="Out of pocket expenses, one per line as item: amount (optional, printed in your letter)" value={d.expenses} onChange={(v) => set("expenses", v)} hint="For example Hotel: CAD 180. Keep receipts." />
               <TextField id="pd-paymethod" label="How you want to be paid (optional)" value={d.paymentMethod} onChange={(v) => set("paymentMethod", v)} hint="Default: original payment method." />
             </div>
           </details>
           <p className="hint">
-            Your answers are sent only to ReviewThenGo to write your pack, and
-            are not shared with the payment provider. General information
+            Privacy: nothing here is sent until you start checkout. Then your
+            answers go to ReviewThenGo only, to write your pack, and are
+            stored with your order; they are not shared with the payment
+            provider, and your card details never touch this site. You can
+            ask us to delete your order details, subject to records we must
+            keep for tax and payment disputes. See the{" "}
+            <a href="/privacy-policy">privacy policy</a>. General information
             templates, not legal advice.
           </p>
         </form>

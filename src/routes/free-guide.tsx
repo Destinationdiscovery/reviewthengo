@@ -192,6 +192,9 @@ function FreeGuide() {
         <a href="#uk">5. UK, UK261</a>
         <a href="#ca">6. Canada, APPR</a>
         <a href="#us">7. USA, US DOT</a>
+        <a href="#refusals">8. If the airline refuses</a>
+        <a href="#replies">9. Common replies</a>
+        <a href="#not">10. What this guide is not</a>
       </nav>
 
       <p className="guide-start-cue">
@@ -303,7 +306,7 @@ function FreeGuide() {
         variant="compact"
         source="free-guide-model-letter"
         showGuide={false}
-        headline="Want this letter written for your exact flight?"
+        headline="Want this letter filled in for your flight?"
       />
 
       <h2 id="filing-links">Where to file by country</h2>
@@ -642,7 +645,7 @@ function FreeGuide() {
       </p>
       <ComparisonTable />
 
-      <h2>8. If the airline refuses or does not reply</h2>
+      <h2 id="refusals">8. If the airline refuses or does not reply</h2>
       <p>
         Always complain to the airline first, in writing, and keep the reference
         number. Do not skip to the regulator before the airline has had its
@@ -669,7 +672,7 @@ function FreeGuide() {
         </li>
       </ul>
 
-      <h2>9. Common replies from airlines</h2>
+      <h2 id="replies">9. Common replies from airlines</h2>
       <p>
         <strong>
           “It was weather, or a safety issue, or outside our control.”
@@ -699,7 +702,7 @@ function FreeGuide() {
 
       <ClaimPackCTA variant="pack" source="free-guide-end" />
 
-      <h2>10. What this guide is not</h2>
+      <h2 id="not">10. What this guide is not</h2>
       <p>
         This guide is general information. It is not legal advice, and it does
         not create a lawyer client relationship. ReviewThenGo is not a law firm.

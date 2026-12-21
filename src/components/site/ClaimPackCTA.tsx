@@ -41,15 +41,15 @@ export default function ClaimPackCTA({
   const packBody =
     body ??
     (checkoutVisible
-      ? `${price} one time. A letter written for your exact flight, escalation letters, regulator pack and deadline sheet in PDF and editable DOCX. No percentage, no payout promised. Premium is coming soon.`
-      : `A letter written for your exact flight, escalation letters, regulator pack and deadline sheet. Claim Pack ${price}, checkout opening after our final delivery test. No payment is taken yet. Premium is coming soon.`);
+      ? `${price} one time. The free guide gives you a model letter to fill in; the pack fills it in from the flight details you enter, and adds both escalation letters, the regulator pack and a deadline sheet, in PDF and editable DOCX. No percentage, no payout promised. Premium is coming soon.`
+      : `The free guide gives you a model letter to fill in; the pack fills it in from the flight details you enter, and adds both escalation letters, the regulator pack and a deadline sheet. Claim Pack ${price}, checkout opening after our final delivery test. No payment is taken yet. Premium is coming soon.`);
   const click = (destination: string) =>
     trackSiteEvent("claim_cta_click", { source, destination });
 
   if (variant === "compact") {
     return (
       <div className="pack-cta claim-cta-compact">
-        <h3>{headline ?? "Want the letter written for your exact flight?"}</h3>
+        <h3>{headline ?? "Want the letter filled in for your flight?"}</h3>
         <p>{packBody}</p>
         <div className="btns">
           <a
