@@ -173,7 +173,7 @@ function TorontoPearsonCompensation() {
         <ClaimPackCTA variant="pair" source="toronto-pearson-compensation" guideHref="/free-guide#ca" />
         <h2 className="s">Frequently asked questions.</h2>
         {FAQ.map((f) => (
-          <div key={f.q}>
+          <div className="faq-item" key={f.q}>
             <h3>{f.q}</h3>
             <p>{f.a}</p>
           </div>

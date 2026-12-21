@@ -303,7 +303,7 @@ function Home() {
         <div className="wrap">
           <h2 className="s">Frequently asked questions.</h2>
           {FAQ.map((item) => (
-            <div key={item.q}>
+            <div className="faq-item" key={item.q}>
               <h3>{item.q}</h3>
               <p>{item.a}</p>
             </div>

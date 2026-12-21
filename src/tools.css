@@ -241,9 +241,10 @@ details p { margin-top: 10px; }
 .quick ul { margin: 0; padding-left: 20px; }
 .quick li { padding: 3px 0; font-size: 16px; }
 .faq { border-top: 2px solid var(--ink); }
-.faq-item { padding: 20px 0; border-bottom: 1px solid var(--rule); max-width: 52em; }
-.faq-item h3 { font-family: var(--display); font-size: 24px; line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 8px; }
-.faq-item p { margin: 0 0 8px; color: var(--muted); }
+.faq-item { background: #fff; border: 1px solid var(--rule); border-radius: 16px; box-shadow: 0 6px 20px rgba(8,42,68,.06); padding: 24px 26px; margin: 0 0 18px; max-width: 58em; }
+.faq-item h3 { font-family: var(--display); font-size: 23px; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 10px; color: var(--ink); }
+.faq-item p { margin: 0; color: var(--muted); line-height: 1.65; }
+@media (max-width: 640px) { .faq-item { padding: 20px; margin-bottom: 14px; } .faq-item h3 { font-size: 21px; } }
 .faq-item .src { font-family: var(--mono); font-size: 12px; color: var(--muted); display: block; line-height: 1.6; }
 .faq-item .src a { text-decoration: underline; text-underline-offset: 2px; }
 .glossary { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0; border-top: 2px solid var(--ink); border-left: 2px solid var(--ink); margin: 0; }

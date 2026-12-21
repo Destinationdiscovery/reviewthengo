@@ -115,6 +115,7 @@ export function ClaimCheckerPage() {
       <section className="band">
         <div className="wrap">
           <h2 className="s">Frequently asked questions.</h2>
+          <div className="faq-item">
           <h3>I only got a meal voucher. Is that all I get?</h3>
           <p>
             No. A meal voucher is care while you wait, not compensation.
@@ -124,6 +125,8 @@ export function ClaimCheckerPage() {
             CAD 1,000 in Canada, and up to USD 2,150 in the USA if you were
             bumped. The airline decides your claim.
           </p>
+          </div>
+          <div className="faq-item">
           <h3>How much compensation can I claim for a delayed flight?</h3>
           <p>
             It depends where your flight started and how late you arrived.
@@ -133,6 +136,8 @@ export function ClaimCheckerPage() {
             refunds, and up to USD 2,150 if you were bumped. Any amount shown
             is only what the rule may allow. The airline decides your claim.
           </p>
+          </div>
+          <div className="faq-item">
           <h3>Can I claim compensation for a cancelled flight?</h3>
           <p>
             You may be eligible if the airline cancelled your flight and the
@@ -142,6 +147,8 @@ export function ClaimCheckerPage() {
             the amount and the deadline for your flight. The airline decides
             your claim.
           </p>
+          </div>
+          <div className="faq-item">
           <h3>Can I claim compensation for denied boarding?</h3>
           <p>
             You may be eligible if you were involuntarily denied boarding.
@@ -150,6 +157,8 @@ export function ClaimCheckerPage() {
             your one-way fare, up to USD 1,075 or 2,150. The airline decides
             your claim.
           </p>
+          </div>
+          <div className="faq-item">
           <h3>Can I claim compensation for a missed connection?</h3>
           <p>
             It depends on the rule that covers your flight and how late you
@@ -157,6 +166,8 @@ export function ClaimCheckerPage() {
             destination, on arrival, not at departure. Run the checker with your
             final arrival time.
           </p>
+          </div>
+          <div className="faq-item">
           <h3>What are extraordinary circumstances?</h3>
           <p>
             Some disruptions are outside the airline&apos;s control, such as
@@ -164,6 +175,8 @@ export function ClaimCheckerPage() {
             specific cause, the category it relies on, and the evidence for it.
             A general statement is not evidence.
           </p>
+          </div>
+          <div className="faq-item">
           <h3>What is the difference between a refund and compensation?</h3>
           <p>
             A refund returns the price of the unused part of your ticket when
@@ -177,6 +190,7 @@ export function ClaimCheckerPage() {
             </a>
             .
           </p>
+          </div>
         </div>
       </section>
     </main>

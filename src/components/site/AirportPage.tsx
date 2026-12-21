@@ -193,7 +193,7 @@ export default function AirportPage({ airport }: { airport: LaunchAirport }) {
         <div className="wrap">
           <h2 className="s">{name} flight questions</h2>
           {faq.map((item) => (
-            <div key={item.q}>
+            <div className="faq-item" key={item.q}>
               <h3>{item.q}</h3>
               <p>{item.a}</p>
             </div>
