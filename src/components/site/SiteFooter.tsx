@@ -88,6 +88,12 @@ export default function SiteFooter() {
             <li>
               <a href="/porter-flight-compensation">Porter compensation</a>
             </li>
+            <li><a href="/ryanair-flight-compensation">Ryanair compensation</a></li>
+            <li><a href="/easyjet-flight-compensation">easyJet compensation</a></li>
+            <li><a href="/british-airways-flight-compensation">British Airways compensation</a></li>
+            <li><a href="/lufthansa-flight-compensation">Lufthansa compensation</a></li>
+            <li><a href="/air-france-flight-compensation">Air France compensation</a></li>
+            <li><a href="/klm-flight-compensation">KLM compensation</a></li>
             <li>
               <a href="/diy-vs-claims-company">DIY vs claims company</a>
             </li>

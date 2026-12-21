@@ -13,8 +13,10 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AirCanadaCompensationRouteImport } from './routes/air-canada-compensation'
+import { Route as AirFranceFlightCompensationRouteImport } from './routes/air-france-flight-compensation'
 import { Route as ArticlesRouteImport } from './routes/articles'
 import { Route as BeforeYouFlyRouteImport } from './routes/before-you-fly'
+import { Route as BritishAirwaysFlightCompensationRouteImport } from './routes/british-airways-flight-compensation'
 import { Route as CheckoutSuccessRouteImport } from './routes/checkout-success'
 import { Route as ChristmasFlightDisruptionRouteImport } from './routes/christmas-flight-disruption'
 import { Route as ClaimCheckerRouteImport } from './routes/claim-checker'
@@ -24,14 +26,18 @@ import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as DisruptionWatchRouteImport } from './routes/disruption-watch'
 import { Route as DiyVsClaimsCompanyRouteImport } from './routes/diy-vs-claims-company'
 import { Route as DoIGetMoneyBackDelayedFlightRouteImport } from './routes/do-i-get-money-back-delayed-flight'
+import { Route as EasyjetFlightCompensationRouteImport } from './routes/easyjet-flight-compensation'
 import { Route as FlightStatusRouteImport } from './routes/flight-status'
 import { Route as FreeGuideRouteImport } from './routes/free-guide'
+import { Route as KlmFlightCompensationRouteImport } from './routes/klm-flight-compensation'
+import { Route as LufthansaFlightCompensationRouteImport } from './routes/lufthansa-flight-compensation'
 import { Route as MissedFlightTravelInsuranceRouteImport } from './routes/missed-flight-travel-insurance'
 import { Route as MyFlightWasCancelledRouteImport } from './routes/my-flight-was-cancelled'
 import { Route as PackDownloadRouteImport } from './routes/pack-download'
 import { Route as PorterFlightCompensationRouteImport } from './routes/porter-flight-compensation'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as RefundVsCompensationRouteImport } from './routes/refund-vs-compensation'
+import { Route as RyanairFlightCompensationRouteImport } from './routes/ryanair-flight-compensation'
 import { Route as TermsOfSaleRouteImport } from './routes/terms-of-sale'
 import { Route as TorontoPearsonCompensationRouteImport } from './routes/toronto-pearson-compensation'
 import { Route as TravelInsuranceClaimDeniedRouteImport } from './routes/travel-insurance-claim-denied'
@@ -69,6 +75,12 @@ const AirCanadaCompensationRoute = AirCanadaCompensationRouteImport.update({
   path: '/air-canada-compensation',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AirFranceFlightCompensationRoute =
+  AirFranceFlightCompensationRouteImport.update({
+    id: '/air-france-flight-compensation',
+    path: '/air-france-flight-compensation',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ArticlesRoute = ArticlesRouteImport.update({
   id: '/articles',
   path: '/articles',
@@ -79,6 +91,12 @@ const BeforeYouFlyRoute = BeforeYouFlyRouteImport.update({
   path: '/before-you-fly',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BritishAirwaysFlightCompensationRoute =
+  BritishAirwaysFlightCompensationRouteImport.update({
+    id: '/british-airways-flight-compensation',
+    path: '/british-airways-flight-compensation',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const CheckoutSuccessRoute = CheckoutSuccessRouteImport.update({
   id: '/checkout-success',
   path: '/checkout-success',
@@ -126,6 +144,12 @@ const DoIGetMoneyBackDelayedFlightRoute =
     path: '/do-i-get-money-back-delayed-flight',
     getParentRoute: () => rootRouteImport,
   } as any)
+const EasyjetFlightCompensationRoute =
+  EasyjetFlightCompensationRouteImport.update({
+    id: '/easyjet-flight-compensation',
+    path: '/easyjet-flight-compensation',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const FlightStatusRoute = FlightStatusRouteImport.update({
   id: '/flight-status',
   path: '/flight-status',
@@ -136,6 +160,17 @@ const FreeGuideRoute = FreeGuideRouteImport.update({
   path: '/free-guide',
   getParentRoute: () => rootRouteImport,
 } as any)
+const KlmFlightCompensationRoute = KlmFlightCompensationRouteImport.update({
+  id: '/klm-flight-compensation',
+  path: '/klm-flight-compensation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LufthansaFlightCompensationRoute =
+  LufthansaFlightCompensationRouteImport.update({
+    id: '/lufthansa-flight-compensation',
+    path: '/lufthansa-flight-compensation',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const MissedFlightTravelInsuranceRoute =
   MissedFlightTravelInsuranceRouteImport.update({
     id: '/missed-flight-travel-insurance',
@@ -168,6 +203,12 @@ const RefundVsCompensationRoute = RefundVsCompensationRouteImport.update({
   path: '/refund-vs-compensation',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RyanairFlightCompensationRoute =
+  RyanairFlightCompensationRouteImport.update({
+    id: '/ryanair-flight-compensation',
+    path: '/ryanair-flight-compensation',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const TermsOfSaleRoute = TermsOfSaleRouteImport.update({
   id: '/terms-of-sale',
   path: '/terms-of-sale',
@@ -263,8 +304,10 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
   '/air-canada-compensation': typeof AirCanadaCompensationRoute
+  '/air-france-flight-compensation': typeof AirFranceFlightCompensationRoute
   '/articles': typeof ArticlesRouteWithChildren
   '/before-you-fly': typeof BeforeYouFlyRoute
+  '/british-airways-flight-compensation': typeof BritishAirwaysFlightCompensationRoute
   '/checkout-success': typeof CheckoutSuccessRoute
   '/christmas-flight-disruption': typeof ChristmasFlightDisruptionRoute
   '/claim-checker': typeof ClaimCheckerRoute
@@ -274,14 +317,18 @@ export interface FileRoutesByFullPath {
   '/disruption-watch': typeof DisruptionWatchRoute
   '/diy-vs-claims-company': typeof DiyVsClaimsCompanyRoute
   '/do-i-get-money-back-delayed-flight': typeof DoIGetMoneyBackDelayedFlightRoute
+  '/easyjet-flight-compensation': typeof EasyjetFlightCompensationRoute
   '/flight-status': typeof FlightStatusRoute
   '/free-guide': typeof FreeGuideRoute
+  '/klm-flight-compensation': typeof KlmFlightCompensationRoute
+  '/lufthansa-flight-compensation': typeof LufthansaFlightCompensationRoute
   '/missed-flight-travel-insurance': typeof MissedFlightTravelInsuranceRoute
   '/my-flight-was-cancelled': typeof MyFlightWasCancelledRoute
   '/pack-download': typeof PackDownloadRoute
   '/porter-flight-compensation': typeof PorterFlightCompensationRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/refund-vs-compensation': typeof RefundVsCompensationRoute
+  '/ryanair-flight-compensation': typeof RyanairFlightCompensationRoute
   '/terms-of-sale': typeof TermsOfSaleRoute
   '/toronto-pearson-compensation': typeof TorontoPearsonCompensationRoute
   '/travel-insurance-claim-denied': typeof TravelInsuranceClaimDeniedRoute
@@ -304,8 +351,10 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
   '/air-canada-compensation': typeof AirCanadaCompensationRoute
+  '/air-france-flight-compensation': typeof AirFranceFlightCompensationRoute
   '/articles': typeof ArticlesRouteWithChildren
   '/before-you-fly': typeof BeforeYouFlyRoute
+  '/british-airways-flight-compensation': typeof BritishAirwaysFlightCompensationRoute
   '/checkout-success': typeof CheckoutSuccessRoute
   '/christmas-flight-disruption': typeof ChristmasFlightDisruptionRoute
   '/claim-checker': typeof ClaimCheckerRoute
@@ -315,14 +364,18 @@ export interface FileRoutesByTo {
   '/disruption-watch': typeof DisruptionWatchRoute
   '/diy-vs-claims-company': typeof DiyVsClaimsCompanyRoute
   '/do-i-get-money-back-delayed-flight': typeof DoIGetMoneyBackDelayedFlightRoute
+  '/easyjet-flight-compensation': typeof EasyjetFlightCompensationRoute
   '/flight-status': typeof FlightStatusRoute
   '/free-guide': typeof FreeGuideRoute
+  '/klm-flight-compensation': typeof KlmFlightCompensationRoute
+  '/lufthansa-flight-compensation': typeof LufthansaFlightCompensationRoute
   '/missed-flight-travel-insurance': typeof MissedFlightTravelInsuranceRoute
   '/my-flight-was-cancelled': typeof MyFlightWasCancelledRoute
   '/pack-download': typeof PackDownloadRoute
   '/porter-flight-compensation': typeof PorterFlightCompensationRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/refund-vs-compensation': typeof RefundVsCompensationRoute
+  '/ryanair-flight-compensation': typeof RyanairFlightCompensationRoute
   '/terms-of-sale': typeof TermsOfSaleRoute
   '/toronto-pearson-compensation': typeof TorontoPearsonCompensationRoute
   '/travel-insurance-claim-denied': typeof TravelInsuranceClaimDeniedRoute
@@ -346,8 +399,10 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
   '/air-canada-compensation': typeof AirCanadaCompensationRoute
+  '/air-france-flight-compensation': typeof AirFranceFlightCompensationRoute
   '/articles': typeof ArticlesRouteWithChildren
   '/before-you-fly': typeof BeforeYouFlyRoute
+  '/british-airways-flight-compensation': typeof BritishAirwaysFlightCompensationRoute
   '/checkout-success': typeof CheckoutSuccessRoute
   '/christmas-flight-disruption': typeof ChristmasFlightDisruptionRoute
   '/claim-checker': typeof ClaimCheckerRoute
@@ -357,14 +412,18 @@ export interface FileRoutesById {
   '/disruption-watch': typeof DisruptionWatchRoute
   '/diy-vs-claims-company': typeof DiyVsClaimsCompanyRoute
   '/do-i-get-money-back-delayed-flight': typeof DoIGetMoneyBackDelayedFlightRoute
+  '/easyjet-flight-compensation': typeof EasyjetFlightCompensationRoute
   '/flight-status': typeof FlightStatusRoute
   '/free-guide': typeof FreeGuideRoute
+  '/klm-flight-compensation': typeof KlmFlightCompensationRoute
+  '/lufthansa-flight-compensation': typeof LufthansaFlightCompensationRoute
   '/missed-flight-travel-insurance': typeof MissedFlightTravelInsuranceRoute
   '/my-flight-was-cancelled': typeof MyFlightWasCancelledRoute
   '/pack-download': typeof PackDownloadRoute
   '/porter-flight-compensation': typeof PorterFlightCompensationRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/refund-vs-compensation': typeof RefundVsCompensationRoute
+  '/ryanair-flight-compensation': typeof RyanairFlightCompensationRoute
   '/terms-of-sale': typeof TermsOfSaleRoute
   '/toronto-pearson-compensation': typeof TorontoPearsonCompensationRoute
   '/travel-insurance-claim-denied': typeof TravelInsuranceClaimDeniedRoute
@@ -389,8 +448,10 @@ export interface FileRouteTypes {
     | '/about'
     | '/admin'
     | '/air-canada-compensation'
+    | '/air-france-flight-compensation'
     | '/articles'
     | '/before-you-fly'
+    | '/british-airways-flight-compensation'
     | '/checkout-success'
     | '/christmas-flight-disruption'
     | '/claim-checker'
@@ -400,14 +461,18 @@ export interface FileRouteTypes {
     | '/disruption-watch'
     | '/diy-vs-claims-company'
     | '/do-i-get-money-back-delayed-flight'
+    | '/easyjet-flight-compensation'
     | '/flight-status'
     | '/free-guide'
+    | '/klm-flight-compensation'
+    | '/lufthansa-flight-compensation'
     | '/missed-flight-travel-insurance'
     | '/my-flight-was-cancelled'
     | '/pack-download'
     | '/porter-flight-compensation'
     | '/privacy-policy'
     | '/refund-vs-compensation'
+    | '/ryanair-flight-compensation'
     | '/terms-of-sale'
     | '/toronto-pearson-compensation'
     | '/travel-insurance-claim-denied'
@@ -430,8 +495,10 @@ export interface FileRouteTypes {
     | '/about'
     | '/admin'
     | '/air-canada-compensation'
+    | '/air-france-flight-compensation'
     | '/articles'
     | '/before-you-fly'
+    | '/british-airways-flight-compensation'
     | '/checkout-success'
     | '/christmas-flight-disruption'
     | '/claim-checker'
@@ -441,14 +508,18 @@ export interface FileRouteTypes {
     | '/disruption-watch'
     | '/diy-vs-claims-company'
     | '/do-i-get-money-back-delayed-flight'
+    | '/easyjet-flight-compensation'
     | '/flight-status'
     | '/free-guide'
+    | '/klm-flight-compensation'
+    | '/lufthansa-flight-compensation'
     | '/missed-flight-travel-insurance'
     | '/my-flight-was-cancelled'
     | '/pack-download'
     | '/porter-flight-compensation'
     | '/privacy-policy'
     | '/refund-vs-compensation'
+    | '/ryanair-flight-compensation'
     | '/terms-of-sale'
     | '/toronto-pearson-compensation'
     | '/travel-insurance-claim-denied'
@@ -471,8 +542,10 @@ export interface FileRouteTypes {
     | '/about'
     | '/admin'
     | '/air-canada-compensation'
+    | '/air-france-flight-compensation'
     | '/articles'
     | '/before-you-fly'
+    | '/british-airways-flight-compensation'
     | '/checkout-success'
     | '/christmas-flight-disruption'
     | '/claim-checker'
@@ -482,14 +555,18 @@ export interface FileRouteTypes {
     | '/disruption-watch'
     | '/diy-vs-claims-company'
     | '/do-i-get-money-back-delayed-flight'
+    | '/easyjet-flight-compensation'
     | '/flight-status'
     | '/free-guide'
+    | '/klm-flight-compensation'
+    | '/lufthansa-flight-compensation'
     | '/missed-flight-travel-insurance'
     | '/my-flight-was-cancelled'
     | '/pack-download'
     | '/porter-flight-compensation'
     | '/privacy-policy'
     | '/refund-vs-compensation'
+    | '/ryanair-flight-compensation'
     | '/terms-of-sale'
     | '/toronto-pearson-compensation'
     | '/travel-insurance-claim-denied'
@@ -513,8 +590,10 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AdminRoute: typeof AdminRoute
   AirCanadaCompensationRoute: typeof AirCanadaCompensationRoute
+  AirFranceFlightCompensationRoute: typeof AirFranceFlightCompensationRoute
   ArticlesRoute: typeof ArticlesRouteWithChildren
   BeforeYouFlyRoute: typeof BeforeYouFlyRoute
+  BritishAirwaysFlightCompensationRoute: typeof BritishAirwaysFlightCompensationRoute
   CheckoutSuccessRoute: typeof CheckoutSuccessRoute
   ChristmasFlightDisruptionRoute: typeof ChristmasFlightDisruptionRoute
   ClaimCheckerRoute: typeof ClaimCheckerRoute
@@ -524,14 +603,18 @@ export interface RootRouteChildren {
   DisruptionWatchRoute: typeof DisruptionWatchRoute
   DiyVsClaimsCompanyRoute: typeof DiyVsClaimsCompanyRoute
   DoIGetMoneyBackDelayedFlightRoute: typeof DoIGetMoneyBackDelayedFlightRoute
+  EasyjetFlightCompensationRoute: typeof EasyjetFlightCompensationRoute
   FlightStatusRoute: typeof FlightStatusRoute
   FreeGuideRoute: typeof FreeGuideRoute
+  KlmFlightCompensationRoute: typeof KlmFlightCompensationRoute
+  LufthansaFlightCompensationRoute: typeof LufthansaFlightCompensationRoute
   MissedFlightTravelInsuranceRoute: typeof MissedFlightTravelInsuranceRoute
   MyFlightWasCancelledRoute: typeof MyFlightWasCancelledRoute
   PackDownloadRoute: typeof PackDownloadRoute
   PorterFlightCompensationRoute: typeof PorterFlightCompensationRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   RefundVsCompensationRoute: typeof RefundVsCompensationRoute
+  RyanairFlightCompensationRoute: typeof RyanairFlightCompensationRoute
   TermsOfSaleRoute: typeof TermsOfSaleRoute
   TorontoPearsonCompensationRoute: typeof TorontoPearsonCompensationRoute
   TravelInsuranceClaimDeniedRoute: typeof TravelInsuranceClaimDeniedRoute
@@ -579,6 +662,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AirCanadaCompensationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/air-france-flight-compensation': {
+      id: '/air-france-flight-compensation'
+      path: '/air-france-flight-compensation'
+      fullPath: '/air-france-flight-compensation'
+      preLoaderRoute: typeof AirFranceFlightCompensationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/articles': {
       id: '/articles'
       path: '/articles'
@@ -591,6 +681,13 @@ declare module '@tanstack/react-router' {
       path: '/before-you-fly'
       fullPath: '/before-you-fly'
       preLoaderRoute: typeof BeforeYouFlyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/british-airways-flight-compensation': {
+      id: '/british-airways-flight-compensation'
+      path: '/british-airways-flight-compensation'
+      fullPath: '/british-airways-flight-compensation'
+      preLoaderRoute: typeof BritishAirwaysFlightCompensationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/checkout-success': {
@@ -656,6 +753,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DoIGetMoneyBackDelayedFlightRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/easyjet-flight-compensation': {
+      id: '/easyjet-flight-compensation'
+      path: '/easyjet-flight-compensation'
+      fullPath: '/easyjet-flight-compensation'
+      preLoaderRoute: typeof EasyjetFlightCompensationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/flight-status': {
       id: '/flight-status'
       path: '/flight-status'
@@ -668,6 +772,20 @@ declare module '@tanstack/react-router' {
       path: '/free-guide'
       fullPath: '/free-guide'
       preLoaderRoute: typeof FreeGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/klm-flight-compensation': {
+      id: '/klm-flight-compensation'
+      path: '/klm-flight-compensation'
+      fullPath: '/klm-flight-compensation'
+      preLoaderRoute: typeof KlmFlightCompensationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lufthansa-flight-compensation': {
+      id: '/lufthansa-flight-compensation'
+      path: '/lufthansa-flight-compensation'
+      fullPath: '/lufthansa-flight-compensation'
+      preLoaderRoute: typeof LufthansaFlightCompensationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/missed-flight-travel-insurance': {
@@ -710,6 +828,13 @@ declare module '@tanstack/react-router' {
       path: '/refund-vs-compensation'
       fullPath: '/refund-vs-compensation'
       preLoaderRoute: typeof RefundVsCompensationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ryanair-flight-compensation': {
+      id: '/ryanair-flight-compensation'
+      path: '/ryanair-flight-compensation'
+      fullPath: '/ryanair-flight-compensation'
+      preLoaderRoute: typeof RyanairFlightCompensationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms-of-sale': {
@@ -844,8 +969,10 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AdminRoute: AdminRoute,
   AirCanadaCompensationRoute: AirCanadaCompensationRoute,
+  AirFranceFlightCompensationRoute: AirFranceFlightCompensationRoute,
   ArticlesRoute: ArticlesRouteWithChildren,
   BeforeYouFlyRoute: BeforeYouFlyRoute,
+  BritishAirwaysFlightCompensationRoute: BritishAirwaysFlightCompensationRoute,
   CheckoutSuccessRoute: CheckoutSuccessRoute,
   ChristmasFlightDisruptionRoute: ChristmasFlightDisruptionRoute,
   ClaimCheckerRoute: ClaimCheckerRoute,
@@ -855,14 +982,18 @@ const rootRouteChildren: RootRouteChildren = {
   DisruptionWatchRoute: DisruptionWatchRoute,
   DiyVsClaimsCompanyRoute: DiyVsClaimsCompanyRoute,
   DoIGetMoneyBackDelayedFlightRoute: DoIGetMoneyBackDelayedFlightRoute,
+  EasyjetFlightCompensationRoute: EasyjetFlightCompensationRoute,
   FlightStatusRoute: FlightStatusRoute,
   FreeGuideRoute: FreeGuideRoute,
+  KlmFlightCompensationRoute: KlmFlightCompensationRoute,
+  LufthansaFlightCompensationRoute: LufthansaFlightCompensationRoute,
   MissedFlightTravelInsuranceRoute: MissedFlightTravelInsuranceRoute,
   MyFlightWasCancelledRoute: MyFlightWasCancelledRoute,
   PackDownloadRoute: PackDownloadRoute,
   PorterFlightCompensationRoute: PorterFlightCompensationRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   RefundVsCompensationRoute: RefundVsCompensationRoute,
+  RyanairFlightCompensationRoute: RyanairFlightCompensationRoute,
   TermsOfSaleRoute: TermsOfSaleRoute,
   TorontoPearsonCompensationRoute: TorontoPearsonCompensationRoute,
   TravelInsuranceClaimDeniedRoute: TravelInsuranceClaimDeniedRoute,

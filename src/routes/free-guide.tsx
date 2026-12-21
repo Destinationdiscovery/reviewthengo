@@ -450,6 +450,15 @@ function FreeGuide() {
         EUR 600.
       </p>
       <p>
+        Airline pages for Europe departures:{" "}
+        <a href="/ryanair-flight-compensation">Ryanair compensation</a>,{" "}
+        <a href="/lufthansa-flight-compensation">Lufthansa compensation</a>,{" "}
+        <a href="/air-france-flight-compensation">Air France compensation</a>,{" "}
+        <a href="/klm-flight-compensation">KLM compensation</a>,{" "}
+        <a href="/easyjet-flight-compensation">easyJet compensation</a> and{" "}
+        <a href="/british-airways-flight-compensation">British Airways compensation</a>.
+      </p>
+      <p>
         <strong>Deadline.</strong> There is no single EU wide deadline. The time
         limit is set by the national law of the country, often 2 to 6 years from
         your flight date. Do not guess it, check the limit for the country you
@@ -485,6 +494,15 @@ function FreeGuide() {
         to 1,500 km, 1,500 to 3,500 km, over 3,500 km. On a flight over 3,500 km
         where you arrived 3 to 4 hours late, the amount may be GBP 260, not
         GBP 520.
+      </p>
+      <p>
+        Airline pages for UK departures:{" "}
+        <a href="/easyjet-flight-compensation">easyJet compensation</a>,{" "}
+        <a href="/british-airways-flight-compensation">British Airways compensation</a>,{" "}
+        <a href="/ryanair-flight-compensation">Ryanair compensation</a>,{" "}
+        <a href="/lufthansa-flight-compensation">Lufthansa compensation</a>,{" "}
+        <a href="/air-france-flight-compensation">Air France compensation</a> and{" "}
+        <a href="/klm-flight-compensation">KLM compensation</a>.
       </p>
       <p>
         <strong>Deadline.</strong> UK261 itself sets no fixed deadline for
