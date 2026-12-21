@@ -13,7 +13,6 @@ import {
   weekRangeLabel,
   weeklyAirportCounts,
 } from "@/lib/board";
-import FlightSearch from "@/components/site/FlightSearch";
 import { pageHead } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
 
@@ -56,11 +55,8 @@ function FlightsIndexPage() {
         </p>
         <h1>Delayed &amp; Cancelled Flights Today By Airport</h1>
         <p className="board-first-sub">
-          Pick your departure airport. Spot your flight, then see if you get
-          money back. Airport
-          card counts are verified rows {weekRangeLabel().toLowerCase()}, not
-          one day only; an airport with none listed still may have had
-          disrupted flights, so check your flight either way.
+          Pick your departure airport, spot your flight, then check if you
+          may be owed money.
         </p>
         <p className="board-first-money">
           Delayed 3 hours or more, cancelled, or bumped? Up to EUR 600 in
@@ -78,12 +74,8 @@ function FlightsIndexPage() {
           · <a href="/flight-status">Full board</a>
         </p>
         <div className="flight-board">
-          <FlightSearch
-            label="Search your flight or airport"
-            hint="Flight results open the free checker for that flight. Airport results open that airport page."
-          />
           <label className="flight-search-label" htmlFor="airport-list-filter">
-            Filter the airport list below
+            Search airports
           </label>
           <div className="flight-search-bar">
             <span aria-hidden="true" className="flight-search-icon">⌕</span>
@@ -103,8 +95,7 @@ function FlightsIndexPage() {
             )}
           </div>
           <p className="board-note">
-            Showing {shownAirports.length} of {LAUNCH_AIRPORTS.length}{" "}
-            airports. Card counts: {weekRangeLabel()}, verified rows.
+            Showing {shownAirports.length} of {LAUNCH_AIRPORTS.length} airports.
           </p>
           {shownAirports.length === 0 && (
             <p>
