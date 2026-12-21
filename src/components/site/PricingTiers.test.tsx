@@ -76,10 +76,10 @@ describe("validatePackInputs", () => {
     expect(name.getAttribute("aria-invalid")).toBe("true");
     expect(document.activeElement).toBe(name);
   });
-  it("shows seller, conversion fee and refund trust beside Buy", () => {
+  it("shows US$29 and refund trust beside Buy, no seller or conversion copy", () => {
     render(<PricingTiers checkoutEnabled packInputs={COMPLETE} />);
-    expect(screen.getByText(/seller for ReviewThenGo/)).toBeTruthy();
-    expect(screen.getAllByText(/Choose US\$29.00 in checkout/)[0]).toBeTruthy();
+    expect(screen.queryByText(/Life Hacks|local currency|conversion fee/)).toBeNull();
+    expect(screen.getAllByText(/US\$29 one time/)[0]).toBeTruthy();
     expect(screen.getByText(/14-day refund/)).toBeTruthy();
     expect(screen.getByText(/7 days, up to 5 downloads/)).toBeTruthy();
   });

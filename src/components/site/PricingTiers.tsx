@@ -150,9 +150,8 @@ function highlightMissingFields(missing: MissingPackField[]) {
 function CheckoutTrust() {
   return (
     <div className="checkout-trust">
-      <p><strong>Choose US$29.00 in checkout.</strong> Do not choose local currency: it may add about 4% conversion fee plus tax.</p>
+      <p><strong>US$29 one time.</strong></p>
       <ul>
-        <li>Seller shown as <strong>Life Hacks</strong>, the seller for ReviewThenGo.</li>
         <li>Download after payment, plus emailed link: 7 days, up to 5 downloads.</li>
         <li>14-day refund if faulty, materially wrong, or delivery fails. No refund after successful download for change of mind or airline refusal. <a href="/terms-of-sale">Terms</a>.</li>
         <li>Checkout email gets delivery/receipt. Postal code is for tax.</li>
@@ -327,14 +326,12 @@ export default function PricingTiers({
         ) : null}
         {checkoutEnabled ? (
           <p className="note">
-            Choose US$29.00 in checkout. Local currency may add about 4%
-            conversion fee plus tax. No amount is promised.
+            US$29 one time. No amount is promised.
           </p>
         ) : (
           <p className="note">
             Coming soon. Not for sale yet, no checkout on this site, and no
-            payment is taken. Prices in USD; local currency and any tax shown at
-            checkout when sales open.
+            payment is taken. Price is US$29.
           </p>
         )}
       </div>

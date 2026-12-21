@@ -82,29 +82,12 @@ const LOOKBACK: Record<Country, string> = {
   us: "There is no claim deadline for refunds, so you can check an older flight.",
 };
 
-// Currency conversion for result amounts, Bank of Canada daily rates,
-// Dec 10, 2026: 1 EUR = 1.5526 CAD, 1 GBP = 1.8618 CAD.
-// Source: https://www.bankofcanada.ca/rates/exchange/daily-exchange-rates/
-// Rates are dated and sourced here, never hardcoded without a date.
-const CAD_RATE: Record<"EUR" | "GBP", { rate: number; date: string }> = {
-  EUR: { rate: 1.5526, date: "Dec 10, 2026" },
-  GBP: { rate: 1.8618, date: "Dec 10, 2026" },
-};
-
 function formatMoney(value: number, currency: AmountCurrency): string {
   const n = value.toLocaleString("en-CA");
   if (currency === "EUR") return `€${n}`;
   if (currency === "GBP") return `£${n}`;
   if (currency === "USD") return `$${n} USD`;
   return `$${n}`;
-}
-
-// CAD approximate for EUR and GBP amounts, with rate source and date.
-function cadApprox(value: number, currency: AmountCurrency): string {
-  if (currency !== "EUR" && currency !== "GBP") return "";
-  const { rate, date } = CAD_RATE[currency];
-  const cad = Math.round(value * rate).toLocaleString("en-CA");
-  return `, about CAD $${cad} at the Bank of Canada rate of ${date}`;
 }
 
 // Flight identity carried from the board (flight number and route), so
@@ -309,20 +292,12 @@ export function CheckerResultCard({
         <div>
           <p className="note">
             <strong>Per passenger:</strong> {perPassenger}
-            {cadApprox(
-              result.amountValue as number,
-              result.amountCurrency as AmountCurrency,
-            )}
             .
           </p>
           {input.passengers > 1 ? (
             <p className="note">
               <strong>For your party of {input.passengers}:</strong>{" "}
               {partyTotal}
-              {cadApprox(
-                (result.amountValue as number) * input.passengers,
-                result.amountCurrency as AmountCurrency,
-              )}
               .
             </p>
           ) : null}

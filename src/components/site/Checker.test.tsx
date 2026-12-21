@@ -104,7 +104,7 @@ describe("Checker component", () => {
 
   });
 
-  it("Europe result for 2 passengers shows the party total and the CAD approximate", () => {
+  it("Europe result for 2 passengers shows native amount only, no CAD conversion", () => {
     render(<Checker />);
     pickCountry("Europe, EU261");
     setDate("2026-11-01");
@@ -118,12 +118,7 @@ describe("Checker component", () => {
     submit();
     expect(screen.getByText("Per passenger:")).toBeTruthy();
     expect(screen.getByText("For your party of 2:")).toBeTruthy();
-    expect(
-      screen.getByText(
-        "about CAD $932 at the Bank of Canada rate of Dec 10, 2026",
-        { exact: false },
-      ),
-    ).toBeTruthy();
+    expect(screen.queryByText(/about CAD|Bank of Canada/)).toBeNull();
     expect(screen.getByText("Copy result link")).toBeTruthy();
     expect(screen.getByText("Print result")).toBeTruthy();
     expect(

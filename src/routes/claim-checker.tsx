@@ -98,25 +98,19 @@ export function ClaimCheckerPage() {
       </section>
       <section className="band">
         <div className="wrap">
-          <h2 className="s">What each rule sets, in plain language.</h2>
+          <h2 className="s">Compensation Amounts By Country</h2>
           <p className="sub">
-            These are the amounts the rules set when the conditions are met.
-            Your checker result names the rule, amount, and deadline for your
-            flight. The airline decides your claim.
+            Amounts set by each rule when the conditions are met. Your checker
+            result names the rule, amount, and deadline for your flight. The
+            airline decides your claim.
           </p>
-          <p className="sub">
-Europe sets EUR 250, 400 or 600 by distance, with a
-            possible half amount on a flight over 3,500 km when you arrived 3
-            to 4 hours late. The UK sets GBP 220, 350 or 520 by distance, with
-            the same possible half amount at 3 to 4 hours late over 3,500 km.
-            Canada sets CAD 400, 700 or 1,000 on a large airline, and CAD 125,
-            250 or 500 on a small airline, for arrival delays of 3, 6 and 9
-            hours, when the conditions are met. Canadian denied boarding
-            amounts are CAD 900, 1,800 or 2,400. USA: no fixed delay payment,
-            refunds only, and denied boarding compensation of 200% or 400% of
-            your one-way fare, up to USD 1,075 or 2,150. Amounts checked Dec
-            10, 2026. This page updated Dec 18, 2026.
-          </p>
+          <div className="tools">
+            <div className="tool"><h3>Europe</h3><p><strong>EUR 250, 400 or 600</strong> by distance.</p><p>Over 3,500 km, arriving 3 to 4 hours late may pay half.</p></div>
+            <div className="tool"><h3>UK</h3><p><strong>GBP 220, 350 or 520</strong> by distance.</p><p>Over 3,500 km, arriving 3 to 4 hours late may pay half.</p></div>
+            <div className="tool"><h3>Canada</h3><p><strong>Large airline: CAD 400, 700 or 1,000.</strong></p><p><strong>Small airline: CAD 125, 250 or 500.</strong></p><p>Arrival delays of 3, 6 and 9 hours, when conditions are met.</p><p>Denied boarding: <strong>CAD 900, 1,800 or 2,400</strong>.</p></div>
+            <div className="tool"><h3>USA</h3><p><strong>No fixed delay payment.</strong> Refunds only.</p><p>Denied boarding: <strong>200% or 400%</strong> of your one-way fare, up to <strong>USD 1,075 or 2,150</strong>.</p></div>
+          </div>
+          <p className="sub">Amounts checked Dec 10, 2026. This page updated Dec 18, 2026.</p>
         </div>
       </section>
       <section className="band">
