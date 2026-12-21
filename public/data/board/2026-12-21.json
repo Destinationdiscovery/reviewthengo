@@ -3,16 +3,16 @@
  "label": "Delayed and cancelled flights tracked daily",
  "stats": {
   "Europe": {
-   "delayed": 3,
-   "cancelled": 0
+   "delayed": 10,
+   "cancelled": 14
   },
   "UK": {
-   "delayed": 11,
-   "cancelled": 0
+   "delayed": 16,
+   "cancelled": 2
   },
   "Canada": {
-   "delayed": 24,
-   "cancelled": 2
+   "delayed": 25,
+   "cancelled": 14
   },
   "US": {
    "delayed": 16,
@@ -28,7 +28,17 @@
    "date": "2026-12-21",
    "status": "cancelled",
    "delayMinutes": null,
-   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC1100",
+   "origin": "YVR",
+   "destination": "YQR",
+   "date": "2026-12-21",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
   },
   {
    "region": "Canada",
@@ -51,6 +61,286 @@
    "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
   },
   {
+   "region": "Europe",
+   "flight": "DL81",
+   "origin": "CDG",
+   "destination": "SEA",
+   "date": "2026-12-21",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
+  },
+  {
+   "region": "Europe",
+   "flight": "DL9933",
+   "origin": "AMS",
+   "destination": "DTW",
+   "date": "2026-12-21",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
+  },
+  {
+   "region": "Europe",
+   "flight": "SQ7343",
+   "origin": "AMS",
+   "destination": "SIN",
+   "date": "2026-12-21",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
+  },
+  {
+   "region": "Europe",
+   "flight": "WX1550",
+   "origin": "AMS",
+   "destination": "CPH",
+   "date": "2026-12-21",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
+  },
+  {
+   "region": "Europe",
+   "flight": "IB715",
+   "origin": "MAD",
+   "destination": "LHR",
+   "date": "2026-12-21",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
+  },
+  {
+   "region": "Europe",
+   "flight": "I21665",
+   "origin": "MAD",
+   "destination": "PMI",
+   "date": "2026-12-21",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
+  },
+  {
+   "region": "Europe",
+   "flight": "I21621",
+   "origin": "MAD",
+   "destination": "LPA",
+   "date": "2026-12-21",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
+  },
+  {
+   "region": "Europe",
+   "flight": "UA65",
+   "origin": "LIS",
+   "destination": "EWR",
+   "date": "2026-12-21",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
+  },
+  {
+   "region": "Europe",
+   "flight": "VR607",
+   "origin": "LIS",
+   "destination": "RAI",
+   "date": "2026-12-21",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
+  },
+  {
+   "region": "Europe",
+   "flight": "YW2516",
+   "origin": "PMI",
+   "destination": "IBZ",
+   "date": "2026-12-21",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
+  },
+  {
+   "region": "Europe",
+   "flight": "I21666",
+   "origin": "PMI",
+   "destination": "MAD",
+   "date": "2026-12-21",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
+  },
+  {
+   "region": "Europe",
+   "flight": "TO3072",
+   "origin": "ORY",
+   "destination": "TNG",
+   "date": "2026-12-21",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
+  },
+  {
+   "region": "Europe",
+   "flight": "LH1283",
+   "origin": "ATH",
+   "destination": "FRA",
+   "date": "2026-12-21",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
+  },
+  {
+   "region": "Europe",
+   "flight": "WX1549",
+   "origin": "CPH",
+   "destination": "AMS",
+   "date": "2026-12-21",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
+  },
+  {
+   "region": "UK",
+   "flight": "IB716",
+   "origin": "LHR",
+   "destination": "MAD",
+   "date": "2026-12-21",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
+  },
+  {
+   "region": "UK",
+   "flight": "DL21",
+   "origin": "LHR",
+   "destination": "SEA",
+   "date": "2026-12-21",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
+  },
+  {
+   "region": "Canada",
+   "flight": "RV1906",
+   "origin": "YYZ",
+   "destination": "YDF",
+   "date": "2026-12-21",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD235",
+   "origin": "YYZ",
+   "destination": "YYT",
+   "date": "2026-12-21",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
+  },
+  {
+   "region": "Canada",
+   "flight": "QK8020",
+   "origin": "YYZ",
+   "destination": "YQY",
+   "date": "2026-12-21",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC686",
+   "origin": "YYZ",
+   "destination": "YYT",
+   "date": "2026-12-21",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC261",
+   "origin": "YYZ",
+   "destination": "YWG",
+   "date": "2026-12-21",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC1123",
+   "origin": "YYZ",
+   "destination": "YXE",
+   "date": "2026-12-21",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
+  },
+  {
+   "region": "Canada",
+   "flight": "8P1301",
+   "origin": "YVR",
+   "destination": "YYF",
+   "date": "2026-12-21",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
+  },
+  {
+   "region": "Canada",
+   "flight": "8P451",
+   "origin": "YVR",
+   "destination": "YZZ",
+   "date": "2026-12-21",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
+  },
+  {
+   "region": "Canada",
+   "flight": "RV1754",
+   "origin": "YVR",
+   "destination": "MIA",
+   "date": "2026-12-21",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC401",
+   "origin": "YUL",
+   "destination": "YYZ",
+   "date": "2026-12-21",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
+  },
+  {
+   "region": "Canada",
+   "flight": "QK8208",
+   "origin": "YUL",
+   "destination": "YYT",
+   "date": "2026-12-21",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD2327",
+   "origin": "YUL",
+   "destination": "YHZ",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 169,
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
+  },
+  {
    "region": "Canada",
    "flight": "PD2535",
    "origin": "YTZ",
@@ -61,6 +351,16 @@
    "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
   },
   {
+   "region": "Europe",
+   "flight": "EA3274",
+   "origin": "DUB",
+   "destination": "BHX",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 147,
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
+  },
+  {
    "region": "UK",
    "flight": "EAG3629",
    "origin": "GLA",
@@ -69,6 +369,16 @@
    "status": "delayed",
    "delayMinutes": 133,
    "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "UK",
+   "flight": "W43010",
+   "origin": "LTN",
+   "destination": "OTP",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 128,
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
   },
   {
    "region": "US",
@@ -92,6 +402,26 @@
   },
   {
    "region": "Canada",
+   "flight": "PD441",
+   "origin": "YYZ",
+   "destination": "YYJ",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 110,
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
+  },
+  {
+   "region": "UK",
+   "flight": "U23934",
+   "origin": "EDI",
+   "destination": "MXP",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 106,
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
+  },
+  {
+   "region": "Canada",
    "flight": "PD2492",
    "origin": "YHZ",
    "destination": "YOW",
@@ -99,6 +429,26 @@
    "status": "delayed",
    "delayMinutes": 106,
    "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "UK",
+   "flight": "U22189",
+   "origin": "MAN",
+   "destination": "GVA",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 101,
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
+  },
+  {
+   "region": "UK",
+   "flight": "U22231",
+   "origin": "MAN",
+   "destination": "PRG",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 99,
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
   },
   {
    "region": "UK",
@@ -131,6 +481,16 @@
    "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
   },
   {
+   "region": "UK",
+   "flight": "RK329",
+   "origin": "GLA",
+   "destination": "STN",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 95,
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
+  },
+  {
    "region": "Europe",
    "flight": "FR852",
    "origin": "LIS",
@@ -159,6 +519,16 @@
    "status": "delayed",
    "delayMinutes": 90,
    "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "Canada",
+   "flight": "WS1852",
+   "origin": "YVR",
+   "destination": "OGG",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 88,
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
   },
   {
    "region": "US",
@@ -291,24 +661,34 @@
    "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
   },
   {
-   "region": "Canada",
-   "flight": "WS1852",
-   "origin": "YVR",
-   "destination": "OGG",
+   "region": "Europe",
+   "flight": "U27677",
+   "origin": "LIS",
+   "destination": "BSL",
    "date": "2026-12-21",
    "status": "delayed",
-   "delayMinutes": 75,
-   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+   "delayMinutes": 78,
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
   },
   {
-   "region": "Canada",
-   "flight": "AC1100",
-   "origin": "YVR",
-   "destination": "YQR",
+   "region": "Europe",
+   "flight": "I21886",
+   "origin": "DUB",
+   "destination": "MAD",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 76,
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
+  },
+  {
+   "region": "Europe",
+   "flight": "U8317",
+   "origin": "VIE",
+   "destination": "TLV",
    "date": "2026-12-21",
    "status": "delayed",
    "delayMinutes": 73,
-   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
   },
   {
    "region": "US",
@@ -331,16 +711,6 @@
    "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
   },
   {
-   "region": "UK",
-   "flight": "U22231",
-   "origin": "MAN",
-   "destination": "PRG",
-   "date": "2026-12-21",
-   "status": "delayed",
-   "delayMinutes": 70,
-   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
-  },
-  {
    "region": "Canada",
    "flight": "PD555",
    "origin": "YHZ",
@@ -348,16 +718,6 @@
    "date": "2026-12-21",
    "status": "delayed",
    "delayMinutes": 70,
-   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
-  },
-  {
-   "region": "Canada",
-   "flight": "PD441",
-   "origin": "YYZ",
-   "destination": "YYJ",
-   "date": "2026-12-21",
-   "status": "delayed",
-   "delayMinutes": 69,
    "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
   },
   {
@@ -379,6 +739,16 @@
    "status": "delayed",
    "delayMinutes": 67,
    "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "Canada",
+   "flight": "RV1882",
+   "origin": "YUL",
+   "destination": "CUN",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 67,
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
   },
   {
    "region": "UK",
@@ -441,6 +811,16 @@
    "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
   },
   {
+   "region": "UK",
+   "flight": "EAG3645",
+   "origin": "BHX",
+   "destination": "BHD",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 60,
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
+  },
+  {
    "region": "Canada",
    "flight": "PD2513",
    "origin": "YTZ",
@@ -469,6 +849,16 @@
    "status": "delayed",
    "delayMinutes": 56,
    "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
+  },
+  {
+   "region": "Europe",
+   "flight": "AH1507",
+   "origin": "CDG",
+   "destination": "ALG",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 55,
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
   },
   {
    "region": "US",
@@ -501,6 +891,16 @@
    "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
   },
   {
+   "region": "UK",
+   "flight": "U22181",
+   "origin": "MAN",
+   "destination": "BSL",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 52,
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
+  },
+  {
    "region": "Canada",
    "flight": "WS237",
    "origin": "YWG",
@@ -531,20 +931,30 @@
    "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
   },
   {
+   "region": "Europe",
+   "flight": "VY3996",
+   "origin": "PMI",
+   "destination": "ZAZ",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 47,
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
+  },
+  {
+   "region": "Europe",
+   "flight": "U22060",
+   "origin": "ATH",
+   "destination": "MAN",
+   "date": "2026-12-21",
+   "status": "delayed",
+   "delayMinutes": 47,
+   "source": "FlightAware scheduled-departures residue, triad test Dec 21 2026"
+  },
+  {
    "region": "UK",
    "flight": "W64558",
    "origin": "LGW",
    "destination": "LCA",
-   "date": "2026-12-21",
-   "status": "delayed",
-   "delayMinutes": 46,
-   "source": "FlightAware scheduled-departures residue, midday Dec 21 2026"
-  },
-  {
-   "region": "UK",
-   "flight": "U23934",
-   "origin": "EDI",
-   "destination": "MXP",
    "date": "2026-12-21",
    "status": "delayed",
    "delayMinutes": 46,
