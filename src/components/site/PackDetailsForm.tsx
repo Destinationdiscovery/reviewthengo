@@ -138,7 +138,7 @@ export function detailsFromSearch(search: string): Details {
     delay: pick(q.get("delay"), ["under3", "3to4", "4to6", "3to6", "6to9", "9plus", "unsure"]),
     distance: pick(q.get("distance"), ["short", "medium", "long", "unsure"]),
     size: (pick(q.get("size"), ["large", "small", "unsure"]) || "unsure") as AirlineSize,
-    notice: (pick(q.get("notice"), ["under7", "7to14", "over14", "unsure"]) || "unsure") as Notice,
+    notice: (pick(q.get("notice"), ["atAirport", "under7", "7to14", "over14", "unsure"]) || "unsure") as Notice,
     cause: (pick(q.get("cause"), ["within", "safety", "outside", "unsure"]) || "unsure") as Cause,
     intraRegion: intra as Details["intraRegion"],
     reroute: (pick(q.get("reroute"), ["exception", "none", "unsure"]) || "unsure") as Reroute,
@@ -343,14 +343,17 @@ export default function PackDetailsForm({
             />
             <SelectField<string>
               id="pd-delay"
-              label={d.issue === "bumped"
-                ? "How late did you reach your destination? (required)"
-                : "How late did you arrive at your final destination? (required)"}
+              label={d.issue === "cancel"
+                ? "Were you rerouted? If so, how late did you arrive? (required)"
+                : d.issue === "bumped"
+                  ? "How late did you reach your destination? (required)"
+                  : "How late did you arrive at your final destination? (required)"}
               requiredLabel="How late you arrived"
               placeholder="Choose how late you arrived"
               value={d.delay}
               onChange={(v) => set("delay", v)}
               options={[
+                ...(d.issue === "cancel" ? [{ value: "notravel", label: "Not rerouted / chose a refund, did not travel" }] : []),
                 { value: "under3", label: "Under 3 hours late" },
                 ...(d.issue === "bumped"
                   ? [{ value: "3to6", label: "3 to under 6 hours late" }]
@@ -401,6 +404,7 @@ export default function PackDetailsForm({
                 onChange={(v) => set("notice", v)}
                 options={[
                   { value: "unsure", label: "Not sure" },
+                  { value: "atAirport", label: "At the airport / under 1 hour before" },
                   { value: "under7", label: "Under 7 days" },
                   { value: "7to14", label: "7 to 14 days" },
                   { value: "over14", label: "14 days or more" },

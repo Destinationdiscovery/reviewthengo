@@ -60,6 +60,7 @@ function oneOf<T extends string>(
 const COUNTRIES: readonly Country[] = ["ca", "eu", "uk", "us"];
 const ISSUES: readonly Issue[] = ["delay", "cancel", "bumped"];
 const DELAYS: readonly DelayBand[] = [
+  "notravel",
   "under3",
   "3to4",
   "4to6",
@@ -69,7 +70,7 @@ const DELAYS: readonly DelayBand[] = [
 ];
 const DISTANCES: readonly Distance[] = ["short", "medium", "long"];
 const SIZES: readonly AirlineSize[] = ["large", "small", "unsure"];
-const NOTICES: readonly Notice[] = ["under7", "7to14", "over14", "unsure"];
+const NOTICES: readonly Notice[] = ["atAirport", "under7", "7to14", "over14", "unsure"];
 const CAUSES: readonly Cause[] = ["within", "safety", "outside", "unsure"];
 const REROUTES: readonly Reroute[] = ["exception", "none", "unsure"];
 const US_TRIPS: readonly UsTrip[] = ["domestic", "international", "unsure"];

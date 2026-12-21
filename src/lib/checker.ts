@@ -33,10 +33,16 @@ export type Issue = "delay" | "cancel" | "bumped";
 // "unsure" is the starting value, never a guessed band: no generic
 // defaults. When an unsure answer decides the outcome or the amount,
 // the checker returns "unclear" instead of inventing an answer.
-export type DelayBand = "unsure" | "under3" | "3to4" | "4to6" | "3to6" | "6to9" | "9plus";
+// "notravel" is a cancellation where the traveller was not rerouted or
+// chose a refund: there is no arrival time to ask about. EU/UK pay the
+// full cancellation amount; Canada pays the flat refund minimum.
+export type DelayBand = "unsure" | "notravel" | "under3" | "3to4" | "4to6" | "3to6" | "6to9" | "9plus";
 export type Distance = "unsure" | "short" | "medium" | "long";
 export type AirlineSize = "large" | "small" | "unsure";
-export type Notice = "under7" | "7to14" | "over14" | "unsure";
+// "atAirport" (told at the airport / under 1 hour before) sits inside
+// the under-7-days band for every rule: under 14 days, and the EU/UK
+// rerouting exception uses the under-7-days timing for it.
+export type Notice = "atAirport" | "under7" | "7to14" | "over14" | "unsure";
 export type Cause = "within" | "safety" | "outside" | "unsure";
 export type Reroute = "exception" | "none" | "unsure";
 export type UsTrip = "domestic" | "international" | "unsure";
@@ -207,7 +213,7 @@ function unclearResult(
   };
 }
 
-const CA_AMOUNTS: Record<Exclude<DelayBand, "under3" | "unsure">, [string, string]> = {
+const CA_AMOUNTS: Record<Exclude<DelayBand, "under3" | "unsure" | "notravel">, [string, string]> = {
   "3to4": ["$400", "$125"],
   "4to6": ["$400", "$125"],
   "3to6": ["$400", "$125"],
@@ -216,7 +222,7 @@ const CA_AMOUNTS: Record<Exclude<DelayBand, "under3" | "unsure">, [string, strin
 };
 
 // Numeric mirrors of the string amounts above, for party totals only.
-const CA_AMOUNTS_NUM: Record<Exclude<DelayBand, "under3" | "unsure">, [number, number]> = {
+const CA_AMOUNTS_NUM: Record<Exclude<DelayBand, "under3" | "unsure" | "notravel">, [number, number]> = {
   "3to4": [400, 125],
   "4to6": [400, 125],
   "3to6": [400, 125],
@@ -224,7 +230,7 @@ const CA_AMOUNTS_NUM: Record<Exclude<DelayBand, "under3" | "unsure">, [number, n
   "9plus": [1000, 500],
 };
 
-const CA_DENIED: Record<Exclude<DelayBand, "unsure">, string> = {
+const CA_DENIED: Record<Exclude<DelayBand, "unsure" | "notravel">, string> = {
   under3: "$900",
   "3to4": "$900",
   "4to6": "$900",
@@ -233,7 +239,7 @@ const CA_DENIED: Record<Exclude<DelayBand, "unsure">, string> = {
   "9plus": "$2,400",
 };
 
-const CA_DENIED_NUM: Record<Exclude<DelayBand, "unsure">, number> = {
+const CA_DENIED_NUM: Record<Exclude<DelayBand, "unsure" | "notravel">, number> = {
   under3: 900,
   "3to4": 900,
   "4to6": 900,
@@ -310,11 +316,11 @@ function canada(input: CheckerInput, today: string): CheckerResult {
   if (input.issue === "bumped") {
     return eligibleResult(
       input,
-      CA_DENIED[input.delay as Exclude<DelayBand, "unsure">],
+      CA_DENIED[input.delay as Exclude<DelayBand, "unsure" | "notravel">],
       deadline,
       "You were denied boarding, you checked in on time, and the airline could not get you to your destination on time.",
       nextStep,
-      CA_DENIED_NUM[input.delay as Exclude<DelayBand, "unsure">],
+      CA_DENIED_NUM[input.delay as Exclude<DelayBand, "unsure" | "notravel">],
       "CAD",
     );
   }
@@ -324,7 +330,7 @@ function canada(input: CheckerInput, today: string): CheckerResult {
   if (input.notice === "unsure" || input.notice === undefined) {
     return unclearResult(input, "When the airline informed you of the delay or cancellation. APPR compensation requires notice 14 days or less before departure.", deadline);
   }
-  if (input.acceptedRebooking === false) {
+  if (input.acceptedRebooking === false || input.delay === "notravel") {
     const flat = input.size === "small" ? "$125 (small airline)" : input.size === "large" ? "$400 (large airline)" : "$400 for a large airline, $125 for a small airline";
     return eligibleResult(input, flat, deadline, "The disruption was within the airline's control and not required for safety, you were informed 14 days or less before departure, and you chose a refund instead of rebooking. APPR sets this flat minimum instead of the arrival delay band.", nextStep, input.size === "large" ? 400 : input.size === "small" ? 125 : null, input.size === "unsure" ? null : "CAD");
   }
@@ -335,8 +341,8 @@ function canada(input: CheckerInput, today: string): CheckerResult {
       rerun,
     );
   }
-  const [large, small] = CA_AMOUNTS[input.delay as Exclude<DelayBand, "under3" | "unsure">];
-  const [largeNum, smallNum] = CA_AMOUNTS_NUM[input.delay as Exclude<DelayBand, "under3" | "unsure">];
+  const [large, small] = CA_AMOUNTS[input.delay as Exclude<DelayBand, "under3" | "unsure" | "notravel">];
+  const [largeNum, smallNum] = CA_AMOUNTS_NUM[input.delay as Exclude<DelayBand, "under3" | "unsure" | "notravel">];
   const amount =
     input.size === "large"
       ? `${large} (large airline)`

@@ -298,7 +298,7 @@ function canada(input, today) {
   if (input.notice === "unsure" || input.notice === undefined) {
     return unclearResult(input, "When the airline informed you of the delay or cancellation. APPR compensation requires notice 14 days or less before departure.", deadline);
   }
-  if (input.acceptedRebooking === false) {
+  if (input.acceptedRebooking === false || input.delay === "notravel") {
     const flat = input.size === "small" ? "$125 (small airline)" : input.size === "large" ? "$400 (large airline)" : "$400 for a large airline, $125 for a small airline";
     return eligibleResult(input, flat, deadline, "The disruption was within the airline's control and not required for safety, you were informed 14 days or less before departure, and you chose a refund instead of rebooking. APPR sets this flat minimum instead of the arrival delay band.", nextStep, input.size === "large" ? 400 : input.size === "small" ? 125 : null, input.size === "unsure" ? null : "CAD");
   }
@@ -1224,6 +1224,7 @@ function oneOf(value, allowed, field) {
 var COUNTRIES = ["ca", "eu", "uk", "us"];
 var ISSUES = ["delay", "cancel", "bumped"];
 var DELAYS = [
+  "notravel",
   "under3",
   "3to4",
   "4to6",
@@ -1233,7 +1234,7 @@ var DELAYS = [
 ];
 var DISTANCES = ["short", "medium", "long"];
 var SIZES = ["large", "small", "unsure"];
-var NOTICES = ["under7", "7to14", "over14", "unsure"];
+var NOTICES = ["atAirport", "under7", "7to14", "over14", "unsure"];
 var CAUSES = ["within", "safety", "outside", "unsure"];
 var REROUTES = ["exception", "none", "unsure"];
 var US_TRIPS = ["domestic", "international", "unsure"];

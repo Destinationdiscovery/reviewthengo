@@ -219,7 +219,8 @@ describe("Checker component", () => {
     pickCountry("Canada, APPR");
     setSelect("What happened to your flight? (required)", "cancel");
     setDate("2026-11-01");
-    setSelect("How late did you arrive at your final destination? (required)", "4to6");
+    expect(screen.queryByLabelText("How late did you arrive at your final destination? (required)")).toBeNull();
+    setSelect("What happened after the cancellation? (required)", "4to6");
     setSelect("How much notice did the airline give you? (required)", "under7");
     submit();
     expect(screen.queryByText("Travel insurance help")).toBeNull();
@@ -325,7 +326,7 @@ describe("Checker component", () => {
     try {
       render(<Checker />);
       setSelect("How much notice did the airline give you? (required)", "under7");
-      setSelect("Did rerouting meet the exception times? (required)", "none");
+      setSelect("Were you rerouted? (required)", "none");
       submit();
       const events = gtag.mock.calls
         .filter((c) => c[0] === "event")
@@ -356,5 +357,36 @@ describe("Checker component", () => {
       window.history.pushState({}, "", "/");
       delete (window as unknown as { gtag?: unknown }).gtag;
     }
+  });
+
+  it("Europe cancelled long haul asks no arrival time, reroute choice sets full or half pay", () => {
+    render(<Checker />);
+    pickCountry("Europe, EU261");
+    setSelect("What happened to your flight? (required)", "cancel");
+    setDate("2026-12-18");
+    expect(screen.queryByLabelText("How late did you arrive at your final destination? (required)")).toBeNull();
+    setSelect("Flight distance (required)", "long");
+    setSelect("Were both airports inside the EU?", "no");
+    setSelect("How much notice did the airline give you? (required)", "atAirport");
+    setSelect("Were you rerouted? (required)", "none");
+    submit();
+    expect(screen.getByText(/you may be eligible for 600 euros/)).toBeTruthy();
+    setSelect("Were you rerouted? (required)", "half");
+    submit();
+    expect(screen.getByText(/you may be eligible for 300 euros/)).toBeTruthy();
+  });
+
+  it("Canada cancelled refund path asks no arrival time and pays flat minimum", () => {
+    render(<Checker />);
+    pickCountry("Canada, APPR");
+    setSelect("What happened to your flight? (required)", "cancel");
+    setDate("2026-11-01");
+    expect(screen.queryByLabelText("How late did you arrive at your final destination? (required)")).toBeNull();
+    setSelect("What happened after the cancellation? (required)", "refund");
+    setSelect("Airline size in Canada", "large");
+    setSelect("What cause category did the airline give?", "within");
+    setSelect("How much notice did the airline give you? (required)", "under7");
+    submit();
+    expect(screen.getByText(/you may be eligible for \$400 \(large airline\)/)).toBeTruthy();
   });
 });

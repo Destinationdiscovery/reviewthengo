@@ -444,6 +444,7 @@ function inputFromUrl(fallbackCountry?: Country): {
   const delay = p.get("delay");
   if (
     delay === "unsure" ||
+    delay === "notravel" ||
     delay === "under3" ||
     delay === "3to4" ||
     delay === "4to6" ||
@@ -465,6 +466,7 @@ function inputFromUrl(fallbackCountry?: Country): {
     input.size = size;
   const notice = p.get("notice");
   if (
+    notice === "atAirport" ||
     notice === "under7" ||
     notice === "7to14" ||
     notice === "over14" ||
@@ -602,7 +604,8 @@ export default function Checker({
     const errs: Record<string,string> = {};
     if (!issueChosen) errs['issue'] = "Choose what happened to your flight.";
     if (!input.flightDate) errs['flightDate'] = "Enter your flight date so we can work out your deadline.";
-    if (input.issue !== "bumped" && input.country !== "us" && input.delay === "unsure") errs['delay'] = "Choose how late you arrived, or choose Not sure.";
+    if (input.issue !== "cancel" && input.issue !== "bumped" && input.country !== "us" && input.delay === "unsure") errs['delay'] = "Choose how late you arrived, or choose Not sure.";
+    if (input.country === "ca" && input.issue === "cancel" && input.delay === "unsure") errs['delay'] = "Choose what happened after the cancellation, or choose Not sure.";
     if ((input.country === "eu" || input.country === "uk") && input.issue !== "bumped" && input.distance === "unsure") errs['distance'] = "Choose the flight distance, or choose Not sure.";
     if (input.issue === "cancel" && input.country !== "us" && input.notice === "unsure") errs['notice'] = "Choose how much notice you got, or choose Not sure.";
     if ((input.country === "eu" || input.country === "uk") && input.issue === "cancel" && input.notice !== "over14" && (input.reroute ?? "unsure") === "unsure") errs['reroute'] = "Choose whether rerouting met the exception times, or choose Not sure.";
@@ -611,7 +614,7 @@ export default function Checker({
     // including an explicit Not sure (tracked in chosenUnsure).
     for (const k of Object.keys(errs)) if (chosenUnsure[k]) delete errs[k];
     setFieldErrors(errs);
-    const firstId = errs['issue'] ? "ck-issue" : errs['flightDate'] ? "ck-date" : errs['delay'] ? "ck-delay" : errs['distance'] ? "ck-distance" : errs['notice'] ? "ck-notice" : errs['reroute'] ? "ck-reroute" : null;
+    const firstId = errs['issue'] ? "ck-issue" : errs['flightDate'] ? "ck-date" : errs['delay'] ? (input.country === "ca" && input.issue === "cancel" ? "ck-carefund" : "ck-delay") : errs['distance'] ? "ck-distance" : errs['notice'] ? "ck-notice" : errs['reroute'] ? "ck-reroute" : null;
     if (firstId) {
       trackSiteEvent("checker_validation_error", {
         country: input.country,
@@ -824,7 +827,7 @@ export default function Checker({
               </p>
               <p className="hint">{LOOKBACK[input.country]}</p>
             </div>
-            {input.issue !== "bumped" ? (
+            {input.issue === "cancel" ? null : input.issue !== "bumped" ? (
               <Select<DelayBand | "">
                 id="ck-delay"
                 label="How late did you arrive at your final destination? (required)"
@@ -924,6 +927,7 @@ export default function Checker({
                 options={[
                   { value: "", label: "Choose how much notice you got" },
                   { value: "unsure", label: "Not sure" },
+                  { value: "atAirport", label: "At the airport / under 1 hour before" },
                   { value: "under7", label: "Under 7 days" },
                   { value: "7to14", label: "7 to 14 days" },
                   { value: "over14", label: "14 days or more" },
@@ -938,7 +942,23 @@ export default function Checker({
                 { value: "outside", label: "Outside airline control (for example weather)" },
               ]} hint="APPR compensation depends on this category." />
             ) : null}
-            {input.country === "ca" && input.issue !== "bumped" ? (
+            {input.country === "ca" && input.issue === "cancel" ? (
+              <Select<string> id="ck-carefund" label="What happened after the cancellation? (required)" error={fieldErrors['delay']}
+                value={input.delay === "notravel" ? "refund" : input.acceptedRebooking && input.delay !== "unsure" ? input.delay : chosenUnsure['delay'] ? "unsure" : ""}
+                onChange={(v) => {
+                  if (v === "refund") { set("acceptedRebooking", false); set("delay", "notravel"); }
+                  else if (v === "unsure") { set("acceptedRebooking", null); set("delay", "unsure"); }
+                  else if (v) { set("acceptedRebooking", true); set("delay", v as DelayBand); }
+                }} options={[
+                { value: "", label: "Choose one" },
+                { value: "refund", label: "I chose a refund / did not travel" },
+                { value: "under3", label: "Rebooked, arrived under 3 hours late" },
+                { value: "4to6", label: "Rebooked, arrived 3 to under 6 hours late" },
+                { value: "6to9", label: "Rebooked, arrived 6 to under 9 hours late" },
+                { value: "9plus", label: "Rebooked, arrived 9 hours or more late" },
+                { value: "unsure", label: "Not sure / not decided" },
+              ]} hint="A qualifying refund case pays a flat $400 large / $125 small minimum. If you were rebooked, the amount depends on how late you arrived." />
+            ) : input.country === "ca" && input.issue === "delay" ? (
               <Select<string> id="ck-carefund" label="Did you accept rebooking, or choose a refund?" value={input.acceptedRebooking === null ? "" : input.acceptedRebooking ? "yes" : "no"} onChange={(v) => set("acceptedRebooking", v === "" ? null : v === "yes")} options={[
                 { value: "", label: "Not sure / not decided" }, { value: "yes", label: "Accepted rebooking" }, { value: "no", label: "Chose a refund instead" },
               ]} hint="A qualifying refund case pays a flat $400 large / $125 small minimum." />
@@ -949,12 +969,20 @@ export default function Checker({
               ]} hint="Over 3,500 km wholly inside pays the middle amount, not the top amount." />
             ) : null}
             {(input.country === "eu" || input.country === "uk") && input.issue === "cancel" && input.notice !== "over14" ? (
-              <Select<Reroute | ""> id="ck-reroute" label="Did rerouting meet the exception times? (required)" value={chosenUnsure['reroute'] || (input.reroute ?? "unsure") !== "unsure" ? (input.reroute ?? "unsure") : ""} error={fieldErrors['reroute']} onChange={(v) => { if (v) set("reroute", v); }} options={[
+              <Select<string> id="ck-reroute" label="Were you rerouted? (required)" error={fieldErrors['reroute']}
+                value={input.reroute === "exception" ? "exception" : input.reroute === "none" && input.delay === "3to4" ? "half" : input.reroute === "none" ? "none" : chosenUnsure['reroute'] ? "unsure" : ""}
+                onChange={(v) => {
+                  if (v === "exception") { set("reroute", "exception"); set("delay", "unsure"); }
+                  else if (v === "half") { set("reroute", "none"); set("delay", "3to4"); }
+                  else if (v === "none") { set("reroute", "none"); set("delay", "notravel"); }
+                  else if (v === "unsure") { set("reroute", "unsure"); set("delay", "unsure"); }
+                }} options={[
                 { value: "", label: "Choose one" },
-                { value: "unsure", label: "Not sure / no rerouting offered" },
-                { value: "exception", label: "Yes: 7 to 14 days notice, left no more than 2h early and arrived under 4h late; or under 7 days, left no more than 1h early and arrived under 2h late" },
-                { value: "none", label: "No, rerouting was outside those times or none was offered" },
-              ]} />
+                { value: "none", label: "No rerouting, or rerouted and arrived 4+ hours late" },
+                ...(input.distance === "long" ? [{ value: "half", label: "Rerouted, arrived 3 to under 4 hours late" }] : []),
+                { value: "exception", label: "Rerouted inside the exception times: 7 to 14 days notice, left no more than 2h early and arrived under 4h late; or under 7 days, left no more than 1h early and arrived under 2h late" },
+                { value: "unsure", label: "Not sure" },
+              ]} hint="No arrival-time question for a cancelled flight. This only checks the rerouting exception, and on flights over 3,500 km whether half pay applies." />
             ) : null}
             {input.country === "us" && input.issue === "bumped" ? (<>
               <Select<UsTrip> id="ck-ustrip" label="Domestic or international flight?" value={input.usTrip ?? "unsure"} onChange={(v) => set("usTrip", v)} options={[
