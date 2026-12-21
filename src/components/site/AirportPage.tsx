@@ -30,6 +30,7 @@ import {
 
 export default function AirportPage({ airport }: { airport: LaunchAirport }) {
   const [day, setDay] = useState<BoardDay>(LATEST_DAY);
+  const [status, setStatus] = useState<"delayed" | "cancelled" | "all">("all");
   const name = shortAirportName(airport);
   const rule = regionRule(airport.region);
   const faq = airportFaq(airport);
@@ -55,10 +56,14 @@ export default function AirportPage({ airport }: { airport: LaunchAirport }) {
     };
   }, []);
 
-  const flights = useMemo(
+  const allFlights = useMemo(
     () => flightsForAirport(day, airport.iata),
     [day, airport.iata],
   );
+  const flights =
+    status === "all"
+      ? allFlights
+      : allFlights.filter((f) => f.status === status);
   const counts = useMemo(
     () => airportCounts(day, airport.iata),
     [day, airport.iata],
@@ -72,18 +77,29 @@ export default function AirportPage({ airport }: { airport: LaunchAirport }) {
 
   return (
     <main>
-      <section className="wrap board-first">
+      <section className="wrap board-first" id="flights-today">
+        <p className="hint" aria-label="Breadcrumb">
+          <a href="/">Home</a> / <a href="/flights">Airports</a> /{" "}
+          {airport.city} ({airport.iata})
+        </p>
         <h1>
           {name} ({airport.iata}) Delayed &amp; Cancelled Flights Today
         </h1>
         <p className="board-first-sub">
-          {airport.airport_name}, {airport.city}, {airport.country}. Spot your
-          flight on the daily delayed and cancelled board, then see if you get
-          money back.
+          {airport.airport_name}, {airport.city}, {airport.country}. Latest
+          board: {boardDate}. Spot your flight on the daily delayed and
+          cancelled board, then see if you get money back.
         </p>
         <p className="board-first-money">
-          Delayed 3 hours or more or cancelled? Compensation may apply.{" "}
+          Delayed 3 hours or more or cancelled at {airport.iata}? Under{" "}
+          {rule.ruleName}, {rule.amounts} may apply per passenger.{" "}
           <a href="/claim-checker">Check free</a>
+        </p>
+        <p className="hint" aria-label="On this page">
+          On this page: <a href="#flights-today">Flights today</a> ·{" "}
+          <a href="#what-may-apply">What may apply</a> ·{" "}
+          <a href="#questions">Questions</a> ·{" "}
+          <a href="#other-airports">Other {regionLabel(airport.region)} airports</a>
         </p>
 
         <div className="flight-board">
@@ -93,7 +109,7 @@ export default function AirportPage({ airport }: { airport: LaunchAirport }) {
             <div className="airport-card-shade" />
             <a href="/flights">
               <strong>{name} ({airport.iata})</strong>
-              <span>{weekRangeLabel()}: {week.cancelled} cancelled · {week.delayed} delayed, verified</span>
+              <span>{weekRangeLabel()}: {week.cancelled} cancelled · {week.delayed} delayed departing {airport.iata}, verified. Rows below are the latest board day only.</span>
             </a>
           </div>
           {counts.total > 0 ? (
@@ -103,7 +119,7 @@ export default function AirportPage({ airport }: { airport: LaunchAirport }) {
               {counts.delayed3h > 0
                 ? `, ${counts.delayed3h} of them delayed 3 hours or more`
                 : ""}
-              . Cancelled flights first, then longest delays. Times can change,
+              . Longest delays first, cancelled flights mixed in. Times can change,
               so confirm with your airline.
             </p>
           ) : (
@@ -118,8 +134,41 @@ export default function AirportPage({ airport }: { airport: LaunchAirport }) {
             </p>
           )}
 
+          {counts.total > 0 && (
+            <div className="board-range" role="group" aria-label="Show delayed, cancelled, or all flights">
+              {(
+                [
+                  { key: "delayed", label: `Delayed (${counts.delayed})` },
+                  { key: "cancelled", label: `Cancelled (${counts.cancelled})` },
+                  { key: "all", label: `All (${counts.total})` },
+                ] as const
+              ).map((f) => (
+                <button key={f.key} type="button" aria-pressed={status === f.key}
+                  className={status === f.key ? "search-chip active" : "search-chip"}
+                  onClick={() => setStatus(f.key)}>
+                  {f.label}
+                </button>
+              ))}
+              <span className="board-range-label">
+                Counts: {boardDate} board, departing {airport.iata}
+              </span>
+            </div>
+          )}
           <BoardLegend />
           <BoardFlightList flights={flights} />
+          {counts.total > 0 && flights.length === 0 && (
+            <p>
+              No {status} flights departing {airport.iata} on the {boardDate}{" "}
+              board. <a href="/claim-checker">Check your flight free</a> either
+              way.
+            </p>
+          )}
+          {flights.length > 0 && (
+            <p className="board-note">
+              Showing {flights.length} of {counts.total} flights · {boardDate}{" "}
+              board, departing {airport.iata}.
+            </p>
+          )}
 
           <p className="board-amounts">
             <strong>
@@ -133,7 +182,7 @@ export default function AirportPage({ airport }: { airport: LaunchAirport }) {
         </div>
       </section>
 
-      <section className="band">
+      <section className="band" id="what-may-apply">
         <div className="wrap">
           <h2 className="s">
             What may apply to a {name} flight: {rule.ruleName}
@@ -172,7 +221,7 @@ export default function AirportPage({ airport }: { airport: LaunchAirport }) {
         </div>
       </section>
 
-      <section className="band">
+      <section className="band" id="questions">
         <div className="wrap">
           <h2 className="s">{name} flight questions</h2>
           {faq.map((item) => (
@@ -184,7 +233,7 @@ export default function AirportPage({ airport }: { airport: LaunchAirport }) {
         </div>
       </section>
 
-      <section className="band">
+      <section className="band" id="other-airports">
         <div className="wrap">
           <h2 className="s">
             Delayed and cancelled flights at other {regionLabel(airport.region)}{" "}
@@ -200,7 +249,7 @@ export default function AirportPage({ airport }: { airport: LaunchAirport }) {
                   <a href={airportPath(a)}>
                     <strong>{a.city} ({a.iata})</strong>
                     <span>{shortAirportName(a)} delayed &amp; cancelled flights</span>
-                    <span className="airport-card-counts">{c.total > 0 ? `${c.cancelled} cancelled · ${c.delayed} delayed` : "None listed yet, check anyway"}</span>
+                    <span className="airport-card-counts">{c.total > 0 ? `${c.cancelled} cancelled · ${c.delayed} delayed (${weekRangeLabel().toLowerCase()})` : `None listed ${weekRangeLabel().toLowerCase()}, check anyway`}</span>
                   </a>
                 </li>
               );

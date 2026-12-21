@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkerHrefForFlight, type Flight } from "@/lib/board";
+import { airlineNameForFlight, checkerHrefForFlight, sortFlights, type Flight } from "@/lib/board";
 import { distanceBandForRoute } from "@/lib/airport-coords";
 
 const am4: Flight = {
@@ -43,5 +43,30 @@ describe("board row to checker link", () => {
     expect(distanceBandForRoute("LHR", "ATH")).toBe("medium");
     expect(distanceBandForRoute("CDG", "MEX")).toBe("long");
     expect(distanceBandForRoute("CDG", "XXX")).toBeNull();
+  });
+});
+
+describe("board ordering and airline names", () => {
+  const row = (flight: string, status: Flight["status"], delayMinutes: number | null): Flight => ({
+    region: "US", flight, origin: "DFW", destination: "LAX",
+    date: "2026-12-19", status, delayMinutes,
+  });
+
+  it("surfaces the longest delay first and interleaves cancelled flights", () => {
+    const sorted = sortFlights([
+      row("AA1", "cancelled", null),
+      row("AA2", "delayed", 200),
+      row("AA3", "cancelled", null),
+      row("AA4", "delayed", 1409),
+      row("AA5", "delayed", 400),
+    ]);
+    expect(sorted.map((f) => f.flight)).toEqual(["AA4", "AA1", "AA5", "AA3", "AA2"]);
+  });
+
+  it("names known airlines from the flight prefix and never guesses", () => {
+    expect(airlineNameForFlight("AC181")).toBe("Air Canada");
+    expect(airlineNameForFlight("WS123")).toBe("WestJet");
+    expect(airlineNameForFlight("PD585")).toBe("Porter Airlines");
+    expect(airlineNameForFlight("ZZ999")).toBeNull();
   });
 });

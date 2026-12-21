@@ -1,6 +1,7 @@
 import ClaimPackCTA from "@/components/site/ClaimPackCTA";
 import { createFileRoute } from "@tanstack/react-router";
 import FlightBoard from "@/components/site/FlightBoard";
+import { LATEST_DAY, formatBoardDate } from "@/lib/board";
 import { pageHead } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
 
@@ -14,7 +15,7 @@ export const Route = createFileRoute("/flight-status")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/flight-status",
-      modified: "2026-12-18",
+      modified: LATEST_DAY.date,
       css: toolsCss,
       faq: [
         { q: "Where do I check my flight times?", a: "Use the board above. Pick your departure airport and date to see delayed flights today and cancelled flights today for Europe, the UK, Canada and the USA. If your flight is on the board, check whether compensation applies." },
@@ -34,16 +35,28 @@ function FlightStatusPage() {
   return (
     <main>
       <div className="wrap board-first">
-        <h1>Daily Cancelled And Delayed Flight Tracking</h1>
+        <p className="hint" aria-label="Breadcrumb">
+          <a href="/">Home</a> / Flight status
+        </p>
+        <h1>Flight Status: Latest Delayed And Cancelled Flights</h1>
         <p className="board-first-sub">
-          Check flight times here. Find your flight on today&apos;s delayed
-          flights and cancelled flights board, then check if compensation
-          applies. Pick a departure airport, or a past date in the archive.
+          The full daily board. Latest board: {formatBoardDate(LATEST_DAY.date)}.
+          Search by city, airport code, or flight number, filter Delayed /
+          Cancelled / All, pick a departure airport or region, or open a past
+          date in the archive. Then check if compensation applies.
+        </p>
+        <p className="hint" aria-label="On this page">
+          On this page: <a href="#full-board">Full board</a> ·{" "}
+          <a href="/flights">Airports</a> ·{" "}
+          <a href="/claim-checker">Free checker</a> ·{" "}
+          <a href="#claim-it">Claim it yourself</a>
         </p>
       </div>
-      <div className="wrap" style={{ marginBottom: 48 }}>
-        <FlightBoard />
-        <ClaimPackCTA variant="pair" source="flight-status" />
+      <div className="wrap" id="full-board" style={{ marginBottom: 48 }}>
+        <FlightBoard variant="status" />
+        <div id="claim-it">
+          <ClaimPackCTA variant="pair" source="flight-status" />
+        </div>
       </div>
     </main>
   );

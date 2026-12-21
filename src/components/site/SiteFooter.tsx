@@ -35,6 +35,11 @@ export default function SiteFooter() {
               </a>
             </li>
             <li>
+              <a href="/flights">
+                Airports: delayed and cancelled flights by airport
+              </a>
+            </li>
+            <li>
               <a href="/claim-checker">Flight checker: where did your flight start?</a>
             </li>
             <li>
@@ -71,6 +76,21 @@ export default function SiteFooter() {
             </li>
             <li>
               <a href="/disruption-watch">Disruption watch</a>
+            </li>
+          </ul>
+          <h4 style={{ marginTop: 20 }}>Airlines</h4>
+          <ul>
+            <li>
+              <a href="/air-canada-compensation">Air Canada compensation</a>
+            </li>
+            <li>
+              <a href="/westjet-flight-compensation">WestJet compensation</a>
+            </li>
+            <li>
+              <a href="/porter-flight-compensation">Porter compensation</a>
+            </li>
+            <li>
+              <a href="/diy-vs-claims-company">DIY vs claims company</a>
             </li>
           </ul>
         </div>

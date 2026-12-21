@@ -5,6 +5,8 @@ import {
   BOARD_DATES,
   LAUNCH_AIRPORTS,
   WEEK_FLIGHTS,
+  airlineNameForFlight,
+  airportByCode,
   badgeClass,
   checkerHrefForFlight,
   fmtDelay,
@@ -22,7 +24,13 @@ type Result =
   | { kind: "airport"; key: string; href: string; title: string; sub: string }
   | { kind: "flight"; key: string; href: string; title: string; sub: string; badge: string; badgeText: string };
 
-export default function FlightSearch() {
+export default function FlightSearch({
+  label = "Search by city, airport code, or flight number",
+  hint = "Airport results open that airport page. Flight results open the free checker for that flight.",
+}: {
+  label?: string;
+  hint?: string;
+} = {}) {
   const [query, setQuery] = useState("");
   const [region, setRegion] = useState("All");
   const [date, setDate] = useState("");
@@ -43,7 +51,7 @@ export default function FlightSearch() {
           norm(`${a.city}${a.iata}${a.icao ?? ""}${a.airport_name}${a.country}`).includes(q) ||
           (aliases[q]?.includes(a.iata) ?? false),
       )
-      .slice(0, q ? 6 : 0)
+      .slice(0, q || region !== "All" ? 6 : 0)
       .map((a) => {
         const c = weeklyAirportCounts(a.iata);
         return {
@@ -51,7 +59,7 @@ export default function FlightSearch() {
           key: `a-${a.iata}`,
           href: airportPath(a),
           title: `${a.city} (${a.iata})`,
-          sub: `${shortAirportName(a)} · ${regionLabel(a.region)}${c.total ? ` · ${c.cancelled} cancelled, ${c.delayed} delayed on the board` : ""}`,
+          sub: `${shortAirportName(a)} · ${regionLabel(a.region)}${c.total ? ` · ${c.cancelled} cancelled, ${c.delayed} delayed on the board since ${formatBoardDate(BOARD_DATES[0] ?? "")}` : " · none listed on the board yet, check anyway"}`,
         };
       });
     const flights: Result[] = q
@@ -61,20 +69,25 @@ export default function FlightSearch() {
             norm(`${f.flight}${f.origin}${f.destination}`).includes(q),
           )
           .slice(0, 8)
-          .map((f) => ({
-            kind: "flight" as const,
-            key: `f-${f.flight}-${f.origin}-${f.date}`,
-            href: checkerHrefForFlight(f),
-            title: `${f.flight}  ${f.origin} to ${f.destination}`,
-            sub: `${formatBoardDate(f.date)} · I was on this flight, check free`,
-            badge: badgeClass(f),
-            badgeText: fmtDelay(f.delayMinutes),
-          }))
+          .map((f) => {
+            const airline = airlineNameForFlight(f.flight);
+            const from = airportByCode.get(f.origin);
+            const to = airportByCode.get(f.destination);
+            return {
+              kind: "flight" as const,
+              key: `f-${f.flight}-${f.origin}-${f.date}`,
+              href: checkerHrefForFlight(f),
+              title: `${f.flight}${airline ? ` · ${airline}` : ""}  ${from ? `${from.city} (${f.origin})` : f.origin} to ${to ? `${to.city} (${f.destination})` : f.destination}`,
+              sub: `${formatBoardDate(f.date)} · I was on this flight, check free`,
+              badge: badgeClass(f),
+              badgeText: fmtDelay(f.delayMinutes),
+            };
+          })
       : [];
     return [...flights, ...airports];
   }, [query, region, date]);
 
-  const show = open && query.trim().length > 0;
+  const show = open && (query.trim().length > 0 || region !== "All");
 
   function onKeyDown(e: React.KeyboardEvent) {
     if (e.key === "ArrowDown") {
@@ -95,8 +108,14 @@ export default function FlightSearch() {
   return (
     <div className="flight-search">
       <label className="flight-search-label" htmlFor="flight-search">
-        Search your airport or flight
+        {label}
       </label>
+      <p className="board-note" style={{ marginTop: 0 }}>
+        {hint} Flight results come from the board archive,{" "}
+        {formatBoardDate(BOARD_DATES[0] ?? "")} to{" "}
+        {formatBoardDate(BOARD_DATES[BOARD_DATES.length - 1] ?? "")}. An older
+        flight can still qualify: <a href="/claim-checker">check it free</a>.
+      </p>
       <div className="flight-search-bar">
         <span aria-hidden="true" className="flight-search-icon">⌕</span>
         <input
@@ -122,18 +141,19 @@ export default function FlightSearch() {
           </button>
         )}
       </div>
-      <div className="flight-search-filters" role="group" aria-label="Filter by region">
+      <div className="flight-search-filters" role="group" aria-label="Filter search results by region">
+        <span className="board-range-label">Search region:</span>
         {REGIONS.map((r) => (
           <button key={r} type="button" aria-pressed={region === r}
             className={region === r ? "search-chip active" : "search-chip"}
-            onClick={() => setRegion(r)}>
+            onClick={() => { setRegion(r); setOpen(true); setActive(0); }}>
             {r}
           </button>
         ))}
         <label className="flight-search-date">
-          Date
+          Flight date
           <select value={date} onChange={(e) => setDate(e.target.value)}>
-            <option value="">Any archived date</option>
+            <option value="">Any archived date (flights only)</option>
             {BOARD_DATES.map((d) => (
               <option key={d} value={d}>{formatBoardDate(d)}</option>
             ))}

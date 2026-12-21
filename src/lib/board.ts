@@ -61,15 +61,47 @@ export const badgeClass = (f: Flight) =>
           ? "board-badge board-badge-1h"
           : "board-badge board-badge-under1h";
 
-// Cancelled first, then longest delays: the board order everywhere.
+/* Board order everywhere: longest delays surface first, cancelled flights
+   interleaved with them (delayed, cancelled, delayed, cancelled...) so a
+   capped list never reads as cancelled-only or delayed-only. Within each
+   status, longest delay first; cancelled rows keep their board order. */
 export function sortFlights(flights: Flight[]): Flight[] {
-  return [...flights].sort((a, b) =>
-    a.status === b.status
-      ? (b.delayMinutes ?? 0) - (a.delayMinutes ?? 0)
-      : a.status === "cancelled"
-        ? -1
-        : 1,
-  );
+  const delayed = flights
+    .filter((f) => f.status === "delayed")
+    .sort((a, b) => (b.delayMinutes ?? 0) - (a.delayMinutes ?? 0));
+  const cancelled = flights.filter((f) => f.status === "cancelled");
+  const out: Flight[] = [];
+  for (let i = 0; i < Math.max(delayed.length, cancelled.length); i++) {
+    const d = delayed[i]; if (d) out.push(d);
+    const c = cancelled[i]; if (c) out.push(c);
+  }
+  return out;
+}
+
+/* Airline name from the flight-number prefix, for the carriers that
+   actually appear on the board. Unknown prefixes return null and the row
+   shows the flight number alone, never a guessed airline. */
+const AIRLINE_NAMES: Record<string, string> = {
+  AA: "American Airlines", AC: "Air Canada", AF: "Air France",
+  AM: "Aeromexico", AS: "Alaska Airlines", AZ: "ITA Airways",
+  B6: "JetBlue", BA: "British Airways", CA: "Air China",
+  CM: "Copa Airlines", DE: "Condor", DL: "Delta", EK: "Emirates",
+  EN: "Air Dolomiti", F9: "Frontier Airlines", FI: "Icelandair",
+  FR: "Ryanair", HV: "Transavia", I2: "Iberia Express", IB: "Iberia",
+  KL: "KLM", LH: "Lufthansa", LO: "LOT Polish Airlines",
+  LX: "SWISS", MQ: "Envoy Air", OH: "PSA Airlines",
+  OO: "SkyWest Airlines", OS: "Austrian Airlines", PD: "Porter Airlines",
+  QK: "Jazz Aviation", RK: "Ryanair UK", RV: "Air Canada Rouge",
+  SK: "SAS", TO: "Transavia France", TP: "TAP Air Portugal",
+  U2: "easyJet", UA: "United Airlines", UL: "SriLankan Airlines",
+  V7: "Volotea", VS: "Virgin Atlantic", VY: "Vueling",
+  W6: "Wizz Air", WN: "Southwest Airlines", WS: "WestJet",
+  YW: "Air Nostrum", "9E": "Endeavor Air",
+};
+
+export function airlineNameForFlight(flight: string): string | null {
+  const prefix = flight.match(/^[A-Z0-9]{2}/)?.[0];
+  return prefix ? (AIRLINE_NAMES[prefix] ?? null) : null;
 }
 
 export function flightsForAirport(day: BoardDay, iata: string): Flight[] {

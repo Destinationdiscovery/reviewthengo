@@ -57,15 +57,17 @@ describe("airport pages", () => {
     }
   });
 
-  it("filters board rows to the departure airport, cancelled first", () => {
+  it("filters board rows to the departure airport, longest delay first", () => {
     for (const airport of LAUNCH_AIRPORTS) {
       const rows = flightsForAirport(LATEST_DAY, airport.iata);
       expect(rows.every((f) => f.origin === airport.iata)).toBe(true);
-      const firstDelayed = rows.findIndex((f) => f.status === "delayed");
-      const lastCancelled = rows.map((f) => f.status).lastIndexOf("cancelled");
-      if (firstDelayed >= 0 && lastCancelled >= 0) {
-        expect(lastCancelled).toBeLessThan(firstDelayed);
-      }
+      // Delayed rows are longest-first and interleaved with cancelled rows,
+      // so a capped list shows both kinds (Dec 20, 2026 board fix).
+      const delays = rows
+        .filter((f) => f.status === "delayed")
+        .map((f) => f.delayMinutes ?? 0);
+      expect(delays).toEqual([...delays].sort((a, b) => b - a));
+      if (delays.length > 0) expect(rows[0]?.status).toBe("delayed");
     }
   });
 });

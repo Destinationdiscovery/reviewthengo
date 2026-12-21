@@ -54,24 +54,31 @@ function Home() {
   return (
     <main>
       <section className="wrap board-first" id="flight-board">
-        <h1>Daily Cancelled And Delayed Flight Tracking</h1>
+        <h1>Delayed Or Cancelled? You May Be Owed Money Back</h1>
         <p className="board-first-sub">
-          Find your flight. Check flight times and flight status for delayed
-          flights today and cancelled flights today in Europe, the UK, Canada
-          and the USA.
+          Find your flight on the latest daily board of delayed and cancelled
+          flights in Europe, the UK, Canada and the USA, then check free if
+          compensation applies. Daily cancelled and delayed flight tracking,
+          with the money part nobody at the airport tells you.
         </p>
         <p className="board-first-money">
-          See if you get money back. <a href="#checker">Check free</a>
+          Delayed 3 hours or more, cancelled, or bumped? The rule may set up
+          to EUR 600 in Europe, GBP 520 in the UK, CAD 1,000 in Canada, or
+          USD 2,150 in the USA if bumped, per passenger.{" "}
+          <a href="#checker">Check free</a>
         </p>
-        <FlightBoard />
+        <p className="hint" aria-label="On this page">
+          On this page: <a href="#flight-board">Latest board</a> ·{" "}
+          <a href="#meal-voucher">More than a meal voucher</a> ·{" "}
+          <a href="#checker">Free checker</a> ·{" "}
+          <a href="#how-it-works">How it works</a> ·{" "}
+          <a href="#faq">Questions</a>
+        </p>
+        <FlightBoard variant="home" />
         <p className="hint">
-          Looking for an older flight, or the full board?{" "}
-          <a href="/flight-status">
-            Open flight status: delayed and cancelled flights
-          </a>
-          . Your flight may still qualify even if it is not on the board.{" "}
-          <a href="#checker">Check it free.</a> Free, about 2 minutes. No
-          email, no account.
+          Looking for an older flight? Your flight may still qualify even if
+          it is not on the board. <a href="#checker">Check it free.</a> Free,
+          about 2 minutes. No email, no account.
         </p>
       </section>
 
