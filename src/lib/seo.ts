@@ -9,7 +9,7 @@ export const SITE_DESCRIPTION =
   "Track delayed and cancelled flights today, then check if you qualify for compensation (EU, UK, Canada & US). Free 2-minute check, no account required.";
 export const OG_IMAGE = `${SITE_URL}/og-image-2026.jpg`;
 export const OG_IMAGE_ALT =
-  "ReviewThenGo: Daily Cancelled And Delayed Flight Tracking. See if you get money back. Check free at reviewthengo.com.";
+  "ReviewThenGo: Daily Cancelled And Delayed Flight Tracking. Was your flight delayed or cancelled? Check if you are owed money free at ReviewThenGo.com.";
 
 export type Crumb = { name: string; path: string };
 export type FaqLike = { q: string; a: string };
