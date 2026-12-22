@@ -5,7 +5,7 @@ import toolsCss from "../tools.css?url";
 
 const TITLE = "Porter Flight Compensation | ReviewThenGo";
 const DESCRIPTION =
-  "Porter Airlines compensation in Canada: tentative pilot agreement reached Dec 17, 2026, no disruption expected, and how to file a claim.";
+  "Porter Airlines compensation in Canada: tentative pilot agreement reached Dec 16, 2026, no disruption expected, and how to file a claim.";
 
 const PORTER_CLAIMS_URL =
   "https://www.flyporter.com/en-ca/customer-service/help-contact/claims";
@@ -13,11 +13,11 @@ const PORTER_CLAIMS_URL =
 const FAQ = [
   {
     q: "What happens to my flight if Porter goes on strike?",
-    a: "Right now, nothing changes. Porter and its pilots reached a tentative agreement on Dec 17, 2026, Porter said no disruption to flights is expected, and ratification is pending. If a strike ever did cancel your flight, Porter would have to rebook you free on its next available flight, or a partner airline's, leaving within 48 hours, or refund the unused part of your ticket if it cannot. No cash compensation is owed for a strike cancellation.",
+    a: "Right now, nothing changes. Porter and its pilots reached a tentative agreement on Dec 16, 2026, Porter said no disruption to flights is expected, and ratification is pending. If a strike ever did cancel your flight, Porter would have to rebook you free on its next available flight, or a partner airline's, leaving within 48 hours, or refund the unused part of your ticket if it cannot. No cash compensation is owed for a strike cancellation.",
   },
   {
     q: "Is Porter on strike?",
-    a: "No. Porter and its pilots, represented by ALPA, reached a tentative collective agreement on Dec 17, 2026, and Porter said there will be no disruption to flights. Ratification is pending.",
+    a: "No. Porter and its pilots, represented by ALPA, reached a tentative collective agreement on Dec 16, 2026, and Porter said there will be no disruption to flights. Ratification is pending.",
   },
   {
     q: "If Porter cancels my flight because of a strike, do I get compensation?",
@@ -47,7 +47,7 @@ export const Route = createFileRoute("/porter-flight-compensation")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/porter-flight-compensation",
-      modified: "2026-12-21",
+      modified: "2026-12-22",
       css: toolsCss,
       crumbs: [
         { name: "Home", path: "/" },
@@ -68,7 +68,7 @@ function PorterFlightCompensation() {
           Porter is a large airline under Canada&apos;s passenger protection
           rules, so the large-airline amounts apply on flights to,
           from and within Canada. Porter and ALPA reached a tentative
-          agreement on Dec 17, 2026, so no strike disruption is expected;
+          agreement on Dec 16, 2026, so no strike disruption is expected;
           ratification is pending.
         </p>
         <p>
@@ -78,7 +78,7 @@ function PorterFlightCompensation() {
           page covers Canada flights.
         </p>
         <p className="hint">
-          Tentative agreement, checked Dec 18, 2026: Porter and ALPA reached a tentative collective agreement on Dec 17, 2026, with no disruption to flights expected. Ratification is pending.
+          Tentative agreement, checked Dec 22, 2026: Porter and ALPA reached a tentative collective agreement on Dec 16, 2026, with no disruption to flights expected. Ratification is pending.
         </p>
       </div>
       <div className="wrap">
@@ -114,10 +114,24 @@ function PorterFlightCompensation() {
               <tr>
                 <td>Dec 14, 2026</td>
                 <td>
-                  Earliest a legal strike could begin, and only if at least 72
-                  hours of strike notice has been given first. That notice is
-                  your warning: a strike cannot legally start overnight with no
-                  notice.
+                  Pilots served 72-hour strike notice in the evening. A strike
+                  cannot legally start overnight with no notice, that notice
+                  is your warning.
+                </td>
+              </tr>
+              <tr>
+                <td>Dec 16, 2026</td>
+                <td>
+                  Tentative agreement reached, checked Dec 22, 2026. Porter
+                  said no flights were cancelled and all flights will operate
+                  as scheduled. Ratification vote pending in the coming weeks.
+                </td>
+              </tr>
+              <tr>
+                <td>Dec 17, 2026</td>
+                <td>
+                  Earliest the strike could have begun. It did not, because
+                  the tentative agreement came first.
                 </td>
               </tr>
             </tbody>
@@ -272,6 +286,13 @@ function PorterFlightCompensation() {
           </a>
         </div>
 
+        <p>
+          Any airline, any country:{" "}
+          <a href="/airline-strike-flight-cancelled">
+            what happens to your flight if the airline goes on strike
+          </a>
+          .
+        </p>
         <ClaimPackCTA variant="pair" source="porter-flight-compensation" />
         <h2 className="s">Common questions.</h2>
         <div className="faq">
@@ -284,7 +305,7 @@ function PorterFlightCompensation() {
         </div>
 
         <p className="hint">
-          Amounts checked Dec 18, 2026. Amounts at the{" "}
+          Amounts checked Dec 22, 2026. Amounts at the{" "}
           <a href="https://protection-passager-passenger.otc-cta.gc.ca/en/refunds-and-compensation/flight-delays-cancellations-rebooking-refunds-compensation">
             Canadian Transportation Agency
           </a>

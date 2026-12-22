@@ -37,7 +37,7 @@ export const Route = createFileRoute("/christmas-flight-disruption")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/christmas-flight-disruption",
-      modified: "2026-12-21",
+      modified: "2026-12-22",
       css: toolsCss,
       crumbs: [
         { name: "Home", path: "/" },
@@ -267,6 +267,7 @@ function ChristmasFlightDisruption() {
 
         <h2 className="s">Check your airline and airport.</h2>
         <p>Airline pages: <a href="/porter-flight-compensation">Porter</a>, <a href="/westjet-flight-compensation">WestJet</a>, <a href="/air-canada-compensation">Air Canada</a>, <a href="/ryanair-flight-compensation">Ryanair</a>, <a href="/easyjet-flight-compensation">easyJet</a>, <a href="/british-airways-flight-compensation">British Airways</a>, <a href="/american-airlines-flight-compensation">American Airlines</a>, <a href="/delta-flight-compensation">Delta</a> and <a href="/united-flight-compensation">United</a>. Airport pages: <a href="/flights">delayed and cancelled flights by airport</a>, including <a href="/flights/toronto-pearson-yyz">Toronto Pearson</a> and <a href="/flights/london-heathrow-lhr">London Heathrow</a>.</p>
+        <p>Strike announced? <a href="/airline-strike-flight-cancelled">What happens to your flight if the airline goes on strike</a>, and do not cancel yourself first.</p>
         <ClaimPackCTA variant="pair" source="christmas-flight-disruption" />
         <h2 className="s">Common questions.</h2>
         <div className="faq">

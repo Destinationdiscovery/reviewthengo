@@ -14,6 +14,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AirCanadaCompensationRouteImport } from './routes/air-canada-compensation'
 import { Route as AirFranceFlightCompensationRouteImport } from './routes/air-france-flight-compensation'
+import { Route as AirlineStrikeFlightCancelledRouteImport } from './routes/airline-strike-flight-cancelled'
 import { Route as AmericanAirlinesFlightCompensationRouteImport } from './routes/american-airlines-flight-compensation'
 import { Route as ArticlesRouteImport } from './routes/articles'
 import { Route as BeforeYouFlyRouteImport } from './routes/before-you-fly'
@@ -82,6 +83,12 @@ const AirFranceFlightCompensationRoute =
   AirFranceFlightCompensationRouteImport.update({
     id: '/air-france-flight-compensation',
     path: '/air-france-flight-compensation',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AirlineStrikeFlightCancelledRoute =
+  AirlineStrikeFlightCancelledRouteImport.update({
+    id: '/airline-strike-flight-cancelled',
+    path: '/airline-strike-flight-cancelled',
     getParentRoute: () => rootRouteImport,
   } as any)
 const AmericanAirlinesFlightCompensationRoute =
@@ -325,6 +332,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRoute
   '/air-canada-compensation': typeof AirCanadaCompensationRoute
   '/air-france-flight-compensation': typeof AirFranceFlightCompensationRoute
+  '/airline-strike-flight-cancelled': typeof AirlineStrikeFlightCancelledRoute
   '/american-airlines-flight-compensation': typeof AmericanAirlinesFlightCompensationRoute
   '/articles': typeof ArticlesRouteWithChildren
   '/before-you-fly': typeof BeforeYouFlyRoute
@@ -375,6 +383,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminRoute
   '/air-canada-compensation': typeof AirCanadaCompensationRoute
   '/air-france-flight-compensation': typeof AirFranceFlightCompensationRoute
+  '/airline-strike-flight-cancelled': typeof AirlineStrikeFlightCancelledRoute
   '/american-airlines-flight-compensation': typeof AmericanAirlinesFlightCompensationRoute
   '/articles': typeof ArticlesRouteWithChildren
   '/before-you-fly': typeof BeforeYouFlyRoute
@@ -426,6 +435,7 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/air-canada-compensation': typeof AirCanadaCompensationRoute
   '/air-france-flight-compensation': typeof AirFranceFlightCompensationRoute
+  '/airline-strike-flight-cancelled': typeof AirlineStrikeFlightCancelledRoute
   '/american-airlines-flight-compensation': typeof AmericanAirlinesFlightCompensationRoute
   '/articles': typeof ArticlesRouteWithChildren
   '/before-you-fly': typeof BeforeYouFlyRoute
@@ -478,6 +488,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/air-canada-compensation'
     | '/air-france-flight-compensation'
+    | '/airline-strike-flight-cancelled'
     | '/american-airlines-flight-compensation'
     | '/articles'
     | '/before-you-fly'
@@ -528,6 +539,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/air-canada-compensation'
     | '/air-france-flight-compensation'
+    | '/airline-strike-flight-cancelled'
     | '/american-airlines-flight-compensation'
     | '/articles'
     | '/before-you-fly'
@@ -578,6 +590,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/air-canada-compensation'
     | '/air-france-flight-compensation'
+    | '/airline-strike-flight-cancelled'
     | '/american-airlines-flight-compensation'
     | '/articles'
     | '/before-you-fly'
@@ -629,6 +642,7 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   AirCanadaCompensationRoute: typeof AirCanadaCompensationRoute
   AirFranceFlightCompensationRoute: typeof AirFranceFlightCompensationRoute
+  AirlineStrikeFlightCancelledRoute: typeof AirlineStrikeFlightCancelledRoute
   AmericanAirlinesFlightCompensationRoute: typeof AmericanAirlinesFlightCompensationRoute
   ArticlesRoute: typeof ArticlesRouteWithChildren
   BeforeYouFlyRoute: typeof BeforeYouFlyRoute
@@ -708,6 +722,13 @@ declare module '@tanstack/react-router' {
       path: '/air-france-flight-compensation'
       fullPath: '/air-france-flight-compensation'
       preLoaderRoute: typeof AirFranceFlightCompensationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/airline-strike-flight-cancelled': {
+      id: '/airline-strike-flight-cancelled'
+      path: '/airline-strike-flight-cancelled'
+      fullPath: '/airline-strike-flight-cancelled'
+      preLoaderRoute: typeof AirlineStrikeFlightCancelledRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/american-airlines-flight-compensation': {
@@ -1032,6 +1053,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRoute,
   AirCanadaCompensationRoute: AirCanadaCompensationRoute,
   AirFranceFlightCompensationRoute: AirFranceFlightCompensationRoute,
+  AirlineStrikeFlightCancelledRoute: AirlineStrikeFlightCancelledRoute,
   AmericanAirlinesFlightCompensationRoute:
     AmericanAirlinesFlightCompensationRoute,
   ArticlesRoute: ArticlesRouteWithChildren,

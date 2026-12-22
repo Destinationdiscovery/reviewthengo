@@ -74,6 +74,11 @@ export default function SiteFooter() {
               </a>
             </li>
             <li>
+              <a href="/airline-strike-flight-cancelled">
+                Airline strike: what happens to your flight?
+              </a>
+            </li>
+            <li>
               <a href="/disruption-watch">Disruption watch</a>
             </li>
           </ul>
