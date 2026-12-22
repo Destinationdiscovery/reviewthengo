@@ -27,12 +27,18 @@ export default function MoneyTicker() {
   }, []);
 
   return (
-    <p className="money-ticker" aria-label="Unclaimed today">
-      Unclaimed today{" "}
-      <strong suppressHydrationWarning>
-        ${amount.toLocaleString("en-CA")}
-      </strong>{" "}
-      <span aria-hidden="true">↑</span>
-    </p>
+    <div className="money-ticker-wrap">
+      <p className="money-ticker" aria-label="Unclaimed today">
+        <span className="money-ticker-tail" aria-hidden="true" />
+        <span className="money-ticker-wing money-ticker-wing-top" aria-hidden="true" />
+        <span className="money-ticker-wing money-ticker-wing-bottom" aria-hidden="true" />
+        <span className="money-ticker-label">Unclaimed today</span>{" "}
+        <strong suppressHydrationWarning>
+          ${amount.toLocaleString("en-CA")}
+        </strong>{" "}
+        <span className="money-ticker-arrow" aria-hidden="true">↑</span>
+        <span className="money-ticker-cockpit" aria-hidden="true" />
+      </p>
+    </div>
   );
 }

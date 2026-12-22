@@ -385,9 +385,25 @@ details p { margin-top: 10px; }
 .board-first h1 { font-size: clamp(34px, 6vw, 64px); margin: 0 0 10px; max-width: 18em; }
 .board-first-sub { font-size: 18px; color: var(--muted); margin: 0 0 10px; max-width: 42em; }
 .board-first-money { font-size: 19px; font-weight: 700; margin: 0 0 20px; }
-/* slim money ticker pill under headline */
-.money-ticker { display: inline-flex; align-items: baseline; gap: 6px; background: #0b1f3a; color: #fff; border-radius: 999px; padding: 7px 16px; font-size: 16px; font-weight: 700; margin: 2px 0 14px; }
-.money-ticker strong { color: #fbbf24; font-variant-numeric: tabular-nums; }
+/* centred jet money ticker under headline */
+.money-ticker-wrap { display: flex; justify-content: center; width: 100%; box-sizing: border-box; padding: 22px 18px 24px; margin: 0 auto 10px; }
+.money-ticker { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; gap: clamp(7px, 1.6vw, 14px); width: min(820px, 100%); box-sizing: border-box; color: #fff; padding: clamp(17px, 3vw, 25px) clamp(42px, 8vw, 86px) clamp(17px, 3vw, 25px) clamp(34px, 6vw, 64px); font-size: clamp(20px, 4.4vw, 36px); line-height: 1; font-weight: 800; letter-spacing: -.02em; margin: 0; text-align: center; white-space: nowrap; filter: drop-shadow(0 10px 18px rgba(11,31,58,.22)); }
+.money-ticker::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, #17406f 0%, #0b1f3a 52%, #07162b 100%); clip-path: polygon(1% 24%, 7% 8%, 76% 2%, 94% 20%, 100% 50%, 94% 80%, 76% 98%, 7% 92%, 1% 76%); }
+.money-ticker::after { content: ""; position: absolute; left: 9%; right: 13%; top: 17%; height: 5px; border-radius: 999px; background: repeating-linear-gradient(90deg, rgba(186,230,253,.95) 0 9px, transparent 9px 22px); opacity: .75; }
+.money-ticker-label, .money-ticker strong, .money-ticker-arrow { position: relative; z-index: 2; }
+.money-ticker strong { color: #fbbf24; font-variant-numeric: tabular-nums; font-size: 1.12em; }
+.money-ticker-arrow { color: #fbbf24; }
+.money-ticker-tail { position: absolute; z-index: -2; left: 1.5%; top: -24px; width: clamp(42px, 8vw, 72px); height: clamp(48px, 8vw, 74px); background: #c62828; clip-path: polygon(58% 0, 100% 72%, 72% 100%, 8% 100%, 28% 42%); transform: rotate(-7deg); }
+.money-ticker-wing { position: absolute; z-index: -2; left: 39%; width: clamp(92px, 18vw, 168px); height: clamp(28px, 5vw, 46px); background: linear-gradient(90deg, #12365f, #07162b); }
+.money-ticker-wing-top { top: -19px; clip-path: polygon(18% 100%, 72% 0, 100% 0, 58% 100%); transform: rotate(-4deg); }
+.money-ticker-wing-bottom { bottom: -19px; clip-path: polygon(18% 0, 58% 0, 100% 100%, 72% 100%); transform: rotate(4deg); }
+.money-ticker-cockpit { position: absolute; z-index: 1; right: 7.5%; top: 31%; width: clamp(24px, 5vw, 46px); height: clamp(8px, 1.6vw, 14px); border-radius: 999px 999px 4px 4px; background: #bae6fd; transform: rotate(7deg); opacity: .95; }
+@media (max-width: 520px) {
+  .money-ticker-wrap { padding: 18px 4px 20px; }
+  .money-ticker { font-size: clamp(17px, 5.4vw, 23px); padding-left: 26px; padding-right: 34px; }
+  .money-ticker-tail { top: -17px; }
+  .money-ticker-wing { left: 36%; }
+}
 .board-first-money a { color: var(--accent); text-underline-offset: 3px; }
 .flight-board .board-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .flight-board .board-stat { position: relative; border-radius: 10px; overflow: hidden; min-height: 118px; color: #fff; }
