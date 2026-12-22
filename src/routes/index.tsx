@@ -4,7 +4,6 @@ import Checker from "@/components/site/Checker";
 import FlightBoard from "@/components/site/FlightBoard";
 import MoneyTicker from "@/components/site/MoneyTicker";
 import { pageHead, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/seo";
-import ExplainerVideo from "@/components/site/ExplainerVideo";
 import toolsCss from "../tools.css?url";
 import { isClaimPackCheckoutVisible } from "@/lib/stripe";
 
@@ -56,7 +55,7 @@ export const Route = createFileRoute("/")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/",
-      modified: "2026-12-21",
+      modified: "2026-12-22",
       css: toolsCss,
       faq: FAQ,
     }),
@@ -274,25 +273,6 @@ function Home() {
         </div>
       </section>
 
-      <section className="band" id="watch">
-        <div className="wrap">
-          <ExplainerVideo
-            heading="Watch: my flight was cancelled, what happens now"
-            src="/videos/my-flight-was-cancelled.mp4"
-            poster="/videos/my-flight-was-cancelled-poster.jpg"
-            label="Video: my flight was cancelled, what happens now"
-            durationText="48 seconds"
-            transcript="My flight was cancelled. What happens now? First, do not just walk away, and do not rebook yourself before you ask. In Canada, the airline usually has to offer you a choice. Rebooking on the next available flight, even on another airline in some cases, or a refund if you no longer want to travel. Do not accept a voucher before you know your options, because a voucher can be worth less than cash. Ask about meals, a hotel, and transport if you are stuck overnight. Compensation may also apply, depending on why it was cancelled and how late you finally arrive. Keep your boarding pass, receipts, screenshots, and every message from the airline. Then check your flight free at ReviewThenGo.com. It takes about a minute, and it tells you your deadline."
-          />
-          <p className="hint" style={{ textAlign: "center" }}>
-            The video uses a Canada example. The board and checker cover Europe, the UK, Canada and the USA.{" "}
-            <a href="/do-i-get-money-back-delayed-flight">
-              do I get money back for a delayed flight
-            </a>{" "}
-.
-          </p>
-        </div>
-      </section>
 
       <section className="band" id="claim-it">
         <div className="wrap">
