@@ -141,7 +141,7 @@ export default function FlightBoard({
   return (
     <section className="flight-board" aria-label="Daily cancelled and delayed flight tracking">
       <FlightSearch />
-      <BoardAmounts />
+      {variant !== "home" && <BoardAmounts />}
 
       <div className="board-range" role="group" aria-label="Show delayed, cancelled, or all flights" style={{ marginTop: 16 }}>
         {STATUS_FILTERS.map((f) => (
