@@ -12,6 +12,10 @@ const PORTER_CLAIMS_URL =
 
 const FAQ = [
   {
+    q: "What happens to my flight if Porter goes on strike?",
+    a: "Right now, nothing changes. Porter and its pilots reached a tentative agreement on Dec 17, 2026, Porter said no disruption to flights is expected, and ratification is pending. If a strike ever did cancel your flight, Porter would have to rebook you free on its next available flight, or a partner airline's, leaving within 48 hours, or refund the unused part of your ticket if it cannot. No cash compensation is owed for a strike cancellation.",
+  },
+  {
     q: "Is Porter on strike?",
     a: "No. Porter and its pilots, represented by ALPA, reached a tentative collective agreement on Dec 17, 2026, and Porter said there will be no disruption to flights. Ratification is pending.",
   },
@@ -43,7 +47,7 @@ export const Route = createFileRoute("/porter-flight-compensation")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/porter-flight-compensation",
-      modified: "2026-12-12",
+      modified: "2026-12-21",
       css: toolsCss,
       crumbs: [
         { name: "Home", path: "/" },
@@ -130,7 +134,7 @@ function PorterFlightCompensation() {
           disruptions as they happen.
         </p>
 
-        <h2 className="s">If a strike cancels your Porter flight.</h2>
+        <h2 className="s">What happens to your flight if Porter goes on strike.</h2>
         <p>
           Under the APPR, a labour disruption at the airline is a situation
           outside the airline&apos;s control. That one category decides the

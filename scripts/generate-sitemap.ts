@@ -32,7 +32,7 @@ const PAGES: { path: string; lastmod: string }[] = [
   // listed after the global board, checker and guide pages.
   { path: "/air-canada-compensation", lastmod: "2026-12-18" },
   { path: "/westjet-flight-compensation", lastmod: "2026-12-18" },
-  { path: "/porter-flight-compensation", lastmod: "2026-12-18" },
+  { path: "/porter-flight-compensation", lastmod: "2026-12-21" },
   { path: "/ryanair-flight-compensation", lastmod: "2026-12-21" },
   { path: "/easyjet-flight-compensation", lastmod: "2026-12-21" },
   { path: "/british-airways-flight-compensation", lastmod: "2026-12-21" },
