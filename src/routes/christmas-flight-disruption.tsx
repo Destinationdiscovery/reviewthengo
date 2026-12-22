@@ -1,4 +1,5 @@
 import ClaimPackCTA from "@/components/site/ClaimPackCTA";
+import MoneyTicker from "@/components/site/MoneyTicker";
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
@@ -56,6 +57,7 @@ function ChristmasFlightDisruption() {
       <div className="wrap toolhead">
         <p className="eyebrow">Delayed and cancelled flights today</p>
         <h1>Christmas Flight Delayed Or Cancelled? The Playbook.</h1>
+        <MoneyTicker />
         <p className="lede">
           Full flights, winter weather and tight connections make Christmas the
           hardest week of the year to get rebooked, wherever your flight

@@ -385,6 +385,9 @@ details p { margin-top: 10px; }
 .board-first h1 { font-size: clamp(34px, 6vw, 64px); margin: 0 0 10px; max-width: 18em; }
 .board-first-sub { font-size: 18px; color: var(--muted); margin: 0 0 10px; max-width: 42em; }
 .board-first-money { font-size: 19px; font-weight: 700; margin: 0 0 20px; }
+/* slim money ticker pill under headline */
+.money-ticker { display: inline-flex; align-items: baseline; gap: 6px; background: #0b1f3a; color: #fff; border-radius: 999px; padding: 7px 16px; font-size: 16px; font-weight: 700; margin: 2px 0 14px; }
+.money-ticker strong { color: #fbbf24; font-variant-numeric: tabular-nums; }
 .board-first-money a { color: var(--accent); text-underline-offset: 3px; }
 .flight-board .board-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .flight-board .board-stat { position: relative; border-radius: 10px; overflow: hidden; min-height: 118px; color: #fff; }

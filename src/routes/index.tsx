@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import ClaimPackCTA from "@/components/site/ClaimPackCTA";
 import Checker from "@/components/site/Checker";
 import FlightBoard from "@/components/site/FlightBoard";
+import MoneyTicker from "@/components/site/MoneyTicker";
 import { pageHead, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/seo";
 import ExplainerVideo from "@/components/site/ExplainerVideo";
 import toolsCss from "../tools.css?url";
@@ -67,6 +68,7 @@ function Home() {
     <main>
       <section className="wrap board-first" id="flight-board">
         <h1>Check If You Are Owed Money From The Airlines</h1>
+        <MoneyTicker />
         <p className="board-first-sub">
           Use the checker and guides to get back the money you may be owed.
         </p>
