@@ -3,9 +3,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
 
-const TITLE = "Porter Flight Compensation | ReviewThenGo";
+const TITLE = "Porter Flight Delay Compensation | ReviewThenGo";
 const DESCRIPTION =
-  "Porter Airlines compensation in Canada: tentative pilot agreement reached Dec 16, 2026, no disruption expected, and how to file a claim.";
+  "Porter delayed or cancelled? Canada amounts CAD 400, 700 or 1,000, strike rebooking or refund, filing steps and deadline. Check free.";
 
 const PORTER_CLAIMS_URL =
   "https://www.flyporter.com/en-ca/customer-service/help-contact/claims";
@@ -21,11 +21,11 @@ const FAQ = [
   },
   {
     q: "If Porter cancels my flight because of a strike, do I get compensation?",
-    a: "No cash compensation. Under Canada's APPR, a labour disruption at the airline is outside the airline's control, so the CAD 400 to CAD 1,000 compensation amounts do not apply to a strike cancellation. What does apply is rebooking or a refund: Porter must rebook you on its next available flight, or a partner airline's, leaving within 48 hours of your original departure time. If it cannot, you choose a refund of the unused part of your ticket or alternate travel on any airline at no extra cost. Meals and a hotel are not required by the APPR for a disruption outside the airline's control.",
+    a: "No cash compensation. In Canada, a labour disruption at the airline is outside the airline's control, so the CAD 400 to CAD 1,000 compensation amounts do not apply to a strike cancellation. What does apply is rebooking or a refund: Porter must rebook you on its next available flight, or a partner airline's, leaving within 48 hours of your original departure time. If it cannot, you choose a refund of the unused part of your ticket or alternate travel on any airline at no extra cost. Meals and a hotel are not required by the Canada rule for a disruption outside the airline's control.",
   },
   {
     q: "How much compensation does Porter pay for a delayed or cancelled flight?",
-    a: "Porter is a large airline under the APPR, so for a delay or cancellation within Porter's control, not needed for safety, where you were told 14 days or less before departure, you may be eligible for CAD 400 if you arrived 3 to under 6 hours late, CAD 700 at 6 to under 9 hours, and CAD 1,000 at 9 hours or more, per passenger. If you choose a refund instead of travelling on a qualifying cancellation, the APPR sets CAD 400. Denied boarding sets CAD 900, CAD 1,800 or CAD 2,400 by how late you arrive.",
+    a: "Porter is a large airline under the APPR, so for a delay or cancellation within Porter's control, not needed for safety, where you were told 14 days or less before departure, you may be eligible for CAD 400 if you arrived 3 to under 6 hours late, CAD 700 at 6 to under 9 hours, and CAD 1,000 at 9 hours or more, per passenger. If you choose a refund instead of travelling on a qualifying cancellation, Canada sets CAD 400. Denied boarding sets CAD 900, CAD 1,800 or CAD 2,400 by how late you arrive.",
   },
   {
     q: "My Porter flight was cancelled for crew or maintenance reasons. Can I claim?",
@@ -51,6 +51,10 @@ export const Route = createFileRoute("/porter-flight-compensation")({
       css: toolsCss,
       crumbs: [
         { name: "Home", path: "/" },
+        {
+          name: "Canada flight delay compensation",
+          path: "/canada-flight-delay-compensation",
+        },
         { name: "Porter compensation", path: "/porter-flight-compensation" },
       ],
       faq: FAQ,
@@ -62,23 +66,44 @@ function PorterFlightCompensation() {
   return (
     <main>
       <div className="wrap toolhead">
-        <p className="eyebrow">Porter Airlines compensation</p>
-        <h1>Porter Flight Compensation.</h1>
+        <p className="eyebrow">Porter compensation, Canada</p>
+        <h1>Porter Flight Delay And Cancelled Flight Compensation</h1>
         <p className="lede">
-          Porter is a large airline under Canada&apos;s passenger protection
-          rules, so the large-airline amounts apply on flights to,
-          from and within Canada. Porter and ALPA reached a tentative
-          agreement on Dec 16, 2026, so no strike disruption is expected;
-          ratification is pending.
+          Porter is a large airline in Canada. If you arrived 3 hours or more
+          late and the cause was within Porter&apos;s control and not needed for
+          safety, Canada sets CAD 400, CAD 700 or CAD 1,000 per passenger.
+          Porter and ALPA reached a tentative agreement on Dec 16, 2026, so no
+          strike disruption is expected; ratification is pending.
         </p>
         <p>
-          Checking flight status today? See{" "}
-          <a href="/flight-status">delayed and cancelled flights today</a> for
-          Europe, the UK, Canada and the USA, then check compensation. This
-          page covers Canada flights.
+          <strong>
+            Was your flight delayed or cancelled? Check if you are owed money
+            free.
+          </strong>{" "}
+          The checker uses your arrival time at your final destination, not your
+          departure delay. No payout is promised, the airline decides.
         </p>
+        <div className="btns">
+          <a
+            className="btn solid"
+            href="/claim-checker?country=ca&issue=delay#checker-step-2"
+          >
+            Check a Porter delay
+          </a>
+          <a
+            className="btn"
+            href="/claim-checker?country=ca&issue=cancel#checker-step-2"
+          >
+            Check a cancelled flight
+          </a>
+          <a className="btn" href="/flight-status">
+            Delayed and cancelled flights today
+          </a>
+        </div>
         <p className="hint">
-          Tentative agreement, checked Dec 22, 2026: Porter and ALPA reached a tentative collective agreement on Dec 16, 2026, with no disruption to flights expected. Ratification is pending.
+          Tentative agreement, checked Dec 22, 2026: Porter and ALPA reached a
+          tentative collective agreement on Dec 16, 2026, with no disruption to
+          flights expected. Ratification is pending.
         </p>
       </div>
       <div className="wrap">
@@ -115,23 +140,23 @@ function PorterFlightCompensation() {
                 <td>Dec 14, 2026</td>
                 <td>
                   Pilots served 72-hour strike notice in the evening. A strike
-                  cannot legally start overnight with no notice, that notice
-                  is your warning.
+                  cannot legally start overnight with no notice, that notice is
+                  your warning.
                 </td>
               </tr>
               <tr>
                 <td>Dec 16, 2026</td>
                 <td>
-                  Tentative agreement reached, checked Dec 22, 2026. Porter
-                  said no flights were cancelled and all flights will operate
-                  as scheduled. Ratification vote pending in the coming weeks.
+                  Tentative agreement reached, checked Dec 22, 2026. Porter said
+                  no flights were cancelled and all flights will operate as
+                  scheduled. Ratification vote pending in the coming weeks.
                 </td>
               </tr>
               <tr>
                 <td>Dec 17, 2026</td>
                 <td>
-                  Earliest the strike could have begun. It did not, because
-                  the tentative agreement came first.
+                  Earliest the strike could have begun. It did not, because the
+                  tentative agreement came first.
                 </td>
               </tr>
             </tbody>
@@ -148,12 +173,14 @@ function PorterFlightCompensation() {
           disruptions as they happen.
         </p>
 
-        <h2 className="s">What happens to your flight if Porter goes on strike.</h2>
+        <h2 className="s">
+          What happens to your flight if Porter goes on strike.
+        </h2>
         <p>
-          Under the APPR, a labour disruption at the airline is a situation
-          outside the airline&apos;s control. That one category decides the
-          money: no cash compensation is owed for a strike cancellation, and the
-          APPR does not require Porter to provide meals or a hotel.
+          In Canada, a labour disruption at the airline is a situation outside
+          the airline&apos;s control. That one category decides the money: no
+          cash compensation is owed for a strike cancellation, and the APPR does
+          not require Porter to provide meals or a hotel.
         </p>
         <p>
           What Porter must do is get you there or give your money back. It must
@@ -173,7 +200,7 @@ function PorterFlightCompensation() {
           notice and Porter&apos;s stated reason with them.
         </p>
 
-        <h2 className="s">When Porter compensation may apply.</h2>
+        <h2 className="s">Porter flight delay compensation.</h2>
         <p>
           A strike is only one cause. Crew shortages, scheduling problems and
           routine maintenance cancellations are generally within Porter&apos;s
@@ -237,10 +264,32 @@ function PorterFlightCompensation() {
         </div>
         <p>
           Care is separate. When the cause was within Porter&apos;s control,
-          including safety, and you wait 2 hours or more past your scheduled
-          departure, Porter must provide food and drink, a way to communicate,
-          and, if you wait overnight, a hotel and transport to and from it. A
-          meal or a hotel does not replace compensation the rule sets.
+          including safety, you were told less than 12 hours before departure,
+          and you wait 2 hours or more past your scheduled departure, Porter
+          must provide food and drink, a way to communicate, and, if you wait
+          overnight, a hotel and transport to and from it. A meal or a hotel
+          does not replace compensation the rule sets.
+        </p>
+
+        <p>
+          A family of 4 at CAD 400 each is CAD 1,600. Children count as
+          passengers too. The amounts are per passenger, not per booking.
+        </p>
+
+        <h2 className="s">Porter cancelled flight compensation.</h2>
+        <p>
+          Do not cancel yourself first. On a qualifying cancellation within
+          Porter&apos;s control and not needed for safety, choosing a refund
+          instead of travelling sets CAD 400 per passenger on top of the refund
+          of the unused ticket. If you take the rebooked flight and arrive 3
+          hours or more late, the CAD 400, CAD 700 or CAD 1,000 delay amounts
+          may apply instead. A strike cancellation is different: no cash
+          compensation in Canada, rebooking within 48 hours or a refund. Read
+          the{" "}
+          <a href="/cancelled-flight-next-steps">cancelled flight next steps</a>{" "}
+          and the{" "}
+          <a href="/airline-strike-flight-cancelled">airline strike playbook</a>{" "}
+          before you accept a voucher.
         </p>
 
         <h2 className="s">How to file a Porter claim.</h2>
@@ -278,7 +327,10 @@ function PorterFlightCompensation() {
         </p>
 
         <div className="btns">
-          <a className="btn solid" href="/claim-checker?country=ca">
+          <a
+            className="btn solid"
+            href="/claim-checker?country=ca#checker-step-2"
+          >
             Check a Porter flight
           </a>
           <a className="btn" href="/free-guide#ca">
@@ -287,7 +339,19 @@ function PorterFlightCompensation() {
         </div>
 
         <p>
-          Any airline, any country:{" "}
+          Other Canada airlines:{" "}
+          <a href="/air-canada-compensation">
+            Air Canada flight delay compensation
+          </a>
+          ,{" "}
+          <a href="/westjet-flight-compensation">
+            WestJet flight delay compensation
+          </a>
+          . Start with the{" "}
+          <a href="/canada-flight-delay-compensation">
+            Canada flight delay compensation hub
+          </a>
+          . Any airline, any country:{" "}
           <a href="/airline-strike-flight-cancelled">
             what happens to your flight if the airline goes on strike
           </a>
@@ -305,12 +369,13 @@ function PorterFlightCompensation() {
         </div>
 
         <p className="hint">
-          Amounts checked Dec 22, 2026. Amounts at the{" "}
+          Amounts checked Dec 22, 2026 at the{" "}
           <a href="https://protection-passager-passenger.otc-cta.gc.ca/en/refunds-and-compensation/flight-delays-cancellations-rebooking-refunds-compensation">
             Canadian Transportation Agency
           </a>
-          . The airline decides your claim. General information only, not legal
-          advice.
+          . Canada&apos;s rule is the Air Passenger Protection Regulations,
+          often shortened to APPR. The airline decides your claim. General
+          information only, not legal advice.
         </p>
       </div>
     </main>

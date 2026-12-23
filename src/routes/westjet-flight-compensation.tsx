@@ -3,9 +3,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
 
-const TITLE = "WestJet Flight Compensation: How to Claim | ReviewThenGo";
+const TITLE = "WestJet Flight Delay Compensation | ReviewThenGo";
 const DESCRIPTION =
-  "WestJet delayed or cancelled your flight? Canada compensation amounts, the 72-hour claim window, filing steps and deadlines. Check your flight free.";
+  "WestJet delayed or cancelled? Canada amounts CAD 400, 700 or 1,000, refund choice, 72-hour claim window and filing steps. Check free.";
 
 const WESTJET_CLAIMS_URL =
   "https://www.westjet.com/en-ca/interruptions/compensation-claims";
@@ -13,7 +13,7 @@ const WESTJET_CLAIMS_URL =
 const FAQ = [
   {
     q: "How much compensation does WestJet pay for a delayed flight?",
-    a: "WestJet is a large airline under Canada's APPR. For a delay or cancellation within WestJet's control, not needed for safety, where you were told 14 days or less before departure, you may be eligible for CAD 400 if you arrived 3 to under 6 hours late, CAD 700 at 6 to under 9 hours, and CAD 1,000 at 9 hours or more, per passenger. If you choose a refund instead of travelling on a qualifying cancellation, the APPR sets CAD 400. Denied boarding sets CAD 900, CAD 1,800 or CAD 2,400 by how late you arrive.",
+    a: "WestJet is a large airline under Canada's APPR. For a delay or cancellation within WestJet's control, not needed for safety, where you were told 14 days or less before departure, you may be eligible for CAD 400 if you arrived 3 to under 6 hours late, CAD 700 at 6 to under 9 hours, and CAD 1,000 at 9 hours or more, per passenger. If you choose a refund instead of travelling on a qualifying cancellation, Canada sets CAD 400. Denied boarding sets CAD 900, CAD 1,800 or CAD 2,400 by how late you arrive.",
   },
   {
     q: "How do I file a WestJet compensation claim?",
@@ -21,7 +21,7 @@ const FAQ = [
   },
   {
     q: "How long do I have to claim from WestJet?",
-    a: "Under the APPR, claim in writing within 1 year of your flight date. Do not leave it to the last week: the form opens 72 hours after the disruption, so there is no reason to wait months. WestJet has 30 days to pay or give you a written explanation. If it refuses, or 30 days pass with no answer, you can complain to the Canadian Transportation Agency.",
+    a: "In Canada, claim in writing within 1 year of your flight date. Do not leave it to the last week: the form opens 72 hours after the disruption, so there is no reason to wait months. WestJet has 30 days to pay or give you a written explanation. If it refuses, or 30 days pass with no answer, you can complain to the Canadian Transportation Agency.",
   },
   {
     q: "WestJet cancelled my flight because of weather. Do I get compensation?",
@@ -29,11 +29,11 @@ const FAQ = [
   },
   {
     q: "Can I claim expenses as well as compensation from WestJet?",
-    a: "Yes, they are separate. Compensation is the fixed APPR amount for the disruption. Expenses are the meals, hotel and ground transport you paid for yourself, claimed with itemized receipts through WestJet's separate expense process. When the cause was within WestJet's control and you waited 2 hours or more, care was WestJet's to provide in the first place, so keep receipts for anything it did not provide.",
+    a: "Yes, they are separate. Compensation is the fixed Canada amount for the disruption. Expenses are the meals, hotel and ground transport you paid for yourself, claimed with itemized receipts through WestJet's separate expense process. When the cause was within WestJet's control and you waited 2 hours or more, care was WestJet's to provide in the first place, so keep receipts for anything it did not provide.",
   },
   {
     q: "WestJet offered me a voucher instead of money. Do I have to accept?",
-    a: "No. APPR compensation must be paid in money unless the alternative is worth more, its value is given in writing, it never expires, and you confirm in writing that you choose it. A voucher for the ticket price is a refund substitute, not compensation. Check what any voucher is for before you accept it.",
+    a: "No. Compensation in Canada must be paid in money unless the alternative is worth more, its value is given in writing, it never expires, and you confirm in writing that you choose it. A voucher for the ticket price is a refund substitute, not compensation. Check what any voucher is for before you accept it.",
   },
 ];
 
@@ -43,10 +43,14 @@ export const Route = createFileRoute("/westjet-flight-compensation")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/westjet-flight-compensation",
-      modified: "2026-12-12",
+      modified: "2026-12-22",
       css: toolsCss,
       crumbs: [
         { name: "Home", path: "/" },
+        {
+          name: "Canada flight delay compensation",
+          path: "/canada-flight-delay-compensation",
+        },
         { name: "WestJet compensation", path: "/westjet-flight-compensation" },
       ],
       faq: FAQ,
@@ -58,23 +62,43 @@ function WestJetFlightCompensation() {
   return (
     <main>
       <div className="wrap toolhead">
-        <p className="eyebrow">WestJet compensation</p>
-        <h1>WestJet Delayed Or Cancelled Your Flight?</h1>
+        <p className="eyebrow">WestJet compensation, Canada</p>
+        <h1>WestJet Flight Delay And Cancelled Flight Compensation</h1>
         <p className="lede">
-          WestJet is a large airline under Canada&apos;s passenger
-          protection rules, so the large-airline amounts apply on
-          flights to, from and within Canada. Here is what the rule sets, when
-          it applies, and how to file the claim yourself.
+          WestJet is a large airline in Canada. If you arrived 3 hours or more
+          late and the cause was within WestJet&apos;s control and not needed
+          for safety, Canada sets CAD 400, CAD 700 or CAD 1,000 per passenger by
+          how late you arrived.
         </p>
         <p>
-          Checking flight status today? See{" "}
-          <a href="/flight-status">delayed and cancelled flights today</a> for
-          Europe, the UK, Canada and the USA, then check compensation. This
-          page covers Canada flights.
+          <strong>
+            Was your flight delayed or cancelled? Check if you are owed money
+            free.
+          </strong>{" "}
+          The checker uses your arrival time at your final destination, not your
+          departure delay. No payout is promised, the airline decides.
         </p>
+        <div className="btns">
+          <a
+            className="btn solid"
+            href="/claim-checker?country=ca&issue=delay#checker-step-2"
+          >
+            Check a WestJet delay
+          </a>
+          <a
+            className="btn"
+            href="/claim-checker?country=ca&issue=cancel#checker-step-2"
+          >
+            Check a cancelled flight
+          </a>
+          <a className="btn" href="/flight-status">
+            Delayed and cancelled flights today
+          </a>
+        </div>
+        <p className="hint">Amounts and filing steps checked Dec 22, 2026.</p>
       </div>
       <div className="wrap">
-        <h2 className="s">What the APPR sets on WestJet.</h2>
+        <h2 className="s">WestJet flight delay compensation.</h2>
         <div style={{ overflowX: "auto" }}>
           <table>
             <thead>
@@ -124,11 +148,31 @@ function WestJetFlightCompensation() {
           </table>
         </div>
         <p className="hint">
-          Amounts checked Dec 12, 2026 at the{" "}
+          Amounts checked Dec 22, 2026 at the{" "}
           <a href="https://protection-passager-passenger.otc-cta.gc.ca/en/refunds-and-compensation/flight-delays-cancellations-rebooking-refunds-compensation">
             Canadian Transportation Agency
           </a>
           .
+        </p>
+
+        <p>
+          A family of 4 at CAD 400 each is CAD 1,600. Children count as
+          passengers too. The amounts are per passenger, not per booking.
+        </p>
+
+        <h2 className="s">WestJet cancelled flight compensation.</h2>
+        <p>
+          Do not cancel yourself first. If WestJet cancels, keep the
+          cancellation notice and ask for the reason in writing. On a qualifying
+          cancellation within WestJet&apos;s control and not needed for safety,
+          choosing a refund instead of travelling sets CAD 400 per passenger on
+          top of the refund of the unused ticket. If you take the rebooked
+          flight and arrive 3 hours or more late, the CAD 400, CAD 700 or CAD
+          1,000 delay amounts may apply instead. Weather and a labour disruption
+          pay no cash compensation in Canada, but rebooking or a refund still
+          applies. Read the{" "}
+          <a href="/cancelled-flight-next-steps">cancelled flight next steps</a>{" "}
+          before you accept a voucher.
         </p>
 
         <h2 className="s">When the amounts apply.</h2>
@@ -218,8 +262,8 @@ function WestJetFlightCompensation() {
             WestJet claim form opens.
           </li>
           <li>
-            <strong>1 year</strong> from your flight date: your APPR deadline to
-            claim in writing. A late claim can be refused for lateness alone.
+            <strong>1 year</strong> from your flight date: your Canada deadline
+            to claim in writing. A late claim can be refused for lateness alone.
           </li>
           <li>
             <strong>30 days</strong> from your claim: WestJet must pay or
@@ -229,7 +273,10 @@ function WestJetFlightCompensation() {
         </ul>
 
         <div className="btns">
-          <a className="btn solid" href="/claim-checker?country=ca">
+          <a
+            className="btn solid"
+            href="/claim-checker?country=ca#checker-step-2"
+          >
             Check a WestJet flight
           </a>
           <a className="btn" href="/free-guide#ca">
@@ -237,9 +284,17 @@ function WestJetFlightCompensation() {
           </a>
         </div>
         <p>
-          Cancelled outright? Start with{" "}
-          <a href="/my-flight-was-cancelled">
-            my flight was cancelled, what happens now
+          Other Canada airlines:{" "}
+          <a href="/air-canada-compensation">
+            Air Canada flight delay compensation
+          </a>
+          ,{" "}
+          <a href="/porter-flight-compensation">
+            Porter flight delay compensation
+          </a>
+          . Start with the{" "}
+          <a href="/canada-flight-delay-compensation">
+            Canada flight delay compensation hub
           </a>
           . Travelling at Christmas? Keep the{" "}
           <a href="/christmas-flight-disruption">
@@ -260,9 +315,10 @@ function WestJetFlightCompensation() {
         </div>
 
         <p className="hint">
-          Filing steps checked Dec 12, 2026 against WestJet&apos;s claims page.
-          The airline decides your claim. General information only, not legal
-          advice.
+          Filing steps checked Dec 22, 2026 against WestJet&apos;s claims page.
+          Canada&apos;s rule is the Air Passenger Protection Regulations, often
+          shortened to APPR. The airline decides your claim. General information
+          only, not legal advice.
         </p>
       </div>
     </main>

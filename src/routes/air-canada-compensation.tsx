@@ -1,32 +1,43 @@
 import ClaimPackCTA from "@/components/site/ClaimPackCTA";
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
+import toolsCss from "../tools.css?url";
 
-const TITLE = "Air Canada Delay Compensation Checker | ReviewThenGo";
+const TITLE = "Air Canada Flight Delay Compensation | ReviewThenGo";
 const DESCRIPTION =
-  "Air Canada delayed or cancelled your flight? Canada compensation amounts, when they apply, your claim deadline, and a free checker. Checked Dec 12, 2026.";
+  "Air Canada delayed or cancelled? Canada amounts CAD 400, 700 or 1,000, refund choice, care, filing steps and deadline. Check your flight free.";
 
 const FAQ = [
   {
-    q: "My Air Canada flight was cancelled, what do I do?",
-    a: "Keep your booking confirmation, boarding pass, and the cancellation notice, and note when you actually arrived at your final destination, including on any rebooked flight. If you arrived 3 hours or more late and the cancellation was within Air Canada's control and not needed for safety, you may be eligible for CAD 400, CAD 700, or CAD 1,000 under the APPR, depending on how late you arrived. Claim in writing within 1 year of your flight date. The airline decides your claim.",
+    q: "How much compensation does Air Canada pay for a delayed flight?",
+    a: "Air Canada is a large airline in Canada. For a delay or cancellation within Air Canada's control, not needed for safety, where you were told 14 days or less before departure and arrived 3 hours or more late at your final destination, Canada sets CAD 400 for 3 to under 6 hours late, CAD 700 for 6 to under 9 hours, and CAD 1,000 for 9 hours or more, per passenger. Checked Dec 22, 2026. No payout is promised, the airline decides.",
   },
   {
-    q: "My Air Canada flight was delayed 3 hours or more, can I claim?",
-    a: "You may be eligible if you arrived 3 hours or more late at your final destination and the delay was within Air Canada's control and not needed for safety. The APPR amounts on a large airline are CAD 400 for 3 to under 6 hours late, CAD 700 for 6 to under 9 hours, and CAD 1,000 for 9 hours or more. Weather and other factors outside the airline's control do not pay cash compensation, though rebooking, care, and in some cases a refund may still apply.",
+    q: "My Air Canada flight was cancelled, what do I do?",
+    a: "Do not cancel yourself first. Keep the cancellation notice and ask for the reason in writing. Air Canada must rebook you or, where the Canada rule applies, let you choose a refund of the unused part of your ticket. If you choose a refund instead of travelling on a qualifying cancellation, Canada sets CAD 400 per passenger on top of the refund. If you travel and arrive 3 hours or more late, the CAD 400, CAD 700 or CAD 1,000 delay amounts may apply instead.",
+  },
+  {
+    q: "Air Canada cancelled my flight because of weather. Do I get compensation?",
+    a: "No cash compensation. Weather is outside the airline's control in Canada, so the CAD 400 to CAD 1,000 amounts do not apply and meals or a hotel are not required by the Canada rule. Rebooking or a refund still applies: Air Canada must rebook you within 48 hours on its own or a partner flight, or you can choose a refund of the unused part of your ticket if it cannot. Keep receipts anyway, insurance or a card benefit may cover costs the airline does not.",
   },
   {
     q: "How long do I have to claim from Air Canada?",
-    a: "Under the APPR, claim in writing within 1 year of your flight date. Air Canada has 30 days to pay or give you a written explanation. If your flight was in December 2025, your deadline falls in December 2026, so check it now. A late claim can be refused for lateness alone.",
+    a: "Claim in writing within 1 year of your flight date. Air Canada's compensation tool can take 72 hours after you reach your final destination to load the final arrival delay and reason, so check the tool after that point with your booking reference, name and flight date. Air Canada has 30 days to pay or give you a written explanation.",
   },
   {
     q: "Air Canada offered me a voucher instead of money. Do I have to accept it?",
-    a: "No. Under the APPR, compensation must be paid in money unless the alternative is worth more, its value is given in writing, it never expires, and you confirm in writing that you choose it. You can ask for payment in money instead.",
+    a: "No. In Canada, compensation must be paid in money unless the alternative is worth more, its value is given in writing, it never expires, and you confirm in writing that you choose it. A meal voucher or hotel is care while you wait, not compensation. You can ask for payment in money instead.",
+  },
+  {
+    q: "I missed my Air Canada connection. Which arrival time counts?",
+    a: "Your arrival at the final destination on your ticket counts, not the first flight's departure delay. If a missed connection on the same booking got you there 3 hours or more late and the cause was within Air Canada's control and not needed for safety, the Canada amounts may apply. Separate tickets are not automatically one trip, so check the flight in the checker.",
   },
 ];
 
 const CTA_URL =
   "https://protection-passager-passenger.otc-cta.gc.ca/en/refunds-and-compensation/flight-delays-cancellations-rebooking-refunds-compensation";
+const AIR_CANADA_URL =
+  "https://www.aircanada.com/cl/en/aco/home/fly/flight-information/flight-disruptions.html";
 
 export const Route = createFileRoute("/air-canada-compensation")({
   head: () =>
@@ -34,13 +45,15 @@ export const Route = createFileRoute("/air-canada-compensation")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/air-canada-compensation",
-      modified: "2026-12-12",
+      modified: "2026-12-22",
+      css: toolsCss,
       crumbs: [
         { name: "Home", path: "/" },
         {
-          name: "Air Canada compensation",
-          path: "/air-canada-compensation",
+          name: "Canada flight delay compensation",
+          path: "/canada-flight-delay-compensation",
         },
+        { name: "Air Canada compensation", path: "/air-canada-compensation" },
       ],
       faq: FAQ,
     }),
@@ -51,27 +64,43 @@ function AirCanadaCompensation() {
   return (
     <main>
       <div className="wrap toolhead">
-        <p className="eyebrow">Air Canada compensation</p>
-        <h1>Air Canada Delayed Or Cancelled Your Flight?</h1>
+        <p className="eyebrow">Air Canada compensation, Canada</p>
+        <h1>Air Canada Flight Delay And Cancelled Flight Compensation</h1>
         <p className="lede">
-          Air Canada is a large airline under Canada&apos;s passenger
-          protection rules, so the large-airline amounts apply on
-          flights to, from, and within Canada. Check your flight against the
-          rule, then send the claim yourself.
+          Air Canada is a large airline in Canada. If you arrived 3 hours or
+          more late and the cause was within Air Canada&apos;s control and not
+          needed for safety, Canada sets CAD 400, CAD 700 or CAD 1,000 per
+          passenger by how late you arrived.
         </p>
         <p>
-          Checking flight status today? See{" "}
-          <a href="/flight-status">delayed and cancelled flights today</a> for
-          Europe, the UK, Canada and the USA, then check compensation. This
-          page covers Canada flights.
+          <strong>
+            Was your flight delayed or cancelled? Check if you are owed money
+            free.
+          </strong>{" "}
+          The checker uses your arrival time at your final destination, not your
+          departure delay. No payout is promised, the airline decides.
         </p>
-        <p className="hint">
-          Page checked Dec 12, 2026. Amounts last verified Dec 10, 2026 at the
-          Canadian Transportation Agency.
-        </p>
+        <div className="btns">
+          <a
+            className="btn solid"
+            href="/claim-checker?country=ca&issue=delay#checker-step-2"
+          >
+            Check an Air Canada delay
+          </a>
+          <a
+            className="btn"
+            href="/claim-checker?country=ca&issue=cancel#checker-step-2"
+          >
+            Check a cancelled flight
+          </a>
+          <a className="btn" href="/flight-status">
+            Delayed and cancelled flights today
+          </a>
+        </div>
+        <p className="hint">Amounts and filing steps checked Dec 22, 2026.</p>
       </div>
       <div className="wrap">
-        <h2 className="s">How much may I be eligible for on Air Canada?</h2>
+        <h2 className="s">Air Canada flight delay compensation.</h2>
         <div style={{ overflowX: "auto" }}>
           <table>
             <thead>
@@ -83,19 +112,24 @@ function AirCanadaCompensation() {
             </thead>
             <tbody>
               <tr>
-                <td>Delay or cancellation</td>
+                <td>Delay or cancellation, you travel</td>
                 <td>3 to under 6 hours late</td>
                 <td>CAD 400</td>
               </tr>
               <tr>
-                <td>Delay or cancellation</td>
+                <td>Delay or cancellation, you travel</td>
                 <td>6 to under 9 hours late</td>
                 <td>CAD 700</td>
               </tr>
               <tr>
-                <td>Delay or cancellation</td>
+                <td>Delay or cancellation, you travel</td>
                 <td>9 hours or more late</td>
                 <td>CAD 1,000</td>
+              </tr>
+              <tr>
+                <td>Cancelled, you choose a refund instead</td>
+                <td>Does not travel</td>
+                <td>CAD 400, plus refund</td>
               </tr>
               <tr>
                 <td>Denied boarding</td>
@@ -115,75 +149,135 @@ function AirCanadaCompensation() {
             </tbody>
           </table>
         </div>
+        <p>
+          The amounts apply when the disruption was within Air Canada&apos;s
+          control, not needed for safety, you were told 14 days or less before
+          departure, and you arrived at your final destination 3 hours or more
+          late. A family of 4 at CAD 400 each is CAD 1,600. Children count as
+          passengers too.
+        </p>
         <p className="hint">
-          Amounts checked Dec 10, 2026 at the{" "}
+          Amounts checked Dec 22, 2026 at the{" "}
           <a href={CTA_URL}>Canadian Transportation Agency</a>. These are the
           amounts the rule sets when the conditions are met, not promised
           payouts.
         </p>
-        <h2 className="s">My Air Canada flight was cancelled, what do I do?</h2>
+
+        <h2 className="s">Air Canada cancelled flight compensation.</h2>
         <p>
-          Keep your booking confirmation, boarding pass, and the cancellation
-          notice, and note when you actually arrived at your final destination,
-          including on any rebooked flight. Delay is measured on arrival, not
-          departure. Then check the flight, gather your evidence, and claim in
-          writing before your deadline. The{" "}
-          <a href="/free-guide#model-letter">free guide model letter</a> and{" "}
-          <a href="/free-guide#filing-links">Air Canada filing link</a> show you
-          how.
-        </p>
-        <h2 className="s">
-          My Air Canada flight was delayed 3 hours or more, can I claim?
-        </h2>
-        <p>
-          You may be eligible when the delay or cancellation was within Air
-          Canada&apos;s control and not needed for safety. A delay caused by
-          weather or another factor outside the airline&apos;s control does not
-          pay cash compensation, though rebooking, care, and in some cases a
-          refund may still apply.
+          Do not cancel yourself first. If Air Canada cancels, keep the
+          cancellation notice, screenshot the time, and ask for the reason in
+          writing. You keep rebooking or refund rights. On a qualifying
+          cancellation within Air Canada&apos;s control and not needed for
+          safety, choosing a refund instead of travelling sets CAD 400 per
+          passenger on top of the refund of the unused ticket. If you take the
+          rebooked flight and arrive 3 hours or more late, use the delay amounts
+          above instead.
         </p>
         <p>
-          How long do you have? Claim in writing within 1 year of your flight
-          date. Air Canada has 30 days to pay or give you a written explanation.
-          If your flight was in December 2025, your deadline falls in December
-          2026, so do not wait. For denied boarding, you must have checked in on
-          time, and the airline must pay within 48 hours.
+          Weather, a labour disruption and other causes outside Air
+          Canada&apos;s control pay no cash compensation in Canada. Rebooking or
+          a refund still applies. Air Canada must rebook you on its own or a
+          partner flight leaving within 48 hours, or you can choose a refund of
+          the unused part of your ticket if it cannot. Read the{" "}
+          <a href="/cancelled-flight-next-steps">cancelled flight next steps</a>{" "}
+          before you accept a voucher.
         </p>
+
+        <h2 className="s">Meals, hotel and care while you wait.</h2>
         <p>
-          Flights from Canada to Europe may also fall under EU261, and flights
-          from the UK to Canada may fall under UK261. You claim under one rule
-          for the same disruption, not two. The checker covers all four rules.
+          Care is separate from compensation. When the cause was within Air
+          Canada&apos;s control, including safety, you were told less than 12
+          hours before departure, and you wait 2 hours or more, Air Canada must
+          provide reasonable food and drink, a way to communicate, and a hotel
+          plus transport if you wait overnight. A meal voucher is care, not
+          compensation, and it does not replace money the rule sets.
         </p>
-        <h2 className="s">What about specific disrupted Air Canada flights?</h2>
+
+        <h2 className="s">How to file an Air Canada claim.</h2>
+        <ol>
+          <li>
+            Gather your booking reference, flight number, date and route,
+            disruption messages, Air Canada&apos;s stated reason, and your
+            actual arrival time. Keep expense receipts separately.
+          </li>
+          <li>
+            Run the flight through the checker first, so you know the amount
+            Canada may set and your deadline.
+          </li>
+          <li>
+            Wait 72 hours after reaching your final destination for Air
+            Canada&apos;s tool to load the final arrival delay and reason, then
+            use Air Canada&apos;s{" "}
+            <a href={AIR_CANADA_URL}>
+              flight disruption and compensation pages
+            </a>{" "}
+            with your booking reference, name and flight date.
+          </li>
+          <li>
+            Claim in writing within 1 year of your flight date. Keep proof you
+            sent it and any reference number.
+          </li>
+          <li>
+            Air Canada has 30 days to pay or explain in writing. If it refuses,
+            ask for the specific cause, category and evidence for your flight.
+            After 30 days, you can complain to the Canadian Transportation
+            Agency.
+          </li>
+        </ol>
         <p>
-          This page no longer lists individual recent flights. A dated list goes
-          stale within days, and a disrupted flight does not always mean
-          compensation is due. Current disruptions we have verified, with their
-          check dates, are on the{" "}
-          <a href="/disruption-watch">disruption watch page</a>, checked Dec 12,
-          2026. For your own flight, whatever the date, run the checker with
-          your flight date and arrival delay. It names the rule, the amount you
-          may be eligible for, and your deadline.
+          Flights from Canada to Europe or the UK can fall under a different
+          rule. You claim under one rule for the same disruption, not two. The{" "}
+          <a href="/canada-flight-delay-compensation">
+            Canada flight delay compensation hub
+          </a>{" "}
+          explains the Canada amounts, and the checker covers Europe, the UK,
+          Canada and the USA.
         </p>
-        <ClaimPackCTA variant="pair" source="air-canada-compensation" guideHref="/free-guide#ca" />
-        <h2 className="s">Frequently asked questions.</h2>
-        {FAQ.map((f) => (
-          <div className="faq-item" key={f.q}>
-            <h3>{f.q}</h3>
-            <p>{f.a}</p>
-          </div>
-        ))}
+
         <div className="btns">
-          <a className="btn solid" href="/claim-checker?country=ca">
+          <a
+            className="btn solid"
+            href="/claim-checker?country=ca#checker-step-2"
+          >
             Check an Air Canada flight
           </a>
           <a className="btn" href="/free-guide#ca">
             Read the free guide, Canada
           </a>
         </div>
+        <p>
+          Other Canada airlines:{" "}
+          <a href="/westjet-flight-compensation">
+            WestJet flight delay compensation
+          </a>
+          ,{" "}
+          <a href="/porter-flight-compensation">
+            Porter flight delay compensation
+          </a>
+          . Travelling at Christmas? See{" "}
+          <a href="/christmas-flight-disruption">Christmas flight disruption</a>
+          .
+        </p>
+
+        <ClaimPackCTA
+          variant="pair"
+          source="air-canada-compensation"
+          guideHref="/free-guide#ca"
+        />
+        <h2 className="s">Common questions.</h2>
+        <div className="faq">
+          {FAQ.map((f) => (
+            <div className="faq-item" key={f.q}>
+              <h3>{f.q}</h3>
+              <p>{f.a}</p>
+            </div>
+          ))}
+        </div>
         <p className="hint">
-          The airline decides your claim. General information only, not legal
-          advice.
+          Canada&apos;s rule is the Air Passenger Protection Regulations, often
+          shortened to APPR. The airline decides your claim. General information
+          only, not legal advice.
         </p>
       </div>
     </main>
