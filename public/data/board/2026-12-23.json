@@ -1,0 +1,1144 @@
+{
+ "date": "2026-12-23",
+ "label": "Delayed and cancelled flights tracked daily",
+ "stats": {
+  "Europe": {
+   "delayed": 35,
+   "cancelled": 13
+  },
+  "UK": {
+   "delayed": 24,
+   "cancelled": 4
+  },
+  "Canada": {
+   "delayed": 17,
+   "cancelled": 6
+  },
+  "US": {
+   "delayed": 8,
+   "cancelled": 5
+  }
+ },
+ "flights": [
+  {
+   "region": "Europe",
+   "flight": "LX725",
+   "origin": "AMS",
+   "destination": "ZRH",
+   "date": "2026-12-23",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue local-day window 2026-12-23 midday Dec 23 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "CK206",
+   "origin": "AMS",
+   "destination": "PVG",
+   "date": "2026-12-23",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue local-day window 2026-12-23 midday Dec 23 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "SK1556",
+   "origin": "AMS",
+   "destination": "ARN",
+   "date": "2026-12-23",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue local-day window 2026-12-23 midday Dec 23 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "I21611",
+   "origin": "MAD",
+   "destination": "LPA",
+   "date": "2026-12-23",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue local-day window 2026-12-23 midday Dec 23 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "I21675",
+   "origin": "MAD",
+   "destination": "PMI",
+   "date": "2026-12-23",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue local-day window 2026-12-23 midday Dec 23 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "EA3402",
+   "origin": "DUB",
+   "destination": "CFN",
+   "date": "2026-12-23",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue local-day window 2026-12-23 midday Dec 23 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "UA3902",
+   "origin": "DUB",
+   "destination": "IAH",
+   "date": "2026-12-23",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue local-day window 2026-12-23 midday Dec 23 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "I21676",
+   "origin": "PMI",
+   "destination": "MAD",
+   "date": "2026-12-23",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue local-day window 2026-12-23 midday Dec 23 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "A3204",
+   "origin": "ATH",
+   "destination": "RHO",
+   "date": "2026-12-23",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue local-day window 2026-12-23 midday Dec 23 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "OS136",
+   "origin": "ZRH",
+   "destination": "VIE",
+   "date": "2026-12-23",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue local-day window 2026-12-23 midday Dec 23 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "UK",
+   "flight": "BA173",
+   "origin": "LHR",
+   "destination": "JFK",
+   "date": "2026-12-23",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue local-day window 2026-12-23 midday Dec 23 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "UK",
+   "flight": "AA735",
+   "origin": "LHR",
+   "destination": "CLT",
+   "date": "2026-12-23",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue local-day window 2026-12-23 midday Dec 23 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD274",
+   "origin": "YYC",
+   "destination": "YOW",
+   "date": "2026-12-23",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://www.airportia.com/canada/ottawa-macdonald-cartier-international-airport/ ; https://www.flightera.net/en/airport/Ottawa/CYOW/"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC7136",
+   "origin": "YQG",
+   "destination": "YUL",
+   "date": "2026-12-23",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://gatearrivals.com/yul/ ; https://proflightsearch.com/airport-delays/montreal-YUL"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC205",
+   "origin": "YYC",
+   "destination": "YVR",
+   "date": "2026-12-23",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://www.airportia.com/flights/ac205/calgary/vancouver/ ; https://www.airnavradar.com/data/flights/AC205/2766863711"
+  },
+  {
+   "region": "Canada",
+   "flight": "PB832",
+   "origin": "YUL",
+   "destination": "YQB",
+   "date": "2026-12-23",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://www.airportia.com/route/montreal-quebec-flights-yul-yqb/ ; https://proflightsearch.com/search-flights/YUL-YQB"
+  },
+  {
+   "region": "Canada",
+   "flight": "PB834",
+   "origin": "YUL",
+   "destination": "YWK",
+   "date": "2026-12-23",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://www.admtl.com/en-CA/vols/departs?searchKeyword=Kl672"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD236",
+   "origin": "YYT",
+   "destination": "YYZ",
+   "date": "2026-12-23",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://author.torontopearson.com/en/arrivals/flights/poe236"
+  },
+  {
+   "region": "US",
+   "flight": "WN4544",
+   "origin": "DEN",
+   "destination": "DSM",
+   "date": "2026-12-23",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): Pushback DEN board Dec 23 https://thepushback.app/airports/DEN + Airportia https://www.airportia.com/flights/wn4544/denver/des-moines/"
+  },
+  {
+   "region": "US",
+   "flight": "F91885",
+   "origin": "DEN",
+   "destination": "PHX",
+   "date": "2026-12-23",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): Pushback DEN board Dec 23 + ProFlightSearch DEN-PHX updated Dec 23 2026"
+  },
+  {
+   "region": "US",
+   "flight": "DL5333",
+   "origin": "JFK",
+   "destination": "ORD",
+   "date": "2026-12-23",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): Pushback JFK board Dec 23 operating 9E5333 + Airportia cancelled https://www.airportia.com/flights/dl5333/new-york/chicago/"
+  },
+  {
+   "region": "US",
+   "flight": "AA1708",
+   "origin": "MIA",
+   "destination": "EWR",
+   "date": "2026-12-23",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): Pushback MIA board Dec 23 + NewYorkAirports EWR arrivals cancelled https://www.newyorkairports.net/newark/airlines/american-airlines/arrivals/2026-12-23"
+  },
+  {
+   "region": "US",
+   "flight": "PB7664",
+   "origin": "EWR",
+   "destination": "YHZ",
+   "date": "2026-12-23",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): Pushback EWR board Dec 23 + NewYorkAirports PAL departures cancelled https://www.newyorkairports.net/newark/airlines/pal-airlines/departures"
+  },
+  {
+   "region": "Europe",
+   "flight": "DE4065",
+   "origin": "MUC",
+   "destination": "FRA",
+   "date": "2026-12-23",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://www.airportia.com/airlines/condor/flight-status/ ; https://www.fra-airport.com/en/delayed-flights"
+  },
+  {
+   "region": "Europe",
+   "flight": "EI3402",
+   "origin": "DUB",
+   "destination": "CFN",
+   "date": "2026-12-23",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://proflightsearch.com/airport-delays/dublin-DUB ; https://www.flightera.net/en/airport/Donegal/EIDL"
+  },
+  {
+   "region": "Europe",
+   "flight": "OS135",
+   "origin": "VIE",
+   "destination": "ZRH",
+   "date": "2026-12-23",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://www.airportia.com/flights/lx3533/vienna/zurich/ ; https://www.flightera.net/en/route/LOWW/LSZH/OS/Dec-2026"
+  },
+  {
+   "region": "UK",
+   "flight": "UA949",
+   "origin": "LHR",
+   "destination": "SFO",
+   "date": "2026-12-23",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm midday Dec 23 2026: AirLive cancelled after return + LondonAirports cancelled https://airlive.net/emergency/2026/12/23/united-ua949-to-sfo-is-declaring-an-emergency-and-returning-to-london-heathrow/"
+  },
+  {
+   "region": "UK",
+   "flight": "AA279",
+   "origin": "EDI",
+   "destination": "PHL",
+   "date": "2026-12-23",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm midday Dec 23 2026: Airportia codeshare cancelled operating AA279 + Flight-Status cancelled https://flight-status.com/american-airlines/aa-279/"
+  },
+  {
+   "region": "US",
+   "flight": "AA3244",
+   "origin": "PHX",
+   "destination": "CVG",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 304,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): CVG official arrivals Dec 23 now 20:43 vs 15:39 https://www.cvgairport.com/flights/?scope=arrivals&query=phx"
+  },
+  {
+   "region": "Europe",
+   "flight": "UA986",
+   "origin": "CDG",
+   "destination": "ORD",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 283,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://www.airportia.com/flights/ua986/paris/chicago/"
+  },
+  {
+   "region": "US",
+   "flight": "AA3256",
+   "origin": "IAH",
+   "destination": "MIA",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 282,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): Flightera Dec 23 arrival 20:33 vs 15:51 https://www.flightera.net/en/route/KIAH/KMIA/AA/"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD421",
+   "origin": "YYZ",
+   "destination": "YWG",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 262,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://airportsboard.live/en/airport/YWG/arrivals"
+  },
+  {
+   "region": "US",
+   "flight": "AA3256",
+   "origin": "MIA",
+   "destination": "IAH",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 262,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): airport-houston.com Dec 23 est arrival 15:55 vs 11:33 https://www.airport-houston.com/iah-flight-status?arrival=AA3256"
+  },
+  {
+   "region": "US",
+   "flight": "AA651",
+   "origin": "MIA",
+   "destination": "PHX",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 214,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): airport-mia.com Dec 23 est arrival 20:24 vs 16:50 https://www.airport-mia.com/miami-flight-status?departure=AA651"
+  },
+  {
+   "region": "Europe",
+   "flight": "TU725",
+   "origin": "ORY",
+   "destination": "TUN",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 175,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue local-day window 2026-12-23 midday Dec 23 2026 (arrival delay 45+ min, estimate at pull)"
+  },
+  {
+   "region": "US",
+   "flight": "AA1753",
+   "origin": "CLT",
+   "destination": "FLL",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 165,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): willmyflightbedelayed Dec 23 landing est 15:52 vs 13:07 https://willmyflightbedelayed.com/american-airlines/AA1753/clt/"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD384",
+   "origin": "YYC",
+   "destination": "YUL",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 162,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://www.admtl.com/en-CA/vols/arrivees?searchKeyword=Porter%20Airlines"
+  },
+  {
+   "region": "US",
+   "flight": "DL2597",
+   "origin": "ATL",
+   "destination": "YUL",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 160,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://gatearrivals.com/yul/ ; https://proflightsearch.com/airport-delays/montreal-YUL"
+  },
+  {
+   "region": "Canada",
+   "flight": "F8807",
+   "origin": "YYC",
+   "destination": "YVR",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 159,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://www.airportia.com/flights/f8807/calgary/vancouver/"
+  },
+  {
+   "region": "Europe",
+   "flight": "W46005",
+   "origin": "FCO",
+   "destination": "LTN",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 140,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue local-day window 2026-12-23 midday Dec 23 2026 (arrival delay 45+ min, estimate at pull)"
+  },
+  {
+   "region": "UK",
+   "flight": "W46006",
+   "origin": "LTN",
+   "destination": "FCO",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 135,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue local-day window 2026-12-23 midday Dec 23 2026 (arrival delay 45+ min, estimate at pull)"
+  },
+  {
+   "region": "Europe",
+   "flight": "ZQ1858",
+   "origin": "MUC",
+   "destination": "AMS",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 125,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue local-day window 2026-12-23 midday Dec 23 2026 (arrival delay 45+ min, estimate at pull)"
+  },
+  {
+   "region": "Europe",
+   "flight": "OU481",
+   "origin": "CPH",
+   "destination": "ZAG",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 121,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://www.airportia.com/flights/ou481/copenhagen/zagreb/"
+  },
+  {
+   "region": "UK",
+   "flight": "W43802",
+   "origin": "LTN",
+   "destination": "SBZ",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 120,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue local-day window 2026-12-23 midday Dec 23 2026 (arrival delay 45+ min, estimate at pull)"
+  },
+  {
+   "region": "Canada",
+   "flight": "F8106",
+   "origin": "YVR",
+   "destination": "YUL",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 115,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://www.airportia.com/flights/f8106/vancouver/montreal/"
+  },
+  {
+   "region": "Canada",
+   "flight": "F8804",
+   "origin": "YVR",
+   "destination": "YYC",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 114,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://www.airportia.com/flights/f8804/vancouver/calgary/"
+  },
+  {
+   "region": "UK",
+   "flight": "3E2312",
+   "origin": "BHX",
+   "destination": "SOF",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 112,
+   "source": "Other-sources swarm midday Dec 23 2026: Airportia landed 1h52 late https://www.airportia.com/flights/3e2312/birmingham/sofia/"
+  },
+  {
+   "region": "UK",
+   "flight": "BA1354",
+   "origin": "LHR",
+   "destination": "JER",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 111,
+   "source": "Other-sources swarm midday Dec 23 2026: Airportia landed 1h51 late https://www.airportia.com/flights/ba1354/london/saint-helier/"
+  },
+  {
+   "region": "UK",
+   "flight": "EC8309",
+   "origin": "LGW",
+   "destination": "MXP",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 108,
+   "source": "Other-sources swarm midday Dec 23 2026: YAFT landed 19:48 vs 18:00 https://www.yaft.live/flight/EC8309"
+  },
+  {
+   "region": "UK",
+   "flight": "EA3327",
+   "origin": "MAN",
+   "destination": "DUB",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 107,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue local-day window 2026-12-23 midday Dec 23 2026 (arrival delay 45+ min, estimate at pull)"
+  },
+  {
+   "region": "UK",
+   "flight": "W46304",
+   "origin": "LTN",
+   "destination": "MXP",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 105,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue local-day window 2026-12-23 midday Dec 23 2026 (arrival delay 45+ min, estimate at pull)"
+  },
+  {
+   "region": "Europe",
+   "flight": "EW757",
+   "origin": "VIE",
+   "destination": "CGN",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 102,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue local-day window 2026-12-23 midday Dec 23 2026 (arrival delay 45+ min, estimate at pull)"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC7737",
+   "origin": "YZV",
+   "destination": "YUL",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 99,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://gatearrivals.com/yul/ ; https://proflightsearch.com/airport-delays/montreal-YUL"
+  },
+  {
+   "region": "Europe",
+   "flight": "AZ1167",
+   "origin": "FCO",
+   "destination": "SUF",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 99,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://www.airportia.com/flights/az1167/rome/lamezia-terme/"
+  },
+  {
+   "region": "UK",
+   "flight": "BA1328",
+   "origin": "LHR",
+   "destination": "NCL",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 98,
+   "source": "Other-sources swarm midday Dec 23 2026: NowExtras Newcastle arrivals 10:18 vs 08:40 https://nowextras.com/newcastle-airport/arrivals/"
+  },
+  {
+   "region": "UK",
+   "flight": "FR643",
+   "origin": "STN",
+   "destination": "VLC",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 97,
+   "source": "Other-sources swarm midday Dec 23 2026: Airportia landed 1h37 late https://www.airportia.com/flights/fr643/london/valencia/"
+  },
+  {
+   "region": "Europe",
+   "flight": "FR1343",
+   "origin": "PMI",
+   "destination": "BCN",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 95,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue local-day window 2026-12-23 midday Dec 23 2026 (arrival delay 45+ min, estimate at pull)"
+  },
+  {
+   "region": "UK",
+   "flight": "W95008",
+   "origin": "LTN",
+   "destination": "TIA",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 95,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue local-day window 2026-12-23 midday Dec 23 2026 (arrival delay 45+ min, estimate at pull)"
+  },
+  {
+   "region": "US",
+   "flight": "F92446",
+   "origin": "LAX",
+   "destination": "ORD",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 93,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): Airportia Dec 23 landed 1h33 late https://www.airportia.com/flights/f92446/los-angeles/chicago/"
+  },
+  {
+   "region": "Europe",
+   "flight": "TO3072",
+   "origin": "ORY",
+   "destination": "TNG",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 91,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://www.airportia.com/flights/to3072/paris/tangier/"
+  },
+  {
+   "region": "Europe",
+   "flight": "FR7215",
+   "origin": "PMI",
+   "destination": "VLC",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 90,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue local-day window 2026-12-23 midday Dec 23 2026 (arrival delay 45+ min, estimate at pull)"
+  },
+  {
+   "region": "Europe",
+   "flight": "FR5710",
+   "origin": "BCN",
+   "destination": "NAP",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 89,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://www.airportia.com/flights/fr5710/barcelona/napoli/"
+  },
+  {
+   "region": "Europe",
+   "flight": "VY1229",
+   "origin": "ZRH",
+   "destination": "BCN",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 87,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue local-day window 2026-12-23 midday Dec 23 2026 (arrival delay 45+ min, estimate at pull)"
+  },
+  {
+   "region": "Europe",
+   "flight": "V72183",
+   "origin": "ORY",
+   "destination": "LDE",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 85,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue local-day window 2026-12-23 midday Dec 23 2026 (arrival delay 45+ min, estimate at pull)"
+  },
+  {
+   "region": "Canada",
+   "flight": "9M734",
+   "origin": "YVR",
+   "destination": "YLW",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 85,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://airportsboard.live/en/airport/YLW/arrivals"
+  },
+  {
+   "region": "UK",
+   "flight": "W43648",
+   "origin": "LTN",
+   "destination": "SCV",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 84,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue local-day window 2026-12-23 midday Dec 23 2026 (arrival delay 45+ min, estimate at pull)"
+  },
+  {
+   "region": "UK",
+   "flight": "W45373",
+   "origin": "LTN",
+   "destination": "MAD",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 83,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue local-day window 2026-12-23 midday Dec 23 2026 (arrival delay 45+ min, estimate at pull)"
+  },
+  {
+   "region": "UK",
+   "flight": "EW7465",
+   "origin": "LHR",
+   "destination": "HAM",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 82,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue local-day window 2026-12-23 midday Dec 23 2026 (arrival delay 45+ min, estimate at pull)"
+  },
+  {
+   "region": "UK",
+   "flight": "W61802",
+   "origin": "LTN",
+   "destination": "WRO",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 81,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue local-day window 2026-12-23 midday Dec 23 2026 (arrival delay 45+ min, estimate at pull)"
+  },
+  {
+   "region": "UK",
+   "flight": "EC8065",
+   "origin": "LGW",
+   "destination": "BCN",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 81,
+   "source": "Other-sources swarm midday Dec 23 2026: BarcelonaAirports landed 81 late https://www.barcelonaairports.es/airlines/easyjet-europe/arrivals/2026-12-23"
+  },
+  {
+   "region": "Europe",
+   "flight": "UX9073",
+   "origin": "MAD",
+   "destination": "ACE",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 77,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://www.airportia.com/flights/ux9073/madrid/lanzarote-island/"
+  },
+  {
+   "region": "Europe",
+   "flight": "FR111",
+   "origin": "PMI",
+   "destination": "BER",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 77,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://www.jakdolece.pl/en/flight-status/berlin-ber/arrivals"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD2703",
+   "origin": "YTZ",
+   "destination": "ORD",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 73,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://www.airportia.com/flights/pd2703/toronto/chicago/"
+  },
+  {
+   "region": "Europe",
+   "flight": "UX6102",
+   "origin": "PMI",
+   "destination": "BCN",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 72,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue local-day window 2026-12-23 midday Dec 23 2026 (arrival delay 45+ min, estimate at pull)"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD403",
+   "origin": "YYZ",
+   "destination": "YEG",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 72,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://www.airportia.com/flights/pd403/toronto/edmonton/"
+  },
+  {
+   "region": "Europe",
+   "flight": "FR51",
+   "origin": "VIE",
+   "destination": "TSF",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 71,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://www.airportia.com/flights/fr51/vienna/treviso/"
+  },
+  {
+   "region": "UK",
+   "flight": "EW9469",
+   "origin": "LHR",
+   "destination": "DUS",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 67,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue local-day window 2026-12-23 midday Dec 23 2026 (arrival delay 45+ min, estimate at pull)"
+  },
+  {
+   "region": "Europe",
+   "flight": "LH428",
+   "origin": "MUC",
+   "destination": "CLT",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 67,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://www.airportia.com/flights/lh428/munich/charlotte/"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC8063",
+   "origin": "YYC",
+   "destination": "YVR",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 66,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://www.airportia.com/flights/ac8063/calgary/vancouver/"
+  },
+  {
+   "region": "UK",
+   "flight": "UA905",
+   "origin": "LHR",
+   "destination": "EWR",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 66,
+   "source": "Other-sources swarm midday Dec 23 2026: Airportia landed 1h6 late https://www.airportia.com/flights/ua905/london/newark/"
+  },
+  {
+   "region": "UK",
+   "flight": "BA572",
+   "origin": "LHR",
+   "destination": "LIN",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 66,
+   "source": "Other-sources swarm midday Dec 23 2026: Airportia landed 1h6 late https://www.airportia.com/flights/ba572/london/milan/"
+  },
+  {
+   "region": "Europe",
+   "flight": "AH2071",
+   "origin": "FRA",
+   "destination": "ALG",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 65,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://www.airportia.com/flights/ah2071/frankfurt-am-main/algiers/"
+  },
+  {
+   "region": "Europe",
+   "flight": "W61442",
+   "origin": "FCO",
+   "destination": "WAW",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 64,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://www.airportia.com/flights/w61442/rome/warsaw/"
+  },
+  {
+   "region": "Europe",
+   "flight": "FR3080",
+   "origin": "BCN",
+   "destination": "AGP",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 63,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://www.airportia.com/flights/fr3080/barcelona/malaga/"
+  },
+  {
+   "region": "Europe",
+   "flight": "PC1020",
+   "origin": "MUC",
+   "destination": "SAW",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 63,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://www.airportia.com/flights/pc1020/munich/istanbul/"
+  },
+  {
+   "region": "UK",
+   "flight": "U2837",
+   "origin": "LGW",
+   "destination": "BFS",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 62,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue local-day window 2026-12-23 midday Dec 23 2026 (arrival delay 45+ min, estimate at pull)"
+  },
+  {
+   "region": "UK",
+   "flight": "U28513",
+   "origin": "LGW",
+   "destination": "LIS",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 61,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue local-day window 2026-12-23 midday Dec 23 2026 (arrival delay 45+ min, estimate at pull)"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD283",
+   "origin": "YOW",
+   "destination": "YEG",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 61,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://www.airportia.com/flights/pd283/ottawa/edmonton/"
+  },
+  {
+   "region": "Europe",
+   "flight": "OS212",
+   "origin": "FRA",
+   "destination": "VIE",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 61,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://www.airportia.com/flights/os212/frankfurt-am-main/vienna/"
+  },
+  {
+   "region": "UK",
+   "flight": "W62206",
+   "origin": "LTN",
+   "destination": "BUD",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 60,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue local-day window 2026-12-23 midday Dec 23 2026 (arrival delay 45+ min, estimate at pull)"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD321",
+   "origin": "YYZ",
+   "destination": "YLW",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 60,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://www.airportia.com/canada/kelowna-airport/"
+  },
+  {
+   "region": "Europe",
+   "flight": "AF30",
+   "origin": "CDG",
+   "destination": "ATL",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 60,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://www.flightradar24.com/data/flights/af30"
+  },
+  {
+   "region": "Europe",
+   "flight": "PC994",
+   "origin": "FRA",
+   "destination": "SAW",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 60,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://www.airportia.com/flights/pc994/frankfurt-am-main/istanbul/"
+  },
+  {
+   "region": "Europe",
+   "flight": "VY1380",
+   "origin": "BCN",
+   "destination": "SVQ",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 60,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://www.airportia.com/flights/vy1380/barcelona/sevilla/"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD2427",
+   "origin": "YHZ",
+   "destination": "YYT",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 59,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://www.airportia.com/flights/pd2427/halifax/st-john-s/"
+  },
+  {
+   "region": "Europe",
+   "flight": "VY6039",
+   "origin": "MAD",
+   "destination": "FLR",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 58,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue local-day window 2026-12-23 midday Dec 23 2026 (arrival delay 45+ min, estimate at pull)"
+  },
+  {
+   "region": "Europe",
+   "flight": "AH1013",
+   "origin": "CDG",
+   "destination": "ALG",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 55,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue local-day window 2026-12-23 midday Dec 23 2026 (arrival delay 45+ min, estimate at pull)"
+  },
+  {
+   "region": "Canada",
+   "flight": "WR3403",
+   "origin": "YQR",
+   "destination": "YEG",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 55,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://airportsboard.live/en/airport/YEG/arrivals"
+  },
+  {
+   "region": "Canada",
+   "flight": "9M2702",
+   "origin": "YVR",
+   "destination": "YYJ",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 55,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://www.airportia.com/canada/victoria-international-airport/arrivals/"
+  },
+  {
+   "region": "UK",
+   "flight": "FR339",
+   "origin": "LTN",
+   "destination": "DUB",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 54,
+   "source": "Other-sources swarm midday Dec 23 2026: Airportia landed 54 late https://www.airportia.com/flights/fr339/luton/dublin/"
+  },
+  {
+   "region": "UK",
+   "flight": "E69345",
+   "origin": "MAN",
+   "destination": "DUS",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 52,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue local-day window 2026-12-23 midday Dec 23 2026 (arrival delay 45+ min, estimate at pull)"
+  },
+  {
+   "region": "Canada",
+   "flight": "3H720",
+   "origin": "YUL",
+   "destination": "YQB",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 51,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://www.airportia.com/canada/quebec-jean-lesage-international-airport/arrivals/"
+  },
+  {
+   "region": "Europe",
+   "flight": "FR1203",
+   "origin": "PMI",
+   "destination": "STN",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 51,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://www.londonairports.uk/stansted/airlines/ryanair/arrivals/2026-12-23"
+  },
+  {
+   "region": "Europe",
+   "flight": "EN1854",
+   "origin": "MUC",
+   "destination": "MXP",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 50,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://www.airportia.com/flights/lh9448/munich/milan/"
+  },
+  {
+   "region": "UK",
+   "flight": "U2337",
+   "origin": "EDI",
+   "destination": "BHX",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 50,
+   "source": "Other-sources swarm midday Dec 23 2026: Airportia landed 50 late https://www.airportia.com/flights/u2337/edinburgh/birmingham/"
+  },
+  {
+   "region": "US",
+   "flight": "WS1099",
+   "origin": "PHX",
+   "destination": "YEG",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 48,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://airportsboard.live/en/airport/YEG/arrivals"
+  },
+  {
+   "region": "Europe",
+   "flight": "AZ1157",
+   "origin": "FCO",
+   "destination": "REG",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 48,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://www.airportia.com/flights/sv6295/rome/reggio-calabria/"
+  },
+  {
+   "region": "Europe",
+   "flight": "LH410",
+   "origin": "MUC",
+   "destination": "JFK",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 48,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://www.airportia.com/flights/sn7234/munich/new-york/"
+  },
+  {
+   "region": "Canada",
+   "flight": "WS302",
+   "origin": "YVR",
+   "destination": "YEG",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 47,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://www.airportia.com/flights/ke6529/vancouver/edmonton/"
+  },
+  {
+   "region": "Europe",
+   "flight": "UX23",
+   "origin": "LIS",
+   "destination": "ASU",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 46,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://www.airportia.com/flights/ux23/lisbon/asuncion/"
+  },
+  {
+   "region": "Europe",
+   "flight": "FR4519",
+   "origin": "ATH",
+   "destination": "DUB",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 46,
+   "source": "Other-sources swarm midday Dec 23 2026 (non-FlightAware): https://www.airportia.com/flights/fr4519/athens/dublin/"
+  },
+  {
+   "region": "Europe",
+   "flight": "KE922",
+   "origin": "LIS",
+   "destination": "ICN",
+   "date": "2026-12-23",
+   "status": "delayed",
+   "delayMinutes": 45,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue local-day window 2026-12-23 midday Dec 23 2026 (arrival delay 45+ min, estimate at pull)"
+  }
+ ]
+}
