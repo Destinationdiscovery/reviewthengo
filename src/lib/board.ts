@@ -266,6 +266,14 @@ export function checkerHrefForFlight(f: Flight): string {
   // Pre-load the distance band from the route itself (CDG to MEX is
   // over 3,500 km) so the traveller only answers what the board cannot
   // know: notice and rerouting. Unknown airports leave it unselected.
+  const carrier = f.flight.match(/^[A-Z0-9]{2}/)?.[0];
+  if (
+    country === "ca" &&
+    carrier &&
+    ["AC", "QK", "RV", "WS", "PD"].includes(carrier)
+  ) {
+    params.set("size", "large");
+  }
   const band = distanceBandForRoute(f.origin, f.destination);
   if (band) params.set("distance", band);
   const intra = intraEuForRoute(f.origin, f.destination);

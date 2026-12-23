@@ -81,13 +81,13 @@ function WestJetFlightCompensation() {
         <div className="btns">
           <a
             className="btn solid"
-            href="/claim-checker?country=ca&issue=delay#checker-step-2"
+            href="/claim-checker?country=ca&issue=delay&size=large#checker-step-2"
           >
             Check a WestJet delay
           </a>
           <a
             className="btn"
-            href="/claim-checker?country=ca&issue=cancel#checker-step-2"
+            href="/claim-checker?country=ca&issue=cancel&size=large#checker-step-2"
           >
             Check a cancelled flight
           </a>
@@ -275,7 +275,7 @@ function WestJetFlightCompensation() {
         <div className="btns">
           <a
             className="btn solid"
-            href="/claim-checker?country=ca#checker-step-2"
+            href="/claim-checker?country=ca&size=large#checker-step-2"
           >
             Check a WestJet flight
           </a>
@@ -303,7 +303,11 @@ function WestJetFlightCompensation() {
           handy.
         </p>
 
-        <ClaimPackCTA variant="pair" source="westjet-flight-compensation" />
+        <ClaimPackCTA
+          variant="pair"
+          source="westjet-flight-compensation"
+          guideHref="/free-guide#ca"
+        />
         <h2 className="s">Common questions.</h2>
         <div className="faq">
           {FAQ.map((f) => (

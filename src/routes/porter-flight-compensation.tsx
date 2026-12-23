@@ -86,13 +86,13 @@ function PorterFlightCompensation() {
         <div className="btns">
           <a
             className="btn solid"
-            href="/claim-checker?country=ca&issue=delay#checker-step-2"
+            href="/claim-checker?country=ca&issue=delay&size=large#checker-step-2"
           >
             Check a Porter delay
           </a>
           <a
             className="btn"
-            href="/claim-checker?country=ca&issue=cancel#checker-step-2"
+            href="/claim-checker?country=ca&issue=cancel&size=large#checker-step-2"
           >
             Check a cancelled flight
           </a>
@@ -329,7 +329,7 @@ function PorterFlightCompensation() {
         <div className="btns">
           <a
             className="btn solid"
-            href="/claim-checker?country=ca#checker-step-2"
+            href="/claim-checker?country=ca&size=large#checker-step-2"
           >
             Check a Porter flight
           </a>
@@ -357,7 +357,11 @@ function PorterFlightCompensation() {
           </a>
           .
         </p>
-        <ClaimPackCTA variant="pair" source="porter-flight-compensation" />
+        <ClaimPackCTA
+          variant="pair"
+          source="porter-flight-compensation"
+          guideHref="/free-guide#ca"
+        />
         <h2 className="s">Common questions.</h2>
         <div className="faq">
           {FAQ.map((f) => (

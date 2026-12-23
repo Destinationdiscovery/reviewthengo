@@ -83,13 +83,13 @@ function AirCanadaCompensation() {
         <div className="btns">
           <a
             className="btn solid"
-            href="/claim-checker?country=ca&issue=delay#checker-step-2"
+            href="/claim-checker?country=ca&issue=delay&size=large#checker-step-2"
           >
             Check an Air Canada delay
           </a>
           <a
             className="btn"
-            href="/claim-checker?country=ca&issue=cancel#checker-step-2"
+            href="/claim-checker?country=ca&issue=cancel&size=large#checker-step-2"
           >
             Check a cancelled flight
           </a>
@@ -238,7 +238,7 @@ function AirCanadaCompensation() {
         <div className="btns">
           <a
             className="btn solid"
-            href="/claim-checker?country=ca#checker-step-2"
+            href="/claim-checker?country=ca&size=large#checker-step-2"
           >
             Check an Air Canada flight
           </a>
