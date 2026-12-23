@@ -8,6 +8,7 @@
 import { airportPath } from "@/lib/airport-pages";
 import {
   airlineNameForFlight,
+  airlinePageHrefForFlight,
   airportByCode,
   badgeClass,
   checkerHrefForFlight,
@@ -51,30 +52,43 @@ export function BoardFlightList({ flights }: { flights: Flight[] }) {
       tabIndex={0}
       aria-label={`Delayed and cancelled flights, ${flights.length} total. Scroll to see more.`}
     >
-    <ul className="board-list">
-      {flights.map((f, i) => {
-        const airline = airlineNameForFlight(f.flight);
-        return (
-          <li key={`${f.flight}-${f.origin}-${f.date}-${i}`}>
-            <span>
-              <strong>{f.flight}</strong>
-              {airline ? <> · {airline}</> : null}{" "}
-              <AirportName code={f.origin} /> to{" "}
-              <AirportName code={f.destination} />
-              <br />
-              <span className={badgeClass(f)}>{fmtDelay(f.delayMinutes)}</span>
-              <span className="board-meta">
-                {" "}
-                · {f.region === "US" ? "USA" : f.region}
+      <ul className="board-list">
+        {flights.map((f, i) => {
+          const airline = airlineNameForFlight(f.flight);
+          const airlineHref = airlinePageHrefForFlight(f.flight);
+          return (
+            <li key={`${f.flight}-${f.origin}-${f.date}-${i}`}>
+              <span>
+                <strong>{f.flight}</strong>
+                {airline ? (
+                  <>
+                    {" "}
+                    ·{" "}
+                    {airlineHref ? (
+                      <a href={airlineHref}>{airline}</a>
+                    ) : (
+                      airline
+                    )}
+                  </>
+                ) : null}{" "}
+                <AirportName code={f.origin} /> to{" "}
+                <AirportName code={f.destination} />
+                <br />
+                <span className={badgeClass(f)}>
+                  {fmtDelay(f.delayMinutes)}
+                </span>
+                <span className="board-meta">
+                  {" "}
+                  · {f.region === "US" ? "USA" : f.region}
+                </span>
               </span>
-            </span>
-            <a className="board-check" href={checkerHrefForFlight(f)}>
-              I was on this flight
-            </a>
-          </li>
-        );
-      })}
-    </ul>
+              <a className="board-check" href={checkerHrefForFlight(f)}>
+                I was on this flight
+              </a>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }
@@ -84,25 +98,29 @@ export function BoardFlightList({ flights }: { flights: Flight[] }) {
 export function BoardAmounts() {
   return (
     <p className="board-amounts">
-      <strong>Delayed 3 hours or more, cancelled, or bumped?</strong> You may
-      be owed more than a meal voucher: up to <strong>EUR 600</strong> in
-      Europe, <strong>GBP 520</strong> in the UK, <strong>CAD 1,000</strong>{" "}
-      in Canada, or <strong>USD 2,150</strong> in the USA if bumped, per
-      passenger. <a href="/claim-checker">Check free</a>. No payout is
-      promised. The airline decides your claim.
+      <strong>Delayed 3 hours or more, cancelled, or bumped?</strong> You may be
+      owed more than a meal voucher: up to <strong>EUR 600</strong> in Europe,{" "}
+      <strong>GBP 520</strong> in the UK, <strong>CAD 1,000</strong> in Canada,
+      or <strong>USD 2,150</strong> in the USA if bumped, per passenger.{" "}
+      <a href="/claim-checker">Check if you are owed money free</a>. No payout
+      is promised. The airline decides your claim.
     </p>
   );
 }
 
 /* Slim repeat checker call to action shown after a capped row list, so the
    checker is never buried under the board. */
-export function BoardCheckerCta({ checkerHref = "/claim-checker" }: { checkerHref?: string }) {
+export function BoardCheckerCta({
+  checkerHref = "/claim-checker",
+}: {
+  checkerHref?: string;
+}) {
   return (
     <p className="board-amounts">
       <strong>Was your flight delayed 3 hours or more, or cancelled?</strong>{" "}
-      <a href={checkerHref}>Check free if you get money back</a>. About 2
-      minutes, no email, no account. Your flight may still qualify even if it
-      is not on the board.
+      <a href={checkerHref}>Check if you are owed money free</a>. About 2
+      minutes, no email, no account. Your flight may still qualify even if it is
+      not on the board.
     </p>
   );
 }

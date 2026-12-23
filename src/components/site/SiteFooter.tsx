@@ -13,7 +13,11 @@ export default function SiteFooter() {
           <a className="btn" href="/claim-checker">
             Check my flight, free, about 2 minutes
           </a>
-          {onGuide ? <a href="#steps">Start at Step 1</a> : <a href="/free-guide">Read the free guide</a>}
+          {onGuide ? (
+            <a href="#steps">Start at Step 1</a>
+          ) : (
+            <a href="/free-guide">Read the free guide</a>
+          )}
         </p>
       </div>
       <div className="wrap cols">
@@ -40,12 +44,17 @@ export default function SiteFooter() {
               </a>
             </li>
             <li>
-              <a href="/claim-checker">Flight checker: where did your flight start?</a>
+              <a href="/claim-checker">
+                Flight checker: where did your flight start?
+              </a>
             </li>
+            <li></li>
             <li>
-            </li>
-            <li>
-              {onGuide ? <a href="#steps">Guide Step 1</a> : <a href="/free-guide">Free guide</a>}
+              {onGuide ? (
+                <a href="#steps">Guide Step 1</a>
+              ) : (
+                <a href="/free-guide">Free guide</a>
+              )}
             </li>
           </ul>
         </div>
@@ -53,7 +62,24 @@ export default function SiteFooter() {
           <h4>Claim it yourself</h4>
           <ul>
             <li>
-              <a href="/claim-pack">{isClaimPackCheckoutVisible() ? "Claim Pack, USD 29" : "Claim Pack, coming soon"}</a>
+              <a href="/claim-pack">
+                {isClaimPackCheckoutVisible()
+                  ? "Claim Pack, USD 29"
+                  : "Claim Pack, coming soon"}
+              </a>
+            </li>
+            <li>
+              <a href="/cancelled-flight-next-steps">
+                Cancelled flight next steps
+              </a>
+            </li>
+            <li>
+              <a href="/flight-delayed-3-hours">Flight delayed 3 hours?</a>
+            </li>
+            <li>
+              <a href="/canada-flight-delay-compensation">
+                Canada flight delay compensation
+              </a>
             </li>
             <li>
               <a href="/my-flight-was-cancelled">
@@ -93,15 +119,41 @@ export default function SiteFooter() {
             <li>
               <a href="/porter-flight-compensation">Porter compensation</a>
             </li>
-            <li><a href="/ryanair-flight-compensation">Ryanair compensation</a></li>
-            <li><a href="/easyjet-flight-compensation">easyJet compensation</a></li>
-            <li><a href="/british-airways-flight-compensation">British Airways compensation</a></li>
-            <li><a href="/lufthansa-flight-compensation">Lufthansa compensation</a></li>
-            <li><a href="/air-france-flight-compensation">Air France compensation</a></li>
-            <li><a href="/klm-flight-compensation">KLM compensation</a></li>
-            <li><a href="/american-airlines-flight-compensation">American Airlines compensation</a></li>
-            <li><a href="/delta-flight-compensation">Delta compensation</a></li>
-            <li><a href="/united-flight-compensation">United compensation</a></li>
+            <li>
+              <a href="/ryanair-flight-compensation">Ryanair compensation</a>
+            </li>
+            <li>
+              <a href="/easyjet-flight-compensation">easyJet compensation</a>
+            </li>
+            <li>
+              <a href="/british-airways-flight-compensation">
+                British Airways compensation
+              </a>
+            </li>
+            <li>
+              <a href="/lufthansa-flight-compensation">
+                Lufthansa compensation
+              </a>
+            </li>
+            <li>
+              <a href="/air-france-flight-compensation">
+                Air France compensation
+              </a>
+            </li>
+            <li>
+              <a href="/klm-flight-compensation">KLM compensation</a>
+            </li>
+            <li>
+              <a href="/american-airlines-flight-compensation">
+                American Airlines compensation
+              </a>
+            </li>
+            <li>
+              <a href="/delta-flight-compensation">Delta compensation</a>
+            </li>
+            <li>
+              <a href="/united-flight-compensation">United compensation</a>
+            </li>
             <li>
               <a href="/diy-vs-claims-company">DIY vs claims company</a>
             </li>

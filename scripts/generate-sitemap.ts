@@ -15,7 +15,7 @@ import { airportPath, type LaunchAirport } from "../src/lib/airport-pages";
 
 const SITE = "https://www.reviewthengo.com";
 const PAGES: { path: string; lastmod: string }[] = [
-  { path: "/", lastmod: "2026-12-21" },
+  { path: "/", lastmod: "2026-12-22" },
   { path: "/flight-status", lastmod: "2026-12-21" },
   { path: "/flights", lastmod: "2026-12-18" },
   { path: "/claim-checker", lastmod: "2026-12-21" },
@@ -30,8 +30,9 @@ const PAGES: { path: string; lastmod: string }[] = [
   { path: "/about", lastmod: "2026-12-18" },
   // Canada airline and airport pages. Legitimate Canada search pages,
   // listed after the global board, checker and guide pages.
-  { path: "/air-canada-compensation", lastmod: "2026-12-18" },
-  { path: "/westjet-flight-compensation", lastmod: "2026-12-18" },
+  { path: "/canada-flight-delay-compensation", lastmod: "2026-12-22" },
+  { path: "/air-canada-compensation", lastmod: "2026-12-22" },
+  { path: "/westjet-flight-compensation", lastmod: "2026-12-22" },
   { path: "/porter-flight-compensation", lastmod: "2026-12-22" },
   { path: "/ryanair-flight-compensation", lastmod: "2026-12-21" },
   { path: "/easyjet-flight-compensation", lastmod: "2026-12-21" },
@@ -44,6 +45,8 @@ const PAGES: { path: string; lastmod: string }[] = [
   { path: "/united-flight-compensation", lastmod: "2026-12-21" },
   { path: "/christmas-flight-disruption", lastmod: "2026-12-22" },
   { path: "/airline-strike-flight-cancelled", lastmod: "2026-12-22" },
+  { path: "/flight-delayed-3-hours", lastmod: "2026-12-22" },
+  { path: "/cancelled-flight-next-steps", lastmod: "2026-12-22" },
   { path: "/toronto-pearson-compensation", lastmod: "2026-12-18" },
   { path: "/disclaimer", lastmod: "2026-12-12" },
   { path: "/privacy-policy", lastmod: "2026-12-12" },

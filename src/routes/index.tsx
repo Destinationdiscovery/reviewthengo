@@ -82,10 +82,10 @@ function Home() {
         <div className="wrap">
           <h2 className="s">More than a meal voucher.</h2>
           <p className="sub">
-            Delayed 3 hours or more, cancelled, or bumped? Most passengers
-            never claim compensation because nobody tells them it exists.
-            Depending on where your flight started, the rule may set EUR 600,
-            GBP 520, CAD 1,000, or up to USD 2,150 per passenger.
+            Delayed 3 hours or more, cancelled, or bumped? Most passengers never
+            claim compensation because nobody tells them it exists. Depending on
+            where your flight started, the rule may set EUR 600, GBP 520, CAD
+            1,000, or up to USD 2,150 per passenger.
           </p>
           <p className="sub">
             <strong>We do not file claims for you</strong> and we take no
@@ -129,8 +129,7 @@ function Home() {
           <p className="hint" style={{ marginTop: 16 }}>
             <strong>Rules last checked 12 Dec 2026.</strong> Next full review:
             first week of Jan 2027. Sources: EU Regulation 261/2004, UK261,
-            Canada APPR (SOR/2019-150), US DOT refund and denied boarding
-            rules.
+            Canada APPR (SOR/2019-150), US DOT refund and denied boarding rules.
           </p>
         </div>
       </section>
@@ -189,8 +188,8 @@ function Home() {
               <h3>1. Find your flight, then check free</h3>
               <p>
                 Spot your flight on the board, or go straight to the checker.
-                Tell us where your flight started, Europe, the UK, Canada or
-                the USA, then answer only that rule&apos;s questions. About 2
+                Tell us where your flight started, Europe, the UK, Canada or the
+                USA, then answer only that rule&apos;s questions. About 2
                 minutes, no email, no account, and nothing you type is sent or
                 saved.
               </p>
@@ -238,18 +237,18 @@ function Home() {
                 are owed depends on where your flight started and why the
                 airline cancelled.
               </p>
-              <a className="btn" href="/my-flight-was-cancelled">
-                What happens now
+              <a className="btn" href="/cancelled-flight-next-steps">
+                Cancelled flight next steps
               </a>
             </div>
             <div className="tool">
-              <h3>Do I get money back for a delayed flight?</h3>
+              <h3>Flight delayed 3 hours?</h3>
               <p>
                 Delays of 3 hours or more may qualify in Europe, the UK and
                 Canada, and a bumped seat may qualify in the USA. See the
                 amounts by rule, and what can disqualify a claim.
               </p>
-              <a className="btn" href="/do-i-get-money-back-delayed-flight">
+              <a className="btn" href="/flight-delayed-3-hours">
                 See the amounts
               </a>
             </div>
@@ -272,7 +271,6 @@ function Home() {
           </p>
         </div>
       </section>
-
 
       <section className="band" id="claim-it">
         <div className="wrap">

@@ -17,6 +17,8 @@ Last updated: December 22, 2026. Contact: reviewthengo@gmail.com. Full text vers
 - [Delayed and cancelled flights today](https://www.reviewthengo.com/flight-status): the disruption board for people checking flight status or check flight times searches. It lists delayed flights today and cancelled flights today so a traveller can spot their own flight, then check what compensation may apply. It is a delayed-and-cancelled board, not a general flight tracker for every on-time flight.
 - [Delayed and cancelled flights by airport](https://www.reviewthengo.com/flights): one page per launch airport, 54 across Europe, the UK, Canada and the USA, for example Toronto Pearson (YYZ) at /flights/toronto-pearson-yyz and London Heathrow (LHR) at /flights/london-heathrow-lhr. Each page lists that airport's verified delayed and cancelled rows from the same daily board, cancelled first, then the rule that may apply.
 - [Free delayed and cancelled flight checker: check if you are owed money](https://www.reviewthengo.com/claim-checker): where did your flight start, Europe, the UK, Canada or the USA? One checker for EU261, UK261, Canada APPR and US DOT, with amounts table, worked examples and FAQs. Deep links: ?country=eu, ?country=uk, ?country=ca, ?country=us.
+- [Flight delayed 3 hours? Arrival time counts](https://www.reviewthengo.com/flight-delayed-3-hours): Europe EUR 250/400/600, UK GBP 220/350/520, Canada CAD 400/700/1,000 on a large airline, USA no fixed delay payment. Departure delay is not the test.
+- [Cancelled flight next steps](https://www.reviewthengo.com/cancelled-flight-next-steps): do not cancel yourself first. Rebooking, refund, care and compensation are separate pots in Europe, the UK, Canada and the USA.
 - [My flight was cancelled. What happens now?](https://www.reviewthengo.com/my-flight-was-cancelled): cancelled flights today and after, rebooking, refund, care, and when compensation may apply, Europe, UK, Canada and USA, with video and transcript.
 - [Do I get money back for a delayed flight?](https://www.reviewthengo.com/do-i-get-money-back-delayed-flight): flight delayed compensation explained in plain language, when a delay pays a fixed amount, when it only refunds, with video and transcript.
 
@@ -57,9 +59,10 @@ Last updated: December 22, 2026. Contact: reviewthengo@gmail.com. Full text vers
 
 These four pages are for Canada flights under the APPR. For a flight that started in Europe, the UK or the USA, start with the board and checker above.
 
-- [Air Canada flight compensation](https://www.reviewthengo.com/air-canada-compensation): Canada APPR amounts, filing route, FAQs.
-- [WestJet flight compensation](https://www.reviewthengo.com/westjet-flight-compensation): Canada APPR amounts and filing route.
-- [Porter flight compensation](https://www.reviewthengo.com/porter-flight-compensation): Canada APPR amounts and filing route. Read the dated status note on that page before quoting any strike status.
+- [Canada flight delay compensation](https://www.reviewthengo.com/canada-flight-delay-compensation): Canada amounts CAD 400/700/1,000 on a large airline, CAD 125/250/500 on a small airline, cancelled refund choice, care, 1-year claim deadline.
+- [Air Canada flight delay compensation](https://www.reviewthengo.com/air-canada-compensation): Air Canada delay and cancelled flight compensation, CAD 400/700/1,000, CAD 400 refund-instead, 72-hour tool, filing route, FAQs.
+- [WestJet flight delay compensation](https://www.reviewthengo.com/westjet-flight-compensation): WestJet delay and cancelled flight compensation, CAD 400/700/1,000, CAD 400 refund-instead, 72-hour claim window, filing route.
+- [Porter flight delay compensation](https://www.reviewthengo.com/porter-flight-compensation): Porter delay and cancelled flight compensation, CAD 400/700/1,000, strike rebooking or refund. Read the dated status note on that page before quoting any strike status.
 - [Toronto Pearson compensation](https://www.reviewthengo.com/toronto-pearson-compensation): which rule covers flights through Pearson.
 
 ## Reference

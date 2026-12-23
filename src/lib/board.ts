@@ -72,8 +72,10 @@ export function sortFlights(flights: Flight[]): Flight[] {
   const cancelled = flights.filter((f) => f.status === "cancelled");
   const out: Flight[] = [];
   for (let i = 0; i < Math.max(delayed.length, cancelled.length); i++) {
-    const d = delayed[i]; if (d) out.push(d);
-    const c = cancelled[i]; if (c) out.push(c);
+    const d = delayed[i];
+    if (d) out.push(d);
+    const c = cancelled[i];
+    if (c) out.push(c);
   }
   return out;
 }
@@ -82,26 +84,84 @@ export function sortFlights(flights: Flight[]): Flight[] {
    actually appear on the board. Unknown prefixes return null and the row
    shows the flight number alone, never a guessed airline. */
 const AIRLINE_NAMES: Record<string, string> = {
-  AA: "American Airlines", AC: "Air Canada", AF: "Air France",
-  AM: "Aeromexico", AS: "Alaska Airlines", AZ: "ITA Airways",
-  B6: "JetBlue", BA: "British Airways", CA: "Air China",
-  CM: "Copa Airlines", DE: "Condor", DL: "Delta", EK: "Emirates",
-  EN: "Air Dolomiti", F9: "Frontier Airlines", FI: "Icelandair",
-  FR: "Ryanair", HV: "Transavia", I2: "Iberia Express", IB: "Iberia",
-  KL: "KLM", LH: "Lufthansa", LO: "LOT Polish Airlines",
-  LX: "SWISS", MQ: "Envoy Air", OH: "PSA Airlines",
-  OO: "SkyWest Airlines", OS: "Austrian Airlines", PD: "Porter Airlines",
-  QK: "Jazz Aviation", RK: "Ryanair UK", RV: "Air Canada Rouge",
-  SK: "SAS", TO: "Transavia France", TP: "TAP Air Portugal",
-  U2: "easyJet", UA: "United Airlines", UL: "SriLankan Airlines",
-  V7: "Volotea", VS: "Virgin Atlantic", VY: "Vueling",
-  W6: "Wizz Air", WN: "Southwest Airlines", WS: "WestJet",
-  YW: "Air Nostrum", "9E": "Endeavor Air",
+  AA: "American Airlines",
+  AC: "Air Canada",
+  AF: "Air France",
+  AM: "Aeromexico",
+  AS: "Alaska Airlines",
+  AZ: "ITA Airways",
+  B6: "JetBlue",
+  BA: "British Airways",
+  CA: "Air China",
+  CM: "Copa Airlines",
+  DE: "Condor",
+  DL: "Delta",
+  EK: "Emirates",
+  EN: "Air Dolomiti",
+  F9: "Frontier Airlines",
+  FI: "Icelandair",
+  FR: "Ryanair",
+  HV: "Transavia",
+  I2: "Iberia Express",
+  IB: "Iberia",
+  KL: "KLM",
+  LH: "Lufthansa",
+  LO: "LOT Polish Airlines",
+  LX: "SWISS",
+  MQ: "Envoy Air",
+  OH: "PSA Airlines",
+  OO: "SkyWest Airlines",
+  OS: "Austrian Airlines",
+  PD: "Porter Airlines",
+  QK: "Jazz Aviation",
+  RK: "Ryanair UK",
+  RV: "Air Canada Rouge",
+  SK: "SAS",
+  TO: "Transavia France",
+  TP: "TAP Air Portugal",
+  U2: "easyJet",
+  UA: "United Airlines",
+  UL: "SriLankan Airlines",
+  V7: "Volotea",
+  VS: "Virgin Atlantic",
+  VY: "Vueling",
+  W6: "Wizz Air",
+  WN: "Southwest Airlines",
+  WS: "WestJet",
+  YW: "Air Nostrum",
+  "9E": "Endeavor Air",
 };
 
 export function airlineNameForFlight(flight: string): string | null {
   const prefix = flight.match(/^[A-Z0-9]{2}/)?.[0];
   return prefix ? (AIRLINE_NAMES[prefix] ?? null) : null;
+}
+
+/* Airline compensation pages that already exist. Board rows link the
+   airline name there so a traveller who recognizes their flight can read
+   that airline's claim path, while "I was on this flight" stays the main
+   checker action. Unknown or unpaged carriers stay plain text. */
+const AIRLINE_PAGE_HREFS: Record<string, string> = {
+  AC: "/air-canada-compensation",
+  QK: "/air-canada-compensation",
+  RV: "/air-canada-compensation",
+  WS: "/westjet-flight-compensation",
+  PD: "/porter-flight-compensation",
+  FR: "/ryanair-flight-compensation",
+  RK: "/ryanair-flight-compensation",
+  U2: "/easyjet-flight-compensation",
+  BA: "/british-airways-flight-compensation",
+  LH: "/lufthansa-flight-compensation",
+  AF: "/air-france-flight-compensation",
+  KL: "/klm-flight-compensation",
+  AA: "/american-airlines-flight-compensation",
+  DL: "/delta-flight-compensation",
+  UA: "/united-flight-compensation",
+};
+
+export function airlinePageHrefForFlight(flight: string): string | null {
+  const prefix = flight.match(/^[A-Z0-9]{2}/)?.[0];
+  return prefix ? (AIRLINE_PAGE_HREFS[prefix] ?? null) : null;
 }
 
 export function flightsForAirport(day: BoardDay, iata: string): Flight[] {
@@ -143,7 +203,6 @@ export function formatBoardDate(iso: string): string {
   return `${MONTHS[m - 1]} ${d}, ${y}`;
 }
 
-
 /* Weekly totals (Tommy, Dec 19 2026): cards default to the last 7
    archived days so they look substantial, labelled with the exact date
    range. Until 7 days are archived the label is "Since <first date>",
@@ -158,7 +217,9 @@ export function weekRangeLabel(): string {
   if (!firstDate || !lastDate) return "";
   const first = formatBoardDate(firstDate);
   const last = formatBoardDate(lastDate);
-  return WEEK_IS_FULL ? `This week, ${first} to ${last}` : `Since ${first}, so far`;
+  return WEEK_IS_FULL
+    ? `This week, ${first} to ${last}`
+    : `Since ${first}, so far`;
 }
 export function weeklyRegionStats() {
   const out: Record<string, { delayed: number; cancelled: number }> = {};
@@ -182,7 +243,14 @@ export function weeklyAirportCounts(iata: string) {
 export function checkerHrefForFlight(f: Flight): string {
   const origin = airportByCode.get(f.origin);
   const region = origin ? origin.region : f.region === "USA" ? "US" : f.region;
-  const country = region === "Canada" ? "ca" : region === "UK" ? "uk" : region === "US" || region === "USA" ? "us" : "eu";
+  const country =
+    region === "Canada"
+      ? "ca"
+      : region === "UK"
+        ? "uk"
+        : region === "US" || region === "USA"
+          ? "us"
+          : "eu";
   const params = new URLSearchParams({
     country,
     issue: f.status === "cancelled" ? "cancel" : "delay",
@@ -204,7 +272,18 @@ export function checkerHrefForFlight(f: Flight): string {
   if (intra !== null) params.set("intra", intra ? "yes" : "no");
   if (f.status !== "cancelled") {
     const m = f.delayMinutes ?? 0;
-    params.set("delay", m >= 540 ? "9plus" : m >= 360 ? "6to9" : m >= 240 ? "4to6" : m >= 180 ? "3to4" : "under3");
+    params.set(
+      "delay",
+      m >= 540
+        ? "9plus"
+        : m >= 360
+          ? "6to9"
+          : m >= 240
+            ? "4to6"
+            : m >= 180
+              ? "3to4"
+              : "under3",
+    );
   }
   // Land on Step 2: Step 1 is already answered by the board row.
   return `/claim-checker?${params.toString()}#checker-step-2`;

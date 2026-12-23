@@ -19,6 +19,8 @@ import { Route as AmericanAirlinesFlightCompensationRouteImport } from './routes
 import { Route as ArticlesRouteImport } from './routes/articles'
 import { Route as BeforeYouFlyRouteImport } from './routes/before-you-fly'
 import { Route as BritishAirwaysFlightCompensationRouteImport } from './routes/british-airways-flight-compensation'
+import { Route as CanadaFlightDelayCompensationRouteImport } from './routes/canada-flight-delay-compensation'
+import { Route as CancelledFlightNextStepsRouteImport } from './routes/cancelled-flight-next-steps'
 import { Route as CheckoutSuccessRouteImport } from './routes/checkout-success'
 import { Route as ChristmasFlightDisruptionRouteImport } from './routes/christmas-flight-disruption'
 import { Route as ClaimCheckerRouteImport } from './routes/claim-checker'
@@ -30,6 +32,7 @@ import { Route as DisruptionWatchRouteImport } from './routes/disruption-watch'
 import { Route as DiyVsClaimsCompanyRouteImport } from './routes/diy-vs-claims-company'
 import { Route as DoIGetMoneyBackDelayedFlightRouteImport } from './routes/do-i-get-money-back-delayed-flight'
 import { Route as EasyjetFlightCompensationRouteImport } from './routes/easyjet-flight-compensation'
+import { Route as FlightDelayed3HoursRouteImport } from './routes/flight-delayed-3-hours'
 import { Route as FlightStatusRouteImport } from './routes/flight-status'
 import { Route as FreeGuideRouteImport } from './routes/free-guide'
 import { Route as KlmFlightCompensationRouteImport } from './routes/klm-flight-compensation'
@@ -113,6 +116,18 @@ const BritishAirwaysFlightCompensationRoute =
     path: '/british-airways-flight-compensation',
     getParentRoute: () => rootRouteImport,
   } as any)
+const CanadaFlightDelayCompensationRoute =
+  CanadaFlightDelayCompensationRouteImport.update({
+    id: '/canada-flight-delay-compensation',
+    path: '/canada-flight-delay-compensation',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CancelledFlightNextStepsRoute =
+  CancelledFlightNextStepsRouteImport.update({
+    id: '/cancelled-flight-next-steps',
+    path: '/cancelled-flight-next-steps',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const CheckoutSuccessRoute = CheckoutSuccessRouteImport.update({
   id: '/checkout-success',
   path: '/checkout-success',
@@ -171,6 +186,11 @@ const EasyjetFlightCompensationRoute =
     path: '/easyjet-flight-compensation',
     getParentRoute: () => rootRouteImport,
   } as any)
+const FlightDelayed3HoursRoute = FlightDelayed3HoursRouteImport.update({
+  id: '/flight-delayed-3-hours',
+  path: '/flight-delayed-3-hours',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FlightStatusRoute = FlightStatusRouteImport.update({
   id: '/flight-status',
   path: '/flight-status',
@@ -337,6 +357,8 @@ export interface FileRoutesByFullPath {
   '/articles': typeof ArticlesRouteWithChildren
   '/before-you-fly': typeof BeforeYouFlyRoute
   '/british-airways-flight-compensation': typeof BritishAirwaysFlightCompensationRoute
+  '/canada-flight-delay-compensation': typeof CanadaFlightDelayCompensationRoute
+  '/cancelled-flight-next-steps': typeof CancelledFlightNextStepsRoute
   '/checkout-success': typeof CheckoutSuccessRoute
   '/christmas-flight-disruption': typeof ChristmasFlightDisruptionRoute
   '/claim-checker': typeof ClaimCheckerRoute
@@ -348,6 +370,7 @@ export interface FileRoutesByFullPath {
   '/diy-vs-claims-company': typeof DiyVsClaimsCompanyRoute
   '/do-i-get-money-back-delayed-flight': typeof DoIGetMoneyBackDelayedFlightRoute
   '/easyjet-flight-compensation': typeof EasyjetFlightCompensationRoute
+  '/flight-delayed-3-hours': typeof FlightDelayed3HoursRoute
   '/flight-status': typeof FlightStatusRoute
   '/free-guide': typeof FreeGuideRoute
   '/klm-flight-compensation': typeof KlmFlightCompensationRoute
@@ -388,6 +411,8 @@ export interface FileRoutesByTo {
   '/articles': typeof ArticlesRouteWithChildren
   '/before-you-fly': typeof BeforeYouFlyRoute
   '/british-airways-flight-compensation': typeof BritishAirwaysFlightCompensationRoute
+  '/canada-flight-delay-compensation': typeof CanadaFlightDelayCompensationRoute
+  '/cancelled-flight-next-steps': typeof CancelledFlightNextStepsRoute
   '/checkout-success': typeof CheckoutSuccessRoute
   '/christmas-flight-disruption': typeof ChristmasFlightDisruptionRoute
   '/claim-checker': typeof ClaimCheckerRoute
@@ -399,6 +424,7 @@ export interface FileRoutesByTo {
   '/diy-vs-claims-company': typeof DiyVsClaimsCompanyRoute
   '/do-i-get-money-back-delayed-flight': typeof DoIGetMoneyBackDelayedFlightRoute
   '/easyjet-flight-compensation': typeof EasyjetFlightCompensationRoute
+  '/flight-delayed-3-hours': typeof FlightDelayed3HoursRoute
   '/flight-status': typeof FlightStatusRoute
   '/free-guide': typeof FreeGuideRoute
   '/klm-flight-compensation': typeof KlmFlightCompensationRoute
@@ -440,6 +466,8 @@ export interface FileRoutesById {
   '/articles': typeof ArticlesRouteWithChildren
   '/before-you-fly': typeof BeforeYouFlyRoute
   '/british-airways-flight-compensation': typeof BritishAirwaysFlightCompensationRoute
+  '/canada-flight-delay-compensation': typeof CanadaFlightDelayCompensationRoute
+  '/cancelled-flight-next-steps': typeof CancelledFlightNextStepsRoute
   '/checkout-success': typeof CheckoutSuccessRoute
   '/christmas-flight-disruption': typeof ChristmasFlightDisruptionRoute
   '/claim-checker': typeof ClaimCheckerRoute
@@ -451,6 +479,7 @@ export interface FileRoutesById {
   '/diy-vs-claims-company': typeof DiyVsClaimsCompanyRoute
   '/do-i-get-money-back-delayed-flight': typeof DoIGetMoneyBackDelayedFlightRoute
   '/easyjet-flight-compensation': typeof EasyjetFlightCompensationRoute
+  '/flight-delayed-3-hours': typeof FlightDelayed3HoursRoute
   '/flight-status': typeof FlightStatusRoute
   '/free-guide': typeof FreeGuideRoute
   '/klm-flight-compensation': typeof KlmFlightCompensationRoute
@@ -493,6 +522,8 @@ export interface FileRouteTypes {
     | '/articles'
     | '/before-you-fly'
     | '/british-airways-flight-compensation'
+    | '/canada-flight-delay-compensation'
+    | '/cancelled-flight-next-steps'
     | '/checkout-success'
     | '/christmas-flight-disruption'
     | '/claim-checker'
@@ -504,6 +535,7 @@ export interface FileRouteTypes {
     | '/diy-vs-claims-company'
     | '/do-i-get-money-back-delayed-flight'
     | '/easyjet-flight-compensation'
+    | '/flight-delayed-3-hours'
     | '/flight-status'
     | '/free-guide'
     | '/klm-flight-compensation'
@@ -544,6 +576,8 @@ export interface FileRouteTypes {
     | '/articles'
     | '/before-you-fly'
     | '/british-airways-flight-compensation'
+    | '/canada-flight-delay-compensation'
+    | '/cancelled-flight-next-steps'
     | '/checkout-success'
     | '/christmas-flight-disruption'
     | '/claim-checker'
@@ -555,6 +589,7 @@ export interface FileRouteTypes {
     | '/diy-vs-claims-company'
     | '/do-i-get-money-back-delayed-flight'
     | '/easyjet-flight-compensation'
+    | '/flight-delayed-3-hours'
     | '/flight-status'
     | '/free-guide'
     | '/klm-flight-compensation'
@@ -595,6 +630,8 @@ export interface FileRouteTypes {
     | '/articles'
     | '/before-you-fly'
     | '/british-airways-flight-compensation'
+    | '/canada-flight-delay-compensation'
+    | '/cancelled-flight-next-steps'
     | '/checkout-success'
     | '/christmas-flight-disruption'
     | '/claim-checker'
@@ -606,6 +643,7 @@ export interface FileRouteTypes {
     | '/diy-vs-claims-company'
     | '/do-i-get-money-back-delayed-flight'
     | '/easyjet-flight-compensation'
+    | '/flight-delayed-3-hours'
     | '/flight-status'
     | '/free-guide'
     | '/klm-flight-compensation'
@@ -647,6 +685,8 @@ export interface RootRouteChildren {
   ArticlesRoute: typeof ArticlesRouteWithChildren
   BeforeYouFlyRoute: typeof BeforeYouFlyRoute
   BritishAirwaysFlightCompensationRoute: typeof BritishAirwaysFlightCompensationRoute
+  CanadaFlightDelayCompensationRoute: typeof CanadaFlightDelayCompensationRoute
+  CancelledFlightNextStepsRoute: typeof CancelledFlightNextStepsRoute
   CheckoutSuccessRoute: typeof CheckoutSuccessRoute
   ChristmasFlightDisruptionRoute: typeof ChristmasFlightDisruptionRoute
   ClaimCheckerRoute: typeof ClaimCheckerRoute
@@ -658,6 +698,7 @@ export interface RootRouteChildren {
   DiyVsClaimsCompanyRoute: typeof DiyVsClaimsCompanyRoute
   DoIGetMoneyBackDelayedFlightRoute: typeof DoIGetMoneyBackDelayedFlightRoute
   EasyjetFlightCompensationRoute: typeof EasyjetFlightCompensationRoute
+  FlightDelayed3HoursRoute: typeof FlightDelayed3HoursRoute
   FlightStatusRoute: typeof FlightStatusRoute
   FreeGuideRoute: typeof FreeGuideRoute
   KlmFlightCompensationRoute: typeof KlmFlightCompensationRoute
@@ -759,6 +800,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BritishAirwaysFlightCompensationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/canada-flight-delay-compensation': {
+      id: '/canada-flight-delay-compensation'
+      path: '/canada-flight-delay-compensation'
+      fullPath: '/canada-flight-delay-compensation'
+      preLoaderRoute: typeof CanadaFlightDelayCompensationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cancelled-flight-next-steps': {
+      id: '/cancelled-flight-next-steps'
+      path: '/cancelled-flight-next-steps'
+      fullPath: '/cancelled-flight-next-steps'
+      preLoaderRoute: typeof CancelledFlightNextStepsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/checkout-success': {
       id: '/checkout-success'
       path: '/checkout-success'
@@ -834,6 +889,13 @@ declare module '@tanstack/react-router' {
       path: '/easyjet-flight-compensation'
       fullPath: '/easyjet-flight-compensation'
       preLoaderRoute: typeof EasyjetFlightCompensationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/flight-delayed-3-hours': {
+      id: '/flight-delayed-3-hours'
+      path: '/flight-delayed-3-hours'
+      fullPath: '/flight-delayed-3-hours'
+      preLoaderRoute: typeof FlightDelayed3HoursRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/flight-status': {
@@ -1059,6 +1121,8 @@ const rootRouteChildren: RootRouteChildren = {
   ArticlesRoute: ArticlesRouteWithChildren,
   BeforeYouFlyRoute: BeforeYouFlyRoute,
   BritishAirwaysFlightCompensationRoute: BritishAirwaysFlightCompensationRoute,
+  CanadaFlightDelayCompensationRoute: CanadaFlightDelayCompensationRoute,
+  CancelledFlightNextStepsRoute: CancelledFlightNextStepsRoute,
   CheckoutSuccessRoute: CheckoutSuccessRoute,
   ChristmasFlightDisruptionRoute: ChristmasFlightDisruptionRoute,
   ClaimCheckerRoute: ClaimCheckerRoute,
@@ -1070,6 +1134,7 @@ const rootRouteChildren: RootRouteChildren = {
   DiyVsClaimsCompanyRoute: DiyVsClaimsCompanyRoute,
   DoIGetMoneyBackDelayedFlightRoute: DoIGetMoneyBackDelayedFlightRoute,
   EasyjetFlightCompensationRoute: EasyjetFlightCompensationRoute,
+  FlightDelayed3HoursRoute: FlightDelayed3HoursRoute,
   FlightStatusRoute: FlightStatusRoute,
   FreeGuideRoute: FreeGuideRoute,
   KlmFlightCompensationRoute: KlmFlightCompensationRoute,
