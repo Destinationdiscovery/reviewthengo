@@ -3,20 +3,20 @@
  "label": "Delayed and cancelled flights tracked daily",
  "stats": {
   "Europe": {
-   "delayed": 0,
-   "cancelled": 3
+   "delayed": 5,
+   "cancelled": 5
   },
   "UK": {
-   "delayed": 0,
+   "delayed": 6,
    "cancelled": 0
   },
   "Canada": {
-   "delayed": 0,
-   "cancelled": 0
+   "delayed": 19,
+   "cancelled": 18
   },
   "US": {
-   "delayed": 0,
-   "cancelled": 0
+   "delayed": 5,
+   "cancelled": 11
   }
  },
  "flights": [
@@ -49,6 +49,666 @@
    "status": "cancelled",
    "delayMinutes": null,
    "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-22 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC400",
+   "origin": "YYZ",
+   "destination": "YUL",
+   "date": "2026-12-22",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Airportia ac400 YYZ-YUL 22 Dec cancelled; ADMTL official arrivals AC400 cancelled 08:25 https://www.airportia.com/flights/ac400/toronto/montreal/"
+  },
+  {
+   "region": "Canada",
+   "flight": "TS21",
+   "origin": "YYZ",
+   "destination": "YUL",
+   "date": "2026-12-22",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Toronto Pearson official TS21 to Montreal Cancelled dep Dec 22 19:15; ADMTL arrivals cancelled https://www.torontopearson.com/en/departures/flights/tsc21"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD100",
+   "origin": "YUL",
+   "destination": "YYZ",
+   "date": "2026-12-22",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): ADMTL official departures Dec 22 06:45 PD100 to YYZ Cancelled https://www.admtl.com/en-CA/flights/departures?searchKeyword=YYZ"
+  },
+  {
+   "region": "Canada",
+   "flight": "PB834",
+   "origin": "YUL",
+   "destination": "YWK",
+   "date": "2026-12-22",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): ADMTL official Dec 22 14:00 PB834 to Wabush Cancelled https://www.admtl.com/en-CA/flights/departures"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD571",
+   "origin": "YUL",
+   "destination": "FLL",
+   "date": "2026-12-22",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Airportia PD571 YUL-FLL 22 Dec cancelled; ADMTL board showed delayed earlier https://www.airportia.com/flights/pd571/montreal/fort-lauderdale/"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD2210",
+   "origin": "YOW",
+   "destination": "YTZ",
+   "date": "2026-12-22",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Airportia PD2210 YOW-YTZ 22 Dec cancelled; Billy Bishop official arrivals cancelled https://www.airportia.com/flights/pd2210/ottawa/toronto/"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD277",
+   "origin": "YOW",
+   "destination": "YYC",
+   "date": "2026-12-22",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): FlightStats PD277 Ottawa-Calgary cancelled Dec 22; Airportia and AirportsBoard YOW agree https://www.flightstats.com/v2/flight-tracker/PD/277"
+  },
+  {
+   "region": "Canada",
+   "flight": "PB7665",
+   "origin": "YHZ",
+   "destination": "EWR",
+   "date": "2026-12-22",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Airportia PB7665 YHZ-EWR Dec 22 cancelled; AirportsBoard YHZ and Newark arrivals agree https://www.airportia.com/route/halifax-newark-flights-yhz-ewr/"
+  },
+  {
+   "region": "Canada",
+   "flight": "PB833",
+   "origin": "YQB",
+   "destination": "YUL",
+   "date": "2026-12-22",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Aeroport de Quebec official PB833 Dec 22 Montreal Cancelled https://www.aeroportdequebec.com/en/passengers-and-visitors/departures/dep_618017"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD2531",
+   "origin": "YTZ",
+   "destination": "YHU",
+   "date": "2026-12-22",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Billy Bishop official departures 09:05 PD2531 Montreal-MET Cancelled https://www.billybishopairport.com/flights/departures/"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD2703",
+   "origin": "YTZ",
+   "destination": "ORD",
+   "date": "2026-12-22",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Billy Bishop official 10:29 PD2703 Chicago-O'Hare Cancelled; ORD arrivals board agrees https://www.billybishopairport.com/flights/departures/"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD2217",
+   "origin": "YTZ",
+   "destination": "YOW",
+   "date": "2026-12-22",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Billy Bishop official 10:35 PD2217 Ottawa Cancelled; Airportia/FlightStats agree https://www.billybishopairport.com/flights/departures/"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD2533",
+   "origin": "YTZ",
+   "destination": "YHU",
+   "date": "2026-12-22",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Billy Bishop official 10:40 PD2533 Montreal-MET Cancelled; Airportia confirms https://www.billybishopairport.com/flights/departures/"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD409",
+   "origin": "YEG",
+   "destination": "YYZ",
+   "date": "2026-12-22",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Airportia PD409 22 Dec cancelled; flight-status.com and Trip.com agree https://www.airportia.com/flights/pd409/edmonton/toronto/"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD362",
+   "origin": "YYC",
+   "destination": "YYZ",
+   "date": "2026-12-22",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Toronto Pearson official PD362 Cancelled arr Dec 22; Airportia route page agrees https://www.torontopearson.com/en/arrivals/flights/poe362"
+  },
+  {
+   "region": "Canada",
+   "flight": "DL3943",
+   "origin": "YVR",
+   "destination": "SEA",
+   "date": "2026-12-22",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Airportia DL3943 22 Dec cancelled; jakdolece YVR departures Canceled https://www.airportia.com/flights/dl3943/vancouver/seattle-tacoma/"
+  },
+  {
+   "region": "Canada",
+   "flight": "DL3764",
+   "origin": "YVR",
+   "destination": "SEA",
+   "date": "2026-12-22",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Airportia DL3764 22 Dec cancelled; jakdolece YVR departures Canceled https://www.airportia.com/flights/dl3764/vancouver/seattle-tacoma/"
+  },
+  {
+   "region": "Canada",
+   "flight": "8P1884",
+   "origin": "YLW",
+   "destination": "YCD",
+   "date": "2026-12-22",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): airportsboard.live YLW Dec 22 snapshot 8P1884 Nanaimo Cancelled; Airportia route agrees https://airportsboard.live/en/airport/YLW"
+  },
+  {
+   "region": "US",
+   "flight": "F91433",
+   "origin": "IAH",
+   "destination": "LAX",
+   "date": "2026-12-22",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): ProFlightSearch IAH board F91433 LAX Cancelled; Flightera and LAX Frontier arrivals agree https://www.flightera.net/en/route/KIAH/KLAX/F9/"
+  },
+  {
+   "region": "US",
+   "flight": "UA492",
+   "origin": "EWR",
+   "destination": "IAH",
+   "date": "2026-12-22",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): ProFlightSearch IAH arrivals UA492 from EWR Cancelled; Airportia UA492 22 Dec cancelled https://www.airportia.com/flights/ua492/newark/houston/"
+  },
+  {
+   "region": "US",
+   "flight": "AS294",
+   "origin": "EWR",
+   "destination": "PDX",
+   "date": "2026-12-22",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): New York Airports EWR Alaska departures Dec 22 AS294 PDX Canceled; jakdolece EWR board agrees https://www.jakdolece.pl/en/flight-status/newark-ewr/departures"
+  },
+  {
+   "region": "US",
+   "flight": "PD2704",
+   "origin": "ORD",
+   "destination": "YTZ",
+   "date": "2026-12-22",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): ProFlightSearch ORD PD2704 YTZ Cancelled; Airportia and ChicagoAirports agree https://www.airportia.com/airlines/porter-airlines/departures/"
+  },
+  {
+   "region": "US",
+   "flight": "AS2344",
+   "origin": "SEA",
+   "destination": "BOI",
+   "date": "2026-12-22",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Port of Seattle official SEA departures AS2344 BOI 12-22-2026 Cancelled https://www.portseattle.org/sea-tac/flight-status/"
+  },
+  {
+   "region": "US",
+   "flight": "AS3176",
+   "origin": "SEA",
+   "destination": "BOI",
+   "date": "2026-12-22",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Port of Seattle official SEA departures AS3176 BOI 12-22-2026 Cancelled https://www.portseattle.org/sea-tac/flight-status/"
+  },
+  {
+   "region": "US",
+   "flight": "AS2329",
+   "origin": "SEA",
+   "destination": "BZN",
+   "date": "2026-12-22",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Port of Seattle official SEA board AS2329 BZN 12-22-2026 Cancelled https://www.portseattle.org/sea/flight-status"
+  },
+  {
+   "region": "US",
+   "flight": "AS1388",
+   "origin": "SEA",
+   "destination": "BUR",
+   "date": "2026-12-22",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Port of Seattle official SEA board AS1388 BUR 12-22-2026 Cancelled https://www.portseattle.org/sea/flight-status"
+  },
+  {
+   "region": "US",
+   "flight": "AS709",
+   "origin": "SEA",
+   "destination": "FLL",
+   "date": "2026-12-22",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Port of Seattle official SEA board AS709 FLL 12-22-2026 Cancelled https://www.portseattle.org/sea/flight-status"
+  },
+  {
+   "region": "US",
+   "flight": "AS245",
+   "origin": "SEA",
+   "destination": "OGG",
+   "date": "2026-12-22",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Airportia AS245 SEA-OGG 22 Dec cancelled; Gay Island Guide Dec 22 report agrees https://www.airportia.com/flights/as245/seattle-tacoma/kahului/"
+  },
+  {
+   "region": "US",
+   "flight": "AS718",
+   "origin": "SFO",
+   "destination": "LAS",
+   "date": "2026-12-22",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Airportia AS718 SFO-LAS 22 Dec cancelled; ProFlightSearch and Planescope agree https://www.airportia.com/flights/as718/san-francisco/las-vegas/"
+  },
+  {
+   "region": "Europe",
+   "flight": "I21675",
+   "origin": "MAD",
+   "destination": "PMI",
+   "date": "2026-12-22",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): MallorcaAirport.es Iberia Express arrivals 22 Dec I21675 from MAD Cancelled; Airportia codeshare page agrees https://www.mallorcaairport.es/airlines/iberia-express/arrivals/2026-12-22"
+  },
+  {
+   "region": "Europe",
+   "flight": "I21676",
+   "origin": "PMI",
+   "destination": "MAD",
+   "date": "2026-12-22",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): MallorcaAirport.es departures 22 Dec I21676 PMI-MAD Cancelled; MadridAirports.es arrivals agrees https://www.mallorcaairport.es/airlines/iberia-express/departures/2026-12-22"
+  },
+  {
+   "region": "US",
+   "flight": "AA1478",
+   "origin": "CLT",
+   "destination": "IAH",
+   "date": "2026-12-22",
+   "status": "delayed",
+   "delayMinutes": 601,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): ProFlightSearch AA1478 CLT sched arr IAH 14:31 est 00:32 +601 en route at check (estimate, may move) https://proflightsearch.com/flight/AA1478"
+  },
+  {
+   "region": "Canada",
+   "flight": "PB831",
+   "origin": "YQB",
+   "destination": "YUL",
+   "date": "2026-12-22",
+   "status": "delayed",
+   "delayMinutes": 350,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): ProFlightSearch YQB-YUL PB831 est arr 22:20 +350 vs sched 16:30 (estimate); official YQB board revised dep 21:25 vs 15:35 https://proflightsearch.com/search-flights/YQB-YUL"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC741",
+   "origin": "YYZ",
+   "destination": "SFO",
+   "date": "2026-12-22",
+   "status": "delayed",
+   "delayMinutes": 262,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Airportia codeshare page operated by AC741; left 15:22 due SFO 17:32 4h22 late (estimate en route) https://www.airportia.com/flights/sq1015/toronto/san-francisco/"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD2492",
+   "origin": "YHZ",
+   "destination": "YOW",
+   "date": "2026-12-22",
+   "status": "delayed",
+   "delayMinutes": 223,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Airportia PD2492 landed 17:09 3h43 late https://www.airportia.com/flights/pd2492/halifax/ottawa/"
+  },
+  {
+   "region": "US",
+   "flight": "UA457",
+   "origin": "LAX",
+   "destination": "ORD",
+   "date": "2026-12-22",
+   "status": "delayed",
+   "delayMinutes": 209,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): ChicagoAirports ORD United arrivals Dec 22 UA457 difference 209 min; official LAX board delayed dep corroborates https://www.chicagoairports.net/ohare/airlines/united-airlines/arrivals/2026-12-22"
+  },
+  {
+   "region": "UK",
+   "flight": "W95471",
+   "origin": "LTN",
+   "destination": "PRN",
+   "date": "2026-12-22",
+   "status": "delayed",
+   "delayMinutes": 164,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Airportia W95471 due PRN 15:29 2h44 late https://www.airportia.com/flights/w95471/luton/prishtina/"
+  },
+  {
+   "region": "UK",
+   "flight": "FR519",
+   "origin": "STN",
+   "destination": "OPO",
+   "date": "2026-12-22",
+   "status": "delayed",
+   "delayMinutes": 154,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Airportia FR519 landed OPO 13:59 2h34 late https://www.airportia.com/flights/fr519/london/porto/"
+  },
+  {
+   "region": "US",
+   "flight": "WN840",
+   "origin": "ATL",
+   "destination": "MCO",
+   "date": "2026-12-22",
+   "status": "delayed",
+   "delayMinutes": 152,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): airport-atl.com WN840 Dec 22 sched arr MCO 21:05 est 23:37; Pushback ATL board corroborates https://www.airport-atl.com/atlanta-flight-status?departure=WN840"
+  },
+  {
+   "region": "Europe",
+   "flight": "FR867",
+   "origin": "BCN",
+   "destination": "VCE",
+   "date": "2026-12-22",
+   "status": "delayed",
+   "delayMinutes": 129,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Airportia FR867 landed VCE 23:54 2h09 late https://www.airportia.com/flights/fr867/barcelona/venezia/"
+  },
+  {
+   "region": "Canada",
+   "flight": "WS280",
+   "origin": "YYJ",
+   "destination": "YYC",
+   "date": "2026-12-22",
+   "status": "delayed",
+   "delayMinutes": 116,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): airportsboard.live YYC arrivals Dec 22 WS280 sched arr 18:15 est 20:11 (estimate) https://airportsboard.live/en/airport/YYC/arrivals"
+  },
+  {
+   "region": "UK",
+   "flight": "FR2344",
+   "origin": "STN",
+   "destination": "HEL",
+   "date": "2026-12-22",
+   "status": "delayed",
+   "delayMinutes": 114,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Airportia FR2344 landed HEL 22:48 1h54 late https://www.airportia.com/flights/fr2344/london/helsinki/"
+  },
+  {
+   "region": "US",
+   "flight": "AA420",
+   "origin": "DEN",
+   "destination": "DFW",
+   "date": "2026-12-22",
+   "status": "delayed",
+   "delayMinutes": 113,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): ProFlightSearch DEN-DFW AA420 est arr 20:18 vs sched 18:25 +113 (estimate); Pushback DEN corroborates https://proflightsearch.com/search-flights/DEN-DFW"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD2615",
+   "origin": "YYZ",
+   "destination": "BOS",
+   "date": "2026-12-22",
+   "status": "delayed",
+   "delayMinutes": 109,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Airportia codeshare page operated by PD2615; left 09:41 due BOS 10:59 1h49 late https://www.airportia.com/flights/ts7309/toronto/boston/"
+  },
+  {
+   "region": "Canada",
+   "flight": "WS277",
+   "origin": "YYC",
+   "destination": "YYJ",
+   "date": "2026-12-22",
+   "status": "delayed",
+   "delayMinutes": 109,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Airportia WS277 landed 16:43 1h49 late https://www.airportia.com/flights/ws277/calgary/victoria/"
+  },
+  {
+   "region": "Europe",
+   "flight": "TO4383",
+   "origin": "VIE",
+   "destination": "ORY",
+   "date": "2026-12-22",
+   "status": "delayed",
+   "delayMinutes": 101,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Airportia TO4383 landed ORY 22:56 1h41 late https://www.airportia.com/flights/to4383/vienna/paris/"
+  },
+  {
+   "region": "Canada",
+   "flight": "WS118",
+   "origin": "YVR",
+   "destination": "YYC",
+   "date": "2026-12-22",
+   "status": "delayed",
+   "delayMinutes": 94,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): airportsboard.live YYC arrivals Dec 22 WS118 sched arr 18:30 est 20:04 (estimate) https://airportsboard.live/en/airport/YYC/arrivals"
+  },
+  {
+   "region": "Europe",
+   "flight": "BA699",
+   "origin": "VIE",
+   "destination": "LHR",
+   "date": "2026-12-22",
+   "status": "delayed",
+   "delayMinutes": 87,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Airportia BA699 landed LHR 21:56 1h27 late https://www.airportia.com/flights/ba699/vienna/london/"
+  },
+  {
+   "region": "UK",
+   "flight": "RK596",
+   "origin": "STN",
+   "destination": "EDI",
+   "date": "2026-12-22",
+   "status": "delayed",
+   "delayMinutes": 87,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Airportia RK596 landed EDI 22:17 1h27 late; official Stansted board dep 20:50 https://www.airportia.com/flights/rk596/london/edinburgh/"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC141",
+   "origin": "YYZ",
+   "destination": "YYC",
+   "date": "2026-12-22",
+   "status": "delayed",
+   "delayMinutes": 84,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): ProFlightSearch YYZ-YYC AC141 landed 16:53 +84 vs sched arr 15:29 https://proflightsearch.com/search-flights/YYZ-YYC"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD2427",
+   "origin": "YHZ",
+   "destination": "YYT",
+   "date": "2026-12-22",
+   "status": "delayed",
+   "delayMinutes": 83,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Airportia PD2427 landed 15:56 1h23 late https://www.airportia.com/flights/pd2427/halifax/st-john-s/"
+  },
+  {
+   "region": "US",
+   "flight": "WN164",
+   "origin": "LAS",
+   "destination": "PHX",
+   "date": "2026-12-22",
+   "status": "delayed",
+   "delayMinutes": 83,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Aeropuertos PHX arrivals Dec 22 WN164 sched 16:35 est 17:58 (estimate) https://www.aeropuertos.net/en/phoenix-airport-arrivals/"
+  },
+  {
+   "region": "Canada",
+   "flight": "F8812",
+   "origin": "YVR",
+   "destination": "YYC",
+   "date": "2026-12-22",
+   "status": "delayed",
+   "delayMinutes": 76,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Airportia F8812 landed 11:40 1h16 late https://www.airportia.com/flights/f8812/vancouver/calgary/"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD2705",
+   "origin": "YTZ",
+   "destination": "ORD",
+   "date": "2026-12-22",
+   "status": "delayed",
+   "delayMinutes": 74,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): ChicagoAirports ORD Porter arrivals Dec 22 PD2705 landed 74 min late https://www.chicagoairports.net/ohare/airlines/porter-airlines/arrivals/2026-12-22"
+  },
+  {
+   "region": "Canada",
+   "flight": "WS181",
+   "origin": "YYC",
+   "destination": "YLW",
+   "date": "2026-12-22",
+   "status": "delayed",
+   "delayMinutes": 74,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Airportia WS181 landed 11:04 1h14 late https://www.airportia.com/flights/ws181/calgary/kelowna/"
+  },
+  {
+   "region": "UK",
+   "flight": "U2631",
+   "origin": "LTN",
+   "destination": "BFS",
+   "date": "2026-12-22",
+   "status": "delayed",
+   "delayMinutes": 73,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Airportia U2631 landed BFS 17:27 1h13 late https://www.airportia.com/flights/u2631/luton/belfast/"
+  },
+  {
+   "region": "Canada",
+   "flight": "TU203",
+   "origin": "YUL",
+   "destination": "TUN",
+   "date": "2026-12-22",
+   "status": "delayed",
+   "delayMinutes": 66,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Airportia TU203 left 16:38 due Tunis 06:21 +1h06 (estimate) https://www.airportia.com/flights/tu203/montreal/tunis/"
+  },
+  {
+   "region": "Canada",
+   "flight": "WS122",
+   "origin": "YVR",
+   "destination": "YYC",
+   "date": "2026-12-22",
+   "status": "delayed",
+   "delayMinutes": 60,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): airportsboard.live YYC arrivals Dec 22 WS122 sched arr 20:30 est 21:30 (estimate) https://airportsboard.live/en/airport/YYC/arrivals"
+  },
+  {
+   "region": "Canada",
+   "flight": "WR3347",
+   "origin": "YEG",
+   "destination": "YLW",
+   "date": "2026-12-22",
+   "status": "delayed",
+   "delayMinutes": 59,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Airportia WR3347 landed 14:24 59 min late https://www.airportia.com/flights/wr3347/edmonton/kelowna/"
+  },
+  {
+   "region": "Canada",
+   "flight": "WS147",
+   "origin": "YEG",
+   "destination": "YYC",
+   "date": "2026-12-22",
+   "status": "delayed",
+   "delayMinutes": 53,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Airportia WS147 landed 09:43 53 min late https://www.airportia.com/flights/ws147/edmonton/calgary/"
+  },
+  {
+   "region": "Europe",
+   "flight": "LX1830",
+   "origin": "ZRH",
+   "destination": "ATH",
+   "date": "2026-12-22",
+   "status": "delayed",
+   "delayMinutes": 51,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Airportia LX1830 landed ATH 13:45 51 min late https://www.airportia.com/flights/lx1830/zurich/athens/"
+  },
+  {
+   "region": "UK",
+   "flight": "U2653",
+   "origin": "LTN",
+   "destination": "GLA",
+   "date": "2026-12-22",
+   "status": "delayed",
+   "delayMinutes": 51,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Airportia U2653 landed GLA 20:55 51 min late https://www.airportia.com/flights/u2653/luton/glasgow/"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD2212",
+   "origin": "YOW",
+   "destination": "YTZ",
+   "date": "2026-12-22",
+   "status": "delayed",
+   "delayMinutes": 49,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Airportia PD2212 landed 17:23 49 min late https://www.airportia.com/flights/pd2212/ottawa/toronto/"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD282",
+   "origin": "YEG",
+   "destination": "YOW",
+   "date": "2026-12-22",
+   "status": "delayed",
+   "delayMinutes": 48,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Airportia PD282 landed 18:58 48 min late https://www.airportia.com/flights/pd282/edmonton/ottawa/"
+  },
+  {
+   "region": "Canada",
+   "flight": "8P1532",
+   "origin": "YLW",
+   "destination": "YYJ",
+   "date": "2026-12-22",
+   "status": "delayed",
+   "delayMinutes": 47,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Airportia 8P1532 landed 11:43 47 min late https://www.airportia.com/flights/8p1532/kelowna/victoria/"
+  },
+  {
+   "region": "Europe",
+   "flight": "A3655",
+   "origin": "FCO",
+   "destination": "ATH",
+   "date": "2026-12-22",
+   "status": "delayed",
+   "delayMinutes": 46,
+   "source": "Other-sources swarm Dec 22 2026 evening (non-FlightAware): Airportia A3655 landed ATH 22:16 46 min late https://www.airportia.com/flights/a3655/rome/athens/"
   }
  ]
 }

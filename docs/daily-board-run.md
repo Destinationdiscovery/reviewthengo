@@ -16,7 +16,9 @@ evidence: ReviewThenGo Daily Mechanism Dec 18 2026 report.
   operating carrier + flight number + local departure date + origin.
 - On HTTP 429 from FlightAware: stop that provider for the run,
   checkpoint what is covered, report partial coverage. No retry loop,
-  no parallel agents hammering the same shared quota.
+  no parallel agents hammering the same shared quota. Then immediately
+  swarm parallel OTHER sources (next section); a thin FlightAware
+  night is not a reason to publish a near-empty board.
 - No paid API, no new accounts, no spending without Tommy's yes.
 - Public republication licence for managed FlightAware data is not
   established. Keep source on every row in the CSV; do not claim a
@@ -76,6 +78,47 @@ shared swarm; US after 3 airports).
    count a flight at both ends.
 4. Checkpoint after each region: covered airports, 429s, rows found.
    A region that 429s is reported uncovered, not zero.
+
+## Other-sources swarm on 429 or thin coverage (added Dec 22, 2026)
+
+FlightAware stays sequential single-runner, always. Parallel swarm is
+for non-FlightAware sources only. Trigger: FlightAware 429, or a pass
+ends with whole regions uncovered / only a handful of rows (Dec 22,
+2026 Pass A: 3 rows, 6 of 54 airports, Canada/US uncovered; the swarm
+that night took the board to 69 verified rows).
+
+1. Fan out parallel agents by region/source, uncovered regions first:
+   Canada East, Canada West, US East/Central, US West, Europe
+   remaining, UK remaining. Each agent gets its airport list, the
+   hard rules, and returns CSV-ready verified rows plus sources
+   checked, worked/blocked, covered vs uncovered, aggregate signals.
+2. Source hierarchy: official airport departure/arrivals boards and
+   airline status pages first; FAA NAS (US) and Eurocontrol/national
+   ANSP or airport disruption news for aggregate signals; then
+   reputable aggregators with dated flight-level pages (Airportia,
+   ProFlightSearch, Flightera, FlightStats, dated board mirrors).
+   Aggregates are a coverage gauge, never flight rows. Note: some
+   airport boards are fed by FlightAware; do not use those as
+   independent verification on a 429 night.
+3. Verification standard, same as FlightAware rows: cancelled only
+   when an airline/airport/official source confirms, or two
+   independent reliable sources agree on operating flight + local
+   departure date + origin + destination + cancelled. Delayed only
+   arrival delay 45+ minutes (landed-late statement or scheduled vs
+   actual/estimated arrival); departure delay alone never qualifies.
+   Estimated arrival delays for en-route flights are allowed, marked
+   estimate in the source field. Absence is never a cancellation.
+   Dedupe codeshares to the operating carrier.
+4. Merge swarm rows with the FlightAware checkpoint, dedupe by
+   flight + origin + date, validate, archive once, commit and push
+   board files only, then Lovable triad publish (diff check first,
+   deploy, live-verify counts/date). Save coverage notes with
+   covered/partial/uncovered per airport; uncovered is never zero,
+   and a no-row airport is "none verified", not proven zero.
+5. Timing note: Europe/UK boards roll to the next local day by the
+   evening EST run, so dated archives and flight-level pages carry
+   the evidence; Canada/US evening boards are still live. Pass B
+   next morning still completes the day; swarm rows carry over.
 
 ## Archive steps
 
