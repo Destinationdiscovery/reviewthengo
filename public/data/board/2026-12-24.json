@@ -1,0 +1,1444 @@
+{
+ "date": "2026-12-24",
+ "label": "Delayed and cancelled flights tracked daily",
+ "stats": {
+  "Europe": {
+   "delayed": 6,
+   "cancelled": 7
+  },
+  "UK": {
+   "delayed": 5,
+   "cancelled": 3
+  },
+  "Canada": {
+   "delayed": 19,
+   "cancelled": 26
+  },
+  "US": {
+   "delayed": 46,
+   "cancelled": 30
+  }
+ },
+ "flights": [
+  {
+   "region": "Canada",
+   "flight": "PD404",
+   "origin": "YEG",
+   "destination": "YYZ",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Pearson official + Airportia Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC7665",
+   "origin": "YHZ",
+   "destination": "EWR",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "YHZ board + Newark arrivals Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC7669",
+   "origin": "YHZ",
+   "destination": "BOS",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Halifax official departures Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "UA3471",
+   "origin": "YHZ",
+   "destination": "EWR",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "YHZ board + AirNavRadar Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD2355",
+   "origin": "YOW",
+   "destination": "YQT",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Thunder Bay official arrivals Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "UA3667",
+   "origin": "YQB",
+   "destination": "EWR",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "official YQB departures Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD2125",
+   "origin": "YTZ",
+   "destination": "EWR",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia + Newark arrivals Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD2137",
+   "origin": "YTZ",
+   "destination": "EWR",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "AirportsBoard + flight-status Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD2631",
+   "origin": "YTZ",
+   "destination": "YQT",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia + AirportsBoard Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "9M301",
+   "origin": "YUL",
+   "destination": "YQB",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "official YQB arrivals Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "TS20",
+   "origin": "YUL",
+   "destination": "YYZ",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "ADM official departures Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "8P451",
+   "origin": "YVR",
+   "destination": "YZZ",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "QK8376",
+   "origin": "YVR",
+   "destination": "YCG",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "QK8437",
+   "origin": "YVR",
+   "destination": "YXT",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "QK8439",
+   "origin": "YVR",
+   "destination": "YXT",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD428",
+   "origin": "YWG",
+   "destination": "YYZ",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "AirportsBoard + Airportia Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "WS3741",
+   "origin": "YYC",
+   "destination": "YXT",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "YYC official + Airportia Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD353",
+   "origin": "YYZ",
+   "destination": "YYC",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD405",
+   "origin": "YYZ",
+   "destination": "YEG",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD603",
+   "origin": "YYZ",
+   "destination": "LGA",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD605",
+   "origin": "YYZ",
+   "destination": "LGA",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "QK8876",
+   "origin": "YYZ",
+   "destination": "EWR",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "QK8878",
+   "origin": "YYZ",
+   "destination": "EWR",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "RV1963",
+   "origin": "YYZ",
+   "destination": "YQT",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "YX4347",
+   "origin": "YYZ",
+   "destination": "LGA",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "YX4623",
+   "origin": "YYZ",
+   "destination": "LGA",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "CK206",
+   "origin": "AMS",
+   "destination": "PVG",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "LX1843",
+   "origin": "ATH",
+   "destination": "ZRH",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "LH400",
+   "origin": "FRA",
+   "destination": "JFK",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "LH424",
+   "origin": "MUC",
+   "destination": "BOS",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "TO4398",
+   "origin": "ORY",
+   "destination": "PRG",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "LX16",
+   "origin": "ZRH",
+   "destination": "JFK",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "LX52",
+   "origin": "ZRH",
+   "destination": "BOS",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "UK",
+   "flight": "AA135",
+   "origin": "LHR",
+   "destination": "LAX",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "UK",
+   "flight": "AC861",
+   "origin": "LHR",
+   "destination": "YVR",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "UK",
+   "flight": "UA949",
+   "origin": "LHR",
+   "destination": "SFO",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "9E5283",
+   "origin": "ATL",
+   "destination": "TRI",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "DL2312",
+   "origin": "ATL",
+   "destination": "EWR",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "DL460",
+   "origin": "ATL",
+   "destination": "LGA",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "F92172",
+   "origin": "ATL",
+   "destination": "FLL",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "F9314",
+   "origin": "ATL",
+   "destination": "PUJ",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "F93976",
+   "origin": "ATL",
+   "destination": "MCO",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "YX4337",
+   "origin": "ATL",
+   "destination": "LGA",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "YX4557",
+   "origin": "ATL",
+   "destination": "LGA",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "DL751",
+   "origin": "DEN",
+   "destination": "LGA",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "ProFlightSearch + AeroPattern Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "WN2461",
+   "origin": "DSM",
+   "destination": "DEN",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "ProFlightSearch + Denver official Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "UA3902",
+   "origin": "EWR",
+   "destination": "IAH",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "ProFlightSearch + AeroPattern Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "UA708",
+   "origin": "GEG",
+   "destination": "ORD",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "ProFlightSearch + AeroPattern Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "UA3228",
+   "origin": "IAH",
+   "destination": "MKE",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "ProFlightSearch + Airportia Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "UA3235",
+   "origin": "IAH",
+   "destination": "TUL",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "ProFlightSearch + Airportia Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "B6623",
+   "origin": "JFK",
+   "destination": "LAX",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia + AeroPattern Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "B6348",
+   "origin": "LAS",
+   "destination": "JFK",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "GateArrivals + NewYorkAirports Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "DL1282",
+   "origin": "LAS",
+   "destination": "MSP",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "MSP official + ProFlightSearch Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "AA9781",
+   "origin": "LAX",
+   "destination": "DFW",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "LosAngelesAirports + Airportia Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "AS1540",
+   "origin": "LAX",
+   "destination": "SFO",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Pushback + GateArrivals Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "AS288",
+   "origin": "LAX",
+   "destination": "EWR",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Pushback + Airportia Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "B6724",
+   "origin": "LAX",
+   "destination": "JFK",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Pushback + Airportia + NewYorkAirports Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "B6138",
+   "origin": "MCO",
+   "destination": "BDL",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "ProFlightSearch + Airportia Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "F92585",
+   "origin": "MCO",
+   "destination": "BNA",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "ProFlightSearch + Airportia Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "AA2881",
+   "origin": "MIA",
+   "destination": "DOM",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia + AeroPattern Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "F91149",
+   "origin": "MSP",
+   "destination": "DEN",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "ProFlightSearch + Denver official Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "AA4448",
+   "origin": "ORD",
+   "destination": "LGA",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "ProFlightSearch + Flightera Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "F92445",
+   "origin": "ORD",
+   "destination": "LAX",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "ProFlightSearch + ChicagoAirports Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "WN1410",
+   "origin": "PHX",
+   "destination": "DEN",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Pushback + Airportia Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "AS412",
+   "origin": "SFO",
+   "destination": "LAX",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Pushback + LAX official Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "UA3011",
+   "origin": "SFO",
+   "destination": "DEN",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "SanFranciscoAirports + Airportia Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "UK",
+   "flight": "U28491",
+   "origin": "LGW",
+   "destination": "GVA",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 1245,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "UK",
+   "flight": "CZ2530",
+   "origin": "STN",
+   "destination": "CAN",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 456,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD384",
+   "origin": "YYC",
+   "destination": "YUL",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 416,
+   "source": "ADM official arrivals est Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD106",
+   "origin": "YUL",
+   "destination": "YYZ",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 413,
+   "source": "Pearson official arrivals Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "AA1410",
+   "origin": "STL",
+   "destination": "DFW",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 356,
+   "source": "ProFlightSearch est arrival Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "AA1551",
+   "origin": "LAS",
+   "destination": "LAX",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 319,
+   "source": "LosAngelesAirports arrivals est Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "UA408",
+   "origin": "MIA",
+   "destination": "EWR",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 305,
+   "source": "ProFlightSearch est arrival Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "DL2099",
+   "origin": "LGA",
+   "destination": "IAH",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 249,
+   "source": "ProFlightSearch est arrival Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD2633",
+   "origin": "YTZ",
+   "destination": "YQT",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 244,
+   "source": "Thunder Bay official arrivals Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "DL5241",
+   "origin": "ORD",
+   "destination": "JFK",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 231,
+   "source": "ProFlightSearch est arrival Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "WN4864",
+   "origin": "DEN",
+   "destination": "LGA",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 228,
+   "source": "Airportia landed Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "QK874",
+   "origin": "YYZ",
+   "destination": "EWR",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 220,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "UA2834",
+   "origin": "PHX",
+   "destination": "EWR",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 210,
+   "source": "NewYorkAirports arrivals est Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD2328",
+   "origin": "YHZ",
+   "destination": "YUL",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 199,
+   "source": "ADM official arrivals Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "RV2439",
+   "origin": "YYZ",
+   "destination": "YQT",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 197,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "AA1885",
+   "origin": "CLT",
+   "destination": "LGA",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 197,
+   "source": "Airportia landed Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC8110",
+   "origin": "YWG",
+   "destination": "YOW",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 193,
+   "source": "Airportia landed Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "B6448",
+   "origin": "LAS",
+   "destination": "JFK",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 187,
+   "source": "NewYorkAirports arrivals est Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "AA4795",
+   "origin": "ORD",
+   "destination": "LGA",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 186,
+   "source": "Flightera actual arrival Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "UA1731",
+   "origin": "LAS",
+   "destination": "EWR",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 185,
+   "source": "NewYorkAirports arrivals est Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "UA2467",
+   "origin": "SFO",
+   "destination": "EWR",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 165,
+   "source": "NewYorkAirports arrivals est Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD2327",
+   "origin": "YUL",
+   "destination": "YHZ",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 163,
+   "source": "ADM departures + YHZ board est arrival Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "AA703",
+   "origin": "LAS",
+   "destination": "JFK",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 163,
+   "source": "NewYorkAirports arrivals est Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "AA2172",
+   "origin": "MSP",
+   "destination": "DFW",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 158,
+   "source": "Airportia landed arrival Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC172",
+   "origin": "YEG",
+   "destination": "YYZ",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 155,
+   "source": "Pearson official est arrival Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Europe",
+   "flight": "TU643",
+   "origin": "VIE",
+   "destination": "TUN",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 155,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "WN3038",
+   "origin": "SEA",
+   "destination": "LGB",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 152,
+   "source": "LosAngelesAirports arrivals est Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "UA2642",
+   "origin": "SFO",
+   "destination": "SNA",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 147,
+   "source": "LosAngelesAirports arrivals est Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "B6424",
+   "origin": "LAX",
+   "destination": "JFK",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 142,
+   "source": "NewYorkAirports arrivals est Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Europe",
+   "flight": "TK1782",
+   "origin": "CPH",
+   "destination": "IST",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 140,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "UA2480",
+   "origin": "SFO",
+   "destination": "EWR",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 140,
+   "source": "NewYorkAirports arrivals est Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "UA2796",
+   "origin": "PHX",
+   "destination": "EWR",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 137,
+   "source": "NewYorkAirports arrivals est Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Europe",
+   "flight": "TO7268",
+   "origin": "ORY",
+   "destination": "ALG",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 136,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "B61216",
+   "origin": "SFO",
+   "destination": "JFK",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 131,
+   "source": "NewYorkAirports arrivals est Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "AA238",
+   "origin": "LAX",
+   "destination": "JFK",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 121,
+   "source": "NewYorkAirports arrivals est Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "DL1720",
+   "origin": "ATL",
+   "destination": "TPA",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 118,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC142",
+   "origin": "YYC",
+   "destination": "YYZ",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 115,
+   "source": "Pearson official est arrival Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "8P1532",
+   "origin": "YLW",
+   "destination": "YYJ",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 112,
+   "source": "Airportia arrivals Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "F91800",
+   "origin": "IAH",
+   "destination": "SJU",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 111,
+   "source": "Airportia landed Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "AA597",
+   "origin": "PHL",
+   "destination": "CLT",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 110,
+   "source": "Airportia landed Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "AA307",
+   "origin": "LAX",
+   "destination": "JFK",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 109,
+   "source": "NewYorkAirports arrivals est Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "WS121",
+   "origin": "YYC",
+   "destination": "YVR",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 107,
+   "source": "WillMyFlightBeDelayed est landing Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD1222",
+   "origin": "YOW",
+   "destination": "YQT",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 105,
+   "source": "Thunder Bay official arrivals Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Europe",
+   "flight": "IB422",
+   "origin": "BCN",
+   "destination": "MAD",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 105,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "UA2127",
+   "origin": "LAX",
+   "destination": "EWR",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 104,
+   "source": "NewYorkAirports arrivals est Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "AA2298",
+   "origin": "MIA",
+   "destination": "STT",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 104,
+   "source": "Airportia landed Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "AS712",
+   "origin": "SEA",
+   "destination": "BUR",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 104,
+   "source": "LosAngelesAirports arrivals est Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD2131",
+   "origin": "YTZ",
+   "destination": "EWR",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 91,
+   "source": "Airportia landed + Newark arrivals Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "AA1528",
+   "origin": "MIA",
+   "destination": "CLT",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 91,
+   "source": "Airportia landed Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC2071",
+   "origin": "YHZ",
+   "destination": "YYZ",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 90,
+   "source": "Airportia Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "UA393",
+   "origin": "MSN",
+   "destination": "EWR",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 89,
+   "source": "Airportia landed Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "8P1531",
+   "origin": "YYJ",
+   "destination": "YLW",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 88,
+   "source": "Airportia landed Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC7268",
+   "origin": "YYZ",
+   "destination": "MIA",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 88,
+   "source": "Airportia landed Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "UA1525",
+   "origin": "EWR",
+   "destination": "ORD",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 87,
+   "source": "Airportia landed Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "AA166",
+   "origin": "SFO",
+   "destination": "JFK",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 82,
+   "source": "NewYorkAirports arrivals est Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "UK",
+   "flight": "W45373",
+   "origin": "LTN",
+   "destination": "MAD",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 80,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "B61502",
+   "origin": "FLL",
+   "destination": "JFK",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 76,
+   "source": "Airportia landed Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD356",
+   "origin": "YYC",
+   "destination": "YYZ",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 71,
+   "source": "Pearson official est arrival Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "UA2096",
+   "origin": "LAX",
+   "destination": "EWR",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 71,
+   "source": "NewYorkAirports arrivals est Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "AA3023",
+   "origin": "ORD",
+   "destination": "MCO",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 71,
+   "source": "Airportia landed Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "AA2430",
+   "origin": "PHX",
+   "destination": "JFK",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 70,
+   "source": "NewYorkAirports arrivals est Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "B6416",
+   "origin": "SFO",
+   "destination": "JFK",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 70,
+   "source": "NewYorkAirports arrivals est Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Europe",
+   "flight": "WB701",
+   "origin": "CDG",
+   "destination": "KGL",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 69,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "UA3772",
+   "origin": "DEN",
+   "destination": "SAN",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 66,
+   "source": "Airportia landed Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "F91040",
+   "origin": "MCO",
+   "destination": "RDU",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 66,
+   "source": "Airportia landed Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "5T101",
+   "origin": "YOW",
+   "destination": "YFB",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 57,
+   "source": "Airportia Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "B6824",
+   "origin": "LAX",
+   "destination": "JFK",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 56,
+   "source": "NewYorkAirports arrivals est Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "UA1981",
+   "origin": "LAX",
+   "destination": "EWR",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 56,
+   "source": "NewYorkAirports arrivals est Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "AA2289",
+   "origin": "PHX",
+   "destination": "JFK",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 56,
+   "source": "NewYorkAirports arrivals est Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "UK",
+   "flight": "SV128",
+   "origin": "MAN",
+   "destination": "JED",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 55,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "Europe",
+   "flight": "VY1394",
+   "origin": "BCN",
+   "destination": "SVQ",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 54,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "B68020",
+   "origin": "JFK",
+   "destination": "DTW",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 52,
+   "source": "Airportia landed Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "B6736",
+   "origin": "PHX",
+   "destination": "JFK",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 52,
+   "source": "NewYorkAirports arrivals est Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "UA1855",
+   "origin": "LAX",
+   "destination": "EWR",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 49,
+   "source": "NewYorkAirports arrivals est Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "UK",
+   "flight": "U2218",
+   "origin": "EDI",
+   "destination": "BRS",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 45,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "SY343",
+   "origin": "MSP",
+   "destination": "MCO",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 45,
+   "source": "Airportia landed Dec 24 2026 other-sources swarm"
+  }
+ ]
+}
