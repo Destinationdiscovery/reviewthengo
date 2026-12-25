@@ -85,6 +85,16 @@ function ChristmasFlightDisruption() {
           not decide compensation.
         </p>
         <p>
+          <strong>New York was the sharpest example.</strong> On Christmas Eve
+          morning, FAA wind ground stops held flights bound for JFK,
+          LaGuardia and Newark at their departure airports at the same time.
+          LaGuardia was stopped first, then Newark, then JFK. JFK and Newark
+          later moved to ground delay programs averaging about 3 hours, and
+          the FAA programs were lifted later on Dec 24. By early Dec 25, no
+          FAA ground stop was listed at the three airports, though displaced
+          aircraft and crews could still delay individual flights.
+        </p>
+        <p>
           Checking flight status or flight times today? See{" "}
           <a href="/flight-status">delayed and cancelled flights today</a> on
           the disruption board, spot your flight, then use the steps below.
