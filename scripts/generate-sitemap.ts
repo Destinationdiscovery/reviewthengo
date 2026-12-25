@@ -15,10 +15,10 @@ import { airportPath, type LaunchAirport } from "../src/lib/airport-pages";
 
 const SITE = "https://www.reviewthengo.com";
 const PAGES: { path: string; lastmod: string }[] = [
-  { path: "/", lastmod: "2026-12-22" },
+  { path: "/", lastmod: "2026-12-25" },
   { path: "/flight-status", lastmod: "2026-12-21" },
   { path: "/flights", lastmod: "2026-12-18" },
-  { path: "/claim-checker", lastmod: "2026-12-21" },
+  { path: "/claim-checker", lastmod: "2026-12-25" },
   { path: "/my-flight-was-cancelled", lastmod: "2026-12-18" },
   { path: "/do-i-get-money-back-delayed-flight", lastmod: "2026-12-18" },
   { path: "/disruption-watch", lastmod: "2026-12-18" },
@@ -43,7 +43,7 @@ const PAGES: { path: string; lastmod: string }[] = [
   { path: "/american-airlines-flight-compensation", lastmod: "2026-12-21" },
   { path: "/delta-flight-compensation", lastmod: "2026-12-21" },
   { path: "/united-flight-compensation", lastmod: "2026-12-21" },
-  { path: "/christmas-flight-disruption", lastmod: "2026-12-22" },
+  { path: "/christmas-flight-disruption", lastmod: "2026-12-25" },
   { path: "/airline-strike-flight-cancelled", lastmod: "2026-12-22" },
   { path: "/flight-delayed-3-hours", lastmod: "2026-12-22" },
   { path: "/cancelled-flight-next-steps", lastmod: "2026-12-22" },
