@@ -732,3 +732,60 @@ h2[id],h3[id]{scroll-margin-top:24px}
 @keyframes news-ticker-in { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
 @media (max-width:640px) { .news-ticker { align-items:flex-start; flex-wrap:wrap; } .news-ticker-copy { flex-basis:calc(100% - 130px); } .news-ticker-meta { white-space:normal; } .news-ticker-controls { margin-left:auto; } }
 @media (prefers-reduced-motion:reduce) { .news-ticker-copy { animation:none; } }
+
+/* Dec 25 2026 mobile streamline: one segmented control + Filters */
+.board-toolbar{display:flex;gap:8px;align-items:center;margin:12px 0 10px}
+.board-segmented{flex:1;display:grid;grid-template-columns:1fr 1fr 1.25fr;background:#e3edf4;border-radius:999px;padding:3px}
+.board-segmented button{border:0;background:transparent;color:var(--ink);font:inherit;font-weight:700;font-size:14px;min-height:38px;border-radius:999px;cursor:pointer;padding:6px 4px;white-space:nowrap}
+.board-segmented button span{font-weight:600;opacity:.75;font-size:13px}
+.board-segmented button.active{background:var(--ink);color:#fff}
+.board-filters-btn{flex:none;border:1.5px solid #9DB8C9;background:#fff;color:var(--ink);font:inherit;font-weight:700;font-size:14px;min-height:44px;padding:8px 16px;border-radius:999px;cursor:pointer}
+.board-filters-panel{border:1px solid var(--rule);border-radius:14px;background:#fff;padding:12px;margin:0 0 12px}
+.board-filters-panel .board-controls{margin:10px 0 0}
+.flight-search-more{margin-top:8px}
+.flight-search-more summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--accent);list-style:none;display:inline-block;padding:6px 2px}
+.flight-search-more summary::-webkit-details-marker{display:none}
+.flight-search-more summary::after{content:" ▾"}
+.flight-search-more[open] summary::after{content:" ▴"}
+@media(max-width:640px){
+ .news-ticker{flex-wrap:nowrap;align-items:center;gap:8px;margin:10px 0;padding:8px 10px;border-left-width:4px;border-radius:10px;box-shadow:none}
+ .news-ticker-label{font-size:11px;letter-spacing:.04em}
+ .news-ticker-label span{width:7px;height:7px}
+ .news-ticker-copy{flex:1;font-size:13px;line-height:1.35}
+ .news-ticker-meta{font-size:11px;white-space:normal}
+ .news-ticker-controls{gap:2px;margin:0}
+ .news-ticker-controls button{width:28px;height:28px;font-size:13px}
+ .news-ticker-controls button:nth-child(2){display:none}
+ .christmas-hint{margin:6px 0 2px;font-size:14px}
+ .flight-search{margin-bottom:8px}
+ .flight-search-label{font-size:16px;margin-bottom:6px}
+ .flight-search-hint{display:none}
+ .flight-search-bar{padding:2px 6px 2px 14px}
+ .flight-search-bar input{min-height:42px}
+ .flight-search-more{margin-top:2px}
+ .board-toolbar{margin:8px 0}
+ .board-amounts{font-size:14px;line-height:1.4;margin:8px 0}
+ .flight-board .board-stats{grid-template-columns:repeat(4,1fr);gap:6px}
+ .flight-board .board-stat{min-height:62px;border-radius:10px;box-shadow:none}
+ .flight-board .board-stat-body{padding:7px 8px}
+ .flight-board .board-stat-body strong{font-size:12px;line-height:1.1}
+ .flight-board .board-stat-num{font-size:15px;line-height:1.15}
+ .flight-board .board-stat-body div:last-child{font-size:11px;line-height:1.15}
+ .board-verified{margin:6px 0;font-size:12px}
+ .board-legend{font-size:12px;gap:4px}
+ .board-legend span:last-child{display:none}
+ .board-filters-panel .board-controls{grid-template-columns:1fr;gap:8px}
+ .board-filters-panel .search-chip{min-height:36px;padding:6px 12px}
+}
+@media(max-width:640px){
+ .news-ticker{flex-wrap:wrap;row-gap:4px}
+ .news-ticker-label{order:1}
+ .news-ticker-controls{order:2;margin-left:auto}
+ .news-ticker-copy{order:3;flex:1 1 100%}
+}
+@media(max-width:640px){
+ .flight-board .board-stat-body strong{font-size:11px}
+ .flight-board .board-stat-num{font-size:13px;white-space:nowrap}
+ .flight-board .board-stat-body div:last-child{font-size:10px;white-space:nowrap}
+}
+@media(max-width:640px){.board-amounts-top{display:none}}

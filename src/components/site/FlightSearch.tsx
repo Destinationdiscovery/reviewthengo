@@ -25,7 +25,7 @@ type Result =
   | { kind: "flight"; key: string; href: string; title: string; sub: string; badge: string; badgeText: string };
 
 export default function FlightSearch({
-  label = "Search by city, airport code, or flight number",
+  label = "Search city, airport, or flight",
   hint = "Airport results open that airport page. Flight results open the free checker for that flight.",
 }: {
   label?: string;
@@ -110,7 +110,7 @@ export default function FlightSearch({
       <label className="flight-search-label" htmlFor="flight-search">
         {label}
       </label>
-      <p className="board-note" style={{ marginTop: 0 }}>
+      <p className="board-note flight-search-hint" style={{ marginTop: 0 }}>
         {hint} Older flight? Use the{" "}
         <a href="/claim-checker">compensation checker</a> to see if you may
         be eligible for compensation.
@@ -140,8 +140,10 @@ export default function FlightSearch({
           </button>
         )}
       </div>
+      <details className="flight-search-more">
+        <summary>Region / date{region !== "All" ? ` · ${region}` : ""}{date ? ` · ${formatBoardDate(date)}` : ""}</summary>
       <div className="flight-search-filters" role="group" aria-label="Filter search results by region">
-        <span className="board-range-label">Search region:</span>
+        <span className="board-range-label">Region:</span>
         {REGIONS.map((r) => (
           <button key={r} type="button" aria-pressed={region === r}
             className={region === r ? "search-chip active" : "search-chip"}
@@ -152,13 +154,14 @@ export default function FlightSearch({
         <label className="flight-search-date">
           Flight date
           <select value={date} onChange={(e) => setDate(e.target.value)}>
-            <option value="">Any date (flights only)</option>
+            <option value="">Any date</option>
             {BOARD_DATES.map((d) => (
               <option key={d} value={d}>{formatBoardDate(d)}</option>
             ))}
           </select>
         </label>
       </div>
+      </details>
       {show && (
         <ul className="flight-search-results" id="flight-search-results" role="listbox">
           {results.length === 0 ? (

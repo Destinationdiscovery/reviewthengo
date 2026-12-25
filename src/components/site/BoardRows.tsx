@@ -97,7 +97,7 @@ export function BoardFlightList({ flights }: { flights: Flight[] }) {
    first-time visitor reads this as money back, not only a flight tracker. */
 export function BoardAmounts() {
   return (
-    <p className="board-amounts">
+    <p className="board-amounts board-amounts-top">
       <strong>Delayed 3 hours or more, cancelled, or bumped?</strong> You may be
       owed more than a meal voucher: up to <strong>EUR 600</strong> in Europe,{" "}
       <strong>GBP 520</strong> in the UK, <strong>CAD 1,000</strong> in Canada,

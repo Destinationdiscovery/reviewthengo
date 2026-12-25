@@ -51,10 +51,9 @@ const REGIONS = [
 type StatusFilter = "delayed" | "cancelled" | "all" | "delayed3h";
 
 const STATUS_FILTERS: { key: StatusFilter; label: string }[] = [
+  { key: "all", label: "All" },
   { key: "delayed", label: "Delayed" },
   { key: "cancelled", label: "Cancelled" },
-  { key: "all", label: "All" },
-  { key: "delayed3h", label: "Delayed 3h+" },
 ];
 
 export default function FlightBoard({
@@ -73,6 +72,7 @@ export default function FlightBoard({
   // Latest archived day first. The archive range is one tap away.
   const [range, setRange] = useState<"week" | "day">("day");
   const [status, setStatus] = useState<StatusFilter>("all");
+  const [showFilters, setShowFilters] = useState(false);
 
   useEffect(() => {
     fetch("/data/board/index.json").then((r) => r.json()).then((j) => {
@@ -143,34 +143,66 @@ export default function FlightBoard({
       <FlightSearch />
       {variant !== "home" && <BoardAmounts />}
 
-      <div className="board-range" role="group" aria-label="Show delayed, cancelled, or all flights" style={{ marginTop: 16 }}>
-        {STATUS_FILTERS.map((f) => (
-          <button key={f.key} type="button" aria-pressed={status === f.key}
-            className={status === f.key ? "search-chip active" : "search-chip"}
-            onClick={() => { setStatus(f.key); trackSiteEvent("board_filter", { filter: f.key }); }}>
-            {f.label} ({statusCounts[f.key]})
-          </button>
-        ))}
-      </div>
-
-      <div className="board-range" role="group" aria-label="Board range">
-        <button type="button" aria-pressed={range === "day"}
-          className={range === "day" ? "search-chip active" : "search-chip"}
-          onClick={() => { setRange("day"); setDate(latestDate); trackSiteEvent("board_filter", { filter: "range_latest_day" }); }}>
-          Current
+      <div className="board-toolbar">
+        <div className="board-segmented" role="group" aria-label="Show delayed, cancelled, or all flights">
+          {STATUS_FILTERS.map((f) => (
+            <button key={f.key} type="button" aria-pressed={status === f.key}
+              className={status === f.key ? "active" : ""}
+              onClick={() => { setStatus(f.key); trackSiteEvent("board_filter", { filter: f.key }); }}>
+              {f.label} <span>{statusCounts[f.key]}</span>
+            </button>
+          ))}
+        </div>
+        <button type="button" className="board-filters-btn" aria-expanded={showFilters}
+          onClick={() => setShowFilters(!showFilters)}>
+          Filters{region || airport || range === "week" || status === "delayed3h" ? " •" : ""}
         </button>
-        <button type="button" aria-pressed={range === "week"}
-          className={range === "week" ? "search-chip active" : "search-chip"}
-          onClick={() => { setRange("week"); trackSiteEvent("board_filter", { filter: "range_week" }); }}>
-          {WEEK_DATES.length >= 7 ? "This week" : "Past days"}
-        </button>
-        <span className="board-range-label">Verified flights only</span>
       </div>
-
-      <p className="board-note">
-        Tap a region card to filter the rows to that region; tap it again to
-        clear.
-      </p>
+      {status === "delayed3h" && <p className="board-note">Showing delayed 3h+ ({statusCounts.delayed3h}).</p>}
+      {showFilters && (
+        <div className="board-filters-panel">
+          <div className="board-range" role="group" aria-label="More board filters">
+            <button type="button" aria-pressed={status === "delayed3h"}
+              className={status === "delayed3h" ? "search-chip active" : "search-chip"}
+              onClick={() => { setStatus(status === "delayed3h" ? "all" : "delayed3h"); trackSiteEvent("board_filter", { filter: "delayed3h" }); }}>
+              Delayed 3h+ ({statusCounts.delayed3h})
+            </button>
+            <button type="button" aria-pressed={range === "day"}
+              className={range === "day" ? "search-chip active" : "search-chip"}
+              onClick={() => { setRange("day"); setDate(latestDate); trackSiteEvent("board_filter", { filter: "range_latest_day" }); }}>
+              Current
+            </button>
+            <button type="button" aria-pressed={range === "week"}
+              className={range === "week" ? "search-chip active" : "search-chip"}
+              onClick={() => { setRange("week"); trackSiteEvent("board_filter", { filter: "range_week" }); }}>
+              {WEEK_DATES.length >= 7 ? "This week" : "Past days"}
+            </button>
+          </div>
+          <div className="board-controls">
+            <label>Departure airport
+              <select value={airport} onChange={(e) => setAirport(e.target.value)}>
+                <option value="">All departure airports</option>
+                {airports.map((a) => (
+                  <option key={a.iata} value={a.iata}>{a.city} ({a.iata}), {a.country}</option>
+                ))}
+              </select>
+            </label>
+            <label>Date
+              <input type="date" value={date} min={dates[0]} max={latestDate}
+                onChange={(e) => { setDate(e.target.value); setRange("day"); }} />
+            </label>
+          </div>
+          {(region || airport) && (
+            <p className="board-note">
+              {scopeLabel}.{" "}
+              <button type="button" className="search-chip"
+                onClick={() => { setRegion(""); setAirport(""); }}>
+                Clear
+              </button>
+            </p>
+          )}
+        </div>
+      )}
       <div className="board-stats">
         {REGIONS.map((r) => (
           <button
@@ -202,48 +234,8 @@ export default function FlightBoard({
         ))}
       </div>
 
-      <div className="board-controls">
-        <label>Departure airport
-          <select value={airport} onChange={(e) => setAirport(e.target.value)}>
-            <option value="">All departure airports</option>
-            {airports.map((a) => (
-              <option key={a.iata} value={a.iata}>{a.city} ({a.iata}), {a.country}</option>
-            ))}
-          </select>
-        </label>
-        <label>Date
-          <input type="date" value={date} min={dates[0]} max={latestDate}
-            onChange={(e) => { setDate(e.target.value); setRange("day"); }} />
-        </label>
-      </div>
-      {region || airport ? (
-        <p className="board-note">
-          Rows filtered: {scopeLabel}.{" "}
-          <button type="button" className="search-chip"
-            onClick={() => { setRegion(""); setAirport(""); }}>
-            Clear region and airport filters
-          </button>
-        </p>
-      ) : null}
-      <p className="board-note">
-        Older flight? Use the{" "}
-        <a href="/claim-checker">compensation checker</a> to see if you may
-        be eligible for compensation.
-      </p>
 
-      {day && range === "day" && (
-        <p className="board-note">
-          Longest delays first, cancelled flights mixed in. Use the Delayed /
-          Cancelled / All toggle above to see one kind only. Times can change,
-          so confirm with your airline.
-        </p>
-      )}
-      {range === "week" && (
-        <p className="board-note">
-          Longest delays first, cancelled flights mixed in. Times can
-          change, so confirm with your airline.
-        </p>
-      )}
+      <p className="board-note board-verified">Verified flights · {rangeLabel} · longest delays first</p>
       {error && <p>{error}</p>}
 
       <BoardLegend />
