@@ -4,19 +4,19 @@
  "stats": {
   "Europe": {
    "delayed": 6,
-   "cancelled": 7
+   "cancelled": 9
   },
   "UK": {
-   "delayed": 5,
+   "delayed": 6,
    "cancelled": 3
   },
   "Canada": {
-   "delayed": 19,
-   "cancelled": 26
+   "delayed": 41,
+   "cancelled": 35
   },
   "US": {
-   "delayed": 46,
-   "cancelled": 30
+   "delayed": 72,
+   "cancelled": 44
   }
  },
  "flights": [
@@ -59,6 +59,16 @@
    "status": "cancelled",
    "delayMinutes": null,
    "source": "YHZ board + AirNavRadar Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD2331",
+   "origin": "YOW",
+   "destination": "EWR",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia + NewYorkAirports Newark arrivals Dec 24 2026 other-sources swarm"
   },
   {
    "region": "Canada",
@@ -112,6 +122,16 @@
   },
   {
    "region": "Canada",
+   "flight": "3H704",
+   "origin": "YUL",
+   "destination": "YGL",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "ADM official departures + Airportia Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
    "flight": "9M301",
    "origin": "YUL",
    "destination": "YQB",
@@ -119,6 +139,26 @@
    "status": "cancelled",
    "delayMinutes": null,
    "source": "official YQB arrivals Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC337",
+   "origin": "YUL",
+   "destination": "YEG",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "ADM official departures + Airportia + AirportsBoard YEG arrivals Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC8636",
+   "origin": "YUL",
+   "destination": "LGA",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "ADM official departures + Airportia Dec 24 2026 other-sources swarm"
   },
   {
    "region": "Canada",
@@ -139,6 +179,16 @@
    "status": "cancelled",
    "delayMinutes": null,
    "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "8P455",
+   "origin": "YVR",
+   "destination": "YZZ",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 Pass A evening (cancelled flag + Cancelled status)"
   },
   {
    "region": "Canada",
@@ -172,6 +222,26 @@
   },
   {
    "region": "Canada",
+   "flight": "WR3703",
+   "origin": "YVR",
+   "destination": "YXT",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "WR3711",
+   "origin": "YVR",
+   "destination": "YXT",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
    "flight": "PD428",
    "origin": "YWG",
    "destination": "YYZ",
@@ -189,6 +259,16 @@
    "status": "cancelled",
    "delayMinutes": null,
    "source": "YYC official + Airportia Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "9E5081",
+   "origin": "YYZ",
+   "destination": "JFK",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 Pass A evening (cancelled flag + Cancelled status)"
   },
   {
    "region": "Canada",
@@ -272,6 +352,16 @@
   },
   {
    "region": "Canada",
+   "flight": "YX4556",
+   "origin": "YYZ",
+   "destination": "LGA",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
    "flight": "YX4623",
    "origin": "YYZ",
    "destination": "LGA",
@@ -292,6 +382,16 @@
   },
   {
    "region": "Europe",
+   "flight": "A3218",
+   "origin": "ATH",
+   "destination": "RHO",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
    "flight": "LX1843",
    "origin": "ATH",
    "destination": "ZRH",
@@ -309,6 +409,16 @@
    "status": "cancelled",
    "delayMinutes": null,
    "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "AA69",
+   "origin": "MAD",
+   "destination": "MIA",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 Pass A evening (cancelled flag + Cancelled status)"
   },
   {
    "region": "Europe",
@@ -412,6 +522,26 @@
   },
   {
    "region": "US",
+   "flight": "DL823",
+   "origin": "ATL",
+   "destination": "SFO",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "DL9753",
+   "origin": "ATL",
+   "destination": "LHR",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
    "flight": "F92172",
    "origin": "ATL",
    "destination": "FLL",
@@ -472,6 +602,16 @@
   },
   {
    "region": "US",
+   "flight": "DL856",
+   "origin": "DFW",
+   "destination": "LGA",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "NewYorkAirports LGA Delta arrivals Dec 24 2026 + AirNavRadar Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
    "flight": "WN2461",
    "origin": "DSM",
    "destination": "DEN",
@@ -502,6 +642,16 @@
   },
   {
    "region": "US",
+   "flight": "B61382",
+   "origin": "IAH",
+   "destination": "JFK",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia + NewYorkAirports JFK JetBlue arrivals Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
    "flight": "UA3228",
    "origin": "IAH",
    "destination": "MKE",
@@ -522,6 +672,36 @@
   },
   {
    "region": "US",
+   "flight": "B61202",
+   "origin": "JFK",
+   "destination": "BUF",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia + NewYorkAirports JFK JetBlue departures Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "B61602",
+   "origin": "JFK",
+   "destination": "BUF",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "NewYorkAirports JFK JetBlue departures + Airportia QR3907 codeshare page identifying operated B61602 Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "B62181",
+   "origin": "JFK",
+   "destination": "RNO",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia + NewYorkAirports JFK JetBlue departures Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
    "flight": "B6623",
    "origin": "JFK",
    "destination": "LAX",
@@ -529,6 +709,26 @@
    "status": "cancelled",
    "delayMinutes": null,
    "source": "Airportia + AeroPattern Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "B6677",
+   "origin": "JFK",
+   "destination": "JAX",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia + NewYorkAirports JFK JetBlue departures Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "B6735",
+   "origin": "JFK",
+   "destination": "PHX",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "NewYorkAirports JFK JetBlue departures + Airportia JetBlue status Dec 24 2026 other-sources swarm"
   },
   {
    "region": "US",
@@ -592,6 +792,16 @@
   },
   {
    "region": "US",
+   "flight": "F92446",
+   "origin": "LAX",
+   "destination": "ORD",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "LosAngelesAirports + ChicagoAirports + AirNavRadar Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
    "flight": "B6138",
    "origin": "MCO",
    "destination": "BDL",
@@ -599,6 +809,36 @@
    "status": "cancelled",
    "delayMinutes": null,
    "source": "ProFlightSearch + Airportia Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "B6998",
+   "origin": "MCO",
+   "destination": "LGA",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia MCO-LGA route Dec 24 2026 + NewYorkAirports LGA JetBlue arrivals Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "DL1164",
+   "origin": "MCO",
+   "destination": "LGA",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "AirNavRadar + NewYorkAirports LGA Delta arrivals Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "DL1511",
+   "origin": "MCO",
+   "destination": "LGA",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia + NewYorkAirports LGA Delta arrivals Dec 24 2026 other-sources swarm"
   },
   {
    "region": "US",
@@ -619,6 +859,16 @@
    "status": "cancelled",
    "delayMinutes": null,
    "source": "Airportia + AeroPattern Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "DL2206",
+   "origin": "MIA",
+   "destination": "LGA",
+   "date": "2026-12-24",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia + NewYorkAirports LGA Delta arrivals + Aeropuertos MIA departures Dec 24 2026 other-sources swarm"
   },
   {
    "region": "US",
@@ -692,6 +942,26 @@
   },
   {
    "region": "UK",
+   "flight": "UA928",
+   "origin": "LHR",
+   "destination": "ORD",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 1130,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 Pass A evening (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "UA1658",
+   "origin": "PHX",
+   "destination": "ORD",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 496,
+   "source": "ChicagoAirports arrivals estimate Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "UK",
    "flight": "CZ2530",
    "origin": "STN",
    "destination": "CAN",
@@ -722,6 +992,16 @@
   },
   {
    "region": "US",
+   "flight": "AA2723",
+   "origin": "ORD",
+   "destination": "LGA",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 379,
+   "source": "NewYorkAirports LGA American arrivals landed Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
    "flight": "AA1410",
    "origin": "STL",
    "destination": "DFW",
@@ -729,6 +1009,16 @@
    "status": "delayed",
    "delayMinutes": 356,
    "source": "ProFlightSearch est arrival Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "UA2624",
+   "origin": "SFO",
+   "destination": "PDX",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 351,
+   "source": "PDX official arrivals estimate Dec 24 2026 other-sources swarm"
   },
   {
    "region": "US",
@@ -752,6 +1042,16 @@
   },
   {
    "region": "US",
+   "flight": "DL1573",
+   "origin": "MCO",
+   "destination": "LGA",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 262,
+   "source": "NewYorkAirports LGA Delta arrivals landed Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
    "flight": "DL2099",
    "origin": "LGA",
    "destination": "IAH",
@@ -759,6 +1059,16 @@
    "status": "delayed",
    "delayMinutes": 249,
    "source": "ProFlightSearch est arrival Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "AA1885",
+   "origin": "CLT",
+   "destination": "LGA",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 247,
+   "source": "Airportia landed Dec 24 2026 other-sources swarm; updated landed 247 NewYorkAirports LGA arrivals Pass A swarm"
   },
   {
    "region": "Canada",
@@ -769,6 +1079,16 @@
    "status": "delayed",
    "delayMinutes": 244,
    "source": "Thunder Bay official arrivals Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "OO5639",
+   "origin": "YWG",
+   "destination": "ORD",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 240,
+   "source": "ChicagoAirports ORD arrivals estimate Dec 24 2026 other-sources swarm"
   },
   {
    "region": "US",
@@ -802,6 +1122,16 @@
   },
   {
    "region": "US",
+   "flight": "AA3114",
+   "origin": "DFW",
+   "destination": "LGA",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 214,
+   "source": "NewYorkAirports LGA American arrivals landed Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
    "flight": "UA2834",
    "origin": "PHX",
    "destination": "EWR",
@@ -809,6 +1139,26 @@
    "status": "delayed",
    "delayMinutes": 210,
    "source": "NewYorkAirports arrivals est Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "AA1674",
+   "origin": "MIA",
+   "destination": "LGA",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 207,
+   "source": "NewYorkAirports LGA American arrivals landed Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "DL2356",
+   "origin": "MIA",
+   "destination": "LGA",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 202,
+   "source": "NewYorkAirports LGA Delta arrivals landed + Airportia estimate Dec 24 2026 other-sources swarm"
   },
   {
    "region": "Canada",
@@ -832,13 +1182,13 @@
   },
   {
    "region": "US",
-   "flight": "AA1885",
-   "origin": "CLT",
+   "flight": "AA2847",
+   "origin": "ORD",
    "destination": "LGA",
    "date": "2026-12-24",
    "status": "delayed",
-   "delayMinutes": 197,
-   "source": "Airportia landed Dec 24 2026 other-sources swarm"
+   "delayMinutes": 194,
+   "source": "NewYorkAirports LGA American arrivals landed Dec 24 2026 other-sources swarm"
   },
   {
    "region": "Canada",
@@ -882,6 +1232,46 @@
   },
   {
    "region": "US",
+   "flight": "AA2925",
+   "origin": "DFW",
+   "destination": "LGA",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 179,
+   "source": "NewYorkAirports LGA American arrivals landed Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "AA1938",
+   "origin": "MIA",
+   "destination": "LGA",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 173,
+   "source": "NewYorkAirports LGA American arrivals landed Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD2494",
+   "origin": "YHZ",
+   "destination": "YOW",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 172,
+   "source": "Airportia landed Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "WN2162",
+   "origin": "DEN",
+   "destination": "MKE",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 172,
+   "source": "WillMyFlightBeDelayed estimate arrival Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
    "flight": "UA2467",
    "origin": "SFO",
    "destination": "EWR",
@@ -909,6 +1299,16 @@
    "status": "delayed",
    "delayMinutes": 163,
    "source": "NewYorkAirports arrivals est Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "UA1372",
+   "origin": "SFO",
+   "destination": "BOS",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 159,
+   "source": "Airportia estimate arrival Dec 24 2026 other-sources swarm"
   },
   {
    "region": "US",
@@ -942,6 +1342,16 @@
   },
   {
    "region": "US",
+   "flight": "AA836",
+   "origin": "MCO",
+   "destination": "LGA",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 155,
+   "source": "NewYorkAirports LGA American arrivals landed Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
    "flight": "WN3038",
    "origin": "SEA",
    "destination": "LGB",
@@ -949,6 +1359,16 @@
    "status": "delayed",
    "delayMinutes": 152,
    "source": "LosAngelesAirports arrivals est Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "PD548",
+   "origin": "MIA",
+   "destination": "YOW",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 150,
+   "source": "Airportia landed late Dec 24 2026 other-sources swarm"
   },
   {
    "region": "US",
@@ -992,6 +1412,26 @@
   },
   {
    "region": "US",
+   "flight": "DL2099",
+   "origin": "IAH",
+   "destination": "LGA",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 139,
+   "source": "NewYorkAirports LGA Delta arrivals landed Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD2339",
+   "origin": "YOW",
+   "destination": "EWR",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 137,
+   "source": "NewYorkAirports Newark arrivals landed Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
    "flight": "UA2796",
    "origin": "PHX",
    "destination": "EWR",
@@ -1012,6 +1452,36 @@
   },
   {
    "region": "US",
+   "flight": "UA366",
+   "origin": "SFO",
+   "destination": "EWR",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 133,
+   "source": "NewYorkAirports arrivals estimate Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD107",
+   "origin": "YYZ",
+   "destination": "YUL",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 132,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 Pass A evening (arrival delay 45+ min)"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC8392",
+   "origin": "YLW",
+   "destination": "YYC",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 131,
+   "source": "Airportia landed Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
    "flight": "B61216",
    "origin": "SFO",
    "destination": "JFK",
@@ -1019,6 +1489,46 @@
    "status": "delayed",
    "delayMinutes": 131,
    "source": "NewYorkAirports arrivals est Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "OO3436",
+   "origin": "YLW",
+   "destination": "SEA",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 127,
+   "source": "Flighty SEA arrivals Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC213",
+   "origin": "YYC",
+   "destination": "YVR",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 125,
+   "source": "AirportsBoard YVR arrivals estimate Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "AA2153",
+   "origin": "CLT",
+   "destination": "EYW",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 125,
+   "source": "Airportia en-route estimate due 2h05 late Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "DL873",
+   "origin": "DFW",
+   "destination": "LGA",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 121,
+   "source": "Airportia landed late + NewYorkAirports LGA Delta arrivals Dec 24 2026 other-sources swarm"
   },
   {
    "region": "US",
@@ -1051,6 +1561,26 @@
    "source": "Pearson official est arrival Dec 24 2026 other-sources swarm"
   },
   {
+   "region": "US",
+   "flight": "AA2490",
+   "origin": "DFW",
+   "destination": "LGA",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 114,
+   "source": "NewYorkAirports LGA American arrivals landed Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "DL2339",
+   "origin": "MIA",
+   "destination": "LGA",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 114,
+   "source": "NewYorkAirports LGA Delta arrivals landed Dec 24 2026 other-sources swarm"
+  },
+  {
    "region": "Canada",
    "flight": "8P1532",
    "origin": "YLW",
@@ -1059,6 +1589,16 @@
    "status": "delayed",
    "delayMinutes": 112,
    "source": "Airportia arrivals Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "F91948",
+   "origin": "LAS",
+   "destination": "DFW",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 112,
+   "source": "Airportia estimate arrival + Flightradar24 Dec 24 2026 other-sources swarm"
   },
   {
    "region": "US",
@@ -1089,6 +1629,16 @@
    "status": "delayed",
    "delayMinutes": 109,
    "source": "NewYorkAirports arrivals est Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "AA2009",
+   "origin": "ORD",
+   "destination": "LGA",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 108,
+   "source": "NewYorkAirports LGA American arrivals landed Dec 24 2026 other-sources swarm"
   },
   {
    "region": "Canada",
@@ -1152,6 +1702,16 @@
   },
   {
    "region": "Canada",
+   "flight": "AC341",
+   "origin": "YOW",
+   "destination": "YVR",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 93,
+   "source": "Airportia landed Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
    "flight": "PD2131",
    "origin": "YTZ",
    "destination": "EWR",
@@ -1179,6 +1739,16 @@
    "status": "delayed",
    "delayMinutes": 90,
    "source": "Airportia Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "UA1284",
+   "origin": "SFO",
+   "destination": "EWR",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 90,
+   "source": "NewYorkAirports arrivals estimate Dec 24 2026 other-sources swarm"
   },
   {
    "region": "US",
@@ -1231,6 +1801,16 @@
    "source": "NewYorkAirports arrivals est Dec 24 2026 other-sources swarm"
   },
   {
+   "region": "Canada",
+   "flight": "8P1533",
+   "origin": "YYJ",
+   "destination": "YLW",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 80,
+   "source": "AirportsBoard YLW arrivals Dec 24 2026 other-sources swarm"
+  },
+  {
    "region": "UK",
    "flight": "W45373",
    "origin": "LTN",
@@ -1242,6 +1822,46 @@
   },
   {
    "region": "US",
+   "flight": "AA1890",
+   "origin": "ORD",
+   "destination": "LGA",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 79,
+   "source": "NewYorkAirports LGA American arrivals landed Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "YX3568",
+   "origin": "YQB",
+   "destination": "EWR",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 77,
+   "source": "map.flights measured EWR arrival 16:05 vs 14:48 scheduled + Airportia schedule Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD383",
+   "origin": "YWG",
+   "destination": "YEG",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 77,
+   "source": "Airportia landed Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "WS280",
+   "origin": "YYJ",
+   "destination": "YYC",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 76,
+   "source": "AirportsBoard YYC arrivals estimate Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
    "flight": "B61502",
    "origin": "FLL",
    "destination": "JFK",
@@ -1249,6 +1869,26 @@
    "status": "delayed",
    "delayMinutes": 76,
    "source": "Airportia landed Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "8P1534",
+   "origin": "YLW",
+   "destination": "YYJ",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 73,
+   "source": "Airportia Pacific Coastal arrivals Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC850",
+   "origin": "YYC",
+   "destination": "LHR",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 71,
+   "source": "LondonAirports LHR arrivals Dec 25 estimate other-sources swarm"
   },
   {
    "region": "Canada",
@@ -1269,6 +1909,16 @@
    "status": "delayed",
    "delayMinutes": 71,
    "source": "NewYorkAirports arrivals est Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
+   "flight": "AA2056",
+   "origin": "ORD",
+   "destination": "LGA",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 71,
+   "source": "NewYorkAirports LGA American arrivals landed Dec 24 2026 other-sources swarm"
   },
   {
    "region": "US",
@@ -1332,6 +1982,26 @@
   },
   {
    "region": "Canada",
+   "flight": "WR3694",
+   "origin": "YLW",
+   "destination": "YYC",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 65,
+   "source": "AirportsBoard YYC arrivals estimate Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD466",
+   "origin": "YHZ",
+   "destination": "YYT",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 60,
+   "source": "Airportia landed Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
    "flight": "5T101",
    "origin": "YOW",
    "destination": "YFB",
@@ -1391,6 +2061,36 @@
    "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-24 midday update (arrival delay 45+ min)"
   },
   {
+   "region": "Canada",
+   "flight": "WS277",
+   "origin": "YYC",
+   "destination": "YYJ",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 53,
+   "source": "Airportia due-late estimate Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD2143",
+   "origin": "YTZ",
+   "destination": "EWR",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 52,
+   "source": "NewYorkAirports Newark arrivals in-flight estimate Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD362",
+   "origin": "YYC",
+   "destination": "YYZ",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 52,
+   "source": "Airportia Dec 24 2026 other-sources swarm"
+  },
+  {
    "region": "US",
    "flight": "B68020",
    "origin": "JFK",
@@ -1412,6 +2112,16 @@
   },
   {
    "region": "US",
+   "flight": "AA3196",
+   "origin": "MIA",
+   "destination": "LGA",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 51,
+   "source": "NewYorkAirports LGA American arrivals landed Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "US",
    "flight": "UA1855",
    "origin": "LAX",
    "destination": "EWR",
@@ -1419,6 +2129,36 @@
    "status": "delayed",
    "delayMinutes": 49,
    "source": "NewYorkAirports arrivals est Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "RV1884",
+   "origin": "YUL",
+   "destination": "CUN",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 48,
+   "source": "Airportia arrivals estimate Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC156",
+   "origin": "YYC",
+   "destination": "YYZ",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 48,
+   "source": "Airportia landed Dec 24 2026 other-sources swarm"
+  },
+  {
+   "region": "Canada",
+   "flight": "8P1598",
+   "origin": "YLW",
+   "destination": "YVR",
+   "date": "2026-12-24",
+   "status": "delayed",
+   "delayMinutes": 45,
+   "source": "AirportsBoard YVR arrivals estimate Dec 24 2026 other-sources swarm"
   },
   {
    "region": "UK",
