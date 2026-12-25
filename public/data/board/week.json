@@ -11866,15 +11866,24 @@
      "cancelled": 3
     },
     "Canada": {
-     "delayed": 41,
-     "cancelled": 35
+     "delayed": 42,
+     "cancelled": 48
     },
     "US": {
-     "delayed": 72,
-     "cancelled": 44
+     "delayed": 84,
+     "cancelled": 112
     }
    },
    "flights": [
+    {
+     "region": "Canada",
+     "flight": "PD394",
+     "origin": "YEG",
+     "destination": "YHU",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
     {
      "region": "Canada",
      "flight": "PD404",
@@ -11913,6 +11922,15 @@
     },
     {
      "region": "Canada",
+     "flight": "AC455",
+     "origin": "YOW",
+     "destination": "YYZ",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "Canada",
      "flight": "PD2331",
      "origin": "YOW",
      "destination": "EWR",
@@ -11925,6 +11943,15 @@
      "flight": "PD2355",
      "origin": "YOW",
      "destination": "YQT",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "Canada",
+     "flight": "PD291",
+     "origin": "YOW",
+     "destination": "YWG",
      "date": "2026-12-24",
      "status": "cancelled",
      "delayMinutes": null
@@ -11976,6 +12003,15 @@
     },
     {
      "region": "Canada",
+     "flight": "3H802",
+     "origin": "YUL",
+     "destination": "YGW",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "Canada",
      "flight": "9M301",
      "origin": "YUL",
      "destination": "YQB",
@@ -11994,7 +12030,25 @@
     },
     {
      "region": "Canada",
+     "flight": "AC425",
+     "origin": "YUL",
+     "destination": "YYZ",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "Canada",
      "flight": "AC8636",
+     "origin": "YUL",
+     "destination": "LGA",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "Canada",
+     "flight": "QK8634",
      "origin": "YUL",
      "destination": "LGA",
      "date": "2026-12-24",
@@ -12006,6 +12060,42 @@
      "flight": "TS20",
      "origin": "YUL",
      "destination": "YYZ",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "Canada",
+     "flight": "WS2906",
+     "origin": "YUL",
+     "destination": "LRM",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "Canada",
+     "flight": "WS2912",
+     "origin": "YUL",
+     "destination": "PUJ",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "Canada",
+     "flight": "WS2950",
+     "origin": "YUL",
+     "destination": "SXM",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "Canada",
+     "flight": "YX3623",
+     "origin": "YUL",
+     "destination": "EWR",
      "date": "2026-12-24",
      "status": "cancelled",
      "delayMinutes": null
@@ -12024,6 +12114,15 @@
      "flight": "8P455",
      "origin": "YVR",
      "destination": "YZZ",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "Canada",
+     "flight": "PD480",
+     "origin": "YVR",
+     "destination": "YHM",
      "date": "2026-12-24",
      "status": "cancelled",
      "delayMinutes": null
@@ -12096,6 +12195,24 @@
      "flight": "9E5081",
      "origin": "YYZ",
      "destination": "JFK",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "Canada",
+     "flight": "AC464",
+     "origin": "YYZ",
+     "destination": "YOW",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "Canada",
+     "flight": "PD317",
+     "origin": "YYZ",
+     "destination": "YVR",
      "date": "2026-12-24",
      "status": "cancelled",
      "delayMinutes": null
@@ -12309,6 +12426,24 @@
     },
     {
      "region": "US",
+     "flight": "9E5410",
+     "origin": "ATL",
+     "destination": "BMI",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "9E5429",
+     "origin": "ATL",
+     "destination": "CSG",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
      "flight": "DL2312",
      "origin": "ATL",
      "destination": "EWR",
@@ -12390,8 +12525,62 @@
     },
     {
      "region": "US",
+     "flight": "AA1198",
+     "origin": "CLT",
+     "destination": "LGA",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "AA732",
+     "origin": "CLT",
+     "destination": "LHR",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "YX5635",
+     "origin": "CLT",
+     "destination": "LGA",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
      "flight": "DL751",
      "origin": "DEN",
+     "destination": "LGA",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "F91292",
+     "origin": "DEN",
+     "destination": "MSP",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "AA2401",
+     "origin": "DFW",
+     "destination": "BUF",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "AA3279",
+     "origin": "DFW",
      "destination": "LGA",
      "date": "2026-12-24",
      "status": "cancelled",
@@ -12417,9 +12606,144 @@
     },
     {
      "region": "US",
+     "flight": "G4216",
+     "origin": "EWR",
+     "destination": "AVL",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "G43104",
+     "origin": "EWR",
+     "destination": "VPS",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "G74512",
+     "origin": "EWR",
+     "destination": "SAV",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "G74526",
+     "origin": "EWR",
+     "destination": "GSP",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "PB7664",
+     "origin": "EWR",
+     "destination": "YHZ",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "PD2128",
+     "origin": "EWR",
+     "destination": "YTZ",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "PD2332",
+     "origin": "EWR",
+     "destination": "YOW",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "QK8493",
+     "origin": "EWR",
+     "destination": "YUL",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "QK8877",
+     "origin": "EWR",
+     "destination": "YYZ",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "QK8879",
+     "origin": "EWR",
+     "destination": "YYZ",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
      "flight": "UA3902",
      "origin": "EWR",
      "destination": "IAH",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "YX3531",
+     "origin": "EWR",
+     "destination": "YHZ",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "YX3558",
+     "origin": "EWR",
+     "destination": "EYW",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "YX3574",
+     "origin": "EWR",
+     "destination": "YQB",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "YX3584",
+     "origin": "EWR",
+     "destination": "SRQ",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "YX3621",
+     "origin": "EWR",
+     "destination": "YUL",
      "date": "2026-12-24",
      "status": "cancelled",
      "delayMinutes": null
@@ -12462,9 +12786,72 @@
     },
     {
      "region": "US",
+     "flight": "UA46",
+     "origin": "IAH",
+     "destination": "FRA",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "9E4820",
+     "origin": "JFK",
+     "destination": "JAX",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "9E5207",
+     "origin": "JFK",
+     "destination": "SAV",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "9E5332",
+     "origin": "JFK",
+     "destination": "DCA",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "B61003",
+     "origin": "JFK",
+     "destination": "SJU",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "B6118",
+     "origin": "JFK",
+     "destination": "BOS",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
      "flight": "B61202",
      "origin": "JFK",
      "destination": "BUF",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "B61381",
+     "origin": "JFK",
+     "destination": "IAH",
      "date": "2026-12-24",
      "status": "cancelled",
      "delayMinutes": null
@@ -12480,9 +12867,45 @@
     },
     {
      "region": "US",
+     "flight": "B61965",
+     "origin": "JFK",
+     "destination": "GEO",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
      "flight": "B62181",
      "origin": "JFK",
      "destination": "RNO",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "B6283",
+     "origin": "JFK",
+     "destination": "MCO",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "B6285",
+     "origin": "JFK",
+     "destination": "RDU",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "B62902",
+     "origin": "JFK",
+     "destination": "BUF",
      "date": "2026-12-24",
      "status": "cancelled",
      "delayMinutes": null
@@ -12516,6 +12939,33 @@
     },
     {
      "region": "US",
+     "flight": "DL1189",
+     "origin": "JFK",
+     "destination": "BZN",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "DL156",
+     "origin": "JFK",
+     "destination": "ACC",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "LH401",
+     "origin": "JFK",
+     "destination": "FRA",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
      "flight": "B6348",
      "origin": "LAS",
      "destination": "JFK",
@@ -12528,6 +12978,24 @@
      "flight": "DL1282",
      "origin": "LAS",
      "destination": "MSP",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "G4448",
+     "origin": "LAS",
+     "destination": "DSM",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "AA134",
+     "origin": "LAX",
+     "destination": "LHR",
      "date": "2026-12-24",
      "status": "cancelled",
      "delayMinutes": null
@@ -12561,9 +13029,45 @@
     },
     {
      "region": "US",
+     "flight": "B62724",
+     "origin": "LAX",
+     "destination": "JFK",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "B6492",
+     "origin": "LAX",
+     "destination": "BUF",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
      "flight": "B6724",
      "origin": "LAX",
      "destination": "JFK",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "B6988",
+     "origin": "LAX",
+     "destination": "BOS",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "DL9752",
+     "origin": "LAX",
+     "destination": "SYD",
      "date": "2026-12-24",
      "status": "cancelled",
      "delayMinutes": null
@@ -12588,9 +13092,54 @@
     },
     {
      "region": "US",
+     "flight": "B62784",
+     "origin": "MCO",
+     "destination": "JFK",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "B62876",
+     "origin": "MCO",
+     "destination": "PVD",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "B6452",
+     "origin": "MCO",
+     "destination": "BOS",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "B68602",
+     "origin": "MCO",
+     "destination": "SAL",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
      "flight": "B6998",
      "origin": "MCO",
      "destination": "LGA",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "BA2036",
+     "origin": "MCO",
+     "destination": "LGW",
      "date": "2026-12-24",
      "status": "cancelled",
      "delayMinutes": null
@@ -12615,9 +13164,81 @@
     },
     {
      "region": "US",
+     "flight": "F91241",
+     "origin": "MCO",
+     "destination": "ATL",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
      "flight": "F92585",
      "origin": "MCO",
      "destination": "BNA",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "MX156",
+     "origin": "MCO",
+     "destination": "GSP",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "MX1644",
+     "origin": "MCO",
+     "destination": "ILM",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "MX848",
+     "origin": "MCO",
+     "destination": "GPT",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "UA3753",
+     "origin": "MCO",
+     "destination": "IAD",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "VS92",
+     "origin": "MCO",
+     "destination": "LHR",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "WN418",
+     "origin": "MCO",
+     "destination": "PVD",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "AA2149",
+     "origin": "MIA",
+     "destination": "LGA",
      "date": "2026-12-24",
      "status": "cancelled",
      "delayMinutes": null
@@ -12651,6 +13272,15 @@
     },
     {
      "region": "US",
+     "flight": "AA1990",
+     "origin": "ORD",
+     "destination": "LGA",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
      "flight": "AA4448",
      "origin": "ORD",
      "destination": "LGA",
@@ -12669,9 +13299,90 @@
     },
     {
      "region": "US",
+     "flight": "UA3013",
+     "origin": "ORD",
+     "destination": "LHR",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "UA669",
+     "origin": "ORD",
+     "destination": "LGA",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "YX4795",
+     "origin": "ORD",
+     "destination": "LGA",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "YX5624",
+     "origin": "ORD",
+     "destination": "LGA",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "YX5703",
+     "origin": "ORD",
+     "destination": "LGA",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "G41405",
+     "origin": "PHX",
+     "destination": "TYS",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "UA1658",
+     "origin": "PHX",
+     "destination": "ORD",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
      "flight": "WN1410",
      "origin": "PHX",
      "destination": "DEN",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "DL69",
+     "origin": "SEA",
+     "destination": "TPE",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "DL9751",
+     "origin": "SEA",
+     "destination": "MCO",
      "date": "2026-12-24",
      "status": "cancelled",
      "delayMinutes": null
@@ -12687,12 +13398,48 @@
     },
     {
      "region": "US",
+     "flight": "DL690",
+     "origin": "SFO",
+     "destination": "ATL",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "DL9750",
+     "origin": "SFO",
+     "destination": "DTW",
+     "date": "2026-12-24",
+     "status": "cancelled",
+     "delayMinutes": null
+    },
+    {
+     "region": "US",
      "flight": "UA3011",
      "origin": "SFO",
      "destination": "DEN",
      "date": "2026-12-24",
      "status": "cancelled",
      "delayMinutes": null
+    },
+    {
+     "region": "US",
+     "flight": "AC7268",
+     "origin": "MIA",
+     "destination": "BOG",
+     "date": "2026-12-24",
+     "status": "delayed",
+     "delayMinutes": 1441
+    },
+    {
+     "region": "US",
+     "flight": "SY656",
+     "origin": "DEN",
+     "destination": "MSP",
+     "date": "2026-12-24",
+     "status": "delayed",
+     "delayMinutes": 1318
     },
     {
      "region": "UK",
@@ -12702,6 +13449,15 @@
      "date": "2026-12-24",
      "status": "delayed",
      "delayMinutes": 1245
+    },
+    {
+     "region": "US",
+     "flight": "AA9786",
+     "origin": "DFW",
+     "destination": "JFK",
+     "date": "2026-12-24",
+     "status": "delayed",
+     "delayMinutes": 1190
     },
     {
      "region": "UK",
@@ -12714,12 +13470,84 @@
     },
     {
      "region": "US",
-     "flight": "UA1658",
-     "origin": "PHX",
-     "destination": "ORD",
+     "flight": "DL668",
+     "origin": "SFO",
+     "destination": "JFK",
      "date": "2026-12-24",
      "status": "delayed",
-     "delayMinutes": 496
+     "delayMinutes": 1080
+    },
+    {
+     "region": "US",
+     "flight": "AA1582",
+     "origin": "ORD",
+     "destination": "PVD",
+     "date": "2026-12-24",
+     "status": "delayed",
+     "delayMinutes": 907
+    },
+    {
+     "region": "US",
+     "flight": "AA995",
+     "origin": "MIA",
+     "destination": "GRU",
+     "date": "2026-12-24",
+     "status": "delayed",
+     "delayMinutes": 877
+    },
+    {
+     "region": "US",
+     "flight": "UA819",
+     "origin": "IAH",
+     "destination": "EZE",
+     "date": "2026-12-24",
+     "status": "delayed",
+     "delayMinutes": 750
+    },
+    {
+     "region": "US",
+     "flight": "OO5610",
+     "origin": "ORD",
+     "destination": "CHO",
+     "date": "2026-12-24",
+     "status": "delayed",
+     "delayMinutes": 701
+    },
+    {
+     "region": "US",
+     "flight": "UA310",
+     "origin": "DEN",
+     "destination": "BUF",
+     "date": "2026-12-24",
+     "status": "delayed",
+     "delayMinutes": 699
+    },
+    {
+     "region": "US",
+     "flight": "YX3713",
+     "origin": "ORD",
+     "destination": "PWM",
+     "date": "2026-12-24",
+     "status": "delayed",
+     "delayMinutes": 690
+    },
+    {
+     "region": "US",
+     "flight": "DL331",
+     "origin": "ATL",
+     "destination": "LAX",
+     "date": "2026-12-24",
+     "status": "delayed",
+     "delayMinutes": 636
+    },
+    {
+     "region": "US",
+     "flight": "OO5501",
+     "origin": "SFO",
+     "destination": "MRY",
+     "date": "2026-12-24",
+     "status": "delayed",
+     "delayMinutes": 542
     },
     {
      "region": "UK",
@@ -12794,6 +13622,15 @@
      "delayMinutes": 305
     },
     {
+     "region": "Canada",
+     "flight": "AC761",
+     "origin": "YUL",
+     "destination": "SFO",
+     "date": "2026-12-24",
+     "status": "delayed",
+     "delayMinutes": 286
+    },
+    {
      "region": "US",
      "flight": "DL1573",
      "origin": "MCO",
@@ -12855,6 +13692,15 @@
      "date": "2026-12-24",
      "status": "delayed",
      "delayMinutes": 228
+    },
+    {
+     "region": "US",
+     "flight": "B62623",
+     "origin": "MCO",
+     "destination": "BOS",
+     "date": "2026-12-24",
+     "status": "delayed",
+     "delayMinutes": 227
     },
     {
      "region": "Canada",
