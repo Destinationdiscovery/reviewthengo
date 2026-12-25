@@ -77,10 +77,10 @@ function ChristmasFlightDisruption() {
         </div>
         <p>
           <strong>Christmas Eve disruption, verified board:</strong> Dec 24,
-          2026 captured 216 delayed or cancelled flights across Europe, the
-          UK, Canada and the USA, including 91 cancellations and 125 arrivals
-          delayed 45 minutes or more. Canada accounted for 76 rows and the USA
-          116. It is a verified floor sample, not every disrupted flight. If
+          2026 captured 310 delayed or cancelled flights across Europe, the
+          UK, Canada and the USA, including 172 cancellations and 138 arrivals
+          delayed 45 minutes or more. Canada accounted for 90 rows and the USA
+          196. It is a verified floor sample, not every disrupted flight. If
           your flight is missing, check it anyway: absence from the board does
           not decide compensation.
         </p>

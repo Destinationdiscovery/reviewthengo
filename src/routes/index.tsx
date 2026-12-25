@@ -82,8 +82,8 @@ function Home() {
           </a>
         </div>
         <p className="hint">
-          Christmas disruption: our verified Dec 24 board captured 216 delayed
-          or cancelled flights, including 91 cancellations.{" "}
+          Christmas disruption: our verified Dec 24 board captured 310 delayed
+          or cancelled flights, including 172 cancellations.{" "}
           <a href="/christmas-flight-disruption" onClick={() => trackSiteEvent("homepage_cta_click", { destination: "christmas", placement: "hero" })}>
             See what to do if yours was one of them
           </a>
