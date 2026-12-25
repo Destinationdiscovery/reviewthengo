@@ -1,6 +1,7 @@
 import ClaimPackCTA from "@/components/site/ClaimPackCTA";
 import { createFileRoute } from "@tanstack/react-router";
 import FlightBoard from "@/components/site/FlightBoard";
+import NewsTicker from "@/components/site/NewsTicker";
 import { LATEST_DAY } from "@/lib/board";
 import { pageHead } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
@@ -55,6 +56,7 @@ function FlightStatusPage() {
         <p className="board-first-sub">
           Spot your flight, then check if you are owed money from the airline.
         </p>
+        <NewsTicker />
       </div>
       <div className="wrap" id="full-board" style={{ marginBottom: 48 }}>
         <FlightBoard variant="status" />

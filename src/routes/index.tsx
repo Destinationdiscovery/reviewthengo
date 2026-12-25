@@ -3,6 +3,7 @@ import ClaimPackCTA from "@/components/site/ClaimPackCTA";
 import Checker from "@/components/site/Checker";
 import FlightBoard from "@/components/site/FlightBoard";
 import MoneyTicker from "@/components/site/MoneyTicker";
+import NewsTicker from "@/components/site/NewsTicker";
 import { pageHead, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
 import { isClaimPackCheckoutVisible } from "@/lib/stripe";
@@ -81,6 +82,7 @@ function Home() {
             Find today&apos;s delayed or cancelled flight
           </a>
         </div>
+        <NewsTicker />
         <p className="hint">
           Christmas disruption: our verified Dec 24 board captured 310 delayed
           or cancelled flights, including 172 cancellations.{" "}

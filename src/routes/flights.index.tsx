@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import ClaimPackCTA from "@/components/site/ClaimPackCTA";
+import NewsTicker from "@/components/site/NewsTicker";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   REGION_ORDER,
@@ -57,6 +58,7 @@ function FlightsIndexPage() {
           Pick your departure airport, spot your flight, then check if you
           may be owed money.
         </p>
+        <NewsTicker />
         <p className="board-first-money">
           Delayed 3 hours or more, cancelled, or bumped? Up to EUR 600 in
           Europe, GBP 520 in the UK, CAD 1,000 in Canada, or USD 2,150 in the
