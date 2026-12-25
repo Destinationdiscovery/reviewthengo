@@ -3,10 +3,11 @@ import MoneyTicker from "@/components/site/MoneyTicker";
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
+import { trackSiteEvent } from "@/lib/site";
 
-const TITLE = "Delayed or Cancelled Flights at Christmas | ReviewThenGo";
+const TITLE = "Christmas Flight Cancelled or Delayed? Check Money Back";
 const DESCRIPTION =
-  "Delayed or cancelled at Christmas? Check flight status, what to do at the airport, and claim deadlines in Europe, the UK, Canada and the USA.";
+  "Christmas flight cancelled or delayed 3+ hours? Check free if you may be owed EUR 600, GBP 520 or CAD 1,000, plus refund, hotel and deadline rules.";
 
 const FAQ = [
   {
@@ -37,7 +38,7 @@ export const Route = createFileRoute("/christmas-flight-disruption")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/christmas-flight-disruption",
-      modified: "2026-12-22",
+      modified: "2026-12-25",
       css: toolsCss,
       crumbs: [
         { name: "Home", path: "/" },
@@ -66,6 +67,23 @@ function ChristmasFlightDisruption() {
           and a refund, and what to keep. Print it or save it before you travel.
         </p>
         <p><strong>Was your flight delayed or cancelled? Check if you are owed money free.</strong> A family of 4 can mean EUR 2,400 in Europe, GBP 2,080 in the UK, or CAD 4,000 in Canada when conditions are met. A meal voucher or hotel is care, not compensation. No payout is promised, the airline decides.</p>
+        <div className="btns">
+          <a className="btn solid" href="/claim-checker" onClick={() => trackSiteEvent("christmas_cta_click", { destination: "checker", placement: "hero" })}>
+            Check my Christmas flight free
+          </a>
+          <a className="btn" href="/flight-status" onClick={() => trackSiteEvent("christmas_cta_click", { destination: "flight-status", placement: "hero" })}>
+            Find my flight on the board
+          </a>
+        </div>
+        <p>
+          <strong>Christmas Eve disruption, verified board:</strong> Dec 24,
+          2026 captured 216 delayed or cancelled flights across Europe, the
+          UK, Canada and the USA, including 91 cancellations and 125 arrivals
+          delayed 45 minutes or more. Canada accounted for 76 rows and the USA
+          116. It is a verified floor sample, not every disrupted flight. If
+          your flight is missing, check it anyway: absence from the board does
+          not decide compensation.
+        </p>
         <p>
           Checking flight status or flight times today? See{" "}
           <a href="/flight-status">delayed and cancelled flights today</a> on
@@ -254,7 +272,7 @@ function ChristmasFlightDisruption() {
         </p>
 
         <div className="btns">
-          <a className="btn solid" href="/claim-checker">
+          <a className="btn solid" href="/claim-checker" onClick={() => trackSiteEvent("christmas_cta_click", { destination: "checker", placement: "bottom" })}>
             Check my flight
           </a>
           <a className="btn" href="/flight-status">

@@ -8,7 +8,7 @@ import {
 import { pageHead } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
 
-const TITLE = "Flight Delayed Compensation Checker: Europe, UK, Canada, USA";
+const TITLE = "Delayed or Cancelled Flight? Free Money-Back Checker";
 const DESCRIPTION =
   "Flight delayed compensation checker for Europe, the UK, Canada and the USA: EUR 600, GBP 520, CAD 1,000 or up to USD 2,150 may apply. Free, no account.";
 
@@ -18,7 +18,7 @@ export const Route = createFileRoute("/claim-checker")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/claim-checker",
-      modified: "2026-12-18",
+      modified: "2026-12-25",
       css: toolsCss,
       application: true,
       faq: [

@@ -376,7 +376,7 @@ export function CheckerResultCard({
           </div>
           <p className="note">
             Prefer the letter written for your exact flight?{" "}
-            <a href={buildClaimPackHref(input, identity)} onClick={() => trackSiteEvent("claim_cta_click", { source: "checker-eligible", destination: "claim-pack" })}>
+            <a href={buildClaimPackHref(input, identity)} onClick={() => { trackSiteEvent("claim_cta_click", { source: "checker-eligible", destination: "claim-pack" }); trackSiteEvent("claim_pack_click", { source: "checker-eligible" }); }}>
               {isClaimPackCheckoutVisible() ? "Get the Claim Pack" : "See the Claim Pack"}
             </a>
             .

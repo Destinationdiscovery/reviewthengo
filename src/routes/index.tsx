@@ -6,6 +6,7 @@ import MoneyTicker from "@/components/site/MoneyTicker";
 import { pageHead, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
 import { isClaimPackCheckoutVisible } from "@/lib/stripe";
+import { trackSiteEvent } from "@/lib/site";
 
 const TITLE = SITE_TITLE;
 const DESCRIPTION = SITE_DESCRIPTION;
@@ -69,7 +70,24 @@ function Home() {
         <h1>Check If You Are Owed Money From The Airlines</h1>
         <MoneyTicker />
         <p className="board-first-sub">
-          Use the checker and guides to get back the money you may be owed.
+          Delayed 3 hours or more, cancelled, or bumped? Check in about 2
+          minutes if the airline may owe you money. Free, no account.
+        </p>
+        <div className="btns">
+          <a className="btn solid" href="#checker" onClick={() => trackSiteEvent("homepage_cta_click", { destination: "checker", placement: "hero" })}>
+            Check my flight free
+          </a>
+          <a className="btn" href="/flight-status" onClick={() => trackSiteEvent("homepage_cta_click", { destination: "flight-status", placement: "hero" })}>
+            Find today&apos;s delayed or cancelled flight
+          </a>
+        </div>
+        <p className="hint">
+          Christmas disruption: our verified Dec 24 board captured 216 delayed
+          or cancelled flights, including 91 cancellations.{" "}
+          <a href="/christmas-flight-disruption" onClick={() => trackSiteEvent("homepage_cta_click", { destination: "christmas", placement: "hero" })}>
+            See what to do if yours was one of them
+          </a>
+          .
         </p>
         <FlightBoard variant="home" />
         <p className="hint">

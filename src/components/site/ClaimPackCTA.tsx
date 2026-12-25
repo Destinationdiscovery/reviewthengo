@@ -43,8 +43,12 @@ export default function ClaimPackCTA({
     (checkoutVisible
       ? `${price} one time. The free guide gives you a model letter to fill in; the pack fills it in from the flight details you enter, and adds both escalation letters, the regulator pack and a deadline sheet, in PDF and editable DOCX. No percentage, no payout promised. Premium is coming soon.`
       : `The free guide gives you a model letter to fill in; the pack fills it in from the flight details you enter, and adds both escalation letters, the regulator pack and a deadline sheet. Claim Pack ${price}, checkout opening after our final delivery test. No payment is taken yet. Premium is coming soon.`);
-  const click = (destination: string) =>
+  const click = (destination: string) => {
     trackSiteEvent("claim_cta_click", { source, destination });
+    if (destination === "claim-pack") {
+      trackSiteEvent("claim_pack_click", { source });
+    }
+  };
 
   if (variant === "compact") {
     return (
