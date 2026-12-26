@@ -374,6 +374,7 @@ export function CheckerResultCard({
               Model claim letter
             </a>
           </div>
+          <p className="note"><strong>Keep more:</strong> claims companies typically keep 25% to 44%. Filing yourself keeps 100% of what the airline pays. Optional Claim Pack is $29 one time, no percentage.</p>
           <p className="note">
             Prefer the letter written for your exact flight?{" "}
             <a href={buildClaimPackHref(input, identity)} onClick={() => { trackSiteEvent("claim_cta_click", { source: "checker-eligible", destination: "claim-pack" }); trackSiteEvent("claim_pack_click", { source: "checker-eligible" }); }}>
