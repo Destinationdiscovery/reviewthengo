@@ -51,10 +51,12 @@ about 6 p.m. EST, UK about 7 p.m. EST, US West Coast about 3 a.m. EST.
 
 - Pass A, about 8:40 p.m. EST: Europe + UK final residue sweep;
   Canada + US cancelled residue sweep so far; FAA NAS snapshot;
-  FlightAware aggregate cross-check.
+  FlightAware aggregate cross-check. Also refresh the news ticker for
+  tonight and tomorrow morning (see `docs/news-ticker.md`).
 - Pass B, next morning about 7:10 a.m. EST: Canada + US final residue
   sweep for yesterday, merge, archive yesterday as the completed day,
-  commit and push. Europe/UK rows from Pass A carry over unchanged.
+  refresh the news ticker for today, commit and push. Europe/UK rows
+  from Pass A carry over unchanged.
 - Delayed flights that already departed drop out of residue, so the
   delayed list is always a floor. Capture delayed rows in Pass A
   while evening arrivals are still visible; do not expect Pass B to
@@ -136,12 +138,19 @@ that night took the board to 69 verified rows).
 4. Sanity check counts by region against aggregate cross-check.
    Verified rows well below aggregate is expected; verified above
    aggregate means dedupe or date errors.
-5. Commit and push. Then publishing: today Tommy clicks
-   Share > Publish in Lovable. Until data is decoupled from the
-   build (see report), a push alone does not update the live board.
-6. Report: date, rows by region, cancelled by region, airports
-   covered vs 429/uncovered, aggregate comparison, publish state.
-   Never report an uncovered airport or region as zero.
+5. Refresh `public/data/news-ticker.json` in the same run, following
+   `docs/news-ticker.md`: verified current items only, hard expiry at
+   or before the next sweep, empty items list when nothing current is
+   verified. Never extend an old item to fill the ticker.
+6. Commit board files plus the ticker JSON only, and push. Then
+   publish through the Lovable triad (diff check, deploy, live-verify
+   board date/counts and ticker `updatedAt`/items/expiries). If the
+   board is blocked but the ticker refreshed, publish the ticker-only
+   change and report the board block separately.
+7. Report: date, rows by region, cancelled by region, airports
+   covered vs 429/uncovered, aggregate comparison, ticker item count
+   and latest expiry, publish state. Never report an uncovered
+   airport or region as zero.
 
 ## Failure modes
 
