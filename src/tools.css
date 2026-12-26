@@ -803,3 +803,60 @@ h2[id],h3[id]{scroll-margin-top:24px}
 .airport-hero-card .btn{min-height:54px;font-size:16px;background:#fff}
 .airport-hero-card .hint{text-align:center}
 @media(max-width:640px){.airport-hero{background:linear-gradient(180deg,rgba(4,24,42,.78),rgba(4,24,42,.45) 55%,rgba(4,24,42,.25)),url(/airport-window-hero.jpg) 82% 42%/cover no-repeat}.airport-hero-card{padding:14px 14px 16px;border-radius:16px}.airport-hero-card .btns{display:grid}.airport-hero-card .btn{width:100%;box-sizing:border-box}}
+
+/* Style 1 mockup exact hero Dec 26 2026 */
+.airport-hero{background:linear-gradient(90deg,rgba(255,250,240,.94) 0%,rgba(255,250,240,.82) 42%,rgba(255,250,240,.18) 72%,rgba(255,250,240,.05) 100%),url(/airport-window-hero.jpg) center 38%/cover no-repeat;color:#102a43}
+.airport-hero-inner{max-width:1040px;padding-top:clamp(34px,5vw,64px);padding-bottom:clamp(28px,4vw,48px)}
+.airport-hero h1{color:#102a43;text-shadow:none;font-size:clamp(40px,5.6vw,68px);max-width:11em;margin-bottom:12px}
+.airport-hero .board-first-sub{color:#243b53;text-shadow:none;font-size:clamp(19px,2.4vw,24px);font-weight:600;margin-bottom:26px}
+.airport-hero-card{background:#fff;border-radius:18px;box-shadow:0 22px 55px rgba(16,42,67,.24);padding:clamp(20px,3vw,32px);max-width:820px}
+.airport-hero-card .btns{justify-content:flex-start;margin-top:18px}
+.airport-hero-card .btn{border-radius:10px !important;border-color:#bcccdc;font-family:var(--body);font-weight:700}
+.airport-hero-card .btn.solid{background:#0b2a4a;border-color:#0b2a4a}
+.flight-search-compact{margin:0}
+.flight-search-compact .flight-search-label{font-size:19px;margin-bottom:14px}
+.flight-search-compact .flight-search-bar{border:1.5px solid #bcccdc;border-radius:10px;box-shadow:none;padding:2px 8px 2px 16px}
+.flight-search-compact .flight-search-icon{font-size:19px;color:#102a43}
+.flight-search-compact .flight-search-bar input{min-height:54px;font-size:17px}
+.flight-search-compact .flight-search-more summary{font-size:13px}
+.hero-stats-pill{display:flex;flex-wrap:wrap;gap:12px 42px;align-items:center;background:rgba(255,255,255,.96);border-radius:14px;box-shadow:0 14px 36px rgba(16,42,67,.18);padding:18px 28px;max-width:820px;margin-top:22px;font-weight:700;color:#102a43}
+.hero-stats-pill span{display:inline-flex;align-items:center;gap:10px}
+.hero-stats-pill .dot{width:22px;height:22px;border-radius:50%;display:inline-block}
+.dot-ok{background:#12b76a}.dot-cancelled{background:#f04438}.dot-delayed{background:#fdb022}
+.news-ticker-bar{margin:0;border:0;border-radius:0;background:#0b2a4a;color:#fff;box-shadow:none;padding:10px clamp(20px,4vw,48px);font-size:14px}
+.news-ticker-bar .news-ticker-label{color:#fff}
+.news-ticker-bar .news-ticker-meta{color:#bcccdc}
+.news-ticker-bar .news-ticker-controls button{background:transparent;border-color:#486581;color:#fff;width:30px;height:30px}
+.hero-features{padding-top:22px;padding-bottom:6px;text-align:center}
+.money-ticker-plain{margin:0 0 8px;font-size:clamp(21px,3vw,30px);font-weight:850;color:#102a43}
+.money-ticker-plain strong{color:#d92d20;font-variant-numeric:tabular-nums}
+.hero-features .hint{text-align:center}
+@media(max-width:640px){
+ .airport-hero{background:linear-gradient(180deg,rgba(255,250,240,.94),rgba(255,250,240,.78) 52%,rgba(255,250,240,.35)),url(/airport-window-hero.jpg) 78% 38%/cover no-repeat}
+ .airport-hero-inner{padding-top:30px;padding-bottom:26px}
+ .airport-hero-card{padding:18px 16px;border-radius:16px}
+ .airport-hero-card .btns{display:grid}.airport-hero-card .btn{width:100%;box-sizing:border-box}
+ .hero-stats-pill{gap:10px 22px;padding:15px 18px;font-size:15px}
+ .news-ticker-bar{padding:9px 16px;font-size:13px}
+}
+
+/* Style 1 whole-site theme Dec 26 2026 */
+body{background:#f7f3ec;color:#102a43}
+.strip{background:#0b2a4a;color:#fff}
+.top,.top-home{background:#fff;border-bottom:1px solid #e5edf3;color:#102a43}
+.top .mark,.top-home .mark{color:#102a43}.top .mark span{color:#102a43}
+.top nav{font-family:var(--body);font-size:15px;font-weight:600}
+.top nav a{color:#243b53}.top nav a:hover{border-bottom-color:#d97706;color:#0a5c8e}
+.btn{border-radius:10px;border-color:#bcccdc;font-family:var(--body);font-weight:700;background:#fff}
+.btn.solid{background:#0b2a4a;border-color:#0b2a4a;color:#fff}
+.card,.method,.tools,.tool,.stats,.adm-modal{border:1px solid #d9e2ec;border-radius:18px;box-shadow:0 14px 36px rgba(16,42,67,.10);overflow:hidden}
+.method div,.tool{border-right:1px solid #d9e2ec}
+section.band{border-top:1px solid #d9e2ec}
+input,select,textarea{border-radius:10px!important;border-color:#bcccdc!important}
+fieldset.choices{border:1px solid #d9e2ec;border-radius:14px}
+.chip{border-radius:999px}
+.foot{background:#0b2a4a;border-top:0;color:#d9e2ec}
+.toolhead,.plain,.hero-photo{background:linear-gradient(90deg,rgba(255,250,240,.96),rgba(255,250,240,.88) 55%,rgba(255,250,240,.55)),url(/airport-window-hero.jpg) center 38%/cover no-repeat;border-radius:0}
+.plain{max-width:none;padding-left:max(20px,calc((100vw - 760px)/2));padding-right:max(20px,calc((100vw - 760px)/2))}
+.money-ticker-plane{display:none!important}
+@media(max-width:640px){.top nav{font-size:13px;gap:12px}.card{border-radius:16px}}

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useLocation } from "@tanstack/react-router";
 import AdminLogoTrigger from "./AdminLogin";
 
 /* Compact primary nav that wraps instead of hiding links on mobile, so
@@ -7,18 +7,20 @@ import AdminLogoTrigger from "./AdminLogin";
    the primary nav, so the site does not read Canada only. */
 
 export default function SiteHeader() {
-  const [path, setPath] = useState("");
-  useEffect(() => setPath(window.location.pathname), []);
+  const path = useLocation({ select: (location) => location.pathname });
+  const home = path === "/";
   const current = (href: string) =>
     path === href ? ("page" as const) : undefined;
   return (
     <>
-      <div className="strip">
-        <div className="wrap">
-          <span>Daily cancelled and delayed flight tracking for Europe, the UK, Canada and the USA.</span>
+      {!home && (
+        <div className="strip">
+          <div className="wrap">
+            <span>Daily cancelled and delayed flight tracking for Europe, the UK, Canada and the USA.</span>
+          </div>
         </div>
-      </div>
-      <header className="top">
+      )}
+      <header className="top top-home">
         <div className="wrap bar" style={{ flexWrap: "wrap" }}>
           <AdminLogoTrigger />
           <nav
@@ -30,11 +32,22 @@ export default function SiteHeader() {
               whiteSpace: "normal",
             }}
           >
-            <a href="/" aria-current={current("/")}>Home</a>
-            <a href="/flights" aria-current={current("/flights")}>Airports</a>
-            <a href="/claim-checker" aria-current={current("/claim-checker")}>Checker</a>
-            <a href="/claim-pack" aria-current={current("/claim-pack")}>Claim Pack</a>
-            {path === "/free-guide" ? <a href="#steps" aria-current="page">Guide</a> : <a href="/free-guide">Guide</a>}
+            {home ? (
+              <>
+                <a href="#how-it-works">How it works</a>
+                <a href="/claim-checker">Claims</a>
+                <a href="/free-guide">Help</a>
+                <a href="/admin">Sign in</a>
+              </>
+            ) : (
+              <>
+                <a href="/" aria-current={current("/")}>Home</a>
+                <a href="/flights" aria-current={current("/flights")}>Airports</a>
+                <a href="/claim-checker" aria-current={current("/claim-checker")}>Checker</a>
+                <a href="/claim-pack" aria-current={current("/claim-pack")}>Claim Pack</a>
+                {path === "/free-guide" ? <a href="#steps" aria-current="page">Guide</a> : <a href="/free-guide">Guide</a>}
+              </>
+            )}
           </nav>
         </div>
       </header>

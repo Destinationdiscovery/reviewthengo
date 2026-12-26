@@ -29,7 +29,7 @@ function observedLabel(value: string) {
   }).format(new Date(value));
 }
 
-export default function NewsTicker() {
+export default function NewsTicker({ variant = "card" }: { variant?: "card" | "bar" } = {}) {
   const [items, setItems] = useState<NewsTickerItem[]>([]);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -55,10 +55,10 @@ export default function NewsTicker() {
   if (!item) return null;
 
   return (
-    <section className="news-ticker" aria-label="Current flight disruption updates"
+    <section className={variant === "bar" ? "news-ticker news-ticker-bar" : "news-ticker"} aria-label="Current flight disruption updates"
       onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
-      <div className="news-ticker-label"><span aria-hidden="true" /> Live update</div>
+      <div className="news-ticker-label"><span aria-hidden="true" /> {variant === "bar" ? "Live" : "Live update"}</div>
       <div className="news-ticker-copy" key={item.id}>
         <strong>{item.headline}:</strong> {item.text}{" "}
         <span className="news-ticker-meta">

@@ -27,9 +27,11 @@ type Result =
 export default function FlightSearch({
   label = "Search city, airport, or flight",
   hint = "Airport results open that airport page. Flight results open the free checker for that flight.",
+  compact = false,
 }: {
   label?: string;
   hint?: string;
+  compact?: boolean;
 } = {}) {
   const [query, setQuery] = useState("");
   const [region, setRegion] = useState("All");
@@ -106,17 +108,17 @@ export default function FlightSearch({
   }
 
   return (
-    <div className="flight-search">
+    <div className={compact ? "flight-search flight-search-compact" : "flight-search"}>
       <label className="flight-search-label" htmlFor="flight-search">
         {label}
       </label>
-      <p className="board-note flight-search-hint" style={{ marginTop: 0 }}>
+      {!compact && <p className="board-note flight-search-hint" style={{ marginTop: 0 }}>
         {hint} Older flight? Use the{" "}
         <a href="/claim-checker">compensation checker</a> to see if you may
         be eligible for compensation.
-      </p>
+      </p>}
       <div className="flight-search-bar">
-        <span aria-hidden="true" className="flight-search-icon">⌕</span>
+        <span aria-hidden="true" className="flight-search-icon">{compact ? "✈" : "⌕"}</span>
         <input
           id="flight-search"
           ref={inputRef}
@@ -126,7 +128,7 @@ export default function FlightSearch({
           aria-controls="flight-search-results"
           aria-activedescendant={show && results[active] ? `fsr-${active}` : undefined}
           autoComplete="off"
-          placeholder="Toronto, YYZ, Heathrow, AC181…"
+          placeholder={compact ? "Flight number · Airline · Route or Airport" : "Toronto, YYZ, Heathrow, AC181…"}
           value={query}
           onChange={(e) => { setQuery(e.target.value); setOpen(true); setActive(0); }}
           onFocus={() => setOpen(true)}

@@ -17,7 +17,7 @@ export function unclaimedToday(now: Date = new Date()): number {
   return seconds * UNCLAIMED_PER_SECOND;
 }
 
-export default function MoneyTicker() {
+export default function MoneyTicker({ variant = "plain" }: { variant?: "plane" | "plain" } = {}) {
   const [amount, setAmount] = useState(() => unclaimedToday());
 
   useEffect(() => {
@@ -26,6 +26,15 @@ export default function MoneyTicker() {
     return () => clearInterval(id);
   }, []);
 
+  if (variant === "plain") {
+    return (
+      <p className="money-ticker-plain" aria-label="Unclaimed today">
+        <span>Unclaimed today</span>{" "}
+        <strong suppressHydrationWarning>${amount.toLocaleString("en-CA")}</strong>{" "}
+        <span aria-hidden="true">↑</span>
+      </p>
+    );
+  }
   return (
     <div className="money-ticker-wrap">
       <p className="money-ticker" aria-label="Unclaimed today">

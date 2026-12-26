@@ -4,6 +4,8 @@ import Checker from "@/components/site/Checker";
 import FlightBoard from "@/components/site/FlightBoard";
 import MoneyTicker from "@/components/site/MoneyTicker";
 import NewsTicker from "@/components/site/NewsTicker";
+import FlightSearch from "@/components/site/FlightSearch";
+import { LATEST_DAY, formatBoardDate } from "@/lib/board";
 import { pageHead, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
 import { isClaimPackCheckoutVisible } from "@/lib/stripe";
@@ -69,32 +71,37 @@ function Home() {
     <main>
       <section className="airport-hero" id="flight-board">
         <div className="wrap airport-hero-inner">
-        <h1>Was your flight delayed or cancelled?</h1>
-        <p className="board-first-sub">
-          Check if you are owed money free. Delayed 3 hours or more,
-          cancelled, or bumped? About 2 minutes, no account.
-        </p>
-        <div className="airport-hero-card">
-        <MoneyTicker />
-        <div className="btns">
-          <a className="btn solid" href="#checker" onClick={() => trackSiteEvent("homepage_cta_click", { destination: "checker", placement: "hero" })}>
-            Check my flight free
-          </a>
-          <a className="btn" href="/flight-status" onClick={() => trackSiteEvent("homepage_cta_click", { destination: "flight-status", placement: "hero" })}>
-            Find today&apos;s delayed or cancelled flight
-          </a>
+          <h1>Was your flight delayed or cancelled?</h1>
+          <p className="board-first-sub">Check if you are owed money free</p>
+          <div className="airport-hero-card">
+            <FlightSearch label="✈  Flight search" compact />
+            <div className="btns">
+              <a className="btn solid" href="#checker" onClick={() => trackSiteEvent("homepage_cta_click", { destination: "checker", placement: "hero" })}>
+                Check my flight free
+              </a>
+              <a className="btn" href="/flight-status" onClick={() => trackSiteEvent("homepage_cta_click", { destination: "flight-status", placement: "hero" })}>
+                Find today&apos;s delayed or cancelled flight
+              </a>
+            </div>
+          </div>
+          <div className="hero-stats-pill" aria-label={`${formatBoardDate(LATEST_DAY.date)} verified board`}>
+            <span><i className="dot dot-ok" aria-hidden="true" />{LATEST_DAY.flights.length} verified</span>
+            <span><i className="dot dot-cancelled" aria-hidden="true" />{LATEST_DAY.flights.filter((f) => f.status === "cancelled").length} cancelled</span>
+            <span><i className="dot dot-delayed" aria-hidden="true" />{LATEST_DAY.flights.filter((f) => f.status === "delayed").length} delayed</span>
+          </div>
         </div>
-        <NewsTicker />
+        <NewsTicker variant="bar" />
+      </section>
+      <section className="wrap hero-features">
+        <MoneyTicker variant="plain" />
         <p className="hint christmas-hint">
-          Dec 25: 151 verified disrupted, 86 cancelled.{" "}
+          {formatBoardDate(LATEST_DAY.date)}: {LATEST_DAY.flights.length} verified disrupted, {LATEST_DAY.flights.filter((f) => f.status === "cancelled").length} cancelled.{" "}
           <a href="/christmas-flight-disruption" onClick={() => trackSiteEvent("homepage_cta_click", { destination: "christmas", placement: "hero" })}>
             What to do if yours was one
           </a>
         </p>
         <p className="hint"><strong>How to trust this:</strong> board rows are verified, not a census. Rules checked 12 Dec 2026. No percentage taken. <a href="/about">About</a> · <a href="/terms-of-sale">Refund terms</a> · <a href="mailto:reviewthengo@gmail.com">Contact</a></p>
-        <p className="hint">Share today's check: <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.reviewthengo.com%2Fflight-status%3Futm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily-board" target="_blank" rel="noreferrer">Facebook</a> · <a href="https://wa.me/?text=Was%20your%20flight%20delayed%20or%20cancelled%3F%20Check%20if%20you%20are%20owed%20money%20free%20https%3A%2F%2Fwww.reviewthengo.com%2Fclaim-checker%3Futm_source%3Dwhatsapp%26utm_medium%3Dsocial%26utm_campaign%3Ddaily-check" target="_blank" rel="noreferrer">WhatsApp</a></p>
-        </div>
-        </div>
+        <p className="hint">Share today&apos;s check: <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.reviewthengo.com%2Fflight-status%3Futm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily-board" target="_blank" rel="noreferrer">Facebook</a> · <a href="https://wa.me/?text=Was%20your%20flight%20delayed%20or%20cancelled%3F%20Check%20if%20you%20are%20owed%20money%20free%20https%3A%2F%2Fwww.reviewthengo.com%2Fclaim-checker%3Futm_source%3Dwhatsapp%26utm_medium%3Dsocial%26utm_campaign%3Ddaily-check" target="_blank" rel="noreferrer">WhatsApp</a></p>
       </section>
       <section className="wrap board-first">
         <FlightBoard variant="home" />
