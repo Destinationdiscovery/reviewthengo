@@ -789,3 +789,17 @@ h2[id],h3[id]{scroll-margin-top:24px}
  .flight-board .board-stat-body div:last-child{font-size:10px;white-space:nowrap}
 }
 @media(max-width:640px){.board-amounts-top{display:none}}
+
+/* Style 1 Airport Window Dec 26 2026: photo hero, white checker card.
+   Function unchanged: money ticker, CTAs, news ticker, trust, share UTM in card; board below. */
+.airport-hero{position:relative;background:linear-gradient(90deg,rgba(4,24,42,.82) 0%,rgba(4,24,42,.55) 46%,rgba(4,24,42,.12) 78%),url(/airport-window-hero.jpg) center 42%/cover no-repeat;color:#fff}
+.airport-hero-inner{padding-top:clamp(36px,6vw,72px);padding-bottom:clamp(32px,5vw,56px)}
+.airport-hero h1{font-size:clamp(38px,6vw,68px);line-height:1.02;margin:0 0 14px;max-width:12em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.airport-hero .board-first-sub{color:#F4E9DC;font-size:clamp(18px,2.4vw,22px);font-weight:600;max-width:34em;margin:0 0 22px;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+.airport-hero-card{background:rgba(255,255,255,.97);color:var(--ink);border-radius:20px;box-shadow:0 24px 60px rgba(4,24,42,.38);padding:18px clamp(16px,3vw,28px) 20px;max-width:860px}
+.airport-hero-card .money-ticker-wrap{padding-top:0}
+.airport-hero-card .btns{justify-content:center}
+.airport-hero-card .btn.solid{background:#0B2A4A;border-color:#0B2A4A;color:#fff;min-height:54px;font-size:16px}
+.airport-hero-card .btn{min-height:54px;font-size:16px;background:#fff}
+.airport-hero-card .hint{text-align:center}
+@media(max-width:640px){.airport-hero{background:linear-gradient(180deg,rgba(4,24,42,.78),rgba(4,24,42,.45) 55%,rgba(4,24,42,.25)),url(/airport-window-hero.jpg) 82% 42%/cover no-repeat}.airport-hero-card{padding:14px 14px 16px;border-radius:16px}.airport-hero-card .btns{display:grid}.airport-hero-card .btn{width:100%;box-sizing:border-box}}

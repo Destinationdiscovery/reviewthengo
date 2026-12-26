@@ -67,13 +67,15 @@ export const Route = createFileRoute("/")({
 function Home() {
   return (
     <main>
-      <section className="wrap board-first" id="flight-board">
-        <h1>Check If You Are Owed Money From The Airlines</h1>
-        <MoneyTicker />
+      <section className="airport-hero" id="flight-board">
+        <div className="wrap airport-hero-inner">
+        <h1>Was your flight delayed or cancelled?</h1>
         <p className="board-first-sub">
-          Delayed 3 hours or more, cancelled, or bumped? Check in about 2
-          minutes if the airline may owe you money. Free, no account.
+          Check if you are owed money free. Delayed 3 hours or more,
+          cancelled, or bumped? About 2 minutes, no account.
         </p>
+        <div className="airport-hero-card">
+        <MoneyTicker />
         <div className="btns">
           <a className="btn solid" href="#checker" onClick={() => trackSiteEvent("homepage_cta_click", { destination: "checker", placement: "hero" })}>
             Check my flight free
@@ -91,6 +93,10 @@ function Home() {
         </p>
         <p className="hint"><strong>How to trust this:</strong> board rows are verified, not a census. Rules checked 12 Dec 2026. No percentage taken. <a href="/about">About</a> · <a href="/terms-of-sale">Refund terms</a> · <a href="mailto:reviewthengo@gmail.com">Contact</a></p>
         <p className="hint">Share today's check: <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.reviewthengo.com%2Fflight-status%3Futm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily-board" target="_blank" rel="noreferrer">Facebook</a> · <a href="https://wa.me/?text=Was%20your%20flight%20delayed%20or%20cancelled%3F%20Check%20if%20you%20are%20owed%20money%20free%20https%3A%2F%2Fwww.reviewthengo.com%2Fclaim-checker%3Futm_source%3Dwhatsapp%26utm_medium%3Dsocial%26utm_campaign%3Ddaily-check" target="_blank" rel="noreferrer">WhatsApp</a></p>
+        </div>
+        </div>
+      </section>
+      <section className="wrap board-first">
         <FlightBoard variant="home" />
         <p className="hint">
           Older flight? Use the compensation checker to see if you may be
