@@ -1,1 +1,41 @@
-{"items":[{"expiresAt":"2026-12-25T19:00:00-05:00","headline":"Christmas Day U.S. flight check","id":"us-christmas-day-1115","observedAt":"2026-12-25T11:15:00-05:00","source":"FlightAware via Dec 25 reports","sourceUrl":"https://vidianews.com/news/11707-us-winter-storm-disrupts-christmas-travel-causes-thousands-of-flight-delays-canc","text":"Nearly 1,500 delays and 347 cancellations within, into or out of the U.S. by 11:15 a.m. ET, after more than 8,000 delays and 788 cancellations on Christmas Eve."},{"expiresAt":"2026-12-25T19:00:00-05:00","headline":"Buffalo heavy snow","id":"buffalo-christmas-day","observedAt":"2026-12-25T13:03:00-05:00","source":"FlightAware and FAA NAS Status","sourceUrl":"https://atisalerts.com/faa-delays/buf","text":"Buffalo Niagara had 41 cancellations in total by mid-morning. FAA status at 1:03 p.m. ET showed deicing and no ground stop."},{"expiresAt":"2026-12-25T19:00:00-05:00","headline":"FAA update","id":"faa-1308","observedAt":"2026-12-25T13:08:00-05:00","source":"FAA NAS Status","sourceUrl":"https://atisalerts.com/faa-delays","text":"At 1:08 p.m. ET there were no FAA ground stops or ground delay programs at U.S. airports. Miami had departure delays of 16 to 30 minutes; Buffalo, Akron-Canton and Salt Lake City listed deicing."},{"expiresAt":"2026-12-26T00:00:00-05:00","headline":"Halifax check before you leave","id":"halifax-westjet","observedAt":"2026-12-25T12:00:00-05:00","source":"WestJet advisory reported Dec 25","sourceUrl":"https://www.rustourismnews.com/2026/12/25/westjet-issues-new-christmas-day-travel-waivers-for-two-canadian-airports/","text":"WestJet flexible change options cover eligible Halifax travel on Dec 24 and 25 because of strong winds. Individual flights may still operate, so check your flight status."}],"updatedAt":"2026-12-25T13:31:00-05:00"}
+{
+ "updatedAt": "2026-12-26T07:13:51-05:00",
+ "items": [
+  {
+   "id": "us-dec26-early-counts",
+   "headline": "Boxing Day U.S. flight check",
+   "text": "By 4:34 a.m. ET on Dec 26, FlightAware showed 137 cancellations and 334 delays within, into or out of the U.S., including 19 cancellations at JFK, 11 at LaGuardia, four at Boston and one at Newark. Early snapshot; check your flight status.",
+   "source": "FlightAware counts reported Dec 26",
+   "sourceUrl": "https://aerocorner.com/news/northeast-storm-christmas-day-cancellations-december-25/",
+   "observedAt": "2026-12-26T04:34:00-05:00",
+   "expiresAt": "2026-12-26T10:34:00-05:00"
+  },
+  {
+   "id": "faa-nas-dec26-0626",
+   "headline": "FAA update",
+   "text": "At 6:26 a.m. ET on Dec 26, the FAA listed no ground stops, no ground delay programs and no airport delays over 15 minutes in the U.S. That can change quickly; check your flight before leaving.",
+   "source": "FAA NAS Status",
+   "sourceUrl": "https://cockpitradar.com/ground-stops",
+   "observedAt": "2026-12-26T06:26:00-05:00",
+   "expiresAt": "2026-12-26T12:26:00-05:00"
+  },
+  {
+   "id": "faa-plan-dec26",
+   "headline": "Later today: New York satellites and San Francisco",
+   "text": "The FAA plan for Dec 26 calls it a high snowbird volume day and lists possible ground stops or delay programs from late morning at White Plains and Teterboro, near New York, and probable ones at San Francisco, where gusty southerly winds are expected.",
+   "source": "FAA operations plan reported Dec 26",
+   "sourceUrl": "https://aerocorner.com/news/northeast-storm-christmas-day-cancellations-december-25/",
+   "observedAt": "2026-12-25T20:13:00-05:00",
+   "expiresAt": "2026-12-26T20:40:00-05:00"
+  },
+  {
+   "id": "mia-reroute-dec26",
+   "headline": "Miami international arrivals rerouted",
+   "text": "An FAA advisory reroutes international arrivals bound for Miami-area airports onto offshore routes until 9:00 p.m. ET on Dec 26. Miami airport stays open with no ground stop; the routing can add flight time.",
+   "source": "FAA ATCSCC Advisory 019 reported Dec 26",
+   "sourceUrl": "https://clashreport.com/world/articles/faa-miami-special-operations-reroute-tied-to-mar-a-lago-vip-flight-restriction-s66n2qz6i",
+   "observedAt": "2026-12-25T19:20:00-05:00",
+   "expiresAt": "2026-12-26T20:40:00-05:00"
+  }
+ ]
+}
