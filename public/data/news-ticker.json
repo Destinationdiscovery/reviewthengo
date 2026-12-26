@@ -1,28 +1,28 @@
 {
- "updatedAt": "2026-12-26T07:13:51-05:00",
+ "updatedAt": "2026-12-26T10:07:00-05:00",
  "items": [
   {
-   "id": "us-dec26-early-counts",
+   "id": "us-dec26-0809-counts",
    "headline": "Boxing Day U.S. flight check",
-   "text": "By 4:34 a.m. ET on Dec 26, FlightAware showed 137 cancellations and 334 delays within, into or out of the U.S., including 19 cancellations at JFK, 11 at LaGuardia, four at Boston and one at Newark. Early snapshot; check your flight status.",
+   "text": "By 8:09 a.m. ET on Dec 26, FlightAware listed 164 cancellations and 1,297 delays within, into or out of the U.S., up from 137 cancellations early this morning. Counts change through the day; check your flight status.",
    "source": "FlightAware counts reported Dec 26",
-   "sourceUrl": "https://aerocorner.com/news/northeast-storm-christmas-day-cancellations-december-25/",
-   "observedAt": "2026-12-26T04:34:00-05:00",
-   "expiresAt": "2026-12-26T10:34:00-05:00"
+   "sourceUrl": "https://www.americainplainenglish.com/flights-canceled-today-refund-airline-owes-you/",
+   "observedAt": "2026-12-26T08:09:00-05:00",
+   "expiresAt": "2026-12-26T14:09:00-05:00"
   },
   {
-   "id": "faa-nas-dec26-0626",
-   "headline": "FAA update",
-   "text": "At 6:26 a.m. ET on Dec 26, the FAA listed no ground stops, no ground delay programs and no airport delays over 15 minutes in the U.S. That can change quickly; check your flight before leaving.",
-   "source": "FAA NAS Status",
-   "sourceUrl": "https://cockpitradar.com/ground-stops",
-   "observedAt": "2026-12-26T06:26:00-05:00",
-   "expiresAt": "2026-12-26T12:26:00-05:00"
+   "id": "faa-nas-dec26-1006",
+   "headline": "FAA update: San Francisco delay program",
+   "text": "At 10:06 a.m. ET on Dec 26, no U.S. airport had an FAA ground stop, and San Francisco had a ground delay program. Check your flight before leaving.",
+   "source": "FAA NAS Status reported Dec 26",
+   "sourceUrl": "https://flightqueue.com/flight-cancellations-today",
+   "observedAt": "2026-12-26T10:06:00-05:00",
+   "expiresAt": "2026-12-26T16:06:00-05:00"
   },
   {
-   "id": "faa-plan-dec26",
-   "headline": "Later today: New York satellites and San Francisco",
-   "text": "The FAA plan for Dec 26 calls it a high snowbird volume day and lists possible ground stops or delay programs from late morning at White Plains and Teterboro, near New York, and probable ones at San Francisco, where gusty southerly winds are expected.",
+   "id": "faa-plan-dec26-ny-satellites",
+   "headline": "Later today: New York satellites",
+   "text": "The FAA plan for Dec 26 lists possible ground stops or delay programs from late morning at White Plains and Teterboro, near New York, on a high snowbird volume day.",
    "source": "FAA operations plan reported Dec 26",
    "sourceUrl": "https://aerocorner.com/news/northeast-storm-christmas-day-cancellations-december-25/",
    "observedAt": "2026-12-25T20:13:00-05:00",
