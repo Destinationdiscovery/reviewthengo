@@ -15,8 +15,8 @@ import { airportPath, type LaunchAirport } from "../src/lib/airport-pages";
 
 const SITE = "https://www.reviewthengo.com";
 const PAGES: { path: string; lastmod: string }[] = [
-  { path: "/", lastmod: "2026-12-25" },
-  { path: "/flight-status", lastmod: "2026-12-21" },
+  { path: "/", lastmod: "2026-12-26" },
+  { path: "/flight-status", lastmod: "2026-12-26" },
   { path: "/flights", lastmod: "2026-12-18" },
   { path: "/claim-checker", lastmod: "2026-12-25" },
   { path: "/my-flight-was-cancelled", lastmod: "2026-12-18" },

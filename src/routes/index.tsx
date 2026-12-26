@@ -57,7 +57,7 @@ export const Route = createFileRoute("/")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/",
-      modified: "2026-12-22",
+      modified: "2026-12-26",
       css: toolsCss,
       faq: FAQ,
     }),
@@ -84,11 +84,13 @@ function Home() {
         </div>
         <NewsTicker />
         <p className="hint christmas-hint">
-          Dec 24: 310 disrupted, 172 cancelled.{" "}
+          Dec 25: 151 verified disrupted, 86 cancelled.{" "}
           <a href="/christmas-flight-disruption" onClick={() => trackSiteEvent("homepage_cta_click", { destination: "christmas", placement: "hero" })}>
             What to do if yours was one
           </a>
         </p>
+        <p className="hint"><strong>How to trust this:</strong> board rows are verified, not a census. Rules checked 12 Dec 2026. No percentage taken. <a href="/about">About</a> · <a href="/terms-of-sale">Refund terms</a> · <a href="mailto:reviewthengo@gmail.com">Contact</a></p>
+        <p className="hint">Share today's check: <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.reviewthengo.com%2Fflight-status%3Futm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily-board" target="_blank" rel="noreferrer">Facebook</a> · <a href="https://wa.me/?text=Was%20your%20flight%20delayed%20or%20cancelled%3F%20Check%20if%20you%20are%20owed%20money%20free%20https%3A%2F%2Fwww.reviewthengo.com%2Fclaim-checker%3Futm_source%3Dwhatsapp%26utm_medium%3Dsocial%26utm_campaign%3Ddaily-check" target="_blank" rel="noreferrer">WhatsApp</a></p>
         <FlightBoard variant="home" />
         <p className="hint">
           Older flight? Use the compensation checker to see if you may be
