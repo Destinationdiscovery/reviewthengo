@@ -1,0 +1,954 @@
+{
+ "date": "2026-12-25",
+ "label": "Delayed and cancelled flights tracked daily",
+ "stats": {
+  "Europe": {
+   "delayed": 0,
+   "cancelled": 11
+  },
+  "UK": {
+   "delayed": 0,
+   "cancelled": 4
+  },
+  "Canada": {
+   "delayed": 22,
+   "cancelled": 9
+  },
+  "US": {
+   "delayed": 14,
+   "cancelled": 33
+  }
+ },
+ "flights": [
+  {
+   "region": "Europe",
+   "flight": "AF1778",
+   "origin": "CDG",
+   "destination": "RAK",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-25 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "UK",
+   "flight": "UA3011",
+   "origin": "LHR",
+   "destination": "ORD",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-25 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "UK",
+   "flight": "BA127",
+   "origin": "LHR",
+   "destination": "DOH",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-25 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "UK",
+   "flight": "AA735",
+   "origin": "LHR",
+   "destination": "CLT",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-25 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "UK",
+   "flight": "UA3905",
+   "origin": "LHR",
+   "destination": "ORD",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-25 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "DL257",
+   "origin": "AMS",
+   "destination": "BOS",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-25 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "CK206",
+   "origin": "AMS",
+   "destination": "PVG",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-25 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "DE2116",
+   "origin": "FRA",
+   "destination": "CUN",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-25 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "IB428",
+   "origin": "BCN",
+   "destination": "MAD",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-25 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "TP835",
+   "origin": "FCO",
+   "destination": "LIS",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-25 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "TP834",
+   "origin": "LIS",
+   "destination": "FCO",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-25 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "TO7602",
+   "origin": "ORY",
+   "destination": "OPO",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-25 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "TO7258",
+   "origin": "ORY",
+   "destination": "ORN",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-25 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "TO7268",
+   "origin": "ORY",
+   "destination": "ALG",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-25 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "LH829",
+   "origin": "CPH",
+   "destination": "FRA",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-25 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "RV2056",
+   "origin": "YYZ",
+   "destination": "YHZ",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-25 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "RV2058",
+   "origin": "YYZ",
+   "destination": "YHZ",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-25 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC450",
+   "origin": "YYZ",
+   "destination": "YOW",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-25 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC424",
+   "origin": "YYZ",
+   "destination": "YUL",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-25 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC119",
+   "origin": "YYZ",
+   "destination": "YVR",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-25 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "DL2235",
+   "origin": "ATL",
+   "destination": "DEN",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-25 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "DL1311",
+   "origin": "ATL",
+   "destination": "DJT",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-25 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "F92082",
+   "origin": "ATL",
+   "destination": "SJU",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-25 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "DL189",
+   "origin": "ATL",
+   "destination": "ICN",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-25 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "DL1384",
+   "origin": "ATL",
+   "destination": "BUF",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-25 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "OO3730",
+   "origin": "ATL",
+   "destination": "ELH",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-25 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "9E4931",
+   "origin": "ATL",
+   "destination": "TYS",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-25 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "9E5174",
+   "origin": "ATL",
+   "destination": "HSV",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-25 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "9E5535",
+   "origin": "ATL",
+   "destination": "LFT",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-25 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "9E4669",
+   "origin": "ATL",
+   "destination": "CRW",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-25 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "9E5035",
+   "origin": "ATL",
+   "destination": "ABE",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-25 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "9E5375",
+   "origin": "ATL",
+   "destination": "MGM",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-25 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "9E5168",
+   "origin": "ATL",
+   "destination": "AEX",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-25 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "QK8376",
+   "origin": "YVR",
+   "destination": "YCG",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-25 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC419",
+   "origin": "YUL",
+   "destination": "YYZ",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia + TorontoAirports dated YYZ arrivals board"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC455",
+   "origin": "YOW",
+   "destination": "YYZ",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia codeshare page + TorontoAirports dated YYZ arrivals board"
+  },
+  {
+   "region": "Canada",
+   "flight": "F8651",
+   "origin": "YHZ",
+   "destination": "YYZ",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia + TorontoAirports dated YYZ arrivals board"
+  },
+  {
+   "region": "US",
+   "flight": "9E5049",
+   "origin": "CLT",
+   "destination": "JFK",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia DL5049 + newyorkairports.net Endeavor JFK arrivals Dec 25"
+  },
+  {
+   "region": "US",
+   "flight": "DL1029",
+   "origin": "EWR",
+   "destination": "ATL",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia + newyorkairports.net Delta EWR departures Dec 25"
+  },
+  {
+   "region": "US",
+   "flight": "AS31",
+   "origin": "JFK",
+   "destination": "SEA",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia + newyorkairports.net Alaska JFK departures Dec 25"
+  },
+  {
+   "region": "US",
+   "flight": "B6871",
+   "origin": "JFK",
+   "destination": "SLC",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia + Salt Lake City airport board via Welcome to Salt Lake City Dec 25"
+  },
+  {
+   "region": "US",
+   "flight": "9E5140",
+   "origin": "ORD",
+   "destination": "JFK",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia DL5140 + newyorkairports.net Endeavor JFK arrivals Dec 25"
+  },
+  {
+   "region": "US",
+   "flight": "9E5241",
+   "origin": "ORD",
+   "destination": "JFK",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia DL5241 route page + newyorkairports.net Endeavor JFK arrivals Dec 25"
+  },
+  {
+   "region": "US",
+   "flight": "AS330",
+   "origin": "LAX",
+   "destination": "SEA",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia + Los Angeles Airports dated board"
+  },
+  {
+   "region": "US",
+   "flight": "AS675",
+   "origin": "LAX",
+   "destination": "SEA",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia + Los Angeles Airports dated board"
+  },
+  {
+   "region": "US",
+   "flight": "AS482",
+   "origin": "LAX",
+   "destination": "SEA",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia + Los Angeles Airports dated board"
+  },
+  {
+   "region": "US",
+   "flight": "F92264",
+   "origin": "LAX",
+   "destination": "LAS",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia + Los Angeles Airports dated board"
+  },
+  {
+   "region": "US",
+   "flight": "AS68",
+   "origin": "SFO",
+   "destination": "SEA",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia + San Francisco Airports dated board"
+  },
+  {
+   "region": "US",
+   "flight": "AS580",
+   "origin": "SFO",
+   "destination": "SEA",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia + San Francisco Airports dated board"
+  },
+  {
+   "region": "US",
+   "flight": "AS656",
+   "origin": "SFO",
+   "destination": "SEA",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia + San Francisco Airports dated board"
+  },
+  {
+   "region": "US",
+   "flight": "AS620",
+   "origin": "SFO",
+   "destination": "SEA",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia + San Francisco Airports dated board"
+  },
+  {
+   "region": "US",
+   "flight": "B61216",
+   "origin": "SFO",
+   "destination": "JFK",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia + San Francisco Airports dated board"
+  },
+  {
+   "region": "US",
+   "flight": "AS524",
+   "origin": "SEA",
+   "destination": "LAX",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia + Los Angeles Airports dated arrivals board"
+  },
+  {
+   "region": "US",
+   "flight": "AS1395",
+   "origin": "SEA",
+   "destination": "LAX",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia + Los Angeles Airports dated arrivals board"
+  },
+  {
+   "region": "US",
+   "flight": "AS487",
+   "origin": "SEA",
+   "destination": "LAX",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia + Los Angeles Airports dated arrivals board"
+  },
+  {
+   "region": "US",
+   "flight": "DL2914",
+   "origin": "SEA",
+   "destination": "LAX",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia + flylax.com official arrivals board"
+  },
+  {
+   "region": "US",
+   "flight": "F92333",
+   "origin": "LAS",
+   "destination": "LAX",
+   "date": "2026-12-25",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia + Los Angeles Airports dated arrivals board"
+  },
+  {
+   "region": "Canada",
+   "flight": "F8640",
+   "origin": "YWG",
+   "destination": "YYZ",
+   "date": "2026-12-25",
+   "status": "delayed",
+   "delayMinutes": 365,
+   "source": "Flightradar24 dated flight page estimate"
+  },
+  {
+   "region": "US",
+   "flight": "AA5",
+   "origin": "DFW",
+   "destination": "HNL",
+   "date": "2026-12-25",
+   "status": "delayed",
+   "delayMinutes": 353,
+   "source": "Airportia estimate Dec 25 due 5h53 late"
+  },
+  {
+   "region": "US",
+   "flight": "DL2314",
+   "origin": "EWR",
+   "destination": "ATL",
+   "date": "2026-12-25",
+   "status": "delayed",
+   "delayMinutes": 197,
+   "source": "Airportia landed-late Dec 25"
+  },
+  {
+   "region": "US",
+   "flight": "F91184",
+   "origin": "LAX",
+   "destination": "LAS",
+   "date": "2026-12-25",
+   "status": "delayed",
+   "delayMinutes": 182,
+   "source": "AirportOverview FAA-reported arrival vs scheduled"
+  },
+  {
+   "region": "Canada",
+   "flight": "F8620",
+   "origin": "YYC",
+   "destination": "YYZ",
+   "date": "2026-12-25",
+   "status": "delayed",
+   "delayMinutes": 170,
+   "source": "TorontoAirports dated arrivals board estimate"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD282",
+   "origin": "YEG",
+   "destination": "YOW",
+   "date": "2026-12-25",
+   "status": "delayed",
+   "delayMinutes": 149,
+   "source": "Flightradar24 dated flight page estimate"
+  },
+  {
+   "region": "US",
+   "flight": "B6383",
+   "origin": "JFK",
+   "destination": "MCO",
+   "date": "2026-12-25",
+   "status": "delayed",
+   "delayMinutes": 147,
+   "source": "Airportia landed-late Dec 25"
+  },
+  {
+   "region": "US",
+   "flight": "F9392",
+   "origin": "LAX",
+   "destination": "GUA",
+   "date": "2026-12-25",
+   "status": "delayed",
+   "delayMinutes": 147,
+   "source": "Airportia estimate"
+  },
+  {
+   "region": "Canada",
+   "flight": "WR3350",
+   "origin": "YLW",
+   "destination": "YEG",
+   "date": "2026-12-25",
+   "status": "delayed",
+   "delayMinutes": 141,
+   "source": "AirportsBoard YEG arrivals board estimate"
+  },
+  {
+   "region": "US",
+   "flight": "AS811",
+   "origin": "SFO",
+   "destination": "HNL",
+   "date": "2026-12-25",
+   "status": "delayed",
+   "delayMinutes": 138,
+   "source": "Airportia estimate"
+  },
+  {
+   "region": "US",
+   "flight": "DL484",
+   "origin": "MCO",
+   "destination": "LAX",
+   "date": "2026-12-25",
+   "status": "delayed",
+   "delayMinutes": 132,
+   "source": "Airportia landed-late Dec 25"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC463",
+   "origin": "YOW",
+   "destination": "YYZ",
+   "date": "2026-12-25",
+   "status": "delayed",
+   "delayMinutes": 131,
+   "source": "TorontoAirports dated YYZ arrivals board in-flight estimate"
+  },
+  {
+   "region": "Canada",
+   "flight": "NH115",
+   "origin": "YVR",
+   "destination": "HND",
+   "date": "2026-12-25",
+   "status": "delayed",
+   "delayMinutes": 130,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-25 Pass A evening (arrival delay 45+ min)"
+  },
+  {
+   "region": "Canada",
+   "flight": "F8653",
+   "origin": "YHZ",
+   "destination": "YYZ",
+   "date": "2026-12-25",
+   "status": "delayed",
+   "delayMinutes": 120,
+   "source": "TorontoAirports dated YYZ arrivals estimate + Halifax Stanfield official board delayed departure"
+  },
+  {
+   "region": "Canada",
+   "flight": "F8652",
+   "origin": "YYZ",
+   "destination": "YHZ",
+   "date": "2026-12-25",
+   "status": "delayed",
+   "delayMinutes": 118,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-25 Pass A evening (arrival delay 45+ min)"
+  },
+  {
+   "region": "Canada",
+   "flight": "WS4213",
+   "origin": "YUL",
+   "destination": "PUJ",
+   "date": "2026-12-25",
+   "status": "delayed",
+   "delayMinutes": 104,
+   "source": "Airportia landed late"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD2514",
+   "origin": "YQB",
+   "destination": "YTZ",
+   "date": "2026-12-25",
+   "status": "delayed",
+   "delayMinutes": 101,
+   "source": "TorontoAirports dated YTZ arrivals board estimate"
+  },
+  {
+   "region": "US",
+   "flight": "AS610",
+   "origin": "SFO",
+   "destination": "MCO",
+   "date": "2026-12-25",
+   "status": "delayed",
+   "delayMinutes": 100,
+   "source": "Airportia estimate"
+  },
+  {
+   "region": "Canada",
+   "flight": "AA1973",
+   "origin": "YYC",
+   "destination": "DFW",
+   "date": "2026-12-25",
+   "status": "delayed",
+   "delayMinutes": 99,
+   "source": "Airportia dated flight page estimate"
+  },
+  {
+   "region": "US",
+   "flight": "AA123",
+   "origin": "DFW",
+   "destination": "OGG",
+   "date": "2026-12-25",
+   "status": "delayed",
+   "delayMinutes": 96,
+   "source": "Airportia estimate Dec 25 due 1h36 late"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC8399",
+   "origin": "YQB",
+   "destination": "YYZ",
+   "date": "2026-12-25",
+   "status": "delayed",
+   "delayMinutes": 91,
+   "source": "Airportia landed late"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC427",
+   "origin": "YUL",
+   "destination": "YYZ",
+   "date": "2026-12-25",
+   "status": "delayed",
+   "delayMinutes": 83,
+   "source": "TorontoAirports dated YYZ arrivals board estimate"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD414",
+   "origin": "YYC",
+   "destination": "YHU",
+   "date": "2026-12-25",
+   "status": "delayed",
+   "delayMinutes": 79,
+   "source": "Airportia dated flight page estimate"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC481",
+   "origin": "YUL",
+   "destination": "YYZ",
+   "date": "2026-12-25",
+   "status": "delayed",
+   "delayMinutes": 78,
+   "source": "TorontoAirports dated YYZ arrivals board landed difference"
+  },
+  {
+   "region": "US",
+   "flight": "AA1265",
+   "origin": "CLT",
+   "destination": "CUN",
+   "date": "2026-12-25",
+   "status": "delayed",
+   "delayMinutes": 69,
+   "source": "Airportia landed-late Dec 25"
+  },
+  {
+   "region": "US",
+   "flight": "AA2018",
+   "origin": "CLT",
+   "destination": "RSW",
+   "date": "2026-12-25",
+   "status": "delayed",
+   "delayMinutes": 69,
+   "source": "Airportia landed-late Dec 25"
+  },
+  {
+   "region": "Canada",
+   "flight": "DM5975",
+   "origin": "YUL",
+   "destination": "PUJ",
+   "date": "2026-12-25",
+   "status": "delayed",
+   "delayMinutes": 67,
+   "source": "Airportia due-late estimate"
+  },
+  {
+   "region": "US",
+   "flight": "MX832",
+   "origin": "MCO",
+   "destination": "GSP",
+   "date": "2026-12-25",
+   "status": "delayed",
+   "delayMinutes": 67,
+   "source": "Airportia landed-late Dec 25"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC423",
+   "origin": "YUL",
+   "destination": "YYZ",
+   "date": "2026-12-25",
+   "status": "delayed",
+   "delayMinutes": 63,
+   "source": "TorontoAirports dated YYZ arrivals board in-flight estimate"
+  },
+  {
+   "region": "Canada",
+   "flight": "RJ272",
+   "origin": "YYZ",
+   "destination": "YUL",
+   "date": "2026-12-25",
+   "status": "delayed",
+   "delayMinutes": 62,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-25 Pass A evening (arrival delay 45+ min)"
+  },
+  {
+   "region": "Canada",
+   "flight": "F8807",
+   "origin": "YYC",
+   "destination": "YVR",
+   "date": "2026-12-25",
+   "status": "delayed",
+   "delayMinutes": 59,
+   "source": "Airportia dated flight page estimate"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC8110",
+   "origin": "YWG",
+   "destination": "YOW",
+   "date": "2026-12-25",
+   "status": "delayed",
+   "delayMinutes": 56,
+   "source": "Airportia dated flight page landed late"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD2531",
+   "origin": "YTZ",
+   "destination": "YHU",
+   "date": "2026-12-25",
+   "status": "delayed",
+   "delayMinutes": 48,
+   "source": "Airportia landed late + map.flights delay band"
+  },
+  {
+   "region": "US",
+   "flight": "LF3934",
+   "origin": "CLT",
+   "destination": "AOO",
+   "date": "2026-12-25",
+   "status": "delayed",
+   "delayMinutes": 47,
+   "source": "Airportia landed-late Dec 25"
+  },
+  {
+   "region": "Canada",
+   "flight": "TS484",
+   "origin": "YUL",
+   "destination": "MBJ",
+   "date": "2026-12-25",
+   "status": "delayed",
+   "delayMinutes": 46,
+   "source": "Airportia due-late estimate"
+  },
+  {
+   "region": "US",
+   "flight": "DL2353",
+   "origin": "EWR",
+   "destination": "ATL",
+   "date": "2026-12-25",
+   "status": "delayed",
+   "delayMinutes": 45,
+   "source": "Airportia landed-late Dec 25 via AM3679 codeshare page"
+  }
+ ]
+}
