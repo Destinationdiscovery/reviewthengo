@@ -17,7 +17,7 @@ const DESCRIPTION = SITE_DESCRIPTION;
 const FAQ = [
   {
     q: "Am I owed money if my flight was delayed 3 hours?",
-    a: "Maybe. Europe, UK and Canada departures can set fixed compensation per passenger when you arrive 3 hours or more late and conditions are met: up to EUR 600, GBP 520 or CAD 1,000 on a large airline. A USA departure has no fixed delay payment. Was your flight delayed or cancelled? Check if you are owed money free with the checker. No payout is promised, the airline decides.",
+    a: "Maybe. Europe, UK and Canada departures can set fixed compensation per passenger when you arrive 3 hours or more late and conditions are met: up to EUR 600, GBP 520 or CAD 1,000 on a large airline. A USA departure has no fixed delay payment. Was your flight delayed or cancelled? Check if you are owed money for free with the checker. No payout is promised, the airline decides.",
   },
   {
     q: "How much money can a family of 4 claim for a delayed flight?",
@@ -72,7 +72,7 @@ function Home() {
       <section className="airport-hero" id="flight-board">
         <div className="wrap airport-hero-inner">
           <h1>Was your flight delayed or cancelled?</h1>
-          <p className="board-first-sub">Check if you are owed money free</p>
+          <p className="board-first-sub">Check if you are owed money for free</p>
           <div className="airport-hero-card">
             <FlightSearch label="✈  Flight search" compact />
             <div className="btns">
@@ -101,7 +101,7 @@ function Home() {
           </a>
         </p>
         <p className="hint"><strong>How to trust this:</strong> board rows are verified, not a census. Rules checked 12 Dec 2026. No percentage taken. <a href="/about">About</a> · <a href="/terms-of-sale">Refund terms</a> · <a href="mailto:reviewthengo@gmail.com">Contact</a></p>
-        <p className="hint">Share today&apos;s check: <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.reviewthengo.com%2Fflight-status%3Futm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily-board" target="_blank" rel="noreferrer">Facebook</a> · <a href="https://wa.me/?text=Was%20your%20flight%20delayed%20or%20cancelled%3F%20Check%20if%20you%20are%20owed%20money%20free%20https%3A%2F%2Fwww.reviewthengo.com%2Fclaim-checker%3Futm_source%3Dwhatsapp%26utm_medium%3Dsocial%26utm_campaign%3Ddaily-check" target="_blank" rel="noreferrer">WhatsApp</a></p>
+        <p className="hint">Share today&apos;s check: <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.reviewthengo.com%2Fflight-status%3Futm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily-board" target="_blank" rel="noreferrer">Facebook</a> · <a href="https://wa.me/?text=Was%20your%20flight%20delayed%20or%20cancelled%3F%20Check%20if%20you%20are%20owed%20money%20for%20free%20https%3A%2F%2Fwww.reviewthengo.com%2Fclaim-checker%3Futm_source%3Dwhatsapp%26utm_medium%3Dsocial%26utm_campaign%3Ddaily-check" target="_blank" rel="noreferrer">WhatsApp</a></p>
       </section>
       <section className="wrap board-first">
         <FlightBoard variant="home" />

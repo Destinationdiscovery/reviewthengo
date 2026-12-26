@@ -441,7 +441,7 @@ export function CheckerResultCard({
         <button className="btn" type="button" onClick={() => window.print()}>
           Print result
         </button>
-        <a className="btn" href={`mailto:?subject=${encodeURIComponent("Flight claim deadline reminder")}&body=${encodeURIComponent(`Was your flight delayed or cancelled? Check if you are owed money free.
+        <a className="btn" href={`mailto:?subject=${encodeURIComponent("Flight claim deadline reminder")}&body=${encodeURIComponent(`Was your flight delayed or cancelled? Check if you are owed money for free.
 
 Deadline: ${result.deadline}
 Result: ${result.sentence}

@@ -66,7 +66,7 @@ function ChristmasFlightDisruption() {
           the USA: what to do at the airport, how to choose between a new flight
           and a refund, and what to keep. Print it or save it before you travel.
         </p>
-        <p><strong>Was your flight delayed or cancelled? Check if you are owed money free.</strong> A family of 4 can mean EUR 2,400 in Europe, GBP 2,080 in the UK, or CAD 4,000 in Canada when conditions are met. A meal voucher or hotel is care, not compensation. No payout is promised, the airline decides.</p>
+        <p><strong>Was your flight delayed or cancelled? Check if you are owed money for free.</strong> A family of 4 can mean EUR 2,400 in Europe, GBP 2,080 in the UK, or CAD 4,000 in Canada when conditions are met. A meal voucher or hotel is care, not compensation. No payout is promised, the airline decides.</p>
         <div className="btns">
           <a className="btn solid" href="/claim-checker" onClick={() => trackSiteEvent("christmas_cta_click", { destination: "checker", placement: "hero" })}>
             Check my Christmas flight free

@@ -73,7 +73,7 @@ function WestJetFlightCompensation() {
         <p>
           <strong>
             Was your flight delayed or cancelled? Check if you are owed money
-            free.
+            for free.
           </strong>{" "}
           The checker uses your arrival time at your final destination, not your
           departure delay. No payout is promised, the airline decides.

@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
 const TITLE = "American Flight Compensation And Refunds | ReviewThenGo";
-const DESCRIPTION = "American Airlines delayed or cancelled? USA refunds, denied boarding up to US$2,150, Europe and UK amounts. Check if you are owed money free.";
+const DESCRIPTION = "American Airlines delayed or cancelled? USA refunds, denied boarding up to US$2,150, Europe and UK amounts. Check if you are owed money for free.";
 const CONFIG: AirlinePageConfig = {
   "name": "American Airlines",
   "slug": "american-airlines-flight-compensation",

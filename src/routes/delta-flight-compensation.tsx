@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
 const TITLE = "Delta Air Lines Flight Compensation: Refunds | ReviewThenGo";
-const DESCRIPTION = "Delta Air Lines delayed or cancelled? USA refunds, denied boarding up to US$2,150, Europe and UK amounts. Check if you are owed money free.";
+const DESCRIPTION = "Delta Air Lines delayed or cancelled? USA refunds, denied boarding up to US$2,150, Europe and UK amounts. Check if you are owed money for free.";
 const CONFIG: AirlinePageConfig = {
   "name": "Delta Air Lines",
   "slug": "delta-flight-compensation",

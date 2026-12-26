@@ -860,3 +860,13 @@ fieldset.choices{border:1px solid #d9e2ec;border-radius:14px}
 .plain{max-width:none;padding-left:max(20px,calc((100vw - 760px)/2));padding-right:max(20px,calc((100vw - 760px)/2))}
 .money-ticker-plane{display:none!important}
 @media(max-width:640px){.top nav{font-size:13px;gap:12px}.card{border-radius:16px}}
+
+/* Centred hero Dec 26 2026 */
+.airport-hero-inner{max-width:940px;margin-left:auto;margin-right:auto;text-align:center}
+.airport-hero h1{margin-left:auto;margin-right:auto}
+.airport-hero .board-first-sub{margin-left:auto;margin-right:auto}
+.airport-hero-card,.hero-stats-pill{margin-left:auto;margin-right:auto}
+.airport-hero-card{text-align:left}
+.airport-hero-card .btns{justify-content:center}
+.hero-stats-pill{justify-content:center;text-align:center}
+@media(max-width:640px){.airport-hero h1{max-width:11em}.hero-stats-pill{justify-content:center}}

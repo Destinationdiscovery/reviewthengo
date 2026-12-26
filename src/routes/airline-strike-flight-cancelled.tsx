@@ -30,7 +30,7 @@ const FAQ = [
   },
   {
     q: "How much could a family of 4 get for a strike cancellation?",
-    a: "Where compensation applies, it is per passenger, children included. In Europe, EUR 600 per passenger on a long flight is EUR 2,400 for a family of 4. In the UK, GBP 520 per passenger is GBP 2,080. In Canada, a strike cancellation pays no cash compensation, so the family right is rebooking or a refund of the unused tickets. Was your flight delayed or cancelled? Check if you are owed money free in the checker. No payout is promised, the airline decides.",
+    a: "Where compensation applies, it is per passenger, children included. In Europe, EUR 600 per passenger on a long flight is EUR 2,400 for a family of 4. In the UK, GBP 520 per passenger is GBP 2,080. In Canada, a strike cancellation pays no cash compensation, so the family right is rebooking or a refund of the unused tickets. Was your flight delayed or cancelled? Check if you are owed money for free in the checker. No payout is promised, the airline decides.",
   },
 ];
 
@@ -67,7 +67,7 @@ function AirlineStrikeFlightCancelled() {
         <p>
           <strong>
             Was your flight delayed or cancelled? Check if you are owed money
-            free.
+            for free.
           </strong>{" "}
           Spot your flight on the{" "}
           <a href="/flight-status">delayed and cancelled flights board</a>,

@@ -65,7 +65,7 @@ function CanadaFlightDelayCompensation() {
         <p>
           <strong>
             Was your flight delayed or cancelled? Check if you are owed money
-            free.
+            for free.
           </strong>{" "}
           No payout is promised, the airline decides.
         </p>

@@ -102,7 +102,7 @@ export function BoardAmounts() {
       owed more than a meal voucher: up to <strong>EUR 600</strong> in Europe,{" "}
       <strong>GBP 520</strong> in the UK, <strong>CAD 1,000</strong> in Canada,
       or <strong>USD 2,150</strong> in the USA if bumped, per passenger.{" "}
-      <a href="/claim-checker">Check if you are owed money free</a>. No payout
+      <a href="/claim-checker">Check if you are owed money for free</a>. No payout
       is promised. The airline decides your claim.
     </p>
   );
@@ -118,7 +118,7 @@ export function BoardCheckerCta({
   return (
     <p className="board-amounts">
       <strong>Was your flight delayed 3 hours or more, or cancelled?</strong>{" "}
-      <a href={checkerHref}>Check if you are owed money free</a>. About 2
+      <a href={checkerHref}>Check if you are owed money for free</a>. About 2
       minutes, no email, no account. Your flight may still qualify even if it is
       not on the board.
     </p>
