@@ -1,0 +1,974 @@
+{
+ "date": "2026-12-26",
+ "label": "Delayed and cancelled flights tracked daily",
+ "stats": {
+  "Europe": {
+   "delayed": 3,
+   "cancelled": 12
+  },
+  "UK": {
+   "delayed": 8,
+   "cancelled": 8
+  },
+  "Canada": {
+   "delayed": 11,
+   "cancelled": 6
+  },
+  "US": {
+   "delayed": 32,
+   "cancelled": 15
+  }
+ },
+ "flights": [
+  {
+   "region": "Europe",
+   "flight": "AA203",
+   "origin": "AMS",
+   "destination": "PHL",
+   "date": "2026-12-26",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-26 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "CK206",
+   "origin": "AMS",
+   "destination": "PVG",
+   "date": "2026-12-26",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-26 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "DL9747",
+   "origin": "AMS",
+   "destination": "SEA",
+   "date": "2026-12-26",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-26 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "KZ49",
+   "origin": "AMS",
+   "destination": "MXP",
+   "date": "2026-12-26",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-26 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "SV228",
+   "origin": "BCN",
+   "destination": "JED",
+   "date": "2026-12-26",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-26 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "SK931",
+   "origin": "CPH",
+   "destination": "LAX",
+   "date": "2026-12-26",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia SK931 CPH-LAX 14:20 26 Dec cancelled + losangelesairports.net SAS arrivals LAX 26 Dec SK931 from CPH Canceled"
+  },
+  {
+   "region": "Europe",
+   "flight": "UA981",
+   "origin": "DUB",
+   "destination": "ORD",
+   "date": "2026-12-26",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-26 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "LH1308",
+   "origin": "FRA",
+   "destination": "BEY",
+   "date": "2026-12-26",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-26 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "U27635",
+   "origin": "LIS",
+   "destination": "FNC",
+   "date": "2026-12-26",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-26 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "UA50",
+   "origin": "MAD",
+   "destination": "EWR",
+   "date": "2026-12-26",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-26 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "IB2516",
+   "origin": "PMI",
+   "destination": "IBZ",
+   "date": "2026-12-26",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia flight page PMI-IBZ 07:00 26 Dec cancelled + AirAdvisor PMI disruptions 26 Dec IB2516 Cancelled"
+  },
+  {
+   "region": "Europe",
+   "flight": "LX222",
+   "origin": "ZRH",
+   "destination": "BEY",
+   "date": "2026-12-26",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia ZRH-BEY route LX222 21:25 26 Dec Cancelled + Beirut airport board via thecontrail/lebaneselobby LX222 from Zurich cancelled + Elnashra 26 Dec Swiss Zurich-Beirut cancelled"
+  },
+  {
+   "region": "UK",
+   "flight": "PC1197",
+   "origin": "BRS",
+   "destination": "SAW",
+   "date": "2026-12-26",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-26 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "UK",
+   "flight": "BA1441",
+   "origin": "EDI",
+   "destination": "LHR",
+   "date": "2026-12-26",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-26 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "UK",
+   "flight": "CJ3275",
+   "origin": "LGW",
+   "destination": "CMF",
+   "date": "2026-12-26",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-26 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "UK",
+   "flight": "AA21",
+   "origin": "LHR",
+   "destination": "DFW",
+   "date": "2026-12-26",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-26 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "UK",
+   "flight": "BA1302",
+   "origin": "LHR",
+   "destination": "ABZ",
+   "date": "2026-12-26",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-26 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "UK",
+   "flight": "BA1440",
+   "origin": "LHR",
+   "destination": "EDI",
+   "date": "2026-12-26",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-26 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "UK",
+   "flight": "BA728",
+   "origin": "LHR",
+   "destination": "GVA",
+   "date": "2026-12-26",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-26 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "UK",
+   "flight": "U22231",
+   "origin": "MAN",
+   "destination": "PRG",
+   "date": "2026-12-26",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-26 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "DL5449",
+   "origin": "YUL",
+   "destination": "LGA",
+   "date": "2026-12-26",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Official Aeroports de Montreal (admtl.com) departures Dec 26 updated 20:23 DL5449 19:40 New York LGA Cancelled gate C88; Airportia route YUL-LGA DL5449 Dec 26 19:40 Cancelled"
+  },
+  {
+   "region": "Canada",
+   "flight": "PB832",
+   "origin": "YUL",
+   "destination": "YQB",
+   "date": "2026-12-26",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Official Quebec City airport (aeroportdequebec.com) PB832 Dec 26 Montreal Cancelled scheduled arrival 08:40; Airportia PB832 26 Dec cancelled YUL-YQB 07:40; AirNavRadar PB832 26 Dec cancelled YUL-YQB"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC114",
+   "origin": "YVR",
+   "destination": "YYZ",
+   "date": "2026-12-26",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia AC114 page: 26 Dec 2026 flight cancelled 13:30 YVR-YYZ; torontoairports.net YYZ Air Canada arrivals 2026-12-26: AC114 from YVR Cancelled"
+  },
+  {
+   "region": "Canada",
+   "flight": "9E5081",
+   "origin": "YYZ",
+   "destination": "JFK",
+   "date": "2026-12-26",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia route YYZ-JFK 9E5081/DL5081 26 Dec 18:00 Cancelled operating Endeavor; GateArrivals YYZ 18:00 New York JFK DL5081 Cancelled; TorontoAirports YYZ board 9E5081 JFK Cancelled"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC105",
+   "origin": "YYZ",
+   "destination": "YVR",
+   "date": "2026-12-26",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia AC105 26 Dec 2026 cancelled YYZ-YVR 08:45; Flightera AC105 26 Dec 2026 Cancelled; TorontoAirports AC departures Dec 26 AC105 YVR Cancelled"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD2735",
+   "origin": "YYZ",
+   "destination": "YHU",
+   "date": "2026-12-26",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia PD2735 26 Dec 2026 cancelled YYZ-YHU 13:35; GateArrivals YYZ departures 13:35 Montreal YHU PD2735 Cancelled"
+  },
+  {
+   "region": "US",
+   "flight": "9E5554",
+   "origin": "CLT",
+   "destination": "JFK",
+   "date": "2026-12-26",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia 9E5554/DL5554 pages 26 Dec 2026 cancelled; NewYorkAirports.net Endeavor arrivals at JFK Dec 26 2026 cancelled"
+  },
+  {
+   "region": "US",
+   "flight": "AA9781",
+   "origin": "DFW",
+   "destination": "ORD",
+   "date": "2026-12-26",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia DFW-ORD route page Dec 26 cancelled; ChicagoAirports.net AA arrivals at ORD Dec 26 2026 cancelled"
+  },
+  {
+   "region": "US",
+   "flight": "9E5012",
+   "origin": "JFK",
+   "destination": "CVG",
+   "date": "2026-12-26",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "NewYorkAirports.net Endeavor departures at JFK Dec 26 2026 cancelled; Airportia DL5012 page 26 Dec 2026 cancelled"
+  },
+  {
+   "region": "US",
+   "flight": "9E5080",
+   "origin": "JFK",
+   "destination": "DTW",
+   "date": "2026-12-26",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "NewYorkAirports.net Endeavor departures at JFK Dec 26 2026 cancelled; Airportia JFK-DTW route page Dec 26 cancelled"
+  },
+  {
+   "region": "US",
+   "flight": "9E5106",
+   "origin": "JFK",
+   "destination": "YYZ",
+   "date": "2026-12-26",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "NewYorkAirports.net Endeavor departures at JFK Dec 26 2026 cancelled; Airportia DL5106 page 26 Dec 2026 cancelled"
+  },
+  {
+   "region": "US",
+   "flight": "9E5111",
+   "origin": "JFK",
+   "destination": "RDU",
+   "date": "2026-12-26",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "NewYorkAirports.net Endeavor departures at JFK Dec 26 2026 cancelled; Airportia JFK-RDU route page Dec 26 cancelled"
+  },
+  {
+   "region": "US",
+   "flight": "9E5151",
+   "origin": "JFK",
+   "destination": "BGR",
+   "date": "2026-12-26",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "NewYorkAirports.net Endeavor departures at JFK Dec 26 2026 cancelled; Airportia DL5151 page 26 Dec 2026 cancelled"
+  },
+  {
+   "region": "US",
+   "flight": "9E5170",
+   "origin": "JFK",
+   "destination": "YYZ",
+   "date": "2026-12-26",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "NewYorkAirports.net Endeavor departures at JFK Dec 26 2026 cancelled; Airportia DL5170 page 26 Dec 2026 cancelled"
+  },
+  {
+   "region": "US",
+   "flight": "9E5264",
+   "origin": "JFK",
+   "destination": "BUF",
+   "date": "2026-12-26",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "NewYorkAirports.net Endeavor departures at JFK Dec 26 2026 cancelled; Airportia 9E5264 page 26 Dec 2026 cancelled"
+  },
+  {
+   "region": "US",
+   "flight": "9E5289",
+   "origin": "JFK",
+   "destination": "ROC",
+   "date": "2026-12-26",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "NewYorkAirports.net Endeavor departures at JFK Dec 26 2026 cancelled; Airportia 9E5289 page 26 Dec 2026 cancelled"
+  },
+  {
+   "region": "US",
+   "flight": "9E5297",
+   "origin": "JFK",
+   "destination": "ROC",
+   "date": "2026-12-26",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "NewYorkAirports.net Endeavor departures at JFK Dec 26 2026 cancelled; Airportia 9E5297 page 26 Dec 2026 cancelled"
+  },
+  {
+   "region": "US",
+   "flight": "9E5315",
+   "origin": "JFK",
+   "destination": "ITH",
+   "date": "2026-12-26",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "NewYorkAirports.net Endeavor departures at JFK Dec 26 2026 cancelled; Airportia JFK-ITH route page Dec 26 cancelled"
+  },
+  {
+   "region": "US",
+   "flight": "9E5326",
+   "origin": "JFK",
+   "destination": "ORF",
+   "date": "2026-12-26",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "NewYorkAirports.net Endeavor departures at JFK Dec 26 2026 cancelled; Airportia JFK-ORF route page Dec 26 cancelled"
+  },
+  {
+   "region": "US",
+   "flight": "9E5333",
+   "origin": "JFK",
+   "destination": "ORD",
+   "date": "2026-12-26",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "NewYorkAirports.net Endeavor departures at JFK Dec 26 2026 cancelled; Airportia DL5333 page 26 Dec 2026 cancelled"
+  },
+  {
+   "region": "US",
+   "flight": "9E5399",
+   "origin": "JFK",
+   "destination": "PWM",
+   "date": "2026-12-26",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "NewYorkAirports.net Endeavor departures at JFK Dec 26 2026 cancelled; Airportia DL5399 page 26 Dec 2026 cancelled"
+  },
+  {
+   "region": "UK",
+   "flight": "U22285",
+   "origin": "MAN",
+   "destination": "AGA",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 1100,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-26 Pass A evening (arrival delay 45+ min)"
+  },
+  {
+   "region": "Europe",
+   "flight": "AR1133",
+   "origin": "MAD",
+   "destination": "EZE",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 516,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-26 Pass A evening (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "AA214",
+   "origin": "DFW",
+   "destination": "ORD",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 497,
+   "source": "Airportia flight page: scheduled arrival 12:35, estimated arrival 20:52 on 26 Dec 2026 (estimate)"
+  },
+  {
+   "region": "Canada",
+   "flight": "F8612",
+   "origin": "YVR",
+   "destination": "YYZ",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 239,
+   "source": "Airportia F8612 page: 26 Dec 2026 left 05:53 4h38 late due Toronto 11:49 3h59 late estimate"
+  },
+  {
+   "region": "US",
+   "flight": "AA726",
+   "origin": "LAS",
+   "destination": "CLT",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 228,
+   "source": "Airportia BA4725 codeshare page (operating AA726): 26 Dec left 11:25, due Charlotte 18:05, 3h48 late - estimate"
+  },
+  {
+   "region": "US",
+   "flight": "AA9956",
+   "origin": "DFW",
+   "destination": "ECP",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 220,
+   "source": "Airportia flight page: 26 Dec 2026 landed 12:11, 3 h 40 min late"
+  },
+  {
+   "region": "US",
+   "flight": "AA1782",
+   "origin": "MCO",
+   "destination": "ORD",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 186,
+   "source": "Airportia flight page: 26 Dec 2026 due Chicago 20:35, 3 h 6 min late (estimate); ChicagoAirports.net AA arrivals board showed larger in-flight difference"
+  },
+  {
+   "region": "US",
+   "flight": "AA1782",
+   "origin": "ORD",
+   "destination": "MCO",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 180,
+   "source": "Airportia flight page: 26 Dec 2026 landed 17:25, 3 hours late"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC1900",
+   "origin": "YYJ",
+   "destination": "YYZ",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 177,
+   "source": "Airportia AC1900 page: 26 Dec 2026 landed 09:56 2h57 late"
+  },
+  {
+   "region": "US",
+   "flight": "UA1340",
+   "origin": "IAH",
+   "destination": "EWR",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 176,
+   "source": "NewYorkAirports.net United arrivals at EWR Dec 26 2026: landed, arrival difference 176 min"
+  },
+  {
+   "region": "US",
+   "flight": "UA1177",
+   "origin": "DEN",
+   "destination": "CUN",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 171,
+   "source": "Airportia AC3002 codeshare page (operating UA1177): 26 Dec left 13:29, due Cancun 18:57, 2h51 late - estimate"
+  },
+  {
+   "region": "US",
+   "flight": "UA2433",
+   "origin": "MIA",
+   "destination": "EWR",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 155,
+   "source": "NewYorkAirports.net United arrivals at EWR Dec 26 2026: landed, arrival difference 155 min"
+  },
+  {
+   "region": "Canada",
+   "flight": "F8507",
+   "origin": "YYC",
+   "destination": "YXX",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 150,
+   "source": "Airportia F8507 page: 26 Dec 2026 landed 10:39 2h30 late"
+  },
+  {
+   "region": "US",
+   "flight": "UA2030",
+   "origin": "DEN",
+   "destination": "CUN",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 134,
+   "source": "Airportia AC4606 codeshare page (operating UA2030): 26 Dec left 12:29, due Cancun 17:59, 2h14 late - estimate"
+  },
+  {
+   "region": "US",
+   "flight": "UA1875",
+   "origin": "MIA",
+   "destination": "EWR",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 134,
+   "source": "NewYorkAirports.net United arrivals at EWR Dec 26 2026: landed, arrival difference 134 min"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC8392",
+   "origin": "YLW",
+   "destination": "YYC",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 129,
+   "source": "Airportia AC8392 page: 26 Dec 2026 landed 14:31 2h09 late"
+  },
+  {
+   "region": "UK",
+   "flight": "P47577",
+   "origin": "LHR",
+   "destination": "ABV",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 117,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-26 Pass A evening (arrival delay 45+ min)"
+  },
+  {
+   "region": "Europe",
+   "flight": "AF208",
+   "origin": "CDG",
+   "destination": "MNL",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 112,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-26 Pass A evening (arrival delay 45+ min)"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC202",
+   "origin": "YVR",
+   "destination": "YYC",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 106,
+   "source": "Airportia AC202 page: 26 Dec 2026 landed 15:00 1h46 late"
+  },
+  {
+   "region": "US",
+   "flight": "B6255",
+   "origin": "JFK",
+   "destination": "PLS",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 105,
+   "source": "Airportia flight page: 26 Dec 2026 due Providenciales 15:53, 1 h 45 min late (estimate)"
+  },
+  {
+   "region": "Europe",
+   "flight": "YW2490",
+   "origin": "PMI",
+   "destination": "MAH",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 100,
+   "source": "mallorcaairport.es dated Air Nostrum departures 26 Dec YW2490 PMI-MAH Landed difference 100 min + Airportia route sched arr 10:45 landed est 11:32"
+  },
+  {
+   "region": "US",
+   "flight": "UA2380",
+   "origin": "SFO",
+   "destination": "HNL",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 89,
+   "source": "Airportia UA2380: 26 Dec left 13:23, due Honolulu 16:46, 1h29 late - estimate"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD378",
+   "origin": "YEG",
+   "destination": "YUL",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 88,
+   "source": "Airportia PD378 page: 26 Dec 2026 due Montreal 20:20 1h28 late estimate"
+  },
+  {
+   "region": "US",
+   "flight": "AA9603",
+   "origin": "LAX",
+   "destination": "HND",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 87,
+   "source": "Airportia AA9603: 26 Dec left 00:48, landed Tokyo Haneda 06:36 next morning, 1h27 late; corroborated Simple Flying 26 Dec replacement departure"
+  },
+  {
+   "region": "UK",
+   "flight": "U2509",
+   "origin": "LPL",
+   "destination": "BFS",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 72,
+   "source": "Airportia U2509 flight page 26 Dec 2026 LPL-BFS landed 21:16 1 h 12 min late"
+  },
+  {
+   "region": "US",
+   "flight": "UA2629",
+   "origin": "MCO",
+   "destination": "EWR",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 72,
+   "source": "NewYorkAirports.net United arrivals at EWR Dec 26 2026: in flight, arrival difference 72 min (estimate)"
+  },
+  {
+   "region": "US",
+   "flight": "UA320",
+   "origin": "DEN",
+   "destination": "IAH",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 67,
+   "source": "Airportia UA320: 26 Dec landed Houston 09:33, 1h07 late"
+  },
+  {
+   "region": "US",
+   "flight": "UA1287",
+   "origin": "MCO",
+   "destination": "EWR",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 67,
+   "source": "NewYorkAirports.net United arrivals at EWR Dec 26 2026: landed, arrival difference 67 min"
+  },
+  {
+   "region": "US",
+   "flight": "UA1881",
+   "origin": "SFO",
+   "destination": "SJD",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 67,
+   "source": "Airportia UA1881: 26 Dec left 12:46, due San Jose del Cabo 16:19, 1h07 late - estimate"
+  },
+  {
+   "region": "UK",
+   "flight": "FR5137",
+   "origin": "LPL",
+   "destination": "ALC",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 65,
+   "source": "Airportia FR5137 flight page 26 Dec 2026 LPL-ALC landed 22:10 1 h 5 min late"
+  },
+  {
+   "region": "US",
+   "flight": "WN3530",
+   "origin": "PHX",
+   "destination": "TUL",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 65,
+   "source": "Airportia WN3530: 26 Dec left 12:19, due Tulsa 15:10, 1h05 late - estimate"
+  },
+  {
+   "region": "UK",
+   "flight": "U2510",
+   "origin": "BFS",
+   "destination": "LPL",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 63,
+   "source": "Airportia U2510 flight page 26 Dec 2026 BFS-LPL landed 22:28 1 h 3 min late"
+  },
+  {
+   "region": "US",
+   "flight": "DL1731",
+   "origin": "DEN",
+   "destination": "SEA",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 62,
+   "source": "Airportia AM3961 codeshare page (operating DL1731): 26 Dec left 07:39, due Seattle 09:25, 1h02 late - estimate"
+  },
+  {
+   "region": "Canada",
+   "flight": "WS2302",
+   "origin": "YEG",
+   "destination": "CUN",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 61,
+   "source": "Airportia WS2302 page: 26 Dec 2026 due Cancun 19:26 1h01 late estimate"
+  },
+  {
+   "region": "US",
+   "flight": "UA1913",
+   "origin": "ORD",
+   "destination": "EWR",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 60,
+   "source": "NewYorkAirports.net United arrivals at EWR Dec 26 2026: in flight, arrival difference 60 min (estimate)"
+  },
+  {
+   "region": "Canada",
+   "flight": "WS3016",
+   "origin": "YEG",
+   "destination": "CUN",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 57,
+   "source": "Airportia WS3016 page: 26 Dec 2026 due Cancun 15:52 57 minutes late estimate"
+  },
+  {
+   "region": "US",
+   "flight": "AA2365",
+   "origin": "CLT",
+   "destination": "ORD",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 57,
+   "source": "ChicagoAirports.net AA arrivals at ORD Dec 26 2026 landed, arrival difference 57 min; Airportia landed 48 min late by landing time"
+  },
+  {
+   "region": "US",
+   "flight": "UA483",
+   "origin": "MCO",
+   "destination": "EWR",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 57,
+   "source": "NewYorkAirports.net United arrivals at EWR Dec 26 2026: landed, arrival difference 57 min"
+  },
+  {
+   "region": "US",
+   "flight": "UA2386",
+   "origin": "SFO",
+   "destination": "DCA",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 57,
+   "source": "Airportia UA2386: 26 Dec left 16:04, due Washington 23:27, 57 min late - estimate"
+  },
+  {
+   "region": "UK",
+   "flight": "U2632",
+   "origin": "BFS",
+   "destination": "LTN",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 56,
+   "source": "Airportia U2632 flight page 26 Dec 2026 BFS-LTN landed 15:16 56 minutes late"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD420",
+   "origin": "YWG",
+   "destination": "YYZ",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 56,
+   "source": "Airportia PD420 page: 26 Dec 2026 landed 10:31 56 minutes late"
+  },
+  {
+   "region": "Canada",
+   "flight": "WS2194",
+   "origin": "YYJ",
+   "destination": "CUN",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 53,
+   "source": "Airportia WS2194 page: 26 Dec 2026 due Cancun 15:53 53 minutes late estimate"
+  },
+  {
+   "region": "US",
+   "flight": "DL1869",
+   "origin": "ATL",
+   "destination": "PLS",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 52,
+   "source": "Airportia flight page: 26 Dec 2026 due Providenciales 13:42, 52 minutes late (estimate)"
+  },
+  {
+   "region": "UK",
+   "flight": "LS315",
+   "origin": "BFS",
+   "destination": "ACE",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 51,
+   "source": "lanzaroteairport.es dated Jet2 arrivals 26 Dec 2026 LS315 from BFS Landed difference 51 min; Airportia BFS-ACE route LS315 26 Dec sched 09:50 dep 10:45 Delayed"
+  },
+  {
+   "region": "US",
+   "flight": "UA2604",
+   "origin": "SFO",
+   "destination": "CUN",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 51,
+   "source": "Airportia UA2604: 26 Dec left 08:45, due Cancun 16:15, 51 min late - estimate"
+  },
+  {
+   "region": "US",
+   "flight": "UA2175",
+   "origin": "MIA",
+   "destination": "EWR",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 50,
+   "source": "NewYorkAirports.net United arrivals at EWR Dec 26 2026: landed, arrival difference 50 min"
+  },
+  {
+   "region": "US",
+   "flight": "DL1996",
+   "origin": "ATL",
+   "destination": "PLS",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 49,
+   "source": "Airportia flight page: 26 Dec 2026 due Providenciales 15:09, 49 minutes late (estimate)"
+  },
+  {
+   "region": "US",
+   "flight": "UA1102",
+   "origin": "MIA",
+   "destination": "EWR",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 49,
+   "source": "NewYorkAirports.net United arrivals at EWR Dec 26 2026: landed, arrival difference 49 min"
+  },
+  {
+   "region": "US",
+   "flight": "AA672",
+   "origin": "PHX",
+   "destination": "LIH",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 48,
+   "source": "Airportia AA672: 26 Dec left 15:33, due Lihue 19:30, 48 min late - estimate"
+  },
+  {
+   "region": "Canada",
+   "flight": "F8703",
+   "origin": "YEG",
+   "destination": "YXX",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 46,
+   "source": "Airportia F8703 page: 26 Dec 2026 landed 15:10 46 minutes late"
+  },
+  {
+   "region": "US",
+   "flight": "UA1278",
+   "origin": "LAX",
+   "destination": "CUN",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 46,
+   "source": "Airportia UA1278: 26 Dec left 14:17, due Cancun 21:09, 46 min late - estimate"
+  },
+  {
+   "region": "US",
+   "flight": "UA1227",
+   "origin": "MCO",
+   "destination": "EWR",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 46,
+   "source": "NewYorkAirports.net United arrivals at EWR Dec 26 2026: landed, arrival difference 46 min"
+  },
+  {
+   "region": "US",
+   "flight": "AA1692",
+   "origin": "MIA",
+   "destination": "EWR",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 46,
+   "source": "Airportia flight page: 26 Dec 2026 landed 12:22, 46 minutes late"
+  },
+  {
+   "region": "UK",
+   "flight": "BA1335",
+   "origin": "NCL",
+   "destination": "LHR",
+   "date": "2026-12-26",
+   "status": "delayed",
+   "delayMinutes": 45,
+   "source": "Airportia BA1335 flight page 26 Dec 2026 NCL-LHR landed 18:50 45 minutes late; operating carrier deduped from JL7846/MH9889/QR5911 codeshares"
+  }
+ ]
+}

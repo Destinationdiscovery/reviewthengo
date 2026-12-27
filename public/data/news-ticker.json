@@ -1,41 +1,41 @@
 {
- "updatedAt": "2026-12-26T10:07:00-05:00",
+ "updatedAt": "2026-12-26T20:41:00-05:00",
  "items": [
   {
-   "id": "us-dec26-0809-counts",
-   "headline": "Boxing Day U.S. flight check",
-   "text": "By 8:09 a.m. ET on Dec 26, FlightAware listed 164 cancellations and 1,297 delays within, into or out of the U.S., up from 137 cancellations early this morning. Counts change through the day; check your flight status.",
-   "source": "FlightAware counts reported Dec 26",
-   "sourceUrl": "https://www.americainplainenglish.com/flights-canceled-today-refund-airline-owes-you/",
-   "observedAt": "2026-12-26T08:09:00-05:00",
-   "expiresAt": "2026-12-26T14:09:00-05:00"
-  },
-  {
-   "id": "faa-nas-dec26-1006",
+   "id": "faa-nas-dec26-2037-sfo",
    "headline": "FAA update: San Francisco delay program",
-   "text": "At 10:06 a.m. ET on Dec 26, no U.S. airport had an FAA ground stop, and San Francisco had a ground delay program. Check your flight before leaving.",
+   "text": "At 8:37 p.m. ET on Dec 26, no U.S. airport had an FAA ground stop, and San Francisco had a ground delay program averaging 89 minutes, expected through 10:59 p.m. PT. Check your flight before leaving.",
    "source": "FAA NAS Status reported Dec 26",
-   "sourceUrl": "https://flightqueue.com/flight-cancellations-today",
-   "observedAt": "2026-12-26T10:06:00-05:00",
-   "expiresAt": "2026-12-26T16:06:00-05:00"
+   "sourceUrl": "https://atisalerts.com/faa-delays",
+   "observedAt": "2026-12-26T20:37:00-05:00",
+   "expiresAt": "2026-12-27T01:59:00-05:00"
   },
   {
-   "id": "faa-plan-dec26-ny-satellites",
-   "headline": "Later today: New York satellites",
-   "text": "The FAA plan for Dec 26 lists possible ground stops or delay programs from late morning at White Plains and Teterboro, near New York, on a high snowbird volume day.",
-   "source": "FAA operations plan reported Dec 26",
-   "sourceUrl": "https://aerocorner.com/news/northeast-storm-christmas-day-cancellations-december-25/",
-   "observedAt": "2026-12-25T20:13:00-05:00",
-   "expiresAt": "2026-12-26T20:40:00-05:00"
+   "id": "florida-departures-dec26-2011",
+   "headline": "Florida departure delays tonight",
+   "text": "On the evening of Dec 26, the FAA listed departure delays of 46 to 60 minutes, increasing, at Fort Lauderdale and Fort Myers on holiday volume. Florida flights can still run late tonight.",
+   "source": "FAA NAS Status reported Dec 26",
+   "sourceUrl": "https://atisalerts.com/faa-delays",
+   "observedAt": "2026-12-26T20:11:00-05:00",
+   "expiresAt": "2026-12-27T02:11:00-05:00"
   },
   {
-   "id": "mia-reroute-dec26",
-   "headline": "Miami international arrivals rerouted",
-   "text": "An FAA advisory reroutes international arrivals bound for Miami-area airports onto offshore routes until 9:00 p.m. ET on Dec 26. Miami airport stays open with no ground stop; the routing can add flight time.",
-   "source": "FAA ATCSCC Advisory 019 reported Dec 26",
-   "sourceUrl": "https://clashreport.com/world/articles/faa-miami-special-operations-reroute-tied-to-mar-a-lago-vip-flight-restriction-s66n2qz6i",
-   "observedAt": "2026-12-25T19:20:00-05:00",
-   "expiresAt": "2026-12-26T20:40:00-05:00"
+   "id": "jetblue-waiver-dec28-29",
+   "headline": "JetBlue waiver for Dec 28 and 29",
+   "text": "JetBlue updated a Northeast coastal storm fee waiver at 1:00 p.m. ET on Dec 26 for its flights on Dec 28 and 29 to or from Boston, Kennedy, LaGuardia, Newark, Philadelphia and smaller Northeast airports. It waives change and cancel fees and fare differences for rebooking through Dec 31 on tickets booked before Dec 26.",
+   "source": "JetBlue waiver reported Dec 26",
+   "sourceUrl": "https://www.thecontrail.org/northeast-high-wind-watch-monday-return-flights-dec-2026/",
+   "observedAt": "2026-12-26T13:00:00-05:00",
+   "expiresAt": "2026-12-27T07:10:00-05:00"
+  },
+  {
+   "id": "northeast-wind-watch-dec28",
+   "headline": "Monday Northeast wind watch",
+   "text": "The National Weather Service has High Wind Watches for Monday, Dec 28 over Boston, New York, Newark, Philadelphia, Baltimore and Washington, with gusts up to 60 mph possible. Monday return flights in the Northeast may slow; check your airline Sunday.",
+   "source": "National Weather Service watches reported Dec 26",
+   "sourceUrl": "https://www.thecontrail.org/northeast-high-wind-watch-monday-return-flights-dec-2026/",
+   "observedAt": "2026-12-26T18:28:00-05:00",
+   "expiresAt": "2026-12-27T07:10:00-05:00"
   }
  ]
 }
