@@ -1,41 +1,41 @@
 {
- "updatedAt": "2026-12-26T20:41:00-05:00",
+ "updatedAt": "2026-12-27T07:14:00-05:00",
  "items": [
   {
-   "id": "faa-nas-dec26-2037-sfo",
-   "headline": "FAA update: San Francisco delay program",
-   "text": "At 8:37 p.m. ET on Dec 26, no U.S. airport had an FAA ground stop, and San Francisco had a ground delay program averaging 89 minutes, expected through 10:59 p.m. PT. Check your flight before leaving.",
-   "source": "FAA NAS Status reported Dec 26",
-   "sourceUrl": "https://atisalerts.com/faa-delays",
-   "observedAt": "2026-12-26T20:37:00-05:00",
-   "expiresAt": "2026-12-27T01:59:00-05:00"
+   "id": "us-counts-dec27-0630",
+   "headline": "Sunday morning: 247 U.S. cancellations so far",
+   "text": "As of 6:30 a.m. ET on Sunday, Dec 27, FlightAware counted 658 delays and 247 cancellations on flights within, into or out of the United States, with Atlanta the hardest hit at 89 cancellations early. Both numbers will climb today; check your flight before leaving.",
+   "source": "FlightAware counts reported Dec 27",
+   "sourceUrl": "https://www.thetravel.com/hartsfield-jackson-international-airport-most-cancelled-flights-us-airlines-triple-digit-cancellations/",
+   "observedAt": "2026-12-27T06:30:00-05:00",
+   "expiresAt": "2026-12-27T12:30:00-05:00"
   },
   {
-   "id": "florida-departures-dec26-2011",
-   "headline": "Florida departure delays tonight",
-   "text": "On the evening of Dec 26, the FAA listed departure delays of 46 to 60 minutes, increasing, at Fort Lauderdale and Fort Myers on holiday volume. Florida flights can still run late tonight.",
-   "source": "FAA NAS Status reported Dec 26",
-   "sourceUrl": "https://atisalerts.com/faa-delays",
-   "observedAt": "2026-12-26T20:11:00-05:00",
-   "expiresAt": "2026-12-27T02:11:00-05:00"
+   "id": "faa-plan-dec27-0631",
+   "headline": "FAA: high volume Sunday, Caribbean flow delays",
+   "text": "The FAA called Sunday, Dec 27 a high volume day in its 5:23 a.m. ET operations plan. By 6:31 a.m. ET, flow programs were averaging 3 hours 12 minutes to Providenciales, 1 hour 17 minutes to Los Cabos and 31 minutes to Cancun, with no U.S. ground stops. Thunderstorms may challenge Atlanta and Charlotte, and San Francisco may need a ground delay program after 11 a.m. ET.",
+   "source": "FAA operations plan and advisories reported Dec 27",
+   "sourceUrl": "https://dailywaynews.com/news/faa-turks-caicos-cancun-los-cabos-delays-december-27/",
+   "observedAt": "2026-12-27T06:31:00-05:00",
+   "expiresAt": "2026-12-27T12:31:00-05:00"
+  },
+  {
+   "id": "boston-wind-warning-dec28",
+   "headline": "Boston upgraded to High Wind Warning Monday",
+   "text": "At 12:01 a.m. ET on Dec 27, the National Weather Service upgraded Boston and eastern Massachusetts to a High Wind Warning for Monday, Dec 28, 10 a.m. to 10 p.m. ET, with gusts up to 65 mph. New York, Newark, Philadelphia, Baltimore and Washington remained under High Wind Watches with gusts up to 60 mph possible Monday.",
+   "source": "National Weather Service warning reported Dec 27",
+   "sourceUrl": "https://www.thecontrail.org/northeast-high-wind-watch-monday-return-flights-dec-2026/",
+   "observedAt": "2026-12-27T00:45:00-05:00",
+   "expiresAt": "2026-12-27T20:40:00-05:00"
   },
   {
    "id": "jetblue-waiver-dec28-29",
    "headline": "JetBlue waiver for Dec 28 and 29",
-   "text": "JetBlue updated a Northeast coastal storm fee waiver at 1:00 p.m. ET on Dec 26 for its flights on Dec 28 and 29 to or from Boston, Kennedy, LaGuardia, Newark, Philadelphia and smaller Northeast airports. It waives change and cancel fees and fare differences for rebooking through Dec 31 on tickets booked before Dec 26.",
-   "source": "JetBlue waiver reported Dec 26",
+   "text": "JetBlue's Northeast coastal storm fee waiver, updated 1:00 p.m. ET on Dec 26 and still posted Sunday morning, covers its flights on Dec 28 and 29 to or from Boston, Kennedy, LaGuardia, Newark, Philadelphia and smaller Northeast airports. It waives change and cancel fees and fare differences for rebooking through Dec 31 on tickets booked before Dec 26.",
+   "source": "JetBlue waiver reported Dec 26 and 27",
    "sourceUrl": "https://www.thecontrail.org/northeast-high-wind-watch-monday-return-flights-dec-2026/",
    "observedAt": "2026-12-26T13:00:00-05:00",
-   "expiresAt": "2026-12-27T07:10:00-05:00"
-  },
-  {
-   "id": "northeast-wind-watch-dec28",
-   "headline": "Monday Northeast wind watch",
-   "text": "The National Weather Service has High Wind Watches for Monday, Dec 28 over Boston, New York, Newark, Philadelphia, Baltimore and Washington, with gusts up to 60 mph possible. Monday return flights in the Northeast may slow; check your airline Sunday.",
-   "source": "National Weather Service watches reported Dec 26",
-   "sourceUrl": "https://www.thecontrail.org/northeast-high-wind-watch-monday-return-flights-dec-2026/",
-   "observedAt": "2026-12-26T18:28:00-05:00",
-   "expiresAt": "2026-12-27T07:10:00-05:00"
+   "expiresAt": "2026-12-27T20:40:00-05:00"
   }
  ]
 }
