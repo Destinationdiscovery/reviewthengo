@@ -870,3 +870,14 @@ fieldset.choices{border:1px solid #d9e2ec;border-radius:14px}
 .airport-hero-card .btns{justify-content:center}
 .hero-stats-pill{justify-content:center;text-align:center}
 @media(max-width:640px){.airport-hero h1{max-width:11em}.hero-stats-pill{justify-content:center}}
+
+/* News flash banner Dec 27 2026: approved mockup style, data expires in JSON */
+.news-ticker-bar{background:linear-gradient(90deg,#b42318,#d92d20 55%,#b42318);color:#fff;padding:12px clamp(16px,4vw,48px);font-size:15px;align-items:center}
+.news-ticker-bar .news-ticker-label{background:rgba(0,0,0,.28);border-radius:8px;padding:7px 10px;font-size:14px;letter-spacing:.05em}
+.news-ticker-bar .news-ticker-label span{background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.25)}
+.news-ticker-bar .news-ticker-copy strong{text-transform:uppercase;letter-spacing:.01em}
+.news-ticker-bar .news-ticker-meta{color:#ffe4e0}
+.news-ticker-bar .news-ticker-controls button{border-color:rgba(255,255,255,.55);color:#fff}
+.news-ticker-cta{display:inline-block;margin-left:10px;background:#fff;color:#b42318;font-weight:850;text-decoration:none;border-radius:999px;padding:5px 12px;white-space:nowrap}
+.news-ticker-cta:hover{text-decoration:underline}
+@media(max-width:640px){.news-ticker-bar{padding:10px 14px;font-size:13px}.news-ticker-bar .news-ticker-label{font-size:12px}.news-ticker-cta{margin:6px 0 0}}

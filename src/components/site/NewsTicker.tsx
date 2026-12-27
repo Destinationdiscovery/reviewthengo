@@ -58,12 +58,13 @@ export default function NewsTicker({ variant = "card" }: { variant?: "card" | "b
     <section className={variant === "bar" ? "news-ticker news-ticker-bar" : "news-ticker"} aria-label="Current flight disruption updates"
       onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
-      <div className="news-ticker-label"><span aria-hidden="true" /> {variant === "bar" ? "Live" : "Live update"}</div>
+      <div className="news-ticker-label"><span aria-hidden="true" /> {variant === "bar" ? "⚡ News flash" : "Live update"}</div>
       <div className="news-ticker-copy" key={item.id}>
         <strong>{item.headline}:</strong> {item.text}{" "}
         <span className="news-ticker-meta">
-          {observedLabel(item.observedAt)} · <a href={item.sourceUrl} target="_blank" rel="noreferrer">{item.source}</a>
+          Updated {observedLabel(item.observedAt)} · <a href={item.sourceUrl} target="_blank" rel="noreferrer">{item.source}</a>
         </span>
+        {variant === "bar" && <a className="news-ticker-cta" href="#checker">Check now free</a>}
       </div>
       {items.length > 1 && (
         <div className="news-ticker-controls" aria-label="Ticker controls">

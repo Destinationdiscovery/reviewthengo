@@ -69,6 +69,7 @@ export const Route = createFileRoute("/")({
 function Home() {
   return (
     <main>
+      <NewsTicker variant="bar" />
       <section className="airport-hero" id="flight-board">
         <div className="wrap airport-hero-inner">
           <h1>Was your flight delayed or cancelled?</h1>
@@ -90,7 +91,6 @@ function Home() {
             <span><i className="dot dot-delayed" aria-hidden="true" />{LATEST_DAY.flights.filter((f) => f.status === "delayed").length} delayed</span>
           </div>
         </div>
-        <NewsTicker variant="bar" />
       </section>
       <section className="wrap hero-features">
         <MoneyTicker variant="plain" />

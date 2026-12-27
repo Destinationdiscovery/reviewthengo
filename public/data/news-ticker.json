@@ -1,41 +1,32 @@
 {
- "updatedAt": "2026-12-27T07:14:00-05:00",
+ "updatedAt": "2026-12-27T13:05:00-05:00",
  "items": [
   {
-   "id": "us-counts-dec27-0630",
-   "headline": "Sunday morning: 247 U.S. cancellations so far",
-   "text": "As of 6:30 a.m. ET on Sunday, Dec 27, FlightAware counted 658 delays and 247 cancellations on flights within, into or out of the United States, with Atlanta the hardest hit at 89 cancellations early. Both numbers will climb today; check your flight before leaving.",
-   "source": "FlightAware counts reported Dec 27",
-   "sourceUrl": "https://www.thetravel.com/hartsfield-jackson-international-airport-most-cancelled-flights-us-airlines-triple-digit-cancellations/",
-   "observedAt": "2026-12-27T06:30:00-05:00",
-   "expiresAt": "2026-12-27T12:30:00-05:00"
-  },
-  {
-   "id": "faa-plan-dec27-0631",
-   "headline": "FAA: high volume Sunday, Caribbean flow delays",
-   "text": "The FAA called Sunday, Dec 27 a high volume day in its 5:23 a.m. ET operations plan. By 6:31 a.m. ET, flow programs were averaging 3 hours 12 minutes to Providenciales, 1 hour 17 minutes to Los Cabos and 31 minutes to Cancun, with no U.S. ground stops. Thunderstorms may challenge Atlanta and Charlotte, and San Francisco may need a ground delay program after 11 a.m. ET.",
-   "source": "FAA operations plan and advisories reported Dec 27",
-   "sourceUrl": "https://dailywaynews.com/news/faa-turks-caicos-cancun-los-cabos-delays-december-27/",
-   "observedAt": "2026-12-27T06:31:00-05:00",
-   "expiresAt": "2026-12-27T12:31:00-05:00"
+   "id": "noreaster-waivers-dec27-noon",
+   "headline": "Nor'easter: airlines waiving change fees for Monday",
+   "text": "Delta, United and JetBlue have waived change fees for Dec 28 flights at Boston, New York and other Northeast airports. Delta and JetBlue also cover Dec 29. Check your airline waiver before you travel, then check if you are owed money for free if your flight is delayed or cancelled.",
+   "source": "Airline advisories read Dec 27",
+   "sourceUrl": "https://aerocorner.com/news/noreaster-airline-waivers-december-28-29/",
+   "observedAt": "2026-12-27T12:00:00-05:00",
+   "expiresAt": "2026-12-27T20:40:00-05:00"
   },
   {
    "id": "boston-wind-warning-dec28",
-   "headline": "Boston upgraded to High Wind Warning Monday",
-   "text": "At 12:01 a.m. ET on Dec 27, the National Weather Service upgraded Boston and eastern Massachusetts to a High Wind Warning for Monday, Dec 28, 10 a.m. to 10 p.m. ET, with gusts up to 65 mph. New York, Newark, Philadelphia, Baltimore and Washington remained under High Wind Watches with gusts up to 60 mph possible Monday.",
-   "source": "National Weather Service warning reported Dec 27",
-   "sourceUrl": "https://www.thecontrail.org/northeast-high-wind-watch-monday-return-flights-dec-2026/",
-   "observedAt": "2026-12-27T00:45:00-05:00",
+   "headline": "Boston High Wind Warning Monday, gusts to 65 mph",
+   "text": "The National Weather Service has a High Wind Warning for coastal eastern Massachusetts, including Boston Logan, Monday Dec 28 from 10 a.m. to 10 p.m. ET. New York City is under a High Wind Watch Monday 4 a.m. to 7 p.m. ET with gusts to 60 mph possible.",
+   "source": "National Weather Service reported Dec 27",
+   "sourceUrl": "https://aerocorner.com/news/noreaster-airline-waivers-december-28-29/",
+   "observedAt": "2026-12-27T12:00:00-05:00",
    "expiresAt": "2026-12-27T20:40:00-05:00"
   },
   {
-   "id": "jetblue-waiver-dec28-29",
-   "headline": "JetBlue waiver for Dec 28 and 29",
-   "text": "JetBlue's Northeast coastal storm fee waiver, updated 1:00 p.m. ET on Dec 26 and still posted Sunday morning, covers its flights on Dec 28 and 29 to or from Boston, Kennedy, LaGuardia, Newark, Philadelphia and smaller Northeast airports. It waives change and cancel fees and fare differences for rebooking through Dec 31 on tickets booked before Dec 26.",
-   "source": "JetBlue waiver reported Dec 26 and 27",
-   "sourceUrl": "https://www.thecontrail.org/northeast-high-wind-watch-monday-return-flights-dec-2026/",
-   "observedAt": "2026-12-26T13:00:00-05:00",
-   "expiresAt": "2026-12-27T20:40:00-05:00"
+   "id": "monday-cancellations-dec27-noon",
+   "headline": "Monday cancellations still low at Sunday noon",
+   "text": "At about noon ET Sunday, FlightAware showed 13 cancelled flights within, into or out of the United States for Monday. That can change fast as the nor'easter arrives Sunday night into Monday, so check your flight before leaving for the airport.",
+   "source": "FlightAware count reported Dec 27",
+   "sourceUrl": "https://aerocorner.com/news/noreaster-airline-waivers-december-28-29/",
+   "observedAt": "2026-12-27T12:00:00-05:00",
+   "expiresAt": "2026-12-27T18:00:00-05:00"
   }
  ]
 }
