@@ -1,32 +1,32 @@
 {
- "updatedAt": "2026-12-27T13:05:00-05:00",
+ "updatedAt": "2026-12-27T20:50:00-05:00",
  "items": [
   {
-   "id": "noreaster-waivers-dec27-noon",
-   "headline": "Nor'easter: airlines waiving change fees for Monday",
-   "text": "Delta, United and JetBlue have waived change fees for Dec 28 flights at Boston, New York and other Northeast airports. Delta and JetBlue also cover Dec 29. Check your airline waiver before you travel, then check if you are owed money for free if your flight is delayed or cancelled.",
-   "source": "Airline advisories read Dec 27",
-   "sourceUrl": "https://aerocorner.com/news/noreaster-airline-waivers-december-28-29/",
-   "observedAt": "2026-12-27T12:00:00-05:00",
-   "expiresAt": "2026-12-27T20:40:00-05:00"
+   "id": "monday-cancellations-dec27-evening",
+   "headline": "Monday cancellations climbing at Boston and New York",
+   "text": "As of 7:43 p.m. ET Sunday, FlightAware counts reported by Contrail showed 51 cancelled Monday departures at Boston Logan (10% of its schedule), 45 at LaGuardia (10%) and 33 at Kennedy (5%), with none yet at Newark. Check your flight before leaving for the airport, then check if you are owed money for free if it is delayed or cancelled.",
+   "source": "Contrail report Dec 27, FlightAware counts checked 7:43 p.m. ET",
+   "sourceUrl": "https://www.thecontrail.org/new-york-monday-storm-return-flights-waivers-dec-2026/",
+   "observedAt": "2026-12-27T19:43:00-05:00",
+   "expiresAt": "2026-12-28T01:43:00-05:00"
   },
   {
-   "id": "boston-wind-warning-dec28",
-   "headline": "Boston High Wind Warning Monday, gusts to 65 mph",
-   "text": "The National Weather Service has a High Wind Warning for coastal eastern Massachusetts, including Boston Logan, Monday Dec 28 from 10 a.m. to 10 p.m. ET. New York City is under a High Wind Watch Monday 4 a.m. to 7 p.m. ET with gusts to 60 mph possible.",
-   "source": "National Weather Service reported Dec 27",
-   "sourceUrl": "https://aerocorner.com/news/noreaster-airline-waivers-december-28-29/",
-   "observedAt": "2026-12-27T12:00:00-05:00",
-   "expiresAt": "2026-12-27T20:40:00-05:00"
+   "id": "noreaster-waivers-dec27-evening",
+   "headline": "Nor'easter: all five big US airlines waiving change fees",
+   "text": "Delta, American, United, Southwest and JetBlue all have free-change waivers posted for Monday Dec 28 flights at Boston, New York and other Northeast airports. Delta and JetBlue also cover Tuesday Dec 29. Check your airline waiver before you travel.",
+   "source": "Airline advisories reported Dec 27, still posted Sunday evening",
+   "sourceUrl": "https://www.thecontrail.org/new-york-monday-storm-return-flights-waivers-dec-2026/",
+   "observedAt": "2026-12-27T19:01:00-05:00",
+   "expiresAt": "2026-12-28T07:10:00-05:00"
   },
   {
-   "id": "monday-cancellations-dec27-noon",
-   "headline": "Monday cancellations still low at Sunday noon",
-   "text": "At about noon ET Sunday, FlightAware showed 13 cancelled flights within, into or out of the United States for Monday. That can change fast as the nor'easter arrives Sunday night into Monday, so check your flight before leaving for the airport.",
-   "source": "FlightAware count reported Dec 27",
-   "sourceUrl": "https://aerocorner.com/news/noreaster-airline-waivers-december-28-29/",
-   "observedAt": "2026-12-27T12:00:00-05:00",
-   "expiresAt": "2026-12-27T18:00:00-05:00"
+   "id": "high-wind-warnings-dec28",
+   "headline": "High Wind Warnings Monday for New York and Boston",
+   "text": "The National Weather Service has a High Wind Warning for New York City, Long Island and northeast New Jersey Monday Dec 28 from 4 a.m. to 7 p.m. ET, and for Boston from 10 a.m. to 10 p.m. ET, both with gusts up to 60 mph. The FAA listed no ground delay program at Kennedy, LaGuardia, Newark or Boston as of 6:57 p.m. ET Sunday.",
+   "source": "National Weather Service alerts checked Dec 27 evening",
+   "sourceUrl": "https://www.thecontrail.org/new-york-monday-storm-return-flights-waivers-dec-2026/",
+   "observedAt": "2026-12-27T19:01:00-05:00",
+   "expiresAt": "2026-12-28T07:10:00-05:00"
   }
  ]
 }
