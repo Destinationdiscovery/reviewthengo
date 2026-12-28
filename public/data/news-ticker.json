@@ -1,41 +1,50 @@
 {
  "items": [
   {
-   "expiresAt": "2026-12-28T14:00:00-05:00",
-   "headline": "FAA bars US airlines from Cuban airspace until 2 p.m. ET, American cancels all 24 Cuba flights",
-   "id": "cuba-faa-ban-dec28",
-   "observedAt": "2026-12-28T06:06:00-05:00",
-   "source": "Dow Jones via Morningstar Dec 28, 6:06 a.m. ET; FAA NOTAM A0059/26",
-   "sourceUrl": "https://www.morningstar.com/news/dow-jones/202612281222/american-airlines-cancels-all-cuba-flights-after-faa-ban",
-   "text": "After US strikes on a military facility and naval shipyard in Havana overnight, FAA notice A0059/26 bars US airlines and US-registered aircraft from Cuban airspace at all altitudes from 2 a.m. to 2 p.m. ET Monday, citing risks from ongoing military activity. American cancelled all 24 of its Monday flights to and from Cuba and is allowing free rebooking for travel through Dec 31. Other US flights that normally cross Cuba are rerouting around the island, so Caribbean flights may run longer. Check your flight before leaving, then check if you are owed money for free if it is delayed or cancelled."
+   "expiresAt": "2026-12-28T20:40:00-05:00",
+   "headline": "FAA extends US ban on Cuban airspace to 9 a.m. ET Tuesday",
+   "id": "cuba-faa-extended-dec28",
+   "observedAt": "2026-12-28T09:37:00-05:00",
+   "source": "FAA NOTAM A0060/26; EASA bulletin CZIB-2026-10",
+   "sourceUrl": "https://www.faa.gov/air_traffic/publications/us_restrictions/KICZ_NOTAM_A0060_26_MUFH.pdf",
+   "text": "The FAA has extended its ban on US airlines and US-registered aircraft in Cuban airspace at all altitudes until 9 a.m. ET Tuesday Dec 29, citing safety risks from ongoing military activity. Europe's EASA also advises carriers to avoid the Havana flight region at all altitudes until Jan 4, unless reviewed earlier. American cancelled all 24 of its Monday flights to and from Cuba. Other flights that normally cross Cuba are rerouting around the island, so Caribbean flights may run longer. Check your flight before leaving, then check if you are owed money for free if it is delayed or cancelled."
   },
   {
    "expiresAt": "2026-12-28T20:40:00-05:00",
-   "headline": "Europe's aviation agency: avoid Cuban airspace until Jan 4",
-   "id": "cuba-easa-dec28",
-   "observedAt": "2026-12-28T07:30:00-05:00",
-   "source": "EASA bulletin CZIB-2026-10 reported Dec 28",
-   "sourceUrl": "https://www.aviacionline.com/english/commercial-aviation/latin-america-and-caribbean/central-america-and-caribbean/caribbean/flights-to-cuba-cancelled-and-rescheduled-after-us-military-operation-in-havana_a6b325d865854ea63b1483a85",
-   "text": "EASA bulletin CZIB-2026-10 rates the risk of misidentification in the Havana flight region as high and advises European carriers to avoid Cuban airspace at all altitudes until Jan 4, unless reviewed earlier. Foreign airlines are not covered by the FAA ban, but European flights to Cuba and routes crossing the island may still be cancelled or rerouted. Check with your airline before you travel."
+   "headline": "American waiver: Cuba-area travel Dec 28-29, rebook by Dec 29",
+   "id": "cuba-aa-waiver-dec28",
+   "observedAt": "2026-12-28T16:11:00-05:00",
+   "source": "American Airlines travel alerts, Cuban airspace closure, current Dec 28",
+   "sourceUrl": "https://www.aa.com/pubcontent/en_US/travel-info/travel-alerts.html",
+   "text": "American is waiving change fees for scheduled travel Dec 28-29, 2026 on tickets bought by Dec 27, covering Havana, Varadero, Santa Clara, Holguin, Santiago de Cuba, Camaguey, Caracas, Maracaibo, Ocho Rios and Tulum. Replacement travel must be Dec 28, 2026 to Jan 1, 2027, same origin and destination city, and changes must be booked by Dec 29, 2026."
   },
   {
    "expiresAt": "2026-12-28T20:40:00-05:00",
-   "headline": "Nor'easter: all five big US airlines waiving change fees today",
-   "id": "noreaster-waivers-dec28-morning",
-   "observedAt": "2026-12-28T05:02:00-05:00",
-   "source": "Airline advisories reported Dec 28 morning",
-   "sourceUrl": "https://jbiznews.com/us-flights-canceled-noreaster-laguardia-boston-december-28/",
-   "text": "Delta, American, United, Southwest and JetBlue all have free-change waivers for Monday Dec 28 flights at Boston, New York and other Northeast airports, re-verified Monday morning. Delta and JetBlue also cover Tuesday Dec 29. Dates and rules differ by airline, so check your airline waiver before you travel."
+   "headline": "Newark wind delay program: average 114 minutes, up to 3 hours 15",
+   "id": "newark-gdp-dec28-afternoon",
+   "observedAt": "2026-12-28T16:05:00-05:00",
+   "source": "FAA status read Dec 28 4:05 p.m. ET; cancellation count via FlightAware reported 3:15 p.m. ET",
+   "sourceUrl": "https://www.aviation-geeks.com/ground-stops",
+   "text": "Newark's afternoon ground stop has ended and been replaced by a wind ground delay program running past midnight, with arrival delays averaging 114 minutes and up to 3 hours 15 minutes at the 4:05 p.m. ET FAA read. Philadelphia departure delays were 31 to 45 minutes and increasing. By 3:15 p.m. ET, 1,004 flights into and out of the US had been cancelled Monday, with New York and Boston hardest hit."
+  },
+  {
+   "expiresAt": "2026-12-28T20:40:00-05:00",
+   "headline": "Nor'easter waivers: Delta and JetBlue cover Tuesday, others Monday only",
+   "id": "noreaster-waivers-dec28-afternoon",
+   "observedAt": "2026-12-28T16:11:00-05:00",
+   "source": "Delta, American and Southwest advisories checked Dec 28 afternoon; JetBlue and United terms reported Dec 28",
+   "sourceUrl": "https://www.delta.com/us/en/advisories/weather-alerts/nor-easter-storm",
+   "text": "Delta and JetBlue free-change waivers cover Monday Dec 28 and Tuesday Dec 29 at Boston, New York and other Northeast airports. American, United and Southwest Northeast waivers cover Monday Dec 28 only, and American changes must be booked by Dec 28. Airports, ticket cutoffs and rebooking windows differ by airline, so check your airline waiver before you travel."
   },
   {
    "expiresAt": "2026-12-28T19:00:00-05:00",
-   "headline": "High Wind Warnings today for New York and Boston, gusts to 60 mph",
-   "id": "high-wind-warnings-dec28-morning",
-   "observedAt": "2026-12-28T05:02:00-05:00",
-   "source": "National Weather Service warnings reported Dec 28 morning",
-   "sourceUrl": "https://jbiznews.com/us-flights-canceled-noreaster-laguardia-boston-december-28/",
-   "text": "The National Weather Service High Wind Warning for New York City and nearby areas runs until 7 p.m. ET Monday, and Boston's runs 10 a.m. to 10 p.m. ET, both with gusts up to 60 mph. A flood watch is also in effect into Tuesday."
+   "headline": "High Wind Warnings: New York to 7 p.m., Boston to 10 p.m. ET",
+   "id": "high-wind-warnings-dec28-afternoon",
+   "observedAt": "2026-12-28T16:11:00-05:00",
+   "source": "National Weather Service warnings checked Dec 28 afternoon",
+   "sourceUrl": "https://forecast.weather.gov/product.php?issuedby=OKX&product=NPW&site=NWS",
+   "text": "The National Weather Service High Wind Warning for New York City and nearby areas runs until 7 p.m. ET Monday with gusts up to 60 mph. Boston's warning runs until 10 p.m. ET with gusts up to 65 mph. A flood watch is also in effect into Tuesday."
   }
  ],
- "updatedAt": "2026-12-28T09:36:00-05:00"
+ "updatedAt": "2026-12-28T16:16:00-05:00"
 }
