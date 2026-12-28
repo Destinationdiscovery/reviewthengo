@@ -1,32 +1,41 @@
 {
- "updatedAt": "2026-12-27T20:50:00-05:00",
+ "updatedAt": "2026-12-28T07:13:25-05:00",
  "items": [
   {
-   "id": "monday-cancellations-dec27-evening",
-   "headline": "Monday cancellations climbing at Boston and New York",
-   "text": "As of 7:43 p.m. ET Sunday, FlightAware counts reported by Contrail showed 51 cancelled Monday departures at Boston Logan (10% of its schedule), 45 at LaGuardia (10%) and 33 at Kennedy (5%), with none yet at Newark. Check your flight before leaving for the airport, then check if you are owed money for free if it is delayed or cancelled.",
-   "source": "Contrail report Dec 27, FlightAware counts checked 7:43 p.m. ET",
-   "sourceUrl": "https://www.thecontrail.org/new-york-monday-storm-return-flights-waivers-dec-2026/",
-   "observedAt": "2026-12-27T19:43:00-05:00",
-   "expiresAt": "2026-12-28T01:43:00-05:00"
+   "id": "monday-cancellations-dec28-morning",
+   "headline": "Over 700 US flights cancelled for Monday, LaGuardia and Boston hardest hit",
+   "text": "As of about 5 a.m. ET Monday, FlightAware counted more than 700 flights within, into or out of the United States already cancelled for today. LaGuardia had 87 cancelled departures (19% of its schedule), Boston Logan 86 (16%) and Kennedy 54. Check your flight before leaving for the airport, then check if you are owed money for free if it is delayed or cancelled.",
+   "source": "JBizNews report Dec 28, FlightAware counts as of about 5 a.m. ET",
+   "sourceUrl": "https://jbiznews.com/us-flights-canceled-noreaster-laguardia-boston-december-28/",
+   "observedAt": "2026-12-28T05:00:00-05:00",
+   "expiresAt": "2026-12-28T11:00:00-05:00"
   },
   {
-   "id": "noreaster-waivers-dec27-evening",
-   "headline": "Nor'easter: all five big US airlines waiving change fees",
-   "text": "Delta, American, United, Southwest and JetBlue all have free-change waivers posted for Monday Dec 28 flights at Boston, New York and other Northeast airports. Delta and JetBlue also cover Tuesday Dec 29. Check your airline waiver before you travel.",
-   "source": "Airline advisories reported Dec 27, still posted Sunday evening",
-   "sourceUrl": "https://www.thecontrail.org/new-york-monday-storm-return-flights-waivers-dec-2026/",
-   "observedAt": "2026-12-27T19:01:00-05:00",
-   "expiresAt": "2026-12-28T07:10:00-05:00"
+   "id": "faa-probable-programs-dec28",
+   "headline": "FAA: ground stops or delay programs probable at six Northeast airports today",
+   "text": "The FAA Command Center operations plan for Monday, signed 3:55 a.m. ET, rates a ground stop or delay program probable after 8 a.m. at LaGuardia, Kennedy and Newark, after 9 a.m. at Boston and Philadelphia, and after 10 a.m. at Reagan National, for gusts, low ceilings and visibility. None was active when the FAA feed was read at 4:14 a.m. ET.",
+   "source": "FAA Command Center advisory 039 via Daily Way News Dec 28",
+   "sourceUrl": "https://dailywaynews.com/news/faa-northeast-noreaster-delays-december-28/",
+   "observedAt": "2026-12-28T03:55:00-05:00",
+   "expiresAt": "2026-12-28T09:55:00-05:00"
   },
   {
-   "id": "high-wind-warnings-dec28",
-   "headline": "High Wind Warnings Monday for New York and Boston",
-   "text": "The National Weather Service has a High Wind Warning for New York City, Long Island and northeast New Jersey Monday Dec 28 from 4 a.m. to 7 p.m. ET, and for Boston from 10 a.m. to 10 p.m. ET, both with gusts up to 60 mph. The FAA listed no ground delay program at Kennedy, LaGuardia, Newark or Boston as of 6:57 p.m. ET Sunday.",
-   "source": "National Weather Service alerts checked Dec 27 evening",
-   "sourceUrl": "https://www.thecontrail.org/new-york-monday-storm-return-flights-waivers-dec-2026/",
-   "observedAt": "2026-12-27T19:01:00-05:00",
-   "expiresAt": "2026-12-28T07:10:00-05:00"
+   "id": "noreaster-waivers-dec28-morning",
+   "headline": "Nor'easter: all five big US airlines waiving change fees today",
+   "text": "Delta, American, United, Southwest and JetBlue all have free-change waivers for Monday Dec 28 flights at Boston, New York and other Northeast airports, re-verified Monday morning. Delta and JetBlue also cover Tuesday Dec 29. Dates and rules differ by airline, so check your airline waiver before you travel.",
+   "source": "Airline advisories reported Dec 28 morning",
+   "sourceUrl": "https://jbiznews.com/us-flights-canceled-noreaster-laguardia-boston-december-28/",
+   "observedAt": "2026-12-28T05:02:00-05:00",
+   "expiresAt": "2026-12-28T20:40:00-05:00"
+  },
+  {
+   "id": "high-wind-warnings-dec28-morning",
+   "headline": "High Wind Warnings today for New York and Boston, gusts to 60 mph",
+   "text": "The National Weather Service High Wind Warning for New York City and nearby areas runs until 7 p.m. ET Monday, and Boston's runs 10 a.m. to 10 p.m. ET, both with gusts up to 60 mph. A flood watch is also in effect into Tuesday.",
+   "source": "National Weather Service warnings reported Dec 28 morning",
+   "sourceUrl": "https://jbiznews.com/us-flights-canceled-noreaster-laguardia-boston-december-28/",
+   "observedAt": "2026-12-28T05:02:00-05:00",
+   "expiresAt": "2026-12-28T19:00:00-05:00"
   }
  ]
 }
