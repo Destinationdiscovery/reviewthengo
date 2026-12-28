@@ -1,0 +1,834 @@
+{
+ "date": "2026-12-28",
+ "label": "Delayed and cancelled flights tracked daily",
+ "stats": {
+  "Europe": {
+   "delayed": 1,
+   "cancelled": 21
+  },
+  "UK": {
+   "delayed": 7,
+   "cancelled": 3
+  },
+  "Canada": {
+   "delayed": 10,
+   "cancelled": 2
+  },
+  "US": {
+   "delayed": 13,
+   "cancelled": 24
+  }
+ },
+ "flights": [
+  {
+   "region": "US",
+   "flight": "AA2699",
+   "origin": "MIA",
+   "destination": "HAV",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA2341",
+   "origin": "MIA",
+   "destination": "JFK",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA2499",
+   "origin": "MIA",
+   "destination": "BOS",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA3282",
+   "origin": "MIA",
+   "destination": "LGA",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA17",
+   "origin": "MIA",
+   "destination": "HAV",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA1755",
+   "origin": "MIA",
+   "destination": "SNU",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA1017",
+   "origin": "JFK",
+   "destination": "MIA",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "DL668",
+   "origin": "JFK",
+   "destination": "SFO",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "B6677",
+   "origin": "JFK",
+   "destination": "JAX",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA2646",
+   "origin": "JFK",
+   "destination": "PHX",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "DL917",
+   "origin": "JFK",
+   "destination": "SLC",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA2728",
+   "origin": "EWR",
+   "destination": "DFW",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "F92510",
+   "origin": "ATL",
+   "destination": "BWI",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "9E5553",
+   "origin": "ATL",
+   "destination": "QRO",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA2200",
+   "origin": "CLT",
+   "destination": "BOS",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA2111",
+   "origin": "CLT",
+   "destination": "LGA",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA2776",
+   "origin": "CLT",
+   "destination": "BOS",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC1370",
+   "origin": "YYZ",
+   "destination": "CUN",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA1353",
+   "origin": "ORD",
+   "destination": "LGA",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA2314",
+   "origin": "DFW",
+   "destination": "BWI",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "F91456",
+   "origin": "DFW",
+   "destination": "MSP",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "F92506",
+   "origin": "MCO",
+   "destination": "PHL",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "WN512",
+   "origin": "MCO",
+   "destination": "BNA",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA1418",
+   "origin": "PHX",
+   "destination": "PHL",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "F93418",
+   "origin": "LAS",
+   "destination": "SAT",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "PB7665",
+   "origin": "YHZ",
+   "destination": "EWR",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "KL1753",
+   "origin": "AMS",
+   "destination": "HAM",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "KL1203",
+   "origin": "AMS",
+   "destination": "OSL",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "AR999",
+   "origin": "MAD",
+   "destination": "EZE",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Pushback MAD cancellations board 28 Dec cancelled; Airportia AR999 28 Dec 2026 cancelled https://thepushback.app/airports/MAD/cancellations?tv=1 ; https://www.airportia.com/flights/ar999/madrid/ezeiza/"
+  },
+  {
+   "region": "Europe",
+   "flight": "UX51",
+   "origin": "MAD",
+   "destination": "HAV",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Reuters via Euronext 28 Dec 2026 Air Europa cancelled Madrid-Havana Mon and Tue; rewards.flights UX51 28 Dec 2026 canceled 15:10 MAD-HAV; Mallorca/Europa Press Mon 28 Dec 15:10 MAD-HAV cancelled https://live.euronext.com/en/financial-news/spains-air-europa-cancels-monday-tuesday-flights-cuba ; https://rewards.flights/flights/ux51 ; https://www.mallorca.com/en/magazin/news/flight-cancellation-madrid-havana"
+  },
+  {
+   "region": "Europe",
+   "flight": "FR572",
+   "origin": "MAD",
+   "destination": "OPO",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Skycop disrupted list 28.12.2026 14:05 FR572 MAD-OPO Cancelled; Airportia FR572 28 Dec cancelled https://www.skycop.com/us/flight-compensation/ ; https://www.airportia.com/flights/fr572/madrid/porto/"
+  },
+  {
+   "region": "Europe",
+   "flight": "LH422",
+   "origin": "FRA",
+   "destination": "BOS",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia LH422 28 Dec cancelled; jakdolece FRA board 28.12.2026 11:10 LH422 Boston Canceled; fra-airport.com LH422 Cancelled 28/12/2026 https://www.airportia.com/flights/lh422/frankfurt-am-main/boston/ ; https://www.jakdolece.pl/en/flight-status/frankfurt-fra/departures ; https://www.fra-airport.com/en/departures/LH422-flight-status"
+  },
+  {
+   "region": "Europe",
+   "flight": "FR4545",
+   "origin": "BCN",
+   "destination": "OPO",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia BCN-OPO route FR4545 Dec 28 06:45 Cancelled; ProFlightSearch BCN delays updated 28 Dec 2026 09:47 UTC 06:45 FR4545 OPO Cancelled; Skycop BCN list same https://www.airportia.com/route/barcelona-porto-flights-bcn-opo/ ; https://proflightsearch.com/airport-delays/barcelona-BCN ; https://www.skycop.com/compensation/barcelona-airport/"
+  },
+  {
+   "region": "Europe",
+   "flight": "FR4587",
+   "origin": "BCN",
+   "destination": "OPO",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "PulseFlight BCN departures FR4587 09:50 Porto Cancelled; Airportia FR4587 28 Dec cancelled https://pulseflight.co.uk/airport/BCN/departures/ ; https://www.airportia.com/flights/fr4587/barcelona/porto/"
+  },
+  {
+   "region": "Europe",
+   "flight": "TP1031",
+   "origin": "BCN",
+   "destination": "LIS",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "PulseFlight BCN departures TP1031 10:55 Lisbon Cancelled; Airportia TP1031 28 Dec cancelled https://pulseflight.co.uk/airport/BCN/departures/ ; https://www.airportia.com/flights/tp1031/barcelona/lisbon/"
+  },
+  {
+   "region": "Europe",
+   "flight": "IB428",
+   "origin": "BCN",
+   "destination": "MAD",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Skycop BCN 28.12.2026 08:00 IB428 BCN-MAD Cancelled; ProFlightSearch BCN delays 08:00 VY5012/LL3028 MAD Cancelled codeshares of IB428 https://www.skycop.com/compensation/barcelona-airport/ ; https://proflightsearch.com/airport-delays/barcelona-BCN"
+  },
+  {
+   "region": "Europe",
+   "flight": "FR3078",
+   "origin": "BCN",
+   "destination": "LIS",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Skycop 28.12.2026 19:45 FR3078 BCN-LIS Cancelled; Airportia FR3078 28 Dec cancelled https://www.skycop.com/compensation/barcelona-airport/ ; https://www.airportia.com/flights/fr3078/barcelona/lisbon/"
+  },
+  {
+   "region": "Europe",
+   "flight": "FR8196",
+   "origin": "FCO",
+   "destination": "LIS",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia FR8196 28 Dec 06:25 cancelled; willmyflightbedelayed FR8196 Mon 28 Dec cancelled FCO-LIS https://www.airportia.com/flights/fr8196/rome/lisbon/ ; https://willmyflightbedelayed.com/ryanair/FR8196/"
+  },
+  {
+   "region": "Europe",
+   "flight": "FR9903",
+   "origin": "FCO",
+   "destination": "LIS",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia FR9903 28 Dec 14:00 cancelled; aeropuertos.net FCO departures Mon Dec 28 14:00 Lisbon FR9903 Cancelled; gatearrivals FCO departures same https://www.airportia.com/flights/fr9903/rome/lisbon/ ; https://www.aeropuertos.net/en/rome-airport-departures/ ; https://gatearrivals.com/fco/departures/"
+  },
+  {
+   "region": "Europe",
+   "flight": "FR1814",
+   "origin": "FCO",
+   "destination": "OPO",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia FR1814 28 Dec 14:20 cancelled; aeropuertos.net FCO Mon Dec 28 14:20 Porto FR1814 Cancelled https://www.airportia.com/flights/fr1814/rome/porto/ ; https://www.aeropuertos.net/en/rome-airport-departures/"
+  },
+  {
+   "region": "Europe",
+   "flight": "FR8858",
+   "origin": "LIS",
+   "destination": "BUD",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Pushback LIS board Mon 28 Dec 06:40 FR8858 Budapest Cancelled; Airportia FR8858 28 Dec cancelled; Skycop LIS 28.12.2026 06:40 FR8858 LIS-BUD Cancelled https://thepushback.app/airports/LIS ; https://www.airportia.com/flights/fr8858/lisbon/budapest/ ; https://www.skycop.com/compensation/lisbon-portela-airport/"
+  },
+  {
+   "region": "Europe",
+   "flight": "TP1030",
+   "origin": "LIS",
+   "destination": "BCN",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "PulseFlight LIS departures TP1030 07:10 Barcelona Cancelled; Airportia TP1030 28 December 2026 flight was cancelled LIS-BCN https://pulseflight.co.uk/airport/LIS/departures/ ; https://www.airportia.com/flights/tp1030/lisbon/barcelona/"
+  },
+  {
+   "region": "Europe",
+   "flight": "FR8197",
+   "origin": "LIS",
+   "destination": "FCO",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "PulseFlight LIS departures FR8197 09:20 Rome FCO Cancelled; Airportia FR8197 28 December 2026 flight was cancelled LIS-FCO; ProFlightSearch LIS-FCO Mon 28 Dec FR8197 Cancelled https://pulseflight.co.uk/airport/LIS/departures/ ; https://www.airportia.com/flights/fr8197/lisbon/rome/ ; https://proflightsearch.com/search-flights/LIS-FCO"
+  },
+  {
+   "region": "Europe",
+   "flight": "FR821",
+   "origin": "LIS",
+   "destination": "BGY",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "PulseFlight LIS departures FR821 09:30 Bergamo BGY Cancelled; Airportia FR821 28 December 2026 flight was cancelled LIS-BGY https://pulseflight.co.uk/airport/LIS/departures/ ; https://www.airportia.com/flights/fr821/lisbon/bergamo/"
+  },
+  {
+   "region": "Europe",
+   "flight": "AZ357",
+   "origin": "ORY",
+   "destination": "LIN",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia AZ357 28 Dec 07:30 ORY-LIN cancelled; rewards.flights AZ357 on 28 Dec 2026 canceled ORY-LIN operated by ITA Airways https://www.airportia.com/flights/az357/paris/milan/ ; https://rewards.flights/flights/az357"
+  },
+  {
+   "region": "Europe",
+   "flight": "EW2755",
+   "origin": "VIE",
+   "destination": "STR",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Pushback VIE cancellations 09:30 EW2755 Stuttgart Cancelled; ProFlightSearch VIE delays snippet updated 28 Dec 2026 12:14 UTC 09:30 EW2755 STR Cancelled; Gatenavo official Vienna board reading 09:30 EW2755 Stuttgart Cancelled https://thepushback.app/airports/VIE/cancellations?tv=1 ; https://proflightsearch.com/airport-delays/vienna-VIE ; https://gatenavo.com/en/airports/vienna-vie"
+  },
+  {
+   "region": "Europe",
+   "flight": "FR751",
+   "origin": "VIE",
+   "destination": "OPO",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "ProFlightSearch VIE delays snippet 07:10 FR751 OPO Porto Cancelled; Skycop 28.12.2026 07:10 FR751 Vienna VIE-Porto OPO Cancelled https://proflightsearch.com/airport-delays/vienna-VIE ; https://www.skycop.com/air-passenger-rights/"
+  },
+  {
+   "region": "UK",
+   "flight": "AA9601",
+   "origin": "LHR",
+   "destination": "DFW",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia route page Dec 28 08:00 Cancelled https://www.airportia.com/route/london-dallas-fort-worth-flights-lhr-dfw/ ; WhichTerminal AA to DFW 08:00 cancelled departure https://whichterminal.co.uk/london-heathrow-airport/cancelled-flights"
+  },
+  {
+   "region": "UK",
+   "flight": "AA141",
+   "origin": "LHR",
+   "destination": "JFK",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "ProFlightSearch LHR-JFK 17:00 AA141 Cancelled https://proflightsearch.com/search-flights/LHR-JFK ; FlightStatus.io AA141 Dec 28 17:00 LHR-JFK Cancelled https://flightstatus.io/en/AA141/2026-11-22/LHR/EGLL"
+  },
+  {
+   "region": "UK",
+   "flight": "MS5563",
+   "origin": "BHX",
+   "destination": "CAI",
+   "date": "2026-12-28",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia Dec 28 16:40 BHX-CAI cancelled https://www.airportia.com/flights/ms5563/birmingham/cairo/ ; FlightStatus.io EgyptAir BHX Dec 28 16:40 to CAI Cancelled https://flightstatus.io/en/airline/egyptair-ms-msr"
+  },
+  {
+   "region": "US",
+   "flight": "F92898",
+   "origin": "ATL",
+   "destination": "DTW",
+   "date": "2026-12-28",
+   "status": "delayed",
+   "delayMinutes": 164,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD2328",
+   "origin": "YHZ",
+   "destination": "YUL",
+   "date": "2026-12-28",
+   "status": "delayed",
+   "delayMinutes": 164,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "Canada",
+   "flight": "F8650",
+   "origin": "YYZ",
+   "destination": "YHZ",
+   "date": "2026-12-28",
+   "status": "delayed",
+   "delayMinutes": 135,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "5Y7101",
+   "origin": "LAX",
+   "destination": "NRT",
+   "date": "2026-12-28",
+   "status": "delayed",
+   "delayMinutes": 135,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "Europe",
+   "flight": "AF344",
+   "origin": "CDG",
+   "destination": "YUL",
+   "date": "2026-12-28",
+   "status": "delayed",
+   "delayMinutes": 133,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD793",
+   "origin": "YOW",
+   "destination": "PVR",
+   "date": "2026-12-28",
+   "status": "delayed",
+   "delayMinutes": 119,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "B62831",
+   "origin": "MCO",
+   "destination": "LAS",
+   "date": "2026-12-28",
+   "status": "delayed",
+   "delayMinutes": 100,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "UK",
+   "flight": "EW2461",
+   "origin": "LHR",
+   "destination": "STR",
+   "date": "2026-12-28",
+   "status": "delayed",
+   "delayMinutes": 96,
+   "source": "Airportia landed 14:01 1h36 late https://www.airportia.com/flights/ew2461/london/stuttgart/"
+  },
+  {
+   "region": "UK",
+   "flight": "U28019",
+   "origin": "LGW",
+   "destination": "MAD",
+   "date": "2026-12-28",
+   "status": "delayed",
+   "delayMinutes": 96,
+   "source": "Airportia landed 13:45 1h36 late https://www.airportia.com/flights/u28019/london/madrid/"
+  },
+  {
+   "region": "UK",
+   "flight": "H5632",
+   "origin": "LTN",
+   "destination": "CMF",
+   "date": "2026-12-28",
+   "status": "delayed",
+   "delayMinutes": 89,
+   "source": "Airportia landed 13:15 1h29 late https://www.airportia.com/flights/h5632/luton/chambery-aix-les-bains/"
+  },
+  {
+   "region": "US",
+   "flight": "AA535",
+   "origin": "DFW",
+   "destination": "BNA",
+   "date": "2026-12-28",
+   "status": "delayed",
+   "delayMinutes": 79,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "AA2068",
+   "origin": "DFW",
+   "destination": "DEN",
+   "date": "2026-12-28",
+   "status": "delayed",
+   "delayMinutes": 75,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "Canada",
+   "flight": "F8640",
+   "origin": "YWG",
+   "destination": "YYZ",
+   "date": "2026-12-28",
+   "status": "delayed",
+   "delayMinutes": 73,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "F91238",
+   "origin": "MCO",
+   "destination": "ISP",
+   "date": "2026-12-28",
+   "status": "delayed",
+   "delayMinutes": 71,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD202",
+   "origin": "YHZ",
+   "destination": "YYZ",
+   "date": "2026-12-28",
+   "status": "delayed",
+   "delayMinutes": 71,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "UA1052",
+   "origin": "EWR",
+   "destination": "CUN",
+   "date": "2026-12-28",
+   "status": "delayed",
+   "delayMinutes": 70,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "UK",
+   "flight": "U268",
+   "origin": "NCL",
+   "destination": "BFS",
+   "date": "2026-12-28",
+   "status": "delayed",
+   "delayMinutes": 69,
+   "source": "Airportia landed 10:24 1h09 late https://www.airportia.com/flights/u268/newcastle/belfast/"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC1302",
+   "origin": "YQB",
+   "destination": "CUN",
+   "date": "2026-12-28",
+   "status": "delayed",
+   "delayMinutes": 64,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "UK",
+   "flight": "U29018",
+   "origin": "LGW",
+   "destination": "EDI",
+   "date": "2026-12-28",
+   "status": "delayed",
+   "delayMinutes": 61,
+   "source": "Airportia landed 08:05 1h01 late https://www.airportia.com/flights/u29018/london/edinburgh/"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD781",
+   "origin": "YOW",
+   "destination": "LIR",
+   "date": "2026-12-28",
+   "status": "delayed",
+   "delayMinutes": 60,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "UK",
+   "flight": "BA460",
+   "origin": "LHR",
+   "destination": "MAD",
+   "date": "2026-12-28",
+   "status": "delayed",
+   "delayMinutes": 60,
+   "source": "Airportia landed 13:14 vs scheduled 12:15 https://www.airportia.com/flights/ba460/london/madrid/ ; Speedbird Online landed 13:15 https://speedbird.online/route?LHRMAD"
+  },
+  {
+   "region": "US",
+   "flight": "DL2471",
+   "origin": "ATL",
+   "destination": "MCI",
+   "date": "2026-12-28",
+   "status": "delayed",
+   "delayMinutes": 58,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "Canada",
+   "flight": "UA1522",
+   "origin": "YEG",
+   "destination": "DEN",
+   "date": "2026-12-28",
+   "status": "delayed",
+   "delayMinutes": 58,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "DL341",
+   "origin": "DEN",
+   "destination": "ATL",
+   "date": "2026-12-28",
+   "status": "delayed",
+   "delayMinutes": 53,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "UK",
+   "flight": "W62008",
+   "origin": "LGW",
+   "destination": "KRK",
+   "date": "2026-12-28",
+   "status": "delayed",
+   "delayMinutes": 51,
+   "source": "Airportia landed 12:41 51 min late https://www.airportia.com/flights/w62008/london/krakow/"
+  },
+  {
+   "region": "US",
+   "flight": "OO5663",
+   "origin": "IAH",
+   "destination": "TUL",
+   "date": "2026-12-28",
+   "status": "delayed",
+   "delayMinutes": 50,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "KZ101",
+   "origin": "LAX",
+   "destination": "NRT",
+   "date": "2026-12-28",
+   "status": "delayed",
+   "delayMinutes": 50,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC762",
+   "origin": "YYZ",
+   "destination": "BOS",
+   "date": "2026-12-28",
+   "status": "delayed",
+   "delayMinutes": 49,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC663",
+   "origin": "YHZ",
+   "destination": "YUL",
+   "date": "2026-12-28",
+   "status": "delayed",
+   "delayMinutes": 48,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "OO9909",
+   "origin": "PHX",
+   "destination": "LAX",
+   "date": "2026-12-28",
+   "status": "delayed",
+   "delayMinutes": 47,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "DL3035",
+   "origin": "ATL",
+   "destination": "DAB",
+   "date": "2026-12-28",
+   "status": "delayed",
+   "delayMinutes": 46,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-28 midday update (arrival delay 45+ min)"
+  }
+ ]
+}
