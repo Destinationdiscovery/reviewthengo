@@ -6,6 +6,7 @@
 // and fall back to the airport code / flight number alone when it does not.
 
 import { airportPath } from "@/lib/airport-pages";
+import { trackHomepageCtaIfHome } from "@/lib/site";
 import {
   airlineNameForFlight,
   airlinePageHrefForFlight,
@@ -82,7 +83,7 @@ export function BoardFlightList({ flights }: { flights: Flight[] }) {
                   · {f.region === "US" ? "USA" : f.region}
                 </span>
               </span>
-              <a className="board-check" href={checkerHrefForFlight(f)}>
+              <a className="board-check" href={checkerHrefForFlight(f)} onClick={() => trackHomepageCtaIfHome("checker", "board-row")}>
                 I was on this flight
               </a>
             </li>
@@ -102,7 +103,7 @@ export function BoardAmounts() {
       owed more than a meal voucher: up to <strong>EUR 600</strong> in Europe,{" "}
       <strong>GBP 520</strong> in the UK, <strong>CAD 1,000</strong> in Canada,
       or <strong>USD 2,150</strong> in the USA if bumped, per passenger.{" "}
-      <a href="/claim-checker">Check if you are owed money for free</a>. No payout
+      <a href="/claim-checker" onClick={() => trackHomepageCtaIfHome("checker", "board-amounts")}>Check if you are owed money for free</a>. No payout
       is promised. The airline decides your claim.
     </p>
   );
@@ -118,7 +119,7 @@ export function BoardCheckerCta({
   return (
     <p className="board-amounts">
       <strong>Was your flight delayed 3 hours or more, or cancelled?</strong>{" "}
-      <a href={checkerHref}>Check if you are owed money for free</a>. About 2
+      <a href={checkerHref} onClick={() => trackHomepageCtaIfHome("checker", "board-cta")}>Check if you are owed money for free</a>. About 2
       minutes, no email, no account. Your flight may still qualify even if it is
       not on the board.
     </p>

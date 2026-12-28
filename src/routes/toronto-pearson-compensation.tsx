@@ -1,4 +1,5 @@
 import ClaimPackCTA from "@/components/site/ClaimPackCTA";
+import { trackClaimCta } from "@/lib/site";
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 
@@ -182,7 +183,7 @@ function TorontoPearsonCompensation() {
           <a className="btn solid" href="/claim-checker?country=ca">
             Check a Pearson flight
           </a>
-          <a className="btn" href="/free-guide#ca">
+          <a className="btn" href="/free-guide#ca" onClick={() => trackClaimCta("toronto-pearson-compensation", "free-guide")}>
             Read the free guide, Canada
           </a>
         </div>

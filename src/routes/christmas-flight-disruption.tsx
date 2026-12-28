@@ -3,7 +3,7 @@ import MoneyTicker from "@/components/site/MoneyTicker";
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
-import { trackSiteEvent } from "@/lib/site";
+import { trackSiteEvent, trackClaimCta } from "@/lib/site";
 
 const TITLE = "Christmas Flight Cancelled or Delayed? Check Money Back";
 const DESCRIPTION =
@@ -288,7 +288,7 @@ function ChristmasFlightDisruption() {
           <a className="btn" href="/flight-status">
             See delayed and cancelled flights today
           </a>
-          <a className="btn" href="/free-guide">
+          <a className="btn" href="/free-guide" onClick={() => trackClaimCta("christmas-flight-disruption", "free-guide")}>
             Read the free guide
           </a>
         </div>

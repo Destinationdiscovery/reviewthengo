@@ -4,6 +4,7 @@
 // is for sale, there is no checkout, and no payment is taken.
 
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { trackClaimCta } from "@/lib/site";
 import {
   CHECKOUT_PRICE_SPEC,
   isClaimPackCheckoutVisible,
@@ -271,7 +272,7 @@ export default function PricingTiers({
                 <p><button className="btn" type="button" disabled>Coming soon</button></p>
               ) : (
                 <p>
-                  <a className="btn" href={tier.href}>{tier.cta}</a>
+                  <a className="btn" href={tier.href} onClick={() => trackClaimCta("pricing-tiers", tier.id === "free-guide" ? "free-guide" : "claim-pack")}>{tier.cta}</a>
                 </p>
               )}
             </div>

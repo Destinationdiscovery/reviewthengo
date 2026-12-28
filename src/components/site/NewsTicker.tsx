@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { trackHomepageCtaIfHome } from "@/lib/site";
 
 export type NewsTickerItem = {
   id: string;
@@ -64,7 +65,7 @@ export default function NewsTicker({ variant = "card" }: { variant?: "card" | "b
         <span className="news-ticker-meta">
           Updated {observedLabel(item.observedAt)} · <a href={item.sourceUrl} target="_blank" rel="noreferrer">{item.source}</a>
         </span>
-        {variant === "bar" && <a className="news-ticker-cta" href="#checker">Check now free</a>}
+        {variant === "bar" && <a className="news-ticker-cta" href="#checker" onClick={() => trackHomepageCtaIfHome("checker", "news-ticker")}>Check now free</a>}
       </div>
       {items.length > 1 && (
         <div className="news-ticker-controls" aria-label="Ticker controls">

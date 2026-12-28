@@ -514,3 +514,143 @@ describe("Checker component", () => {
     expect(text.indexOf("Read the free guide")).toBeLessThan(text.indexOf("Copy result link"));
   });
 });
+
+describe("Checker funnel tracking order and once rules", () => {
+  function stubEvents() {
+    const gtag = vi.fn();
+    (window as unknown as { gtag?: unknown }).gtag = gtag;
+    return () =>
+      gtag.mock.calls.filter((c) => c[0] === "event").map((c) => [c[1], c[2]] as const);
+  }
+  function cleanup() {
+    window.history.pushState({}, "", "/");
+    delete (window as unknown as { gtag?: unknown }).gtag;
+  }
+  const funnelNames = (ev: readonly (readonly [unknown, unknown])[]) =>
+    ev.map(([n]) => n).filter((n) => String(n).startsWith("checker_"));
+
+  it("direct arrival fires view only until country pick, then start and step2 once", () => {
+    const get = stubEvents();
+    try {
+      render(<Checker />);
+      expect(funnelNames(get())).toEqual(["checker_view"]);
+      expect(get()[0]).toEqual([
+        "checker_view",
+        { entry: "direct", country: "none", prefilled: "no" },
+      ]);
+      fireEvent.click(screen.getByRole("button", { name: /Canada, APPR/ }));
+      setSelect("What happened to your flight? (required)", "delay");
+      fireEvent.click(screen.getByRole("button", { name: /Europe, EU261/ }));
+      expect(funnelNames(get())).toEqual([
+        "checker_view",
+        "checker_start",
+        "checker_step2",
+      ]);
+    } finally {
+      cleanup();
+    }
+  });
+
+  it("preloaded country arrival fires view, start, step2 in order before any interaction", () => {
+    const get = stubEvents();
+    window.history.pushState({}, "", "/claim-checker?country=eu");
+    try {
+      render(<Checker />);
+      expect(get()).toEqual([
+        ["checker_view", { entry: "preloaded_country", country: "eu", prefilled: "yes" }],
+        ["checker_start", { country: "eu", entry: "preloaded_country" }],
+        ["checker_step2", { country: "eu", entry: "preloaded_country" }],
+      ]);
+    } finally {
+      cleanup();
+    }
+  });
+
+  it("board arrival fires view, start, step2 in order before any interaction", () => {
+    const get = stubEvents();
+    window.history.pushState(
+      {},
+      "",
+      "/claim-checker?country=ca&issue=cancel&from=board&flight=AC123&origin=YYZ&destination=YVR",
+    );
+    try {
+      render(<Checker />);
+      expect(funnelNames(get())).toEqual([
+        "checker_view",
+        "checker_start",
+        "checker_step2",
+      ]);
+      expect(JSON.stringify(get())).not.toMatch(/AC123|YYZ|YVR/);
+    } finally {
+      cleanup();
+    }
+  });
+
+  it("shared result link arrival fires view, start, step2 in order, no typed values sent", () => {
+    const get = stubEvents();
+    window.history.pushState(
+      {},
+      "",
+      "/claim-checker?country=uk&issue=delay&date=2026-11-10&delay=6to9&distance=long&passengers=3&price=450",
+    );
+    try {
+      render(<Checker />);
+      expect(funnelNames(get())).toEqual([
+        "checker_view",
+        "checker_start",
+        "checker_step2",
+      ]);
+      expect(JSON.stringify(get())).not.toMatch(/2026-11-10|450|passengers/);
+    } finally {
+      cleanup();
+    }
+  });
+
+  it("validation error submit fires missing view, start, step2 before the error", () => {
+    const get = stubEvents();
+    // Checker below the fold: view has not fired when Check is pressed.
+    const RealIO = window.IntersectionObserver;
+    window.IntersectionObserver = class {
+      observe() {}
+      disconnect() {}
+      unobserve() {}
+    } as unknown as typeof IntersectionObserver;
+    window.history.pushState({}, "", "/claim-checker?country=eu");
+    try {
+      render(<Checker />);
+      expect(funnelNames(get())).toEqual([]);
+      submit();
+      expect(funnelNames(get())).toEqual([
+        "checker_view",
+        "checker_start",
+        "checker_step2",
+        "checker_validation_error",
+      ]);
+    } finally {
+      window.IntersectionObserver = RealIO;
+      cleanup();
+    }
+  });
+
+  it("result re-fires only after answers change, not on unchanged re-check", () => {
+    const get = stubEvents();
+    try {
+      render(<Checker />);
+      pickCountry("Canada, APPR");
+      setDate("2026-11-01");
+      setSelect("How late did you arrive at your final destination? (required)", "4to6");
+      submit();
+      submit();
+      const results = () => get().filter(([n]) => n === "checker_result_shown").length;
+      expect(results()).toBe(1);
+      setSelect("How late did you arrive at your final destination? (required)", "6to9");
+      submit();
+      expect(results()).toBe(2);
+      expect(funnelNames(get()).filter((n) => n === "checker_start")).toHaveLength(1);
+      expect(funnelNames(get()).filter((n) => n === "checker_step2")).toHaveLength(1);
+      expect(JSON.stringify(get())).not.toMatch(/2026-11-01/);
+    } finally {
+      cleanup();
+    }
+  });
+});

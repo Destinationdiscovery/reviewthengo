@@ -1,4 +1,5 @@
 import ClaimPackCTA from "@/components/site/ClaimPackCTA";
+import { trackClaimCta } from "@/lib/site";
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
@@ -211,7 +212,7 @@ function CancelledFlightNextSteps() {
           >
             Check my cancelled flight
           </a>
-          <a className="btn" href="/free-guide">
+          <a className="btn" href="/free-guide" onClick={() => trackClaimCta("cancelled-flight-next-steps", "free-guide")}>
             Read the free guide
           </a>
         </div>

@@ -58,3 +58,93 @@ export function trackPageView() {
     });
   }
 }
+
+// Central Claim Pack / free guide CTA tracking. Every primary Claim Pack
+// or free guide link (header, footer, tables, guide, claim pack page,
+// board and content CTAs) goes through here so claim_cta_click always
+// fires, and claim_pack_click fires additionally for Claim Pack links.
+// Source and destination are fixed broad values chosen in code, never
+// anything the visitor typed.
+export type ClaimCtaDestination = "claim-pack" | "free-guide" | "model-letter";
+
+export function trackClaimCta(source: string, destination: ClaimCtaDestination) {
+  trackSiteEvent("claim_cta_click", { source, destination });
+  if (destination === "claim-pack") {
+    trackSiteEvent("claim_pack_click", { source });
+  }
+}
+
+// Homepage primary CTA tracking, fixed destination and placement values.
+export function trackHomepageCta(destination: string, placement: string) {
+  trackSiteEvent("homepage_cta_click", { destination, placement });
+}
+
+// Shared components (board rows, ticker, search) render on the homepage
+// and on other pages; only homepage clicks count as homepage CTAs.
+export function trackHomepageCtaIfHome(destination: string, placement: string) {
+  if (typeof window === "undefined" || window.location.pathname !== "/") return;
+  trackHomepageCta(destination, placement);
+}
+
+// Board filter tracking: fire only when the filter state actually
+// changes, so re-clicking the active filter never inflates counts.
+// Filter and state are fixed broad values; a chosen date or airport is
+// reported only as selected/cleared, never the date or airport itself.
+export function trackBoardFilterChange<T>(
+  current: T,
+  next: T,
+  filter: string,
+  state: string,
+): boolean {
+  if (current === next) return false;
+  trackSiteEvent("board_filter", { filter, state });
+  return true;
+}
+
+// Central checker funnel guard: view, then start, then step2, in that
+// order, each at most once per checker mount. Preloaded-country, board
+// and shared arrivals land on Step 2, so the view fires all three.
+// Direct arrival fires view only until the first country pick or Step 2
+// answer. Submit calls ensureStep2 so any missing stage fires before a
+// validation error or result. markResult lets a result event repeat
+// only when the answers changed since the last result shown; the
+// signature is compared locally and never sent.
+export type CheckerEntry = "direct" | "preloaded_country" | "board";
+
+export function createCheckerFunnel(
+  entry: CheckerEntry,
+  viewCountry: string,
+  prefilled: "yes" | "no",
+  emit: (name: string, params?: Record<string, string>) => void = trackSiteEvent,
+) {
+  const fired = { view: false, start: false, step2: false };
+  let lastResultSignature: string | null = null;
+  function ensureView() {
+    if (fired.view) return;
+    fired.view = true;
+    emit("checker_view", { entry, country: viewCountry, prefilled });
+  }
+  function ensureStart(country: string) {
+    ensureView();
+    if (fired.start) return;
+    fired.start = true;
+    emit("checker_start", { country, entry });
+  }
+  function ensureStep2(country: string) {
+    ensureStart(country);
+    if (fired.step2) return;
+    fired.step2 = true;
+    emit("checker_step2", { country, entry });
+  }
+  function markResult(signature: string): boolean {
+    if (signature === lastResultSignature) return false;
+    lastResultSignature = signature;
+    return true;
+  }
+  return { ensureView, ensureStart, ensureStep2, markResult };
+}
+
+// Test-only reset so pageview dedupe can be exercised from a clean state.
+export function resetPageViewTrackingForTests() {
+  lastPageView = null;
+}

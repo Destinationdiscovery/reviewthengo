@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { CONTACT_EMAIL } from "@/lib/site";
+import { CONTACT_EMAIL, trackClaimCta } from "@/lib/site";
 import PreferredSourceButton from "@/components/site/PreferredSourceButton";
 import { isClaimPackCheckoutVisible } from "@/lib/stripe";
 
@@ -16,7 +16,7 @@ export default function SiteFooter() {
           {onGuide ? (
             <a href="#steps">Start at Step 1</a>
           ) : (
-            <a href="/free-guide">Read the free guide</a>
+            <a href="/free-guide" onClick={() => trackClaimCta("footer", "free-guide")}>Read the free guide</a>
           )}
         </p>
       </div>
@@ -53,7 +53,7 @@ export default function SiteFooter() {
               {onGuide ? (
                 <a href="#steps">Guide Step 1</a>
               ) : (
-                <a href="/free-guide">Free guide</a>
+                <a href="/free-guide" onClick={() => trackClaimCta("footer", "free-guide")}>Free guide</a>
               )}
             </li>
           </ul>
@@ -62,7 +62,7 @@ export default function SiteFooter() {
           <h4>Claim it yourself</h4>
           <ul>
             <li>
-              <a href="/claim-pack">
+              <a href="/claim-pack" onClick={() => trackClaimCta("footer", "claim-pack")}>
                 {isClaimPackCheckoutVisible()
                   ? "Claim Pack, USD 29"
                   : "Claim Pack, coming soon"}

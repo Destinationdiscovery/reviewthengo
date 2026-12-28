@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from "react";
-import { trackSiteEvent } from "@/lib/site";
+import { trackBoardFilterChange, trackHomepageCtaIfHome, trackSiteEvent } from "@/lib/site";
 import { airportPath, regionLabel, shortAirportName } from "@/lib/airport-pages";
 import {
   BOARD_DATES,
@@ -39,6 +39,16 @@ export default function FlightSearch({
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  // board_search_click fires once per selection, mouse or keyboard,
+  // and a double click on the same result never double-counts.
+  const lastSearchClickRef = useRef<{ href: string; at: number } | null>(null);
+  function trackSearchClick(r: Result) {
+    const now = Date.now();
+    const last = lastSearchClickRef.current;
+    if (last && last.href === r.href && now - last.at < 1500) return;
+    lastSearchClickRef.current = { href: r.href, at: now };
+    trackSiteEvent("board_search_click", { result_kind: r.kind, region });
+  }
 
   const results = useMemo<Result[]>(() => {
     const norm = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -101,6 +111,7 @@ export default function FlightSearch({
       setActive((a) => Math.max(a - 1, 0));
     } else if (e.key === "Enter" && show && results[active]) {
       e.preventDefault();
+      trackSearchClick(results[active]);
       window.location.href = results[active].href;
     } else if (e.key === "Escape") {
       setOpen(false);
@@ -149,13 +160,13 @@ export default function FlightSearch({
         {REGIONS.map((r) => (
           <button key={r} type="button" aria-pressed={region === r}
             className={region === r ? "search-chip active" : "search-chip"}
-            onClick={() => { setRegion(r); setOpen(true); setActive(0); }}>
+            onClick={() => { trackBoardFilterChange(region, r, "search_region", r.toLowerCase()); setRegion(r); setOpen(true); setActive(0); }}>
             {r}
           </button>
         ))}
         <label className="flight-search-date">
           Flight date
-          <select value={date} onChange={(e) => setDate(e.target.value)}>
+          <select value={date} onChange={(e) => { if (trackBoardFilterChange(date, e.target.value, "search_date", e.target.value ? "selected" : "any")) setDate(e.target.value); }}>
             <option value="">Any date</option>
             {BOARD_DATES.map((d) => (
               <option key={d} value={d}>{formatBoardDate(d)}</option>
@@ -169,12 +180,12 @@ export default function FlightSearch({
           {results.length === 0 ? (
             <li className="flight-search-empty">
               No airport or flight matches “{query}” on the board yet. Your
-              flight may still qualify. <a href="/claim-checker">Check it free</a>.
+              flight may still qualify. <a href="/claim-checker" onClick={() => trackHomepageCtaIfHome("checker", "search-empty")}>Check it free</a>.
             </li>
           ) : (
             results.map((r, i) => (
               <li key={r.key} id={`fsr-${i}`} role="option" aria-selected={i === active}>
-                <a href={r.href} onClick={() => trackSiteEvent("board_search_click", { result_kind: r.kind, region })} className={i === active ? "active" : ""}
+                <a href={r.href} onClick={() => trackSearchClick(r)} className={i === active ? "active" : ""}
                   onMouseEnter={() => setActive(i)}>
                   <span>
                     <strong>{r.title}</strong>

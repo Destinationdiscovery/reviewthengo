@@ -17,7 +17,7 @@ import {
   weeklyRegionStats,
   type BoardDay,
 } from "@/lib/board";
-import { trackSiteEvent } from "@/lib/site";
+import { trackBoardFilterChange, trackHomepageCtaIfHome } from "@/lib/site";
 import FlightSearch from "@/components/site/FlightSearch";
 
 /* Daily cancelled and delayed flight tracking board.
@@ -148,7 +148,7 @@ export default function FlightBoard({
           {STATUS_FILTERS.map((f) => (
             <button key={f.key} type="button" aria-pressed={status === f.key}
               className={status === f.key ? "active" : ""}
-              onClick={() => { setStatus(f.key); trackSiteEvent("board_filter", { filter: f.key }); }}>
+              onClick={() => { if (trackBoardFilterChange(status, f.key, f.key, f.key)) setStatus(f.key); }}>
               {f.label} <span>{statusCounts[f.key]}</span>
             </button>
           ))}
@@ -164,23 +164,23 @@ export default function FlightBoard({
           <div className="board-range" role="group" aria-label="More board filters">
             <button type="button" aria-pressed={status === "delayed3h"}
               className={status === "delayed3h" ? "search-chip active" : "search-chip"}
-              onClick={() => { setStatus(status === "delayed3h" ? "all" : "delayed3h"); trackSiteEvent("board_filter", { filter: "delayed3h" }); }}>
+              onClick={() => { const next = status === "delayed3h" ? "all" : "delayed3h"; if (trackBoardFilterChange(status, next, "delayed3h", next === "delayed3h" ? "on" : "off")) setStatus(next); }}>
               Delayed 3h+ ({statusCounts.delayed3h})
             </button>
             <button type="button" aria-pressed={range === "day"}
               className={range === "day" ? "search-chip active" : "search-chip"}
-              onClick={() => { setRange("day"); setDate(latestDate); trackSiteEvent("board_filter", { filter: "range_latest_day" }); }}>
+              onClick={() => { if (range !== "day" || date !== latestDate) { trackBoardFilterChange(range === "day" && date === latestDate ? "current" : "other", "current", "range_latest_day", "on"); setRange("day"); setDate(latestDate); } }}>
               Current
             </button>
             <button type="button" aria-pressed={range === "week"}
               className={range === "week" ? "search-chip active" : "search-chip"}
-              onClick={() => { setRange("week"); trackSiteEvent("board_filter", { filter: "range_week" }); }}>
+              onClick={() => { if (trackBoardFilterChange(range, "week", "range_week", "on")) setRange("week"); }}>
               {WEEK_DATES.length >= 7 ? "This week" : "Past days"}
             </button>
           </div>
           <div className="board-controls">
             <label>Departure airport
-              <select value={airport} onChange={(e) => setAirport(e.target.value)}>
+              <select value={airport} onChange={(e) => { if (trackBoardFilterChange(airport, e.target.value, "airport", e.target.value ? "selected" : "cleared")) setAirport(e.target.value); }}>
                 <option value="">All departure airports</option>
                 {airports.map((a) => (
                   <option key={a.iata} value={a.iata}>{a.city} ({a.iata}), {a.country}</option>
@@ -189,14 +189,14 @@ export default function FlightBoard({
             </label>
             <label>Date
               <input type="date" value={date} min={dates[0]} max={latestDate}
-                onChange={(e) => { setDate(e.target.value); setRange("day"); }} />
+                onChange={(e) => { if (e.target.value && trackBoardFilterChange(date, e.target.value, "date", "selected")) { setDate(e.target.value); setRange("day"); } }} />
             </label>
           </div>
           {(region || airport) && (
             <p className="board-note">
               {scopeLabel}.{" "}
               <button type="button" className="search-chip"
-                onClick={() => { setRegion(""); setAirport(""); }}>
+                onClick={() => { trackBoardFilterChange(region || airport ? "set" : "", "", "clear", "cleared"); setRegion(""); setAirport(""); }}>
                 Clear
               </button>
             </p>
@@ -219,8 +219,8 @@ export default function FlightBoard({
               font: "inherit",
             }}
             onClick={() => {
-              setRegion(region === r.key ? "" : r.key);
-              trackSiteEvent("board_filter", { filter: `region_${r.key}` });
+              const next = region === r.key ? "" : r.key;
+              if (trackBoardFilterChange(region, next, `region_${r.key}`, next ? "on" : "off")) setRegion(next);
             }}
           >
             <img src={r.img} alt={r.alt} />
@@ -241,14 +241,14 @@ export default function FlightBoard({
       <BoardLegend />
 
       <BoardFlightList flights={flights} />
-      {flights.length === 0 && <p>No flights on the board for that region, airport and status filter in this range. <a href="/claim-checker">Check your flight free</a> either way.</p>}
+      {flights.length === 0 && <p>No flights on the board for that region, airport and status filter in this range. <a href="/claim-checker" onClick={() => trackHomepageCtaIfHome("checker", "board-empty")}>Check your flight free</a> either way.</p>}
       {flights.length > 5 && (
         <p className="board-note">Scroll inside the box to see all {flights.length} flights.</p>
       )}
       <BoardCheckerCta checkerHref={variant === "home" ? "#checker" : "/claim-checker"} />
       {variant === "home" && (
         <p className="board-note">
-          <a href="/flight-status">
+          <a href="/flight-status" onClick={() => trackHomepageCtaIfHome("flight-status", "board-full")}>
             Open the full flight status board: every delayed and cancelled
             flight, archive dates and airport filters
           </a>

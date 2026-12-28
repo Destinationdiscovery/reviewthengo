@@ -1,4 +1,5 @@
 import ClaimPackCTA from "@/components/site/ClaimPackCTA";
+import { trackClaimCta } from "@/lib/site";
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
@@ -279,7 +280,7 @@ function WestJetFlightCompensation() {
           >
             Check a WestJet flight
           </a>
-          <a className="btn" href="/free-guide#ca">
+          <a className="btn" href="/free-guide#ca" onClick={() => trackClaimCta("westjet-flight-compensation", "free-guide")}>
             Read the free guide, Canada
           </a>
         </div>

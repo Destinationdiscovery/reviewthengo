@@ -5,6 +5,7 @@
 // start checkout unless the checker shows the flight may be eligible.
 
 import { useEffect, useState } from "react";
+import { trackClaimCta } from "@/lib/site";
 import {
   COUNTRY_LABEL,
   type AirlineSize,
@@ -334,7 +335,7 @@ export default function PackDetailsForm({
               combination and you should not buy a pack for it. If the flight
               was cancelled or significantly changed and you chose not to
               travel, choose &ldquo;Cancelled&rdquo; above. Otherwise read
-              the <a href="/free-guide#us">USA section of the free guide</a>{" "}
+              the <a href="/free-guide#us" onClick={() => trackClaimCta("claim-pack-form", "free-guide")}>USA section of the free guide</a>{" "}
               for what a delayed USA flight can still get.
             </p>
           ) : null}
@@ -376,7 +377,7 @@ export default function PackDetailsForm({
                 <a href="/claim-checker">free checker</a>: it shows what may
                 apply under each answer, so you can see whether the pack is
                 worth it before paying. Or read your country section in the{" "}
-                <a href="/free-guide">free guide</a> and file yourself for
+                <a href="/free-guide" onClick={() => trackClaimCta("claim-pack-form", "free-guide")}>free guide</a> and file yourself for
                 free. If the settled answer means no fixed payment may
                 apply, do not buy the pack.
               </p>

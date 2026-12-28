@@ -1,4 +1,5 @@
 import ClaimPackCTA from "@/components/site/ClaimPackCTA";
+import { trackClaimCta } from "@/lib/site";
 
 export type AirlinePageConfig = {
   name: string; slug: string; eyebrow: string; h1: string; lede: string;
@@ -70,7 +71,7 @@ export default function AirlineCompensationPage({ c }: { c: AirlinePageConfig })
         <div className="btns">
           <a className="btn solid" href={`/claim-checker?country=${primary}`}>Check a {c.name} flight, {regionName(primary)}</a>
           <a className="btn" href={`/claim-checker?country=${secondary}`}>Check a {regionName(secondary)} departure</a>
-          <a className="btn" href={`/free-guide#${primary}`}>Read the free guide, {regionName(primary)}</a>
+          <a className="btn" href={`/free-guide#${primary}`} onClick={() => trackClaimCta("AirlineCompensationPage", "free-guide")}>Read the free guide, {regionName(primary)}</a>
         </div>
         <p>Cancelled outright? Start with <a href="/my-flight-was-cancelled">my flight was cancelled, what happens now</a>. Choosing between money back and fixed compensation? Read <a href="/refund-vs-compensation">refund vs compensation</a>.</p>
 

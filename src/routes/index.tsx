@@ -9,7 +9,7 @@ import { LATEST_DAY, formatBoardDate } from "@/lib/board";
 import { pageHead, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
 import { isClaimPackCheckoutVisible } from "@/lib/stripe";
-import { trackSiteEvent } from "@/lib/site";
+import { trackClaimCta, trackHomepageCta } from "@/lib/site";
 
 const TITLE = SITE_TITLE;
 const DESCRIPTION = SITE_DESCRIPTION;
@@ -77,10 +77,10 @@ function Home() {
           <div className="airport-hero-card">
             <FlightSearch label="✈  Flight search" compact />
             <div className="btns">
-              <a className="btn solid" href="#checker" onClick={() => trackSiteEvent("homepage_cta_click", { destination: "checker", placement: "hero" })}>
+              <a className="btn solid" href="#checker" onClick={() => trackHomepageCta("checker", "hero")}>
                 Check my flight free
               </a>
-              <a className="btn" href="/flight-status" onClick={() => trackSiteEvent("homepage_cta_click", { destination: "flight-status", placement: "hero" })}>
+              <a className="btn" href="/flight-status" onClick={() => trackHomepageCta("flight-status", "hero")}>
                 Find today&apos;s delayed or cancelled flight
               </a>
             </div>
@@ -96,12 +96,12 @@ function Home() {
         <MoneyTicker variant="plain" />
         <p className="hint christmas-hint">
           {formatBoardDate(LATEST_DAY.date)}: {LATEST_DAY.flights.length} verified disrupted, {LATEST_DAY.flights.filter((f) => f.status === "cancelled").length} cancelled.{" "}
-          <a href="/christmas-flight-disruption" onClick={() => trackSiteEvent("homepage_cta_click", { destination: "christmas", placement: "hero" })}>
+          <a href="/christmas-flight-disruption" onClick={() => trackHomepageCta("christmas", "hero")}>
             What to do if yours was one
           </a>
         </p>
         <p className="hint"><strong>How to trust this:</strong> board rows are verified, not a census. Rules checked 12 Dec 2026. No percentage taken. <a href="/about">About</a> · <a href="/terms-of-sale">Refund terms</a> · <a href="mailto:reviewthengo@gmail.com">Contact</a></p>
-        <p className="hint">Share today&apos;s check: <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.reviewthengo.com%2Fflight-status%3Futm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily-board" target="_blank" rel="noreferrer">Facebook</a> · <a href="https://wa.me/?text=Was%20your%20flight%20delayed%20or%20cancelled%3F%20Check%20if%20you%20are%20owed%20money%20for%20free%20https%3A%2F%2Fwww.reviewthengo.com%2Fclaim-checker%3Futm_source%3Dwhatsapp%26utm_medium%3Dsocial%26utm_campaign%3Ddaily-check" target="_blank" rel="noreferrer">WhatsApp</a></p>
+        <p className="hint">Share today&apos;s check: <a onClick={() => trackHomepageCta("share-facebook", "share")} href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.reviewthengo.com%2Fflight-status%3Futm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily-board" target="_blank" rel="noreferrer">Facebook</a> · <a onClick={() => trackHomepageCta("share-whatsapp", "share")} href="https://wa.me/?text=Was%20your%20flight%20delayed%20or%20cancelled%3F%20Check%20if%20you%20are%20owed%20money%20for%20free%20https%3A%2F%2Fwww.reviewthengo.com%2Fclaim-checker%3Futm_source%3Dwhatsapp%26utm_medium%3Dsocial%26utm_campaign%3Ddaily-check" target="_blank" rel="noreferrer">WhatsApp</a></p>
       </section>
       <section className="wrap board-first">
         <FlightBoard variant="home" />
@@ -178,7 +178,7 @@ function Home() {
                 for the delay itself, and accepting one does not have to be the
                 end of it.
               </p>
-              <a className="btn" href="#checker">
+              <a className="btn" href="#checker" onClick={() => trackHomepageCta("checker", "nobody-tells-you")}>
                 Check my flight free
               </a>
             </div>
@@ -190,7 +190,7 @@ function Home() {
                 percent. This check is free and you keep everything the airline
                 pays.
               </p>
-              <a className="btn" href="/free-guide">
+              <a className="btn" href="/free-guide" onClick={() => { trackHomepageCta("free-guide", "nobody-tells-you"); trackClaimCta("home-nobody-tells-you", "free-guide"); }}>
                 Read the free guide
               </a>
             </div>
@@ -201,7 +201,7 @@ function Home() {
                 some last-Christmas flights expire this month. Check your
                 deadline before it passes.
               </p>
-              <a className="btn" href="#checker">
+              <a className="btn" href="#checker" onClick={() => trackHomepageCta("checker", "deadline")}>
                 Check your deadline
               </a>
             </div>
@@ -226,7 +226,7 @@ function Home() {
                 minutes, no email, no account, and nothing you type is sent or
                 saved.
               </p>
-              <a className="btn solid" href="#checker">
+              <a className="btn solid" href="#checker" onClick={() => trackHomepageCta("checker", "how-it-works")}>
                 Start the check
               </a>
             </div>
@@ -245,7 +245,7 @@ function Home() {
                 the free guide. Either way the compensation is yours, we take no
                 percentage, ever.
               </p>
-              <a className="btn solid" href="/free-guide">
+              <a className="btn solid" href="/free-guide" onClick={() => { trackHomepageCta("free-guide", "how-it-works"); trackClaimCta("home-how-it-works", "free-guide"); }}>
                 Read the free guide
               </a>
             </div>
@@ -270,7 +270,7 @@ function Home() {
                 are owed depends on where your flight started and why the
                 airline cancelled.
               </p>
-              <a className="btn" href="/cancelled-flight-next-steps">
+              <a className="btn" href="/cancelled-flight-next-steps" onClick={() => trackHomepageCta("cancelled", "questions")}>
                 Cancelled flight next steps
               </a>
             </div>
@@ -281,7 +281,7 @@ function Home() {
                 Canada, and a bumped seat may qualify in the USA. See the
                 amounts by rule, and what can disqualify a claim.
               </p>
-              <a className="btn" href="/flight-delayed-3-hours">
+              <a className="btn" href="/flight-delayed-3-hours" onClick={() => trackHomepageCta("delayed", "questions")}>
                 See the amounts
               </a>
             </div>
@@ -291,7 +291,7 @@ function Home() {
                 What to do at the airport when a holiday flight goes wrong, and
                 which last-Christmas claims are expiring this month.
               </p>
-              <a className="btn" href="/christmas-flight-disruption">
+              <a className="btn" href="/christmas-flight-disruption" onClick={() => trackHomepageCta("christmas", "questions")}>
                 Christmas playbook
               </a>
             </div>
@@ -300,7 +300,7 @@ function Home() {
             Had a delayed or cancelled flight last Christmas? Some claims are
             expiring this month. Canada gives 1 year from the flight date.
             Europe and the UK usually give years.{" "}
-            <a href="#checker">Check your deadline before it passes.</a>
+            <a href="#checker" onClick={() => trackHomepageCta("checker", "deadline")}>Check your deadline before it passes.</a>
           </p>
         </div>
       </section>

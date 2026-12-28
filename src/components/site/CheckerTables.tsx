@@ -4,6 +4,7 @@
 // the Dec 10, 2026 competitor research. No amounts are invented here.
 // No em dashes in any copy on this site.
 import type { ReactNode } from "react";
+import { trackClaimCta } from "@/lib/site";
 
 function ScrollTable({ children }: { children: ReactNode }) {
   return <div style={{ overflowX: "auto" }}>{children}</div>;
@@ -211,7 +212,7 @@ export function ComparisonTable() {
               <td>No fee. You keep the full amount the airline pays.</td>
             </tr>
             <tr>
-              <td><a href="/claim-pack">ReviewThenGo Claim Pack</a></td>
+              <td><a href="/claim-pack" onClick={() => trackClaimCta("checker-table", "claim-pack")}>ReviewThenGo Claim Pack</a></td>
               <td>USD 29 flat, no percentage</td>
               <td>Your own costs</td>
               <td colSpan={3}>Full amount the airline pays, minus the USD 29 pack. No payout promised.</td>

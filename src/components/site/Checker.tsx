@@ -15,7 +15,7 @@
 // Dec 18, 2026 onward, the start of the verified board archive.
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { trackSiteEvent } from "@/lib/site";
+import { createCheckerFunnel, trackClaimCta, trackSiteEvent, type CheckerEntry } from "@/lib/site";
 import { isClaimPackCheckoutVisible } from "@/lib/stripe";
 import {
   checkFlight,
@@ -367,17 +367,17 @@ export function CheckerResultCard({
             above.
           </p>
           <div className="btns">
-            <a className="btn solid" href={`/free-guide#${result.pack}`} onClick={() => trackSiteEvent("claim_cta_click", { source: "checker-eligible", destination: "free-guide" })}>
+            <a className="btn solid" href={`/free-guide#${result.pack}`} onClick={() => trackClaimCta("checker-eligible", "free-guide")}>
               Read the free guide
             </a>
-            <a className="btn" href="/free-guide#model-letter" onClick={() => trackSiteEvent("claim_cta_click", { source: "checker-eligible", destination: "model-letter" })}>
+            <a className="btn" href="/free-guide#model-letter" onClick={() => trackClaimCta("checker-eligible", "model-letter")}>
               Model claim letter
             </a>
           </div>
           <p className="note"><strong>Keep more:</strong> claims companies typically keep 25% to 44%. Filing yourself keeps 100% of what the airline pays. Optional Claim Pack is $29 one time, no percentage.</p>
           <p className="note">
             Prefer the letter written for your exact flight?{" "}
-            <a href={buildClaimPackHref(input, identity)} onClick={() => { trackSiteEvent("claim_cta_click", { source: "checker-eligible", destination: "claim-pack" }); trackSiteEvent("claim_pack_click", { source: "checker-eligible" }); }}>
+            <a href={buildClaimPackHref(input, identity)} onClick={() => trackClaimCta("checker-eligible", "claim-pack")}>
               {isClaimPackCheckoutVisible() ? "Get the Claim Pack" : "See the Claim Pack"}
             </a>
             .
@@ -405,7 +405,7 @@ export function CheckerResultCard({
             <a className="btn solid" href="/refund-vs-compensation">
               Refund vs compensation
             </a>
-            <a className="btn" href={`/free-guide#${result.pack}`} onClick={() => trackSiteEvent("claim_cta_click", { source: "checker-not-eligible", destination: "free-guide" })}>
+            <a className="btn" href={`/free-guide#${result.pack}`} onClick={() => trackClaimCta("checker-not-eligible", "free-guide")}>
               Read the free guide
             </a>
           </div>
@@ -427,7 +427,7 @@ export function CheckerResultCard({
                 Answer the missing question
               </button>
             ) : null}
-            <a className="btn" href={`/free-guide#${result.pack}`} onClick={() => trackSiteEvent("claim_cta_click", { source: "checker-unclear", destination: "free-guide" })}>
+            <a className="btn" href={`/free-guide#${result.pack}`} onClick={() => trackClaimCta("checker-unclear", "free-guide")}>
               Read the free guide
             </a>
           </div>
@@ -599,22 +599,25 @@ export default function Checker({
   // fire only on a first country pick, so board arrivals, shared links
   // and country links (country already selected) never counted as a
   // start even when the visitor completed Step 2.
-  const funnelRef = useRef({ view: false, start: false, step2: false });
   const checkerRootRef = useRef<HTMLDivElement>(null);
-  const entry = initial.fromBoard
+  const entry: CheckerEntry = initial.fromBoard
     ? "board"
     : initial.selectedCountry
       ? "preloaded_country"
       : "direct";
+  // Central guard: view, start, step2 in order, once per mount.
+  const funnelRef = useRef(
+    createCheckerFunnel(
+      entry,
+      initial.selectedCountry ?? "none",
+      initial.preloaded.length ? "yes" : "no",
+    ),
+  );
   function trackStart(country: Country) {
-    if (funnelRef.current.start) return;
-    funnelRef.current.start = true;
-    trackSiteEvent("checker_start", { country, entry });
+    funnelRef.current.ensureStart(country);
   }
   function trackStep2(country: Country) {
-    if (funnelRef.current.step2) return;
-    funnelRef.current.step2 = true;
-    trackSiteEvent("checker_step2", { country, entry });
+    funnelRef.current.ensureStep2(country);
   }
   const resultRef = useRef<HTMLDivElement>(null);
   const pickerRef = useRef<HTMLDivElement>(null);
@@ -624,14 +627,10 @@ export default function Checker({
     // checker_view means the checker actually entered the viewport,
     // not merely that the homepage (checker below the board) loaded.
     const fireView = () => {
-      if (funnelRef.current.view) return;
-      funnelRef.current.view = true;
-      trackSiteEvent("checker_view", {
-        entry,
-        country: initial.selectedCountry ?? "none",
-        prefilled: initial.preloaded.length ? "yes" : "no",
-      });
-      // Preloaded country means Step 2 is already on screen.
+      funnelRef.current.ensureView();
+      // Preloaded country, board and shared arrivals land on Step 2,
+      // so start and step2 fire right after view, in order, once.
+      // Direct arrival stays at view until the first interaction.
       if (initial.selectedCountry) trackStep2(initial.selectedCountry);
     };
     let observer: IntersectionObserver | null = null;
@@ -669,7 +668,7 @@ export default function Checker({
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    trackStart(input.country);
+    // Fire any missing view/start/step2 before validation or result.
     trackStep2(input.country);
     const errs: Record<string,string> = {};
     if (!issueChosen) errs['issue'] = "Choose what happened to your flight.";
@@ -706,6 +705,13 @@ export default function Checker({
     }
     // Broad categories only: never date, flight, route, price or
     // passenger count. Flag mirrors the badge on the result card.
+    // Re-checking unchanged answers does not re-fire the result event;
+    // changing an answer and checking again does. The signature is
+    // compared locally only and is never sent.
+    if (!funnelRef.current.markResult(JSON.stringify({ ...input, issueChosen }))) {
+      window.setTimeout(() => resultRef.current?.scrollIntoView?.({ behavior: "smooth", block: "start" }), 0);
+      return;
+    }
     trackSiteEvent("checker_result_shown", {
       country: input.country,
       issue: issueChosen ? input.issue : "none",

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { trackClaimCta } from "@/lib/site";
 import ClaimPackCTA from "@/components/site/ClaimPackCTA";
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
@@ -352,7 +353,7 @@ function TravelInsuranceClaimDenied() {
           <a className="btn solid" href="/claim-checker">
             Check my flight, free
           </a>
-          <a className="btn" href="/free-guide">
+          <a className="btn" href="/free-guide" onClick={() => trackClaimCta("travel-insurance-claim-denied", "free-guide")}>
             Read the free guide
           </a>
         </div>

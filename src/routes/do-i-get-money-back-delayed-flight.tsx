@@ -1,4 +1,5 @@
 import ClaimPackCTA from "@/components/site/ClaimPackCTA";
+import { trackClaimCta } from "@/lib/site";
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import ExplainerVideo from "@/components/site/ExplainerVideo";
@@ -306,7 +307,7 @@ function MoneyBackDelayedFlight() {
           <a className="btn" href="/flight-status">
             See delayed flights today
           </a>
-          <a className="btn" href="/free-guide">
+          <a className="btn" href="/free-guide" onClick={() => trackClaimCta("do-i-get-money-back-delayed-flight", "free-guide")}>
             Read the free guide
           </a>
         </div>

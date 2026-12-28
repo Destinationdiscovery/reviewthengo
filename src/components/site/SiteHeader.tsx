@@ -1,5 +1,6 @@
 import { useLocation } from "@tanstack/react-router";
 import AdminLogoTrigger from "./AdminLogin";
+import { trackClaimCta } from "@/lib/site";
 
 /* Compact primary nav that wraps instead of hiding links on mobile, so
    Videos (and Airports, Claim Pack) stay visible at every width without
@@ -36,7 +37,7 @@ export default function SiteHeader() {
               <>
                 <a href="#how-it-works">How it works</a>
                 <a href="/claim-checker">Claims</a>
-                <a href="/free-guide">Help</a>
+                <a href="/free-guide" onClick={() => trackClaimCta("header", "free-guide")}>Help</a>
                 <a href="/admin">Sign in</a>
               </>
             ) : (
@@ -44,8 +45,8 @@ export default function SiteHeader() {
                 <a href="/" aria-current={current("/")}>Home</a>
                 <a href="/flights" aria-current={current("/flights")}>Airports</a>
                 <a href="/claim-checker" aria-current={current("/claim-checker")}>Checker</a>
-                <a href="/claim-pack" aria-current={current("/claim-pack")}>Claim Pack</a>
-                {path === "/free-guide" ? <a href="#steps" aria-current="page">Guide</a> : <a href="/free-guide">Guide</a>}
+                <a href="/claim-pack" aria-current={current("/claim-pack")} onClick={() => trackClaimCta("header", "claim-pack")}>Claim Pack</a>
+                {path === "/free-guide" ? <a href="#steps" aria-current="page">Guide</a> : <a href="/free-guide" onClick={() => trackClaimCta("header", "free-guide")}>Guide</a>}
               </>
             )}
           </nav>
