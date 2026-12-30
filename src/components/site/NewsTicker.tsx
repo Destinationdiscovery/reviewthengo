@@ -59,14 +59,16 @@ export default function NewsTicker({ variant = "card" }: { variant?: "card" | "b
     <section className={variant === "bar" ? "news-ticker news-ticker-bar" : "news-ticker"} aria-label="Current flight disruption updates"
       onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
-      <div className="news-ticker-label"><span aria-hidden="true" /> {variant === "bar" ? "⚡ News flash" : "Live update"}</div>
-      <div className="news-ticker-copy" key={item.id}>
-        <strong>{item.headline}:</strong> {item.text}{" "}
+      <div className="news-ticker-label"><span aria-hidden="true" /> {variant === "bar" ? "Flight news" : "Live update"}</div>
+      <div className="news-ticker-copy" key={item.id} aria-live={paused ? "polite" : "off"}>
+        <strong className="news-ticker-headline">{item.headline}</strong>
+        <span className="news-ticker-text">{item.text}</span>
         <span className="news-ticker-meta">
-          Updated {observedLabel(item.observedAt)} · <a href={item.sourceUrl} target="_blank" rel="noreferrer">{item.source}</a>
+          Updated {observedLabel(item.observedAt)} · <a href={item.sourceUrl} target="_blank" rel="noreferrer">Source: {item.source}</a>
+          {items.length > 1 && <> · {(index % items.length) + 1} of {items.length}</>}
         </span>
-        {variant === "bar" && <a className="news-ticker-cta" href="#checker" onClick={() => trackHomepageCtaIfHome("checker", "news-ticker")}>Check now free</a>}
       </div>
+      {variant === "bar" && <a className="news-ticker-cta" href="#checker" onClick={() => trackHomepageCtaIfHome("checker", "news-ticker")}>Check my flight free</a>}
       {items.length > 1 && (
         <div className="news-ticker-controls" aria-label="Ticker controls">
           <button type="button" aria-label="Previous update" onClick={() => setIndex((index - 1 + items.length) % items.length)}>‹</button>

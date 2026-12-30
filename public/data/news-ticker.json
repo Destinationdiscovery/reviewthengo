@@ -1,6 +1,15 @@
 {
  "items": [
   {
+   "expiresAt": "2026-12-30T20:40:00-05:00",
+   "headline": "Cuba flight ban extended to Jan 1",
+   "id": "cuba-faa-eastern-dec30-extension",
+   "observedAt": "2026-12-30T14:21:00-05:00",
+   "source": "FAA NOTAM A0064/26",
+   "sourceUrl": "https://www.faa.gov/air_traffic/publications/us_restrictions/KICZ_NOTAM_A0064_26_CUBA.pdf",
+   "text": "The FAA has extended its eastern Cuba ban for covered US operators, including Santiago de Cuba and Guantanamo, until 2:00 p.m. ET Jan 1. Havana is outside the restricted area, but American and Southwest Cuba flights remain cancelled through Jan 1. European airlines are avoiding Cuban airspace until Jan 4, and Canada advises avoiding all travel to Cuba."
+  },
+  {
    "expiresAt": "2026-12-30T18:10:00-05:00",
    "headline": "SFO wind delays averaging 1h40",
    "id": "faa-sfo-gdp-dec30-midday",
@@ -8,15 +17,6 @@
    "source": "FAA SFO ground delay program figures read Dec 30 2026 12:10 p.m. ET",
    "sourceUrl": "https://www.aviation-geeks.com/ground-stops",
    "text": "FAA ground delay program for San Francisco arrivals today, average delay 100 minutes, up to 4h02, for wind. Check connections before leaving."
-  },
-  {
-   "expiresAt": "2026-12-30T14:00:00-05:00",
-   "headline": "Eastern Cuba airspace ban ends 2:00 p.m. ET, no extension posted yet",
-   "id": "cuba-faa-eastern-dec30-midday",
-   "observedAt": "2026-12-30T11:15:00-05:00",
-   "source": "FAA NOTAM A0062/26; no-successor check Dec 30 2026 11:15 a.m. ET",
-   "sourceUrl": "https://www.faa.gov/air_traffic/publications/us_restrictions/KICZ_NOTAM_A0062_26_CUBA.pdf",
-   "text": "FAA NOTAM A0062/26 bars covered US operators from eastern Cuba, including Santiago de Cuba and Guantanamo, until 2:00 p.m. ET Dec 30. Havana is outside the restricted area, but US Cuba flights remain cancelled. No successor had been posted as of 11:15 a.m. ET."
   },
   {
    "expiresAt": "2026-12-30T20:40:00-05:00",
@@ -55,5 +55,5 @@
    "text": "Delta: tickets issued by Dec 29 for Havana travel Dec 29 to Jan 8 can be rebooked for travel by Jan 15, or eligible segments refunded."
   }
  ],
- "updatedAt": "2026-12-30T13:10:08-05:00"
+ "updatedAt": "2026-12-30T14:42:00-05:00"
 }
