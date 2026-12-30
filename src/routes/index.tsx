@@ -51,6 +51,10 @@ const FAQ = [
     q: "What if the airline refuses my claim?",
     a: "Quote the airline's reason back to it in its own words and ask for the specific evidence behind that reason. If it offers less than the rule sets, or a voucher instead of money, say so in writing and restate the amount the rule sets. Then follow the escalation steps for your flight in the free guide.",
   },
+  {
+    q: "Where can I see current flight disruption news?",
+    a: "The Flight news section at the top of this page lists current verified disruption updates with the time each fact was observed and a link to its source. Open All flight news updates to read every current item, then use the free checker if your flight was delayed or cancelled. No payout is promised.",
+  },
 ];
 
 export const Route = createFileRoute("/")({
@@ -59,7 +63,7 @@ export const Route = createFileRoute("/")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/",
-      modified: "2026-12-26",
+      modified: "2026-12-30",
       css: toolsCss,
       faq: FAQ,
     }),

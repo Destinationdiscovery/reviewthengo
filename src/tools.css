@@ -910,3 +910,11 @@ fieldset.choices{border:1px solid #d9e2ec;border-radius:14px}
  .news-ticker-bar .news-ticker-cta{grid-column:1/-1;grid-row:3;text-align:center;padding:11px 14px}
 }
 @media(prefers-reduced-motion:reduce){.news-ticker-copy{animation:none}}
+/* Crawlable flight-news list, Dec 30 2026 */
+.news-ticker-label,.news-ticker-headline,.news-ticker-text,.news-ticker-meta{margin:0}
+.news-ticker-all{grid-column:1/-1;width:100%;font-size:14px}
+.news-ticker-all summary{cursor:pointer;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.news-ticker-all ol{display:grid;gap:14px;margin:14px 0;padding-left:22px}
+.news-ticker-all h3{margin:0 0 4px;font-size:17px}
+.news-ticker-all p{margin:4px 0;line-height:1.45}
+.news-ticker-bar .news-ticker-all a{color:#fff;font-weight:700}
