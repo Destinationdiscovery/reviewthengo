@@ -1,59 +1,50 @@
 {
  "items": [
   {
-   "expiresAt": "2026-12-29T14:00:00-05:00",
-   "headline": "FAA ban on Cuban airspace extended to 2 p.m. ET today; American Cuba flights paused through Jan 1",
-   "id": "cuba-faa-ban-dec29-afternoon",
-   "observedAt": "2026-12-29T12:50:00-05:00",
-   "source": "FAA NOTAM A0061/26, Dec 29 2026; American and Southwest status reports Dec 29",
-   "sourceUrl": "https://www.faa.gov/air_traffic/publications/us_restrictions/KICZ_NOTAM_A0061_26_MUFH.pdf",
-   "text": "The FAA prohibition on US airlines and US-registered aircraft in the Havana flight region at all altitudes was extended to 2 p.m. ET today, Tuesday Dec 29 (NOTAM A0061/26). Expiry does not guarantee flights restart at once: American has paused Cuba flights through Jan 1, and Southwest cancelled Tampa-Havana Monday and Tuesday. Canadian operators are advised to stay out until Dec 31 and European advice runs to Jan 4, so Caribbean routings may stay longer."
-  },
-  {
-   "expiresAt": "2026-12-29T20:40:00-05:00",
-   "headline": "American Cuba waiver extended: travel Dec 28 to Jan 1, new travel to Jan 15",
-   "id": "american-cuba-waiver-dec29-midday",
-   "observedAt": "2026-12-29T11:45:00-05:00",
-   "source": "American Airlines SalesLink Cuban Airspace Closure Update 4, Dec 29 2026 11:45 a.m. ET",
-   "sourceUrl": "https://saleslink.aa.com/en-US/blog/2026/travel_advisory/cuban-airspace-closure-12-28-2026.html",
-   "text": "American's Cuban airspace waiver, updated late morning today, covers Havana, Varadero, Santa Clara, Holguin, Santiago de Cuba, Camaguey, Caracas, Maracaibo, Ocho Rios and Tulum for original travel Dec 28 to Jan 1 on tickets bought by Dec 27. Replacement travel can run Dec 27 to Jan 15, same cities. This replaces the earlier Dec 28-29 travel window. American's Northeast weather waiver covered Monday Dec 28 only, not today."
-  },
-  {
-   "expiresAt": "2026-12-29T20:40:00-05:00",
-   "headline": "Delta waivers today: Northeast including Montreal, plus Havana and Caribbean Dec 29-30",
-   "id": "delta-waivers-dec29-midday",
-   "observedAt": "2026-12-29T12:50:00-05:00",
-   "source": "Delta nor'easter and Cuban airspace advisories, current Dec 29 2026; JetBlue and United alerts checked Dec 29",
-   "sourceUrl": "https://www.delta.com/us/en/advisories/weather-alerts/nor-easter-storm",
-   "text": "Delta's nor'easter waiver covers travel today, Tuesday Dec 29, to, from or through 21 airports including Boston, JFK, LaGuardia, Newark, Philadelphia, Baltimore, Washington and Montreal, for tickets bought by Dec 27. Change and fly by Dec 31, or take an eCredit if you cancel. Delta's Cuban airspace waiver covers Dec 29-30 for Havana, Grand Cayman, Kingston and Montego Bay, with new departure by Jan 2. JetBlue's Northeast waiver also covers today; United's covered Monday only."
-  },
-  {
-   "expiresAt": "2026-12-29T20:40:00-05:00",
-   "headline": "Southwest Havana waiver extended to Jan 1, rebook within 14 days",
-   "id": "southwest-havana-dec29-midday",
-   "observedAt": "2026-12-29T12:59:00-05:00",
-   "source": "Southwest travel advisory, read Dec 29 2026 about 12:59 p.m. ET",
-   "sourceUrl": "https://www.southwest.com/travel-advisory/",
-   "text": "Southwest's Cuban airspace advisory now covers Havana travel Dec 28 to Jan 1. Rebook or fly standby within 14 days of the original travel date, same city pair, with no fare change. This replaces the earlier Dec 28-29 end date."
-  },
-  {
-   "expiresAt": "2026-12-29T20:40:00-05:00",
-   "headline": "San Francisco wind delay program averages over 3 hours today; no US ground stops at midday",
-   "id": "faa-nas-dec29-midday",
-   "observedAt": "2026-12-29T12:50:00-05:00",
-   "source": "FAA NAS status read Dec 29 2026 12:50 p.m. ET",
+   "expiresAt": "2026-12-30T02:35:00-05:00",
+   "headline": "No US ground stops at 8:35 p.m. ET; San Francisco wind delays average over 3 hours tonight",
+   "id": "faa-nas-dec29-evening",
+   "observedAt": "2026-12-29T20:35:00-05:00",
+   "source": "FAA NAS status summary read Dec 29 2026 8:35 p.m. ET",
    "sourceUrl": "https://atisalerts.com/faa-delays",
-   "text": "At the 12:50 p.m. ET FAA read today there were no US ground stops. A wind ground delay program at San Francisco runs to 11:59 p.m. Pacific with average delays over 3 hours, so SFO arrivals and departures can run very late. Smaller delay programs were in effect at Naples, Florida and Yampa Valley, Colorado, with departure delays at Newark and LaGuardia and deicing at Burlington, Akron/Canton and Minneapolis-St. Paul."
+   "text": "At the 8:35 p.m. ET read on Tuesday Dec 29, FAA listed no US ground stops. A wind ground delay program at San Francisco averages 199 minutes (maximum 331) through 2:59 a.m. ET Wednesday, so SFO arrivals and departures can run very late. Boston has a ground delay program averaging 41 minutes through 11:59 p.m. ET tonight, and Las Vegas is listed from 11:00 p.m. ET tonight to 2:59 a.m. ET Wednesday averaging 73 minutes."
   },
   {
-   "expiresAt": "2026-12-29T20:40:00-05:00",
-   "headline": "Canada: avoid all travel to Cuba; easyJet Portugal strike starts Dec 30",
-   "id": "canada-cuba-avoid-all-travel-dec29",
-   "observedAt": "2026-12-29T12:50:00-05:00",
-   "source": "Global Affairs Canada Cuba advisory updated Dec 28 2026; easyJet Portugal strike reports Dec 29 2026",
+   "expiresAt": "2026-12-30T07:10:00-05:00",
+   "headline": "FAA narrows Cuba ban to eastern Cuba until 2 p.m. ET Wednesday; airlines still paused",
+   "id": "cuba-faa-narrowed-dec29-evening",
+   "observedAt": "2026-12-29T13:47:00-05:00",
+   "source": "FAA NOTAM A0062/26, Dec 29 2026",
+   "sourceUrl": "https://www.faa.gov/air_traffic/publications/us_restrictions/KICZ_NOTAM_A0062_26_CUBA.pdf",
+   "text": "The blanket FAA ban on the Havana flight region ended at 2 p.m. ET today, Tuesday Dec 29. A new FAA notice (A0062/26), effective 1:43 p.m. ET today, prohibits US airlines, US commercial operators and US-registered civil aircraft at all altitudes in a defined area of eastern Cuba until 2 p.m. ET Wednesday Dec 30. The narrowing does not guarantee flights restart at once."
+  },
+  {
+   "expiresAt": "2026-12-30T07:10:00-05:00",
+   "headline": "Cuba flights: American and Southwest paused through Jan 1, waivers in effect",
+   "id": "cuba-waivers-dec29-evening",
+   "observedAt": "2026-12-29T00:00:00-05:00",
+   "source": "American Airlines travel alerts and Southwest travel advisory, current Dec 29 2026",
+   "sourceUrl": "https://www.aa.com/web/i18n/travel-info/travel-alerts.html",
+   "text": "American's Cuban airspace waiver covers Havana, Varadero, Santa Clara, Holguin, Santiago de Cuba, Camaguey, Caracas, Maracaibo, Ocho Rios and Tulum for original travel Dec 28 to Jan 1 on tickets bought by Dec 27; book changes by Jan 1 for new travel Dec 28 to Jan 15. Southwest has cancelled all Havana flights Dec 28 to Jan 1; rebook or fly standby within 14 days of the original travel date, same city pair, with no fare change."
+  },
+  {
+   "expiresAt": "2026-12-30T07:10:00-05:00",
+   "headline": "Canada: avoid all travel to Cuba; shelter in place if you are there",
+   "id": "canada-cuba-avoid-all-travel-dec29-evening",
+   "observedAt": "2026-12-28T15:07:00-05:00",
+   "source": "Global Affairs Canada Cuba advisory updated Dec 28 2026",
    "sourceUrl": "https://travel.gc.ca/destinations/cuba",
-   "text": "Global Affairs Canada says avoid all travel to Cuba, shelter in place if you are there, and do not rely on Canada for evacuations; consular services are extremely limited. Canadian airlines are rerouting Caribbean and Latin America flights around Cuban airspace, so those flights may take longer. In Europe, easyJet Portugal cabin crew strike Dec 30 to Jan 3, affecting Lisbon and Porto flights, with 118 minimum-service flights protected."
+   "text": "Global Affairs Canada says avoid all travel to Cuba, shelter in place if you are there, and consider leaving when options are available. Consular services are extremely limited and travellers should not rely on Canada for evacuations. Canadian airlines are rerouting Caribbean and Latin America flights around Cuban airspace, so those flights may take longer."
+  },
+  {
+   "expiresAt": "2026-12-30T07:10:00-05:00",
+   "headline": "easyJet Portugal cabin crew strike starts Dec 30; only 118 minimum-service flights protected",
+   "id": "easyjet-portugal-strike-dec30",
+   "observedAt": "2026-12-29T00:00:00-05:00",
+   "source": "easyJet Portugal strike reports updated Dec 29 2026 (minimum-service Order 81/2026)",
+   "sourceUrl": "https://ultimateportugal.com/posts/ryanair-easyjet-strikes-christmas-2026",
+   "text": "easyJet Portugal cabin crew strike from Dec 30 to Jan 3, affecting Lisbon and Porto flights. A minimum-service order protects 118 flights (59 return trips), mainly to Funchal and Porto Santo, Switzerland, France and Luxembourg; no Faro or UK route is protected. A protected route does not guarantee a specific flight operates, so check your flight with easyJet."
   }
  ],
- "updatedAt": "2026-12-29T13:04:47-05:00"
+ "updatedAt": "2026-12-29T20:50:26-05:00"
 }
