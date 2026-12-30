@@ -11,12 +11,12 @@
    "cancelled": 3
   },
   "Canada": {
-   "delayed": 48,
-   "cancelled": 28
+   "delayed": 64,
+   "cancelled": 33
   },
   "US": {
-   "delayed": 49,
-   "cancelled": 65
+   "delayed": 120,
+   "cancelled": 91
   }
  },
  "flights": [
@@ -122,6 +122,16 @@
   },
   {
    "region": "Canada",
+   "flight": "AC1638",
+   "origin": "YUL",
+   "destination": "MCO",
+   "date": "2026-12-29",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "JakDolece archived Montreal YUL departures board updated 29.12.2026 21:51, 20:00 Orlando MCO AC1638/RV1638 Canceled https://www.jakdolece.pl/en/flight-status/montreal-yul/departures plus Airportia Montreal-Orlando route AC1638 Dec 29 20:00 Cancelled https://www.airportia.com/route/montreal-orlando-flights-yul-mco/"
+  },
+  {
+   "region": "Canada",
    "flight": "AC317",
    "origin": "YUL",
    "destination": "YYC",
@@ -129,6 +139,16 @@
    "status": "cancelled",
    "delayMinutes": null,
    "source": "AirportsBoard YYC arrivals Dec 29 2026 AC317 ex Montreal Cancelled (sched arrival 12:08) https://airportsboard.live/en/airport/YYC/arrivals"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC371",
+   "origin": "YUL",
+   "destination": "YWG",
+   "date": "2026-12-29",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia Montreal-Winnipeg route AC371 Dec 29 08:05 Cancelled https://www.airportia.com/route/montreal-winnipeg-flights-yul-ywg/ plus AirNavRadar AC371 Past 29 Dec Cancelled 08:05EST Montreal to 11:18EST Winnipeg https://www.airnavradar.com/data/flights/AC371/2772858033"
   },
   {
    "region": "Canada",
@@ -292,6 +312,16 @@
   },
   {
    "region": "Canada",
+   "flight": "AC698",
+   "origin": "YYZ",
+   "destination": "YYT",
+   "date": "2026-12-29",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "TorontoAirports Air Canada YYZ departures Dec 29 2026 complete recorded day, AC698 21:00 St John's YYT Cancelled https://www.torontoairports.net/pearson/airlines/air-canada/departures/2026-12-29 plus Airportia Toronto-St John's route AC698 Dec 29 21:00 Cancelled https://www.airportia.com/route/toronto-st-john-s-flights-yyz-yyt/"
+  },
+  {
+   "region": "Canada",
    "flight": "PD235",
    "origin": "YYZ",
    "destination": "YYT",
@@ -299,6 +329,26 @@
    "status": "cancelled",
    "delayMinutes": null,
    "source": "TorontoAirports/Pushback YYZ departures Dec 29 2026 PD235 07:00 St John's Cancelled https://thepushback.app/airports/YYZ/delays"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD441",
+   "origin": "YYZ",
+   "destination": "YYJ",
+   "date": "2026-12-29",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-29 Pass B morning Dec 30 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "RV1721",
+   "origin": "YYZ",
+   "destination": "PHX",
+   "date": "2026-12-29",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-29 Pass B morning Dec 30 2026 (cancelled flag + Cancelled status)"
   },
   {
    "region": "Europe",
@@ -422,6 +472,86 @@
   },
   {
    "region": "US",
+   "flight": "F91371",
+   "origin": "ATL",
+   "destination": "MSY",
+   "date": "2026-12-29",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-29 Pass B morning Dec 30 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "F91403",
+   "origin": "ATL",
+   "destination": "IAH",
+   "date": "2026-12-29",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-29 Pass B morning Dec 30 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "F91447",
+   "origin": "ATL",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-29 Pass B morning Dec 30 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "F92484",
+   "origin": "ATL",
+   "destination": "MIA",
+   "date": "2026-12-29",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-29 Pass B morning Dec 30 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "F93054",
+   "origin": "ATL",
+   "destination": "TPA",
+   "date": "2026-12-29",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-29 Pass B morning Dec 30 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "F94771",
+   "origin": "ATL",
+   "destination": "CVG",
+   "date": "2026-12-29",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-29 Pass B morning Dec 30 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "OO4018",
+   "origin": "ATL",
+   "destination": "ATW",
+   "date": "2026-12-29",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-29 Pass B morning Dec 30 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "WN2721",
+   "origin": "ATL",
+   "destination": "MDW",
+   "date": "2026-12-29",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-29 Pass B morning Dec 30 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
    "flight": "AA2943",
    "origin": "CLT",
    "destination": "MBJ",
@@ -459,6 +589,36 @@
    "status": "cancelled",
    "delayMinutes": null,
    "source": "PulseFlight SFO arrivals board Dec 29 F91229 ex DEN scheduled arrival 10:28 Cancelled; SanFranciscoAirports Frontier arrivals Dec 29 F91229 DEN Canceled"
+  },
+  {
+   "region": "US",
+   "flight": "UA2123",
+   "origin": "DEN",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "SanFranciscoAirports United arrivals Dec 29 UA2123 ex DEN sched arrival 23:02 Canceled https://www.sanfranciscoairports.net/sfo/airlines/united-airlines/arrivals/2026-12-29 ; Airportia DEN-SFO route updated 29 Dec 21:51 DEN time UA2123 21:08 Cancelled https://www.airportia.com/route/denver-san-francisco-flights-den-sfo/"
+  },
+  {
+   "region": "US",
+   "flight": "UA3917",
+   "origin": "DEN",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia UA3917 DEN-SFO 29 Dec 2026 dep 12:00 cancelled https://www.airportia.com/flights/ua3917/denver/san-francisco/ ; PulseFlight SFO arrivals board Dec 29 evening recorded in Pass A US West notes as UA3917 ex DEN Cancelled"
+  },
+  {
+   "region": "US",
+   "flight": "WN2844",
+   "origin": "DEN",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "SanFranciscoAirports Southwest arrivals Dec 29 WN2844 ex DEN sched arrival 23:00 Canceled https://www.sanfranciscoairports.net/sfo/airlines/southwest-airlines/arrivals/2026-12-29 ; Airportia DEN-SFO route updated 29 Dec 21:51 DEN time WN2844 21:05 Cancelled https://www.airportia.com/route/denver-san-francisco-flights-den-sfo/"
   },
   {
    "region": "US",
@@ -502,6 +662,16 @@
   },
   {
    "region": "US",
+   "flight": "9K1023",
+   "origin": "JFK",
+   "destination": "SLK",
+   "date": "2026-12-29",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia https://www.airportia.com/flights/9k1023/new-york/saranac-lake/ 29 December 2026 JFK-SLK 12:55-15:17 Cancelled; plus newyorkairports.net Cape Air JFK departures 2026-12-29 https://www.newyorkairports.net/jfk/airlines/cape-air/departures/2026-12-29 9K1023 SLK Canceled"
+  },
+  {
+   "region": "US",
    "flight": "AA3162",
    "origin": "JFK",
    "destination": "ORD",
@@ -529,6 +699,16 @@
    "status": "cancelled",
    "delayMinutes": null,
    "source": "PulseFlight SFO arrivals board Dec 29 F93801 ex LAS scheduled arrival 11:44 Cancelled; SanFranciscoAirports Frontier arrivals Dec 29 F93801 LAS Canceled"
+  },
+  {
+   "region": "US",
+   "flight": "UA1603",
+   "origin": "LAS",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "SanFranciscoAirports United arrivals Dec 29 UA1603 ex LAS sched arrival 20:25 Canceled https://www.sanfranciscoairports.net/sfo/airlines/united-airlines/arrivals/2026-12-29 ; Airportia UA1603 LAS-SFO 29 Dec 2026 dep 18:40 cancelled https://www.airportia.com/flights/ua1603/las-vegas/san-francisco/"
   },
   {
    "region": "US",
@@ -572,6 +752,16 @@
   },
   {
    "region": "US",
+   "flight": "AS411",
+   "origin": "LAX",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "SanFranciscoAirports Alaska arrivals Dec 29 AS411 ex LAX sched arrival 21:28 Canceled https://www.sanfranciscoairports.net/sfo/airlines/alaska-airlines/arrivals/2026-12-29 ; Airportia LAX-SFO route updated 29 Dec 22:44 LAX time AS411 19:55 Cancelled https://www.airportia.com/route/los-angeles-san-francisco-flights-lax-sfo/"
+  },
+  {
+   "region": "US",
    "flight": "NZ5",
    "origin": "LAX",
    "destination": "AKL",
@@ -579,6 +769,16 @@
    "status": "cancelled",
    "delayMinutes": null,
    "source": "PulseFlight LAX departures Dec 29 NZ5 20:00 AKL Cancelled https://pulseflight.co.uk/airport/LAX/departures/ ; LosAngelesAirports Air New Zealand departures LAX Dec 29 2026 NZ5 20:00 AKL Canceled https://www.losangelesairports.net/lax/airlines/air-new-zealand/departures"
+  },
+  {
+   "region": "US",
+   "flight": "UA2276",
+   "origin": "LAX",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "LosAngelesAirports United departures Dec 29 UA2276 dep 22:32 to SFO Canceled https://www.losangelesairports.net/lax/airlines/united-airlines/departures/2026-12-29 ; Airportia LAX-SFO route updated 29 Dec 22:44 LAX time UA2276 22:32 Cancelled https://www.airportia.com/route/los-angeles-san-francisco-flights-lax-sfo/"
   },
   {
    "region": "US",
@@ -722,6 +922,16 @@
   },
   {
    "region": "US",
+   "flight": "AA2341",
+   "origin": "MIA",
+   "destination": "JFK",
+   "date": "2026-12-29",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia codeshare page stating AA2341 operated https://www.airportia.com/flights/ba4963/miami/new-york/ latest 06:50 MIA departure 29 December 2026 cancelled; plus newyorkairports.net JFK arrivals board for 2026-12-29 https://www.newyorkairports.net/jfk/arrivals/yesterday AA2341 ex MIA 9:59 AM Canceled"
+  },
+  {
+   "region": "US",
    "flight": "AA242",
    "origin": "MIA",
    "destination": "HAV",
@@ -759,6 +969,16 @@
    "status": "cancelled",
    "delayMinutes": null,
    "source": "https://www.airportia.com/route/miami-havana-flights-mia-hav/"
+  },
+  {
+   "region": "US",
+   "flight": "AA2795",
+   "origin": "MIA",
+   "destination": "RIC",
+   "date": "2026-12-29",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia https://www.airportia.com/flights/aa2795/miami/richmond/ 29 December 2026 MIA-RIC 21:22-23:58 Cancelled; plus flight-status.com https://flight-status.com/american-airlines/aa-2795/ Tue 29 Dec Cancelled MIA 2026-12-29 21:22 to RIC 23:58"
   },
   {
    "region": "US",
@@ -809,6 +1029,16 @@
    "status": "cancelled",
    "delayMinutes": null,
    "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-29 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA2101",
+   "origin": "MSP",
+   "destination": "MIA",
+   "date": "2026-12-29",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia https://www.airportia.com/flights/aa2101/minneapolis/miami/ 29 December 2026 MSP-MIA 06:00-11:00 flight was cancelled; plus jakdolece MSP departures board updated 29.12.2026 https://www.jakdolece.pl/en/flight-status/minneapolis-msp/departures AA2101 06:00 Miami Canceled"
   },
   {
    "region": "US",
@@ -869,6 +1099,36 @@
    "status": "cancelled",
    "delayMinutes": null,
    "source": "Airportia DL8830 PHX-ATL 06:30 Dec 29 2026 flight was cancelled https://www.airportia.com/flights/dl8830/phoenix/atlanta/"
+  },
+  {
+   "region": "US",
+   "flight": "UA1885",
+   "origin": "PHX",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "SanFranciscoAirports United arrivals Dec 29 UA1885 ex PHX sched arrival 19:42 Canceled https://www.sanfranciscoairports.net/sfo/airlines/united-airlines/arrivals/2026-12-29 ; Airportia PHX-SFO route updated 29 Dec 21:57 PHX time UA1885 18:26 Cancelled https://www.airportia.com/route/phoenix-san-francisco-flights-phx-sfo/ ; cancelled upgrade of Pass A delayed row"
+  },
+  {
+   "region": "US",
+   "flight": "AS1386",
+   "origin": "SEA",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "SanFranciscoAirports Alaska arrivals Dec 29 AS1386 ex SEA sched arrival 22:02 Canceled https://www.sanfranciscoairports.net/sfo/airlines/alaska-airlines/arrivals/2026-12-29 ; Airportia AS1386 SEA-SFO 29 Dec 2026 dep 19:46 cancelled https://www.airportia.com/flights/as1386/seattle-tacoma/san-francisco/"
+  },
+  {
+   "region": "US",
+   "flight": "AS590",
+   "origin": "SEA",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "SanFranciscoAirports Alaska arrivals Dec 29 AS590 ex SEA sched arrival 18:00 Canceled https://www.sanfranciscoairports.net/sfo/airlines/alaska-airlines/arrivals/2026-12-29 ; Airportia SEA-SFO route updated 29 Dec 21:39 SEA time AS590 15:43 Cancelled https://www.airportia.com/route/seattle-tacoma-san-francisco-flights-sea-sfo/ ; cancelled upgrade of Pass A delayed row"
   },
   {
    "region": "US",
@@ -992,6 +1252,16 @@
   },
   {
    "region": "US",
+   "flight": "OO6285",
+   "origin": "SFO",
+   "destination": "LAX",
+   "date": "2026-12-29",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia SFO-LAX route updated 29 Dec 16:54 SFO time OO6285 18:25 Cancelled and AA6285 codeshare page 29 Dec 2026 cancelled https://www.airportia.com/route/san-francisco-los-angeles-flights-sfo-lax/ ; PulseFlight SFO departures board Dec 29 evening recorded in Pass A US West notes as AA6285 LAX Cancelled"
+  },
+  {
+   "region": "US",
    "flight": "UA3908",
    "origin": "SFO",
    "destination": "ORD",
@@ -1022,6 +1292,16 @@
   },
   {
    "region": "US",
+   "flight": "UA5425",
+   "origin": "SFO",
+   "destination": "RDM",
+   "date": "2026-12-29",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia SFO-RDM route updated 29 Dec 20:36 SFO time UA5425/OO5425 16:17 Cancelled https://www.airportia.com/route/san-francisco-redmond-flights-sfo-rdm/ ; PulseFlight SFO departures board Dec 29 evening recorded in Pass A US West notes as UA5425 RDM Cancelled"
+  },
+  {
+   "region": "US",
    "flight": "UA5822",
    "origin": "SFO",
    "destination": "ASE",
@@ -1029,6 +1309,36 @@
    "status": "cancelled",
    "delayMinutes": null,
    "source": "PulseFlight SFO departures board Dec 29; UA5822 16:16 ASE Cancelled"
+  },
+  {
+   "region": "US",
+   "flight": "UA5963",
+   "origin": "SFO",
+   "destination": "BUR",
+   "date": "2026-12-29",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia UA5963 SFO-BUR 29 Dec 2026 dep 18:45 cancelled https://www.airportia.com/flights/ua5963/san-francisco/burbank/ ; PulseFlight SFO departures board Dec 29 evening recorded in Pass A US West notes as UA5963 BUR Cancelled"
+  },
+  {
+   "region": "US",
+   "flight": "UA5969",
+   "origin": "SFO",
+   "destination": "RNO",
+   "date": "2026-12-29",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia UA5969 SFO-RNO 29 Dec 2026 dep 13:05 cancelled https://www.airportia.com/flights/ua5969/san-francisco/reno/ ; PulseFlight SFO departures board Dec 29 evening recorded in Pass A US West notes as UA5969 RNO Cancelled"
+  },
+  {
+   "region": "US",
+   "flight": "UA6029",
+   "origin": "SFO",
+   "destination": "PSP",
+   "date": "2026-12-29",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia UA6029 SFO-PSP 29 Dec 2026 dep 16:10 cancelled https://www.airportia.com/flights/ua6029/san-francisco/palm-springs/ ; PulseFlight SFO departures board Dec 29 evening recorded in Pass A US West notes as UA6029 PSP Cancelled"
   },
   {
    "region": "US",
@@ -1071,6 +1381,56 @@
    "source": "PulseFlight SFO departures board Dec 29; WN4623 10:55 PHX Cancelled; PHX arrivals board also WN4623 Cancelled"
   },
   {
+   "region": "Canada",
+   "flight": "AC7246",
+   "origin": "YYZ",
+   "destination": "NLU",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 1660,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-29 Pass B morning Dec 30 2026 (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "9E5452",
+   "origin": "ATL",
+   "destination": "MLU",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 745,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-29 Pass B morning Dec 30 2026 (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "DL2948",
+   "origin": "ATL",
+   "destination": "GRB",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 716,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-29 Pass B morning Dec 30 2026 (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "UA1363",
+   "origin": "LAX",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 496,
+   "source": "SanFranciscoAirports dated board mirror complete recorded day Dec 29 2026 UA1363 LAX-SFO sched arrival 18:35 arrival difference 496 min https://www.sanfranciscoairports.net/sfo/airlines/united-airlines/arrivals/2026-12-29"
+  },
+  {
+   "region": "US",
+   "flight": "UA1754",
+   "origin": "SFO",
+   "destination": "LAX",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 385,
+   "source": "LosAngelesAirports dated board mirror complete recorded day Dec 29 2026 UA1754 SFO-LAX sched arrival 18:09 arrival difference 385 min https://www.losangelesairports.net/lax/airlines/united-airlines/arrivals/2026-12-29"
+  },
+  {
    "region": "Europe",
    "flight": "TP67",
    "origin": "LIS",
@@ -1079,6 +1439,136 @@
    "status": "delayed",
    "delayMinutes": 351,
    "source": "Airportia flight status 29 Dec 2026 running 5 h 51 min late; Lisbon Airport departures board 29 Dec 2026"
+  },
+  {
+   "region": "US",
+   "flight": "UA2721",
+   "origin": "LAS",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 349,
+   "source": "SanFranciscoAirports dated board mirror complete recorded day Dec 29 2026 UA2721 LAS-SFO sched arrival 19:38 arrival difference 349 min https://www.sanfranciscoairports.net/sfo/airlines/united-airlines/arrivals/2026-12-29"
+  },
+  {
+   "region": "US",
+   "flight": "UA1195",
+   "origin": "LAX",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 325,
+   "source": "SanFranciscoAirports dated board mirror complete recorded day Dec 29 2026 UA1195 LAX-SFO sched arrival 21:26 arrival difference 325 min https://www.sanfranciscoairports.net/sfo/airlines/united-airlines/arrivals/2026-12-29"
+  },
+  {
+   "region": "US",
+   "flight": "UA1007",
+   "origin": "DEN",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 320,
+   "source": "SanFranciscoAirports dated board mirror complete recorded day Dec 29 2026 UA1007 DEN-SFO sched arrival 19:39 arrival difference 320 min https://www.sanfranciscoairports.net/sfo/airlines/united-airlines/arrivals/2026-12-29"
+  },
+  {
+   "region": "US",
+   "flight": "UA1389",
+   "origin": "DEN",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 304,
+   "source": "SanFranciscoAirports dated board mirror complete recorded day Dec 29 2026 UA1389 DEN-SFO sched arrival 21:10 arrival difference 304 min https://www.sanfranciscoairports.net/sfo/airlines/united-airlines/arrivals/2026-12-29"
+  },
+  {
+   "region": "US",
+   "flight": "DL2267",
+   "origin": "LAX",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 289,
+   "source": "SanFranciscoAirports dated board mirror complete recorded day Dec 29 2026 DL2267 LAX-SFO sched arrival 16:23 arrival difference 289 min https://www.sanfranciscoairports.net/sfo/airlines/delta-air-lines/arrivals/2026-12-29"
+  },
+  {
+   "region": "US",
+   "flight": "AA1175",
+   "origin": "DFW",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 283,
+   "source": "sanfranciscoairports.net American SFO arrivals board 2026-12-29 https://www.sanfranciscoairports.net/sfo/airlines/american-airlines/arrivals/2026-12-29 AA1175 ex DFW landed SFO 19:30 arrival Difference 283 min"
+  },
+  {
+   "region": "US",
+   "flight": "UA1799",
+   "origin": "SFO",
+   "destination": "LAX",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 268,
+   "source": "LosAngelesAirports dated board mirror complete recorded day Dec 29 2026 UA1799 SFO-LAX sched arrival 20:22 arrival difference 268 min https://www.losangelesairports.net/lax/airlines/united-airlines/arrivals/2026-12-29"
+  },
+  {
+   "region": "US",
+   "flight": "UA2282",
+   "origin": "SFO",
+   "destination": "LAX",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 261,
+   "source": "LosAngelesAirports dated board mirror complete recorded day Dec 29 2026 UA2282 SFO-LAX sched arrival 19:20 arrival difference 261 min https://www.losangelesairports.net/lax/airlines/united-airlines/arrivals/2026-12-29"
+  },
+  {
+   "region": "US",
+   "flight": "F91093",
+   "origin": "DEN",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 244,
+   "source": "SanFranciscoAirports dated board mirror complete recorded day Dec 29 2026 F91093 DEN-SFO sched arrival 20:38 arrival difference 244 min https://www.sanfranciscoairports.net/sfo/airlines/frontier-airlines/arrivals/2026-12-29"
+  },
+  {
+   "region": "US",
+   "flight": "UA2056",
+   "origin": "LAX",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 241,
+   "source": "SanFranciscoAirports dated board mirror complete recorded day Dec 29 2026 UA2056 LAX-SFO sched arrival 23:04 arrival difference 241 min https://www.sanfranciscoairports.net/sfo/airlines/united-airlines/arrivals/2026-12-29"
+  },
+  {
+   "region": "US",
+   "flight": "AS567",
+   "origin": "LAX",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 237,
+   "source": "SanFranciscoAirports dated board mirror complete recorded day Dec 29 2026 AS567 LAX-SFO sched arrival 16:04 arrival difference 237 min https://www.sanfranciscoairports.net/sfo/airlines/alaska-airlines/arrivals/2026-12-29"
+  },
+  {
+   "region": "US",
+   "flight": "AA939",
+   "origin": "DFW",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 234,
+   "source": "sanfranciscoairports.net American SFO arrivals board 2026-12-29 https://www.sanfranciscoairports.net/sfo/airlines/american-airlines/arrivals/2026-12-29 AA939 ex DFW landed SFO 22:17 arrival Difference 234 min"
+  },
+  {
+   "region": "US",
+   "flight": "UA382",
+   "origin": "IAH",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 228,
+   "source": "Airportia https://www.airportia.com/flights/ua382/houston/san-francisco/ 2026-12-29 IAH departure 16:20 local landed SFO 22:32; 3 h 48 min late"
   },
   {
    "region": "Canada",
@@ -1101,6 +1591,26 @@
    "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-29 midday update (arrival delay 45+ min)"
   },
   {
+   "region": "US",
+   "flight": "AA2427",
+   "origin": "PHX",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 209,
+   "source": "SanFranciscoAirports dated board mirror complete recorded day Dec 29 2026 AA2427 PHX-SFO sched arrival 22:54 arrival difference 209 min https://www.sanfranciscoairports.net/sfo/airlines/american-airlines/arrivals/2026-12-29"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD389",
+   "origin": "YUL",
+   "destination": "YYC",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 203,
+   "source": "Estimate Airportia Porter arrivals updated 30 Dec 2026, PD389 Montreal-Calgary scheduled departure 19:50 Dec 29 YUL, scheduled arrival 23:55 Calgary, estimated arrival 03:18, status Delayed https://www.airportia.com/airlines/porter-airlines/arrivals/ and Airportia flight page says Dec 29 flight left 23:10, 3h20 late https://www.airportia.com/flights/pd389/montreal/calgary/"
+  },
+  {
    "region": "Canada",
    "flight": "PD310",
    "origin": "YVR",
@@ -1121,6 +1631,16 @@
    "source": "Estimate aeropuertos.net Montreal arrivals Tue Dec 29 AC7774 ex Ottawa YOW sched 15:58 estimated 19:15 https://www.aeropuertos.net/en/montreal-airport-arrivals/"
   },
   {
+   "region": "US",
+   "flight": "UA2019",
+   "origin": "LAX",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 196,
+   "source": "SanFranciscoAirports dated board mirror complete recorded day Dec 29 2026 UA2019 LAX-SFO sched arrival 16:37 arrival difference 196 min https://www.sanfranciscoairports.net/sfo/airlines/united-airlines/arrivals/2026-12-29"
+  },
+  {
    "region": "Canada",
    "flight": "PD605",
    "origin": "YYZ",
@@ -1129,6 +1649,16 @@
    "status": "delayed",
    "delayMinutes": 188,
    "source": "Estimate newyorkairports.net Porter LGA arrivals Dec 29 2026 updated 22:30 America/New_York PD605 ex YYZ sched arrival 16:59 difference 188 min https://www.newyorkairports.net/laguardia/airlines/porter-airlines/arrivals/2026-12-29"
+  },
+  {
+   "region": "US",
+   "flight": "AA471",
+   "origin": "LGA",
+   "destination": "MCO",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 188,
+   "source": "Airportia https://www.airportia.com/flights/aa471/new-york/orlando/ 2026-12-29 LGA departure scheduled 18:56 local landed MCO 01:09 next morning; 3 h 8 min late"
   },
   {
    "region": "US",
@@ -1182,6 +1712,16 @@
   },
   {
    "region": "US",
+   "flight": "UA2633",
+   "origin": "DEN",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 178,
+   "source": "SanFranciscoAirports dated board mirror complete recorded day Dec 29 2026 UA2633 DEN-SFO sched arrival 17:44 arrival difference 178 min https://www.sanfranciscoairports.net/sfo/airlines/united-airlines/arrivals/2026-12-29"
+  },
+  {
+   "region": "US",
    "flight": "WN1410",
    "origin": "PHX",
    "destination": "DEN",
@@ -1202,6 +1742,26 @@
   },
   {
    "region": "US",
+   "flight": "AA2624",
+   "origin": "CLT",
+   "destination": "JFK",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 173,
+   "source": "newyorkairports.net American JFK arrivals board 2026-12-29 https://www.newyorkairports.net/jfk/airlines/american-airlines/arrivals/2026-12-29 AA2624 ex CLT landed JFK 15:59 arrival Difference 173 min"
+  },
+  {
+   "region": "US",
+   "flight": "B62202",
+   "origin": "FLL",
+   "destination": "JFK",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 167,
+   "source": "newyorkairports.net JetBlue JFK arrivals board 2026-12-29 https://www.newyorkairports.net/jfk/airlines/jetblue-airways/arrivals/2026-12-29 B62202 ex FLL landed JFK 21:34 arrival Difference 167 min"
+  },
+  {
+   "region": "US",
    "flight": "WN3480",
    "origin": "SFO",
    "destination": "LAX",
@@ -1209,6 +1769,46 @@
    "status": "delayed",
    "delayMinutes": 167,
    "source": "PulseFlight LAX arrivals board Dec 29 2026 WN3480 SFO-LAX sched arrival 15:40 estimated arrival 18:27 (167 min estimate) https://pulseflight.co.uk/airport/LAX/departures/"
+  },
+  {
+   "region": "US",
+   "flight": "UA453",
+   "origin": "PHX",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 166,
+   "source": "SanFranciscoAirports dated board mirror complete recorded day Dec 29 2026 UA453 PHX-SFO sched arrival 17:27 arrival difference 166 min https://www.sanfranciscoairports.net/sfo/airlines/united-airlines/arrivals/2026-12-29"
+  },
+  {
+   "region": "US",
+   "flight": "AS331",
+   "origin": "LAX",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 164,
+   "source": "SanFranciscoAirports dated board mirror complete recorded day Dec 29 2026 AS331 LAX-SFO sched arrival 15:04 arrival difference 164 min https://www.sanfranciscoairports.net/sfo/airlines/alaska-airlines/arrivals/2026-12-29"
+  },
+  {
+   "region": "US",
+   "flight": "AS619",
+   "origin": "SEA",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 164,
+   "source": "Estimate (in flight) SanFranciscoAirports dated board mirror complete recorded day Dec 29 2026 AS619 SEA-SFO sched arrival 23:59 arrival difference 164 min https://www.sanfranciscoairports.net/sfo/airlines/alaska-airlines/arrivals/2026-12-29"
+  },
+  {
+   "region": "US",
+   "flight": "WN775",
+   "origin": "SFO",
+   "destination": "LAX",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 155,
+   "source": "LosAngelesAirports dated board mirror complete recorded day Dec 29 2026 WN775 SFO-LAX sched arrival 20:05 arrival difference 155 min https://www.losangelesairports.net/lax/airlines/southwest-airlines/arrivals/2026-12-29"
   },
   {
    "region": "US",
@@ -1232,6 +1832,16 @@
   },
   {
    "region": "US",
+   "flight": "UA2862",
+   "origin": "SFO",
+   "destination": "LAX",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 147,
+   "source": "LosAngelesAirports dated board mirror complete recorded day Dec 29 2026 UA2862 SFO-LAX sched arrival 22:52 arrival difference 147 min https://www.losangelesairports.net/lax/airlines/united-airlines/arrivals/2026-12-29"
+  },
+  {
+   "region": "US",
    "flight": "AA6316",
    "origin": "LAX",
    "destination": "SFO",
@@ -1249,6 +1859,26 @@
    "status": "delayed",
    "delayMinutes": 143,
    "source": "Estimate Airportia Porter arrivals updated 30 Dec 01:35 GMT PD442 YYJ-YYZ Dec 29 sched arrival 20:00 est 22:23 Delayed https://www.airportia.com/airlines/porter-airlines/arrivals/"
+  },
+  {
+   "region": "US",
+   "flight": "WN2357",
+   "origin": "LAS",
+   "destination": "LAX",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 143,
+   "source": "LosAngelesAirports dated board mirror complete recorded day Dec 29 2026 WN2357 LAS-LAX sched arrival 23:05 arrival difference 143 min https://www.losangelesairports.net/lax/airlines/southwest-airlines/arrivals/2026-12-29"
+  },
+  {
+   "region": "US",
+   "flight": "UA1284",
+   "origin": "SFO",
+   "destination": "EWR",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 141,
+   "source": "Estimate Airportia UA1284 SFO-EWR Dec 29 2026 left 18:07 due New York 01:51 next morning 2h21 late https://www.airportia.com/flights/ua1284/san-francisco/newark/"
   },
   {
    "region": "US",
@@ -1271,6 +1901,16 @@
    "source": "chicagoairports.net United arrivals at ORD 29 Dec 2026; Airportia flight status 29 Dec 2026"
   },
   {
+   "region": "US",
+   "flight": "B61419",
+   "origin": "DTW",
+   "destination": "JFK",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 135,
+   "source": "newyorkairports.net JetBlue JFK arrivals board 2026-12-29 https://www.newyorkairports.net/jfk/airlines/jetblue-airways/arrivals/2026-12-29 B61419 ex DTW landed JFK 08:30 arrival Difference 135 min"
+  },
+  {
    "region": "Canada",
    "flight": "PD447",
    "origin": "YOW",
@@ -1289,6 +1929,16 @@
    "status": "delayed",
    "delayMinutes": 133,
    "source": "Estimate aeropuertos.net Montreal arrivals Dec 29 AC334 ex YEG sched 17:58 estimated 20:11 https://www.aeropuertos.net/en/montreal-airport-arrivals/"
+  },
+  {
+   "region": "US",
+   "flight": "AS299",
+   "origin": "EWR",
+   "destination": "SEA",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 133,
+   "source": "Airportia https://www.airportia.com/flights/as299/newark/seattle-tacoma/ ESTIMATE: 2026-12-29 flight left EWR 21:16 local and was due SEA 23:22; 2 h 13 min late estimated arrival as of 00:55 local"
   },
   {
    "region": "Canada",
@@ -1312,6 +1962,16 @@
   },
   {
    "region": "US",
+   "flight": "F94594",
+   "origin": "SFO",
+   "destination": "LAX",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 128,
+   "source": "LosAngelesAirports dated board mirror complete recorded day Dec 29 2026 F94594 SFO-LAX sched arrival 19:10 arrival difference 128 min https://www.losangelesairports.net/lax/airlines/frontier-airlines/arrivals/2026-12-29"
+  },
+  {
+   "region": "US",
    "flight": "UA2478",
    "origin": "SEA",
    "destination": "SFO",
@@ -1329,6 +1989,36 @@
    "status": "delayed",
    "delayMinutes": 125,
    "source": "PulseFlight SFO arrivals board Dec 29 2026 UA616 DEN-SFO sched arrival 11:29 delayed arrival 13:34 (125 min) https://pulseflight.co.uk/airport/SFO/departures/"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC423",
+   "origin": "YUL",
+   "destination": "YYZ",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 122,
+   "source": "TorontoAirports Air Canada YYZ arrivals Dec 29 2026 complete recorded day, AC423 scheduled 19:50 ex Montreal YUL, Landed, Difference 122 min https://www.torontoairports.net/pearson/airlines/air-canada/arrivals/2026-12-29"
+  },
+  {
+   "region": "US",
+   "flight": "B61833",
+   "origin": "BOS",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 122,
+   "source": "sanfranciscoairports.net JetBlue SFO arrivals board 2026-12-29 https://www.sanfranciscoairports.net/sfo/airlines/jetblue-airways/arrivals/2026-12-29 B61833 ex BOS landed SFO 21:54 arrival Difference 122 min"
+  },
+  {
+   "region": "US",
+   "flight": "WN4104",
+   "origin": "PHX",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 121,
+   "source": "SanFranciscoAirports dated board mirror complete recorded day Dec 29 2026 WN4104 PHX-SFO sched arrival 23:55 arrival difference 121 min https://www.sanfranciscoairports.net/sfo/airlines/southwest-airlines/arrivals/2026-12-29"
   },
   {
    "region": "Canada",
@@ -1351,6 +2041,16 @@
    "source": "Airportia Porter arrivals PD211 YYZ-YHZ Dec 29 sched arrival 23:50 Delayed >2h (120 min lower bound) https://www.airportia.com/airlines/porter-airlines/arrivals/"
   },
   {
+   "region": "US",
+   "flight": "AA1924",
+   "origin": "FLL",
+   "destination": "LGA",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 120,
+   "source": "Airportia https://www.airportia.com/flights/aa1924/fort-lauderdale/new-york/ ESTIMATE: 2026-12-29 flight left FLL 20:38 local and was due LGA 22:59; 2 hours late estimated arrival as of 21:55 local"
+  },
+  {
    "region": "Canada",
    "flight": "PD747",
    "origin": "YYZ",
@@ -1371,6 +2071,16 @@
    "source": "willmyflightbedelayed flight record 29 Dec 2026 left 118 min late; PulseFlight BCN departures board 29 Dec 2026"
   },
   {
+   "region": "Canada",
+   "flight": "PD110",
+   "origin": "YUL",
+   "destination": "YYZ",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 117,
+   "source": "JakDolece archived Toronto YYZ arrivals board updated 29.12.2026 22:09, PD110 ex Montreal scheduled 18:59, Landed Actual 20:56 https://www.jakdolece.pl/en/flight-status/toronto-yyz/arrivals"
+  },
+  {
    "region": "US",
    "flight": "DL1128",
    "origin": "SEA",
@@ -1381,6 +2091,26 @@
    "source": "Port of Seattle SEA flight status Dec 29 DL1128 05:20 now 07:45; willmyflightbedelayed DL1128 Dec 29 landing 117 min late (10:19 vs 08:22 SLC)"
   },
   {
+   "region": "Canada",
+   "flight": "AC2071",
+   "origin": "YHZ",
+   "destination": "YYZ",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 116,
+   "source": "Airportia AC2071 Halifax-Toronto Dec 29 2026 left on time and landed 10:36, 1h56 late https://www.airportia.com/flights/ac2071/halifax/toronto/"
+  },
+  {
+   "region": "US",
+   "flight": "AA2234",
+   "origin": "PHX",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 116,
+   "source": "SanFranciscoAirports dated board mirror complete recorded day Dec 29 2026 AA2234 PHX-SFO sched arrival 19:16 arrival difference 116 min https://www.sanfranciscoairports.net/sfo/airlines/american-airlines/arrivals/2026-12-29"
+  },
+  {
    "region": "US",
    "flight": "DL2267",
    "origin": "SFO",
@@ -1389,6 +2119,16 @@
    "status": "delayed",
    "delayMinutes": 116,
    "source": "PulseFlight LAX arrivals board Dec 29 2026 DL2267 SFO-LAX sched arrival 18:44 estimated arrival 20:40 (116 min estimate) https://pulseflight.co.uk/airport/LAX/departures/"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD2454",
+   "origin": "YUL",
+   "destination": "YTZ",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 115,
+   "source": "Airportia PD2454 Montreal-Toronto Dec 29 2026 left 1h43 late and landed 13:05, 1h55 late vs scheduled arrival 11:10 https://www.airportia.com/flights/pd2454/montreal/toronto/"
   },
   {
    "region": "Canada",
@@ -1412,6 +2152,16 @@
   },
   {
    "region": "US",
+   "flight": "DL2362",
+   "origin": "SFO",
+   "destination": "LAX",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 113,
+   "source": "LosAngelesAirports dated board mirror complete recorded day Dec 29 2026 DL2362 SFO-LAX sched arrival 22:51 arrival difference 113 min https://www.losangelesairports.net/lax/airlines/delta-air-lines/arrivals/2026-12-29"
+  },
+  {
+   "region": "US",
    "flight": "AS613",
    "origin": "LAS",
    "destination": "SFO",
@@ -1432,6 +2182,16 @@
   },
   {
    "region": "US",
+   "flight": "F92797",
+   "origin": "DEN",
+   "destination": "LAX",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 110,
+   "source": "LosAngelesAirports dated board mirror complete recorded day Dec 29 2026 F92797 DEN-LAX sched arrival 10:31 arrival difference 110 min https://www.losangelesairports.net/lax/airlines/frontier-airlines/arrivals/2026-12-29"
+  },
+  {
+   "region": "US",
    "flight": "UA1561",
    "origin": "DEN",
    "destination": "SFO",
@@ -1439,6 +2199,16 @@
    "status": "delayed",
    "delayMinutes": 110,
    "source": "PulseFlight SFO arrivals board Dec 29 2026 UA1561 DEN-SFO sched arrival 13:15 delayed arrival 15:05 (110 min) https://pulseflight.co.uk/airport/SFO/departures/"
+  },
+  {
+   "region": "US",
+   "flight": "DL2986",
+   "origin": "LAX",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 110,
+   "source": "SanFranciscoAirports dated board mirror complete recorded day Dec 29 2026 DL2986 LAX-SFO sched arrival 23:25 arrival difference 110 min https://www.sanfranciscoairports.net/sfo/airlines/delta-air-lines/arrivals/2026-12-29"
   },
   {
    "region": "Europe",
@@ -1452,6 +2222,16 @@
   },
   {
    "region": "US",
+   "flight": "F91191",
+   "origin": "PHX",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 108,
+   "source": "SanFranciscoAirports dated board mirror complete recorded day Dec 29 2026 F91191 PHX-SFO sched arrival 16:44 arrival difference 108 min https://www.sanfranciscoairports.net/sfo/airlines/frontier-airlines/arrivals/2026-12-29"
+  },
+  {
+   "region": "US",
    "flight": "WN3502",
    "origin": "PHX",
    "destination": "SFO",
@@ -1459,6 +2239,16 @@
    "status": "delayed",
    "delayMinutes": 104,
    "source": "PulseFlight SFO arrivals board Dec 29 2026 WN3502 PHX-SFO sched arrival 15:30 delayed arrival 17:14 (104 min) https://pulseflight.co.uk/airport/SFO/departures/"
+  },
+  {
+   "region": "US",
+   "flight": "AS1348",
+   "origin": "LAX",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 103,
+   "source": "SanFranciscoAirports dated board mirror complete recorded day Dec 29 2026 AS1348 LAX-SFO sched arrival 22:57 arrival difference 103 min https://www.sanfranciscoairports.net/sfo/airlines/alaska-airlines/arrivals/2026-12-29"
   },
   {
    "region": "US",
@@ -1502,6 +2292,16 @@
   },
   {
    "region": "US",
+   "flight": "DL2197",
+   "origin": "LAX",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 99,
+   "source": "SanFranciscoAirports dated board mirror complete recorded day Dec 29 2026 DL2197 LAX-SFO sched arrival 19:56 arrival difference 99 min https://www.sanfranciscoairports.net/sfo/airlines/delta-air-lines/arrivals/2026-12-29"
+  },
+  {
+   "region": "US",
    "flight": "AS595",
    "origin": "SFO",
    "destination": "LAX",
@@ -1509,6 +2309,16 @@
    "status": "delayed",
    "delayMinutes": 99,
    "source": "PulseFlight LAX arrivals board Dec 29 2026 AS595 SFO-LAX sched arrival 17:32 estimated arrival 19:11 (99 min estimate) https://pulseflight.co.uk/airport/LAX/departures/"
+  },
+  {
+   "region": "US",
+   "flight": "AS634",
+   "origin": "LAS",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 97,
+   "source": "SanFranciscoAirports dated board mirror complete recorded day Dec 29 2026 AS634 LAS-SFO sched arrival 23:59 arrival difference 97 min https://www.sanfranciscoairports.net/sfo/airlines/alaska-airlines/arrivals/2026-12-29"
   },
   {
    "region": "Canada",
@@ -1522,13 +2332,13 @@
   },
   {
    "region": "US",
-   "flight": "UA1885",
-   "origin": "PHX",
-   "destination": "SFO",
+   "flight": "DL2202",
+   "origin": "LAS",
+   "destination": "LAX",
    "date": "2026-12-29",
    "status": "delayed",
-   "delayMinutes": 94,
-   "source": "PulseFlight SFO arrivals board Dec 29 2026 UA1885 PHX-SFO sched arrival 19:42 estimated arrival 21:16 (94 min estimate) https://pulseflight.co.uk/airport/SFO/departures/"
+   "delayMinutes": 92,
+   "source": "LosAngelesAirports dated board mirror complete recorded day Dec 29 2026 DL2202 LAS-LAX sched arrival 21:24 arrival difference 92 min https://www.losangelesairports.net/lax/airlines/delta-air-lines/arrivals/2026-12-29"
   },
   {
    "region": "US",
@@ -1559,6 +2369,46 @@
    "status": "delayed",
    "delayMinutes": 89,
    "source": "Estimate Airportia as of 13:50 local Dec 29 WS2150 due PVR 17:49 1h29 late sched arrival 16:20 https://www.airportia.com/flights/ws2150/vancouver/puerto-vallarta/"
+  },
+  {
+   "region": "US",
+   "flight": "WN1395",
+   "origin": "DEN",
+   "destination": "LAX",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 88,
+   "source": "LosAngelesAirports dated board mirror complete recorded day Dec 29 2026 WN1395 DEN-LAX sched arrival 18:40 arrival difference 88 min https://www.losangelesairports.net/lax/airlines/southwest-airlines/arrivals/2026-12-29"
+  },
+  {
+   "region": "US",
+   "flight": "B6702",
+   "origin": "FLL",
+   "destination": "JFK",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 88,
+   "source": "newyorkairports.net JetBlue JFK arrivals board 2026-12-29 https://www.newyorkairports.net/jfk/airlines/jetblue-airways/arrivals/2026-12-29 B6702 ex FLL landed JFK 20:31 arrival Difference 88 min"
+  },
+  {
+   "region": "US",
+   "flight": "AS1347",
+   "origin": "SFO",
+   "destination": "LAX",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 88,
+   "source": "LosAngelesAirports dated board mirror complete recorded day Dec 29 2026 AS1347 SFO-LAX sched arrival 23:29 arrival difference 88 min https://www.losangelesairports.net/lax/airlines/alaska-airlines/arrivals/2026-12-29"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC1896",
+   "origin": "YHZ",
+   "destination": "CUN",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 85,
+   "source": "Airportia AC1896 Halifax-Cancun Dec 29 2026 left on time and landed 14:20, 1h25 late https://www.airportia.com/flights/ac1896/halifax/cancun/"
   },
   {
    "region": "US",
@@ -1609,6 +2459,16 @@
    "status": "delayed",
    "delayMinutes": 83,
    "source": "PulseFlight SFO arrivals board Dec 29 2026 AS578 LAS-SFO sched arrival 13:39 delayed arrival 15:02 (83 min) https://pulseflight.co.uk/airport/SFO/departures/"
+  },
+  {
+   "region": "US",
+   "flight": "F92857",
+   "origin": "LAX",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 83,
+   "source": "SanFranciscoAirports dated board mirror complete recorded day Dec 29 2026 F92857 LAX-SFO sched arrival 17:05 arrival difference 83 min https://www.sanfranciscoairports.net/sfo/airlines/frontier-airlines/arrivals/2026-12-29"
   },
   {
    "region": "US",
@@ -1671,6 +2531,16 @@
    "source": "PulseFlight LAX arrivals board Dec 29 2026 UA1822 SFO-LAX sched arrival 13:54 delayed arrival 15:14 (80 min) https://pulseflight.co.uk/airport/LAX/departures/"
   },
   {
+   "region": "Canada",
+   "flight": "PD2217",
+   "origin": "YTZ",
+   "destination": "YOW",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 79,
+   "source": "Airportia PD2217 Toronto Billy Bishop-Ottawa Dec 29 2026 left 1h31 late and landed 12:52, 1h19 late https://www.airportia.com/flights/pd2217/toronto/ottawa/"
+  },
+  {
    "region": "US",
    "flight": "UA469",
    "origin": "LAX",
@@ -1679,16 +2549,6 @@
    "status": "delayed",
    "delayMinutes": 79,
    "source": "PulseFlight SFO arrivals board Dec 29 2026 UA469 LAX-SFO sched arrival 14:33 delayed arrival 15:52 (79 min) https://pulseflight.co.uk/airport/SFO/departures/"
-  },
-  {
-   "region": "US",
-   "flight": "AS590",
-   "origin": "SEA",
-   "destination": "SFO",
-   "date": "2026-12-29",
-   "status": "delayed",
-   "delayMinutes": 79,
-   "source": "PulseFlight SFO arrivals board Dec 29 2026 AS590 SEA-SFO sched arrival 18:00 estimated arrival 19:19 (79 min estimate) https://pulseflight.co.uk/airport/SFO/departures/"
   },
   {
    "region": "US",
@@ -1742,6 +2602,16 @@
   },
   {
    "region": "US",
+   "flight": "WN1792",
+   "origin": "DEN",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 75,
+   "source": "SanFranciscoAirports dated board mirror complete recorded day Dec 29 2026 WN1792 DEN-SFO sched arrival 15:15 arrival difference 75 min https://www.sanfranciscoairports.net/sfo/airlines/southwest-airlines/arrivals/2026-12-29"
+  },
+  {
+   "region": "US",
    "flight": "B6601",
    "origin": "JFK",
    "destination": "FLL",
@@ -1749,6 +2619,46 @@
    "status": "delayed",
    "delayMinutes": 75,
    "source": "Airportia B6601 JFK-FLL Dec 29 2026 left 07:35 due FLL 10:20 1h15 late estimate as of 09:25 https://www.airportia.com/flights/b6601/new-york/fort-lauderdale/"
+  },
+  {
+   "region": "US",
+   "flight": "WN319",
+   "origin": "DEN",
+   "destination": "LAX",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 74,
+   "source": "LosAngelesAirports dated board mirror complete recorded day Dec 29 2026 WN319 DEN-LAX sched arrival 20:15 arrival difference 74 min https://www.losangelesairports.net/lax/airlines/southwest-airlines/arrivals/2026-12-29"
+  },
+  {
+   "region": "US",
+   "flight": "B6333",
+   "origin": "BOS",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 73,
+   "source": "sanfranciscoairports.net JetBlue SFO arrivals board 2026-12-29 https://www.sanfranciscoairports.net/sfo/airlines/jetblue-airways/arrivals/2026-12-29 B6333 ex BOS landed SFO 19:37 arrival Difference 73 min"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC405",
+   "origin": "YUL",
+   "destination": "YYZ",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 72,
+   "source": "TorontoAirports Air Canada YYZ arrivals Dec 29 2026 complete recorded day, AC405 scheduled 10:46 ex Montreal YUL, Landed, Difference 72 min https://www.torontoairports.net/pearson/airlines/air-canada/arrivals/2026-12-29"
+  },
+  {
+   "region": "US",
+   "flight": "AS688",
+   "origin": "SEA",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 72,
+   "source": "SanFranciscoAirports dated board mirror complete recorded day Dec 29 2026 AS688 SEA-SFO sched arrival 15:58 arrival difference 72 min https://www.sanfranciscoairports.net/sfo/airlines/alaska-airlines/arrivals/2026-12-29"
   },
   {
    "region": "UK",
@@ -1762,6 +2672,26 @@
   },
   {
    "region": "Canada",
+   "flight": "PD2427",
+   "origin": "YHZ",
+   "destination": "YYT",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 69,
+   "source": "Estimate Airportia TS7416 Halifax-St John's page, codeshare of Porter-operated PD2427, as of 19:55 local Dec 29 2026 left 13:41, 1h26 late, due St John's 15:43, 1h09 late https://www.airportia.com/flights/ts7416/halifax/st-john-s/"
+  },
+  {
+   "region": "US",
+   "flight": "UA2391",
+   "origin": "DEN",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 69,
+   "source": "SanFranciscoAirports dated board mirror complete recorded day Dec 29 2026 UA2391 DEN-SFO sched arrival 09:37 arrival difference 69 min https://www.sanfranciscoairports.net/sfo/airlines/united-airlines/arrivals/2026-12-29"
+  },
+  {
+   "region": "Canada",
    "flight": "AC306",
    "origin": "YVR",
    "destination": "YUL",
@@ -1769,6 +2699,26 @@
    "status": "delayed",
    "delayMinutes": 68,
    "source": "Estimate aeropuertos.net Montreal arrivals Dec 29 AC306 ex YVR sched 19:35 estimated 20:43 https://www.aeropuertos.net/en/montreal-airport-arrivals/"
+  },
+  {
+   "region": "US",
+   "flight": "AS1541",
+   "origin": "SFO",
+   "destination": "LAX",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 68,
+   "source": "LosAngelesAirports dated board mirror complete recorded day Dec 29 2026 AS1541 SFO-LAX sched arrival 16:32 arrival difference 68 min https://www.losangelesairports.net/lax/airlines/alaska-airlines/arrivals/2026-12-29"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC268",
+   "origin": "YWG",
+   "destination": "YYZ",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 67,
+   "source": "TorontoAirports Air Canada YYZ arrivals Dec 29 2026 complete recorded day, AC268 scheduled 22:55 ex Winnipeg YWG, Landed, Difference 67 min https://www.torontoairports.net/pearson/airlines/air-canada/arrivals/2026-12-29"
   },
   {
    "region": "Canada",
@@ -1779,6 +2729,16 @@
    "status": "delayed",
    "delayMinutes": 66,
    "source": "Estimate Airportia Porter arrivals PD643 YYZ-PHX Dec 29 sched arrival 18:26 est 19:32 Delayed https://www.airportia.com/airlines/porter-airlines/arrivals/"
+  },
+  {
+   "region": "Canada",
+   "flight": "WS119",
+   "origin": "YYC",
+   "destination": "YVR",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 65,
+   "source": "Airportia WS119 Calgary-Vancouver Dec 29 2026 left 1h25 late and landed 20:29 Vancouver time, 1h05 late vs scheduled arrival 19:25 https://www.airportia.com/flights/ws119/calgary/vancouver/"
   },
   {
    "region": "Canada",
@@ -1809,6 +2769,26 @@
    "status": "delayed",
    "delayMinutes": 62,
    "source": "torontoairports.net Air Canada YYZ arrivals Dec 29 AC270 ex YWG sched arrival 18:40 Landed difference 62 min https://www.torontoairports.net/pearson/airlines/air-canada/arrivals/2026-12-29"
+  },
+  {
+   "region": "US",
+   "flight": "WN1670",
+   "origin": "DEN",
+   "destination": "LAX",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 62,
+   "source": "LosAngelesAirports dated board mirror complete recorded day Dec 29 2026 WN1670 DEN-LAX sched arrival 16:30 arrival difference 62 min https://www.losangelesairports.net/lax/airlines/southwest-airlines/arrivals/2026-12-29"
+  },
+  {
+   "region": "US",
+   "flight": "F94401",
+   "origin": "LAS",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 62,
+   "source": "SanFranciscoAirports dated board mirror complete recorded day Dec 29 2026 F94401 LAS-SFO sched arrival 16:22 arrival difference 62 min https://www.sanfranciscoairports.net/sfo/airlines/frontier-airlines/arrivals/2026-12-29"
   },
   {
    "region": "US",
@@ -1922,6 +2902,36 @@
   },
   {
    "region": "US",
+   "flight": "WN4988",
+   "origin": "LAS",
+   "destination": "LAX",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 59,
+   "source": "LosAngelesAirports dated board mirror complete recorded day Dec 29 2026 WN4988 LAS-LAX sched arrival 23:55 arrival difference 59 min https://www.losangelesairports.net/lax/airlines/southwest-airlines/arrivals/2026-12-29"
+  },
+  {
+   "region": "US",
+   "flight": "DL2635",
+   "origin": "SEA",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 59,
+   "source": "SanFranciscoAirports dated board mirror complete recorded day Dec 29 2026 DL2635 SEA-SFO sched arrival 22:11 arrival difference 59 min https://www.sanfranciscoairports.net/sfo/airlines/delta-air-lines/arrivals/2026-12-29"
+  },
+  {
+   "region": "US",
+   "flight": "UA2610",
+   "origin": "SFO",
+   "destination": "LAX",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 59,
+   "source": "LosAngelesAirports dated board mirror complete recorded day Dec 29 2026 UA2610 SFO-LAX sched arrival 15:29 arrival difference 59 min https://www.losangelesairports.net/lax/airlines/united-airlines/arrivals/2026-12-29"
+  },
+  {
+   "region": "US",
    "flight": "DL1421",
    "origin": "LAX",
    "destination": "SFO",
@@ -1929,6 +2939,26 @@
    "status": "delayed",
    "delayMinutes": 58,
    "source": "PulseFlight SFO arrivals board Dec 29 DL1421 ex LAX scheduled arrival 09:08 delayed 10:06 (+58); flyLAX DL1421 07:35 delayed departure 08:44"
+  },
+  {
+   "region": "US",
+   "flight": "B61017",
+   "origin": "BOS",
+   "destination": "JFK",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 57,
+   "source": "newyorkairports.net JetBlue JFK arrivals board 2026-12-29 https://www.newyorkairports.net/jfk/airlines/jetblue-airways/arrivals/2026-12-29 B61017 ex BOS landed JFK 21:00 arrival Difference 57 min"
+  },
+  {
+   "region": "US",
+   "flight": "B62102",
+   "origin": "FLL",
+   "destination": "JFK",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 56,
+   "source": "newyorkairports.net JetBlue JFK arrivals board 2026-12-29 https://www.newyorkairports.net/jfk/airlines/jetblue-airways/arrivals/2026-12-29 B62102 ex FLL landed JFK 18:34 arrival Difference 56 min"
   },
   {
    "region": "US",
@@ -1941,6 +2971,36 @@
    "source": "PulseFlight SFO arrivals board Dec 29 2026 WN2279 LAX-SFO sched arrival 11:15 delayed arrival 12:11 (56 min) https://pulseflight.co.uk/airport/SFO/departures/"
   },
   {
+   "region": "US",
+   "flight": "AV29",
+   "origin": "MCO",
+   "destination": "BOG",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 56,
+   "source": "Airportia https://www.airportia.com/flights/av29/orlando/bogota/ 2026-12-29 MCO departure 14:10 local landed BOG 19:10; 56 minutes late"
+  },
+  {
+   "region": "US",
+   "flight": "AA2846",
+   "origin": "PHX",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 55,
+   "source": "SanFranciscoAirports dated board mirror complete recorded day Dec 29 2026 AA2846 PHX-SFO sched arrival 16:19 arrival difference 55 min https://www.sanfranciscoairports.net/sfo/airlines/american-airlines/arrivals/2026-12-29"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD322",
+   "origin": "YLW",
+   "destination": "YYZ",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 54,
+   "source": "JakDolece archived Toronto YYZ arrivals board updated 29.12.2026 22:09, PD322 ex Kelowna scheduled 19:29, Landed Actual 20:23 https://www.jakdolece.pl/en/flight-status/toronto-yyz/arrivals"
+  },
+  {
    "region": "Canada",
    "flight": "PD291",
    "origin": "YOW",
@@ -1949,6 +3009,16 @@
    "status": "delayed",
    "delayMinutes": 54,
    "source": "AirportsBoard YWG arrivals Dec 29 2026 PD291 ex Ottawa sched 19:14 est 20:08 Delayed by 54 min https://airportsboard.live/en/airport/YWG/arrivals"
+  },
+  {
+   "region": "US",
+   "flight": "WN1793",
+   "origin": "DEN",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 54,
+   "source": "SanFranciscoAirports dated board mirror complete recorded day Dec 29 2026 WN1793 DEN-SFO sched arrival 18:45 arrival difference 54 min https://www.sanfranciscoairports.net/sfo/airlines/southwest-airlines/arrivals/2026-12-29"
   },
   {
    "region": "US",
@@ -1969,6 +3039,16 @@
    "status": "delayed",
    "delayMinutes": 53,
    "source": "Estimate: Flightradar24 AH2028 Vienna-Algiers 29 Dec 2026 departed 17:36 vs scheduled 16:10, estimated arrival 19:48 vs scheduled 18:55 = 53 min estimated arrival delay; Airportia confirms scheduled 16:10-18:55 on 29 Dec 2026 and map.flights Vienna 29 Dec lists AH2028 to ALG 60+ min late measured departure https://www.flightradar24.com/data/flights/ah2028 https://www.airportia.com/flights/ah2028/vienna/algiers/ https://map.flights/airport/LOWW/delays"
+  },
+  {
+   "region": "US",
+   "flight": "WN469",
+   "origin": "LAS",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 53,
+   "source": "Estimate (in flight) SanFranciscoAirports dated board mirror complete recorded day Dec 29 2026 WN469 LAS-SFO sched arrival 21:55 arrival difference 53 min https://www.sanfranciscoairports.net/sfo/airlines/southwest-airlines/arrivals/2026-12-29"
   },
   {
    "region": "Canada",
@@ -1999,6 +3079,16 @@
    "status": "delayed",
    "delayMinutes": 52,
    "source": "Estimate Airportia WestJet arrivals WS385 YYZ-YWG sched arrival 20:50 est 21:42 Delayed https://www.airportia.com/airlines/westjet/arrivals/"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC1977",
+   "origin": "YQB",
+   "destination": "YUL",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 51,
+   "source": "JakDolece archived Montreal YUL arrivals board updated 29.12.2026 18:43, AC1977 ex Quebec scheduled 16:06, Landed Actual 16:57 https://www.jakdolece.pl/en/flight-status/montreal-yul/arrivals"
   },
   {
    "region": "Canada",
@@ -2042,6 +3132,16 @@
   },
   {
    "region": "US",
+   "flight": "DL2148",
+   "origin": "DEN",
+   "destination": "LAX",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 50,
+   "source": "LosAngelesAirports dated board mirror complete recorded day Dec 29 2026 DL2148 DEN-LAX sched arrival 13:59 arrival difference 50 min https://www.losangelesairports.net/lax/airlines/delta-air-lines/arrivals/2026-12-29"
+  },
+  {
+   "region": "US",
    "flight": "UA433",
    "origin": "LAX",
    "destination": "SFO",
@@ -2069,6 +3169,66 @@
    "status": "delayed",
    "delayMinutes": 49,
    "source": "Airportia UA8265 codeshare page: Air Canada operated AC601 Dec 29 2026 left 1h37 late landed YYZ 07:38 49 min late https://www.airportia.com/flights/ua8265/halifax/toronto/"
+  },
+  {
+   "region": "US",
+   "flight": "AA3073",
+   "origin": "LAX",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 47,
+   "source": "SanFranciscoAirports dated board mirror complete recorded day Dec 29 2026 AA3073 LAX-SFO sched arrival 08:35 arrival difference 47 min https://www.sanfranciscoairports.net/sfo/airlines/american-airlines/arrivals/2026-12-29"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD409",
+   "origin": "YEG",
+   "destination": "YYZ",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 46,
+   "source": "Estimate Airportia PD409 Edmonton-Toronto as of 22:47 local Dec 29 2026 left 01:38, 1h13 late, due Toronto 06:02, 46 minutes late https://www.airportia.com/flights/pd409/edmonton/toronto/"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD365",
+   "origin": "YYZ",
+   "destination": "YYC",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 46,
+   "source": "Airportia Porter arrivals updated 30 Dec 2026, PD365 Toronto-Calgary Dec 29 scheduled arrival 23:30, arrival 00:16, Landed Late https://www.airportia.com/airlines/porter-airlines/arrivals/"
+  },
+  {
+   "region": "US",
+   "flight": "WN2355",
+   "origin": "LAS",
+   "destination": "LAX",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 46,
+   "source": "LosAngelesAirports dated board mirror complete recorded day Dec 29 2026 WN2355 LAS-LAX sched arrival 17:10 arrival difference 46 min https://www.losangelesairports.net/lax/airlines/southwest-airlines/arrivals/2026-12-29"
+  },
+  {
+   "region": "US",
+   "flight": "WN661",
+   "origin": "LAX",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 46,
+   "source": "SanFranciscoAirports dated board mirror complete recorded day Dec 29 2026 WN661 LAX-SFO sched arrival 17:10 arrival difference 46 min https://www.sanfranciscoairports.net/sfo/airlines/southwest-airlines/arrivals/2026-12-29"
+  },
+  {
+   "region": "US",
+   "flight": "AS1780",
+   "origin": "SEA",
+   "destination": "SFO",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 46,
+   "source": "SanFranciscoAirports dated board mirror complete recorded day Dec 29 2026 AS1780 SEA-SFO sched arrival 20:33 arrival difference 46 min https://www.sanfranciscoairports.net/sfo/airlines/alaska-airlines/arrivals/2026-12-29"
   },
   {
    "region": "Canada",
@@ -2099,6 +3259,26 @@
    "status": "delayed",
    "delayMinutes": 45,
    "source": "Airportia Air Canada Rouge arrivals RV1676 YYZ-MCO Dec 29 sched arrival 19:53 arrival shown 20:38 Delayed https://www.airportia.com/airlines/air-canada-rouge/arrivals/"
+  },
+  {
+   "region": "US",
+   "flight": "B61320",
+   "origin": "ATL",
+   "destination": "JFK",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 45,
+   "source": "newyorkairports.net JetBlue JFK arrivals board 2026-12-29 https://www.newyorkairports.net/jfk/airlines/jetblue-airways/arrivals/2026-12-29 B61320 ex ATL landed JFK 23:44 arrival Difference 45 min"
+  },
+  {
+   "region": "US",
+   "flight": "AS1300",
+   "origin": "SEA",
+   "destination": "LAX",
+   "date": "2026-12-29",
+   "status": "delayed",
+   "delayMinutes": 45,
+   "source": "LosAngelesAirports dated board mirror complete recorded day Dec 29 2026 AS1300 SEA-LAX sched arrival 23:59 arrival difference 45 min https://www.losangelesairports.net/lax/airlines/alaska-airlines/arrivals/2026-12-29"
   },
   {
    "region": "US",
