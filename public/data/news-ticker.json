@@ -1,50 +1,50 @@
 {
+ "updatedAt": "2026-12-31T13:06:27-05:00",
  "items": [
   {
-   "expiresAt": "2026-12-31T18:59:00-05:00",
-   "headline": "Canadian flights rerouting around Cuba until 6:59 p.m. ET today",
-   "id": "canada-cuba-reroute-dec31-passb",
-   "observedAt": "2026-12-28T15:07:00-05:00",
-   "source": "Global Affairs Canada travel.gc.ca Cuba advice updated Dec 28 2026; Dec 30 2026 report naming Transport Canada reroute advice",
-   "sourceUrl": "https://travel.gc.ca/destinations/cuba",
-   "text": "Transport Canada advised Canadian operators to avoid Cuban airspace until December 31 at 6:59 p.m. Eastern, and Air Canada, WestJet, Sunwing, Air Transat, Flair and Porter reported adjustments or possible disruptions on routes near Cuba, so some Caribbean and Latin American flights may take longer. Canada also rates Cuba avoid all travel, so check your flight status before leaving for the airport."
-  },
-  {
-   "expiresAt": "2026-12-31T20:40:00-05:00",
-   "headline": "Eastern Cuba closed to US operators until 2 p.m. ET January 1",
-   "id": "cuba-faa-eastern-dec31-passb",
-   "observedAt": "2026-12-30T11:07:00-05:00",
-   "source": "FAA NOTAM A0064/26, created Dec 30 2026 16:07 UTC, read Dec 31 2026",
-   "sourceUrl": "https://www.faa.gov/air_traffic/publications/us_restrictions/KICZ_NOTAM_A0064_26_CUBA.pdf",
-   "text": "FAA NOTAM A0064/26 prohibits US air carriers and commercial operators, FAA certificate holders and operators of US registered civil aircraft, with stated foreign carrier exceptions, from operating at all altitudes in a defined area of eastern Cuba. The prohibition runs until 2:00 p.m. ET on January 1, and Havana is outside the defined area. Check your airline."
-  },
-  {
-   "expiresAt": "2026-12-31T20:40:00-05:00",
-   "headline": "American and Southwest Cuba flights cancelled through January 1",
-   "id": "cuba-american-southwest-dec31-passb",
-   "observedAt": "2026-12-31T07:12:00-05:00",
-   "source": "Southwest Airlines travel advisory, read live Dec 31 2026 morning; American travel alert current Dec 29 2026",
+   "id": "southwest-socal-waiver-jan1-dec31-midday",
+   "headline": "Southwest weather waiver: Southern California, January 1",
+   "text": "Southwest says scheduled service may be disrupted on Friday, January 1, 2027 at Burbank, Long Beach, Los Angeles, Ontario, Orange County, San Diego and Santa Barbara. Affected customers may rebook or travel standby within 14 days of the original travel date between the original city pairs without paying a change in airfare, or may be eligible for a refund if Southwest cancels or significantly delays the flight and they choose to cancel.",
+   "source": "Southwest Airlines travel advisories, read Dec 31 2026 midday",
    "sourceUrl": "https://www.southwest.com/travel-advisory/",
-   "text": "Southwest says all its flights to and from Havana have been cancelled for December 28, 2026 to January 1, 2027, with rebooking or refund options for affected customers, and its promised December 31 update had not posted as of this morning. American has a Cuban airspace closure travel alert for travel December 28 to January 1, with changes to be booked by January 1."
+   "observedAt": "2026-12-31T12:58:00-05:00",
+   "expiresAt": "2026-12-31T20:40:00-05:00"
   },
   {
-   "expiresAt": "2026-12-31T20:40:00-05:00",
+   "id": "canada-cuba-reroute-dec31-midday",
+   "headline": "Canadian flights rerouting around Cuba until 6:59 p.m. ET today",
+   "text": "Canadian operators are recommended not to enter the Havana flight information region under NOTAM H8300/26, listed until 6:59 p.m. ET today, so Caribbean and Latin American flights routing around Cuba may take longer. Canada also rates Cuba avoid all travel, so check your flight status before leaving for the airport.",
+   "source": "Global Affairs Canada Cuba advice updated Dec 28 2026; NOTAM H8300/26 end in dated Dec 30-31 reporting, rechecked Dec 31 midday",
+   "sourceUrl": "https://travel.gc.ca/destinations/cuba",
+   "observedAt": "2026-12-31T12:58:00-05:00",
+   "expiresAt": "2026-12-31T18:59:00-05:00"
+  },
+  {
+   "id": "cuba-faa-eastern-dec31-midday",
+   "headline": "Eastern Cuba closed to US operators until 2 p.m. ET January 1",
+   "text": "FAA NOTAM A0064/26 prohibits US air carriers and commercial operators, FAA certificate holders and operators of US registered civil aircraft, with stated foreign carrier exceptions, from operating at all altitudes in a defined area of eastern Cuba until 2:00 p.m. ET on January 1. Havana is outside the defined area. Check your airline.",
+   "source": "FAA NOTAM A0064/26, created Dec 30 2026, rechecked Dec 31 2026 midday",
+   "sourceUrl": "https://www.faa.gov/air_traffic/publications/us_restrictions/KICZ_NOTAM_A0064_26_CUBA.pdf",
+   "observedAt": "2026-12-31T12:59:00-05:00",
+   "expiresAt": "2026-12-31T20:40:00-05:00"
+  },
+  {
+   "id": "cuba-american-southwest-dec31-midday",
+   "headline": "American and Southwest Cuba flights cancelled through January 1",
+   "text": "Southwest says all its flights to and from Havana have been cancelled for December 28, 2026 to January 1, 2027, with rebooking or refund options, and its promised December 31 update had not posted as of midday. American has a Cuban airspace closure alert for tickets bought by December 27 and scheduled travel December 28 to January 1, with changes to be booked by January 1 and new travel by January 15.",
+   "source": "Southwest travel advisory read Dec 31 2026 midday; American travel alert current Dec 29 2026",
+   "sourceUrl": "https://www.southwest.com/travel-advisory/",
+   "observedAt": "2026-12-31T12:58:00-05:00",
+   "expiresAt": "2026-12-31T20:40:00-05:00"
+  },
+  {
+   "id": "easyjet-portugal-strike-dec31-midday",
    "headline": "easyJet Portugal strike runs to January 3, 280 flights cancelled",
-   "id": "easyjet-portugal-strike-dec31-passb",
-   "observedAt": "2026-12-31T00:01:00-05:00",
-   "source": "Qatar Civil Aviation Authority aviation news Dec 31 2026 crediting aviation24.be; strike tracker update Dec 31 2026 05:01 UTC",
-   "sourceUrl": "https://caa.gov.qa/en/news/easyjet-cancels-280-flights-portuguese-cabin-crew-begin-five-day-strike",
-   "text": "easyJet cabin crew based in Portugal began a five-day strike on December 30, 2026, running until January 3, 2027, and the airline has pre-emptively cancelled 280 flights while expecting to operate 61 percent of its approximately 710 originally scheduled services to and from Portugal. Minimum services cover 118 flights from Lisbon and Porto, so check your booking before travelling to the airport."
-  },
-  {
-   "expiresAt": "2026-12-31T13:12:42-05:00",
-   "headline": "No FAA ground stops listed this morning, flow programs active",
-   "id": "faa-nas-no-ground-stops-dec31-passb",
-   "observedAt": "2026-12-31T07:12:42-05:00",
-   "source": "FAA NAS airport status feed, updated Dec 31 2026 12:12 UTC",
-   "sourceUrl": "https://nasstatus.faa.gov/api/airport-status-information",
-   "text": "The FAA airport status feed updated 7:12 a.m. ET today listed no ground stops, no ground delay programs and no arrival or departure delay entries, only two airspace flow programs for airspace volume averaging 22 minutes and 1 hour 7 minutes, plus general aviation closure notices. Conditions can change during the day, so check your flight status before leaving."
+   "text": "easyJet cabin crew based in Portugal are on strike December 30, 2026 to January 3, 2027. The airline pre-cancelled 280 flights to and from Portugal and expects to operate about 61 percent of roughly 710 scheduled services, with minimum services covering 118 flights. No official cancellation list had been published as of December 31, so check your booking.",
+   "source": "Dec 31 2026 updated reporting citing easyJet to Lusa and DGERT minimum services order",
+   "sourceUrl": "https://portugalunboxed.com/2026/12/20/christmas-new-year-airline-strikes-portugal-2026/",
+   "observedAt": "2026-12-31T12:59:00-05:00",
+   "expiresAt": "2026-12-31T20:40:00-05:00"
   }
- ],
- "updatedAt": "2026-12-31T07:20:27-05:00"
+ ]
 }
