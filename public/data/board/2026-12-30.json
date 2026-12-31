@@ -3,20 +3,20 @@
  "label": "Delayed and cancelled flights tracked daily",
  "stats": {
   "Europe": {
-   "delayed": 2,
-   "cancelled": 3
+   "delayed": 9,
+   "cancelled": 10
   },
   "UK": {
-   "delayed": 4,
+   "delayed": 6,
    "cancelled": 1
   },
   "Canada": {
-   "delayed": 33,
-   "cancelled": 11
+   "delayed": 53,
+   "cancelled": 13
   },
   "US": {
-   "delayed": 30,
-   "cancelled": 47
+   "delayed": 110,
+   "cancelled": 49
   }
  },
  "flights": [
@@ -29,6 +29,16 @@
    "status": "cancelled",
    "delayMinutes": null,
    "source": "Airportia PAL arrivals updated 30 Dec 2026 17:59 GMT; scheduled arrival 12:02; Cancelled; https://www.airportia.com/airlines/pal-airlines/arrivals/"
+  },
+  {
+   "region": "Canada",
+   "flight": "PB7708",
+   "origin": "YHZ",
+   "destination": "YYR",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Halifax Stanfield official departures retrieved Dec 30 2026 21:40 showing 7708 Goose Bay 20:35 CANCELLED plus Airportia PAL PB7708 cancelled; https://halifaxstanfield.ca/flights/departures/ https://www.airportia.com/airlines/pal-airlines/arrivals/"
   },
   {
    "region": "Canada",
@@ -102,6 +112,16 @@
   },
   {
    "region": "Canada",
+   "flight": "AC598",
+   "origin": "YVR",
+   "destination": "SNA",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia AC598 Dec 30 2026 cancelled plus PulseFlight YVR departures and John Wayne arrivals Dec 30 cancelled; https://www.airportia.com/flights/ac598/vancouver/santa-ana/ https://pulseflight.co.uk/airport/YVR/departures/ https://www.losangelesairports.net/john-wayne/airlines/air-canada/arrivals/2026-12-30"
+  },
+  {
+   "region": "Canada",
    "flight": "QK8376",
    "origin": "YVR",
    "destination": "YCG",
@@ -132,6 +152,46 @@
   },
   {
    "region": "Europe",
+   "flight": "QR8212",
+   "origin": "AMS",
+   "destination": "DOH",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "JJ8115",
+   "origin": "BCN",
+   "destination": "GRU",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "DX1701",
+   "origin": "FCO",
+   "destination": "AOI",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "X51048",
+   "origin": "FCO",
+   "destination": "MAD",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
    "flight": "U28512",
    "origin": "LIS",
    "destination": "LGW",
@@ -152,6 +212,16 @@
   },
   {
    "region": "Europe",
+   "flight": "LA705",
+   "origin": "MAD",
+   "destination": "SCL",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
    "flight": "UX51",
    "origin": "MAD",
    "destination": "HAV",
@@ -159,6 +229,26 @@
    "status": "cancelled",
    "delayMinutes": null,
    "source": "Air Europa announcements updated 30 Dec 2026: UX051 Madrid-Havana cancelled 30 and 31 Dec 2026; Airportia sched 15:05-20:05 cancelled https://www.aireuropa.com/il/en/aea/press-releases/anuncios.html https://www.airportia.com/flights/ux51/madrid/havana/"
+  },
+  {
+   "region": "Europe",
+   "flight": "X51047",
+   "origin": "MAD",
+   "destination": "FCO",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "AF1415",
+   "origin": "ZRH",
+   "destination": "CDG",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia Dec 30 2026 06:30 ZRH-CDG cancelled; rewards.flights independently confirms AF1415 on 30 Dec 2026 canceled; codeshares AM5842 and SK9904 deduped to operating AF1415 https://www.airportia.com/flights/af1415/zurich/paris/ https://rewards.flights/flights/af1415"
   },
   {
    "region": "UK",
@@ -219,6 +309,16 @@
    "status": "cancelled",
    "delayMinutes": null,
    "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "UA1130",
+   "origin": "IAH",
+   "destination": "SAL",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Official Houston Airports IAH flight status board snapshot evening Dec 30 2026, scheduled departure 19:50 CT, status Canceled https://www.fly2houston.com/iah/flights/?scheduledDate=2026-12-17&codeShareFlightNumber=UA754&viaAirport=RDU&arrivalAirport=IAH&departureAirport=RDU&arrival=true&scope=arrivals"
   },
   {
    "region": "US",
@@ -299,6 +399,16 @@
    "status": "cancelled",
    "delayMinutes": null,
    "source": "https://www.airportia.com/flights/aa1319/miami/camaguey/"
+  },
+  {
+   "region": "US",
+   "flight": "AA1491",
+   "origin": "MIA",
+   "destination": "HOG",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia route and flight pages Dec 30 2026, scheduled MIA departure 12:18 ET, shown Cancelled; corroborated by Dec 30 reports American cancelled all Cuba flights through Jan 1 2027 and Miami airport commercial Miami-Cuba flights cancelled through Jan 1 https://www.airportia.com/flights/aa1491/miami/holguin/ and https://www.airportia.com/route/miami-holguin-flights-mia-hog/"
   },
   {
    "region": "US",
@@ -671,6 +781,46 @@
    "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 midday update (arrival delay 45+ min)"
   },
   {
+   "region": "US",
+   "flight": "UA1855",
+   "origin": "LAX",
+   "destination": "EWR",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 224,
+   "source": "Airportia United arrivals updated 31 Dec 2026 01:45 GMT Dec 30 scheduled arrival 20:43 arrival 00:27 Estimate https://www.airportia.com/airlines/united-airlines/arrivals/"
+  },
+  {
+   "region": "US",
+   "flight": "AA2026",
+   "origin": "MIA",
+   "destination": "JFK",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 216,
+   "source": "American arrivals at JFK board Dec 30 2026, scheduled arrival 19:05 ET, status In flight, arrival difference shown; Estimate (in flight at snapshot) https://www.newyorkairports.net/jfk/airlines/american-airlines/arrivals/2026-12-30"
+  },
+  {
+   "region": "US",
+   "flight": "AA2317",
+   "origin": "ORD",
+   "destination": "SFO",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 200,
+   "source": "American arrivals at SFO board Dec 30 2026, scheduled arrival 18:40 PT, status In flight, arrival difference shown; Estimate (in flight at snapshot) https://www.sanfranciscoairports.net/sfo/airlines/american-airlines/arrivals/2026-12-30"
+  },
+  {
+   "region": "US",
+   "flight": "AS776",
+   "origin": "SFO",
+   "destination": "LAS",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 200,
+   "source": "PulseFlight LAS arrivals Dec 30 2026 scheduled arrival 16:43 delayed 20:03 Estimate https://pulseflight.co.uk/airport/LAS/arrivals/"
+  },
+  {
    "region": "Europe",
    "flight": "HV6115",
    "origin": "AMS",
@@ -691,6 +841,16 @@
    "source": "PulseFlight SFO arrivals Dec 30 2026 scheduled 09:34; delayed to 12:45; Estimate; https://pulseflight.co.uk/airport/SFO/arrivals/"
   },
   {
+   "region": "US",
+   "flight": "AA1253",
+   "origin": "ORD",
+   "destination": "SFO",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 186,
+   "source": "American arrivals at SFO board Dec 30 2026, scheduled arrival 15:08 PT, status In flight, arrival difference shown; Estimate (in flight at snapshot) https://www.sanfranciscoairports.net/sfo/airlines/american-airlines/arrivals/2026-12-30"
+  },
+  {
    "region": "Canada",
    "flight": "AC1312",
    "origin": "YQB",
@@ -702,6 +862,16 @@
   },
   {
    "region": "Canada",
+   "flight": "RV2132",
+   "origin": "YVR",
+   "destination": "PVR",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 184,
+   "source": "Airportia Air Canada Rouge arrivals updated 30 Dec 2026 23:13 GMT; Estimate scheduled arrival 16:10 arrival 19:14; https://www.airportia.com/airlines/air-canada-rouge/arrivals/"
+  },
+  {
+   "region": "Canada",
    "flight": "PB7678",
    "origin": "YHZ",
    "destination": "YYT",
@@ -709,6 +879,16 @@
    "status": "delayed",
    "delayMinutes": 180,
    "source": "Airportia PAL arrivals updated 30 Dec 2026 17:59 GMT; Estimate; lower-bound 180 because source says Delayed >3h; scheduled arrival 19:07; https://www.airportia.com/airlines/pal-airlines/arrivals/"
+  },
+  {
+   "region": "Canada",
+   "flight": "PB7685",
+   "origin": "YHZ",
+   "destination": "YOW",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 180,
+   "source": "Airportia PB7685 Dec 30 2026 Delayed >3h expected leave 10:35 vs 07:15 scheduled arrival 08:38; Estimate lower-bound 180; https://www.airportia.com/flights/pb7685/halifax/ottawa/"
   },
   {
    "region": "Canada",
@@ -732,6 +912,26 @@
   },
   {
    "region": "Canada",
+   "flight": "PD137",
+   "origin": "YYZ",
+   "destination": "YHU",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 180,
+   "source": "Airportia Porter arrivals updated 31 Dec 2026 01:43 GMT; Estimate lower-bound 180 Delayed >3h scheduled arrival 20:55; https://www.airportia.com/airlines/porter-airlines/arrivals/"
+  },
+  {
+   "region": "Europe",
+   "flight": "U22776",
+   "origin": "CDG",
+   "destination": "BRS",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 180,
+   "source": "Airportia Dec 30 2026: scheduled dep 20:25 arr 20:45, status Delayed >3h, expected departure about 3h35 late; 180 is a lower-bound estimate following the midday file convention https://www.airportia.com/flights/u22776/paris/bristol/"
+  },
+  {
+   "region": "Canada",
    "flight": "F82634",
    "origin": "YYZ",
    "destination": "PUJ",
@@ -749,6 +949,36 @@
    "status": "delayed",
    "delayMinutes": 175,
    "source": "Airportia Flair arrivals updated 30 Dec 2026 17:59 GMT; Estimate arrival 10:45 vs scheduled 07:50; https://www.airportia.com/airlines/flair-airlines/arrivals/"
+  },
+  {
+   "region": "US",
+   "flight": "AA1936",
+   "origin": "ORD",
+   "destination": "EWR",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 175,
+   "source": "American arrivals at EWR board Dec 30 2026, scheduled arrival 16:34 ET, status Landed, arrival difference shown https://www.newyorkairports.net/newark/airlines/american-airlines/arrivals/2026-12-30"
+  },
+  {
+   "region": "US",
+   "flight": "AS8",
+   "origin": "SFO",
+   "destination": "DCA",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 170,
+   "source": "AirNav Radar AS8 Dec 30 2026 departed SFO 13:02 PST expected DCA 20:46 EST 170 min late Estimate scheduled arrival 17:56 EST https://www.airnavradar.com/data/flights/AS8"
+  },
+  {
+   "region": "US",
+   "flight": "DL1356",
+   "origin": "SEA",
+   "destination": "SFO",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 166,
+   "source": "sanfranciscoairports.net Delta arrivals SFO Dec 30 2026 scheduled arrival 09:46 landed Difference 166 https://www.sanfranciscoairports.net/sfo/airlines/delta-air-lines/arrivals/2026-12-30"
   },
   {
    "region": "Canada",
@@ -771,6 +1001,16 @@
    "source": "https://www.sanfranciscoairports.net/sfo/airlines/alaska-airlines/arrivals"
   },
   {
+   "region": "US",
+   "flight": "UA611",
+   "origin": "SFO",
+   "destination": "LAS",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 160,
+   "source": "PulseFlight LAS arrivals Dec 30 2026 scheduled arrival 12:27 delayed 15:07; separate leg from midday UA611 PDX-SFO cancelled https://pulseflight.co.uk/airport/LAS/arrivals/"
+  },
+  {
    "region": "UK",
    "flight": "W95421",
    "origin": "LTN",
@@ -779,6 +1019,16 @@
    "status": "delayed",
    "delayMinutes": 156,
    "source": "DEPARTURE-ONLY flagged, exact arrival minutes unverified: PulseFlight Luton board 30 Dec 2026 updated 17:35 UK sched dep 15:05 updated 17:41 boarding = 156 min departure delay; Airportia Wizz Air UK arrivals updated 30 Dec 17:33 GMT sched arrival 19:40 Delayed >2h https://pulseflight.co.uk/airport/LTN/departures/ https://www.airportia.com/airlines/wizz-air-uk/arrivals/"
+  },
+  {
+   "region": "US",
+   "flight": "UA2664",
+   "origin": "SFO",
+   "destination": "LAS",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 146,
+   "source": "PulseFlight LAS arrivals Dec 30 2026 scheduled arrival 17:23 delayed 19:49 Estimate https://pulseflight.co.uk/airport/LAS/arrivals/"
   },
   {
    "region": "Europe",
@@ -812,6 +1062,76 @@
   },
   {
    "region": "Canada",
+   "flight": "WS2960",
+   "origin": "YUL",
+   "destination": "CUN",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 144,
+   "source": "Airportia WestJet arrivals updated 31 Dec 2026 01:43 GMT; Estimate scheduled arrival 20:40 arrival 23:04; https://www.airportia.com/airlines/westjet/arrivals/"
+  },
+  {
+   "region": "Europe",
+   "flight": "AF756",
+   "origin": "CDG",
+   "destination": "BZV",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 143,
+   "source": "Airportia Dec 30 2026: left CDG 12:24, due Brazzaville 21:18, 2h23 late (estimate) https://www.airportia.com/flights/af756/paris/brazzaville/"
+  },
+  {
+   "region": "US",
+   "flight": "AA1936",
+   "origin": "EWR",
+   "destination": "ORD",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 137,
+   "source": "American arrivals at ORD board Dec 30 2026, scheduled arrival 19:34 CT, status In flight, arrival difference shown; Estimate (in flight at snapshot) https://www.chicagoairports.net/ohare/airlines/american-airlines/arrivals/2026-12-30"
+  },
+  {
+   "region": "Europe",
+   "flight": "FR2989",
+   "origin": "CPH",
+   "destination": "BGY",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 135,
+   "source": "Airportia Dec 30 2026: scheduled dep CPH 16:35 arr BGY 18:45, left 2h22 late, landed 20:59, 2h15 late https://www.airportia.com/flights/fr2989/copenhagen/bergamo/"
+  },
+  {
+   "region": "US",
+   "flight": "AS539",
+   "origin": "SEA",
+   "destination": "LAS",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 134,
+   "source": "PulseFlight LAS arrivals Dec 30 2026 scheduled arrival 15:09 delayed 17:23 https://pulseflight.co.uk/airport/LAS/arrivals/"
+  },
+  {
+   "region": "US",
+   "flight": "WN2279",
+   "origin": "LAX",
+   "destination": "SFO",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 132,
+   "source": "sanfranciscoairports.net Southwest arrivals SFO Dec 30 2026 scheduled arrival 11:15 landed Difference 132; separate leg from midday WN2279 LAS-LAX https://www.sanfranciscoairports.net/sfo/airlines/southwest-airlines/arrivals/2026-12-30"
+  },
+  {
+   "region": "US",
+   "flight": "WN2355",
+   "origin": "SEA",
+   "destination": "LAS",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 127,
+   "source": "PulseFlight LAS arrivals Dec 30 2026 scheduled arrival 15:20 delayed 17:27; separate leg from WN2355 LAS-LAX https://pulseflight.co.uk/airport/LAS/arrivals/"
+  },
+  {
+   "region": "Canada",
    "flight": "AC312",
    "origin": "YVR",
    "destination": "YUL",
@@ -822,6 +1142,26 @@
   },
   {
    "region": "US",
+   "flight": "AA1802",
+   "origin": "DFW",
+   "destination": "EWR",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 125,
+   "source": "American arrivals at EWR board Dec 30 2026, scheduled arrival 19:10 ET, status In flight, arrival difference shown; Estimate (in flight at snapshot) https://www.newyorkairports.net/newark/airlines/american-airlines/arrivals/2026-12-30"
+  },
+  {
+   "region": "US",
+   "flight": "DL2074",
+   "origin": "MSP",
+   "destination": "SFO",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 125,
+   "source": "Delta arrivals at SFO board Dec 30 2026, scheduled arrival 13:35 PT, status In flight, arrival difference shown; Estimate (in flight at snapshot) https://www.sanfranciscoairports.net/sfo/airlines/delta-air-lines/arrivals/2026-12-30"
+  },
+  {
+   "region": "US",
    "flight": "WN4212",
    "origin": "PHX",
    "destination": "SFO",
@@ -829,6 +1169,26 @@
    "status": "delayed",
    "delayMinutes": 122,
    "source": "https://www.sanfranciscoairports.net/sfo/airlines/southwest-airlines/arrivals/2026-12-30"
+  },
+  {
+   "region": "US",
+   "flight": "AS655",
+   "origin": "SEA",
+   "destination": "SFO",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 122,
+   "source": "sanfranciscoairports.net Alaska arrivals SFO Dec 30 2026 scheduled arrival 14:05 landed Difference 122 https://www.sanfranciscoairports.net/sfo/airlines/alaska-airlines/arrivals/2026-12-30"
+  },
+  {
+   "region": "US",
+   "flight": "DL1421",
+   "origin": "SFO",
+   "destination": "LAX",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 122,
+   "source": "losangelesairports.net Delta arrivals LAX Dec 30 2026 scheduled arrival 11:29 landed Difference 122; separate leg from DL1421 LAX-SFO https://www.losangelesairports.net/lax/airlines/delta-air-lines/arrivals/2026-12-30"
   },
   {
    "region": "Canada",
@@ -842,6 +1202,16 @@
   },
   {
    "region": "Canada",
+   "flight": "PB7778",
+   "origin": "YOW",
+   "destination": "YUL",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 120,
+   "source": "Airportia PAL arrivals updated 31 Dec 2026 01:43 GMT; Estimate lower-bound 120 Delayed >2h scheduled arrival 20:53; https://www.airportia.com/airlines/pal-airlines/arrivals/"
+  },
+  {
+   "region": "Canada",
    "flight": "PB7769",
    "origin": "YUL",
    "destination": "YOW",
@@ -849,6 +1219,36 @@
    "status": "delayed",
    "delayMinutes": 120,
    "source": "Airportia PAL arrivals updated 30 Dec 2026 17:59 GMT; Estimate; lower-bound 120 because source says Delayed >2h; scheduled arrival 14:12; also shown as AC7769; https://www.airportia.com/airlines/pal-airlines/arrivals/"
+  },
+  {
+   "region": "Canada",
+   "flight": "PB7777",
+   "origin": "YUL",
+   "destination": "YOW",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 120,
+   "source": "Airportia PAL arrivals updated 31 Dec 2026 01:43 GMT; Estimate lower-bound 120 Delayed >2h scheduled arrival 22:32; https://www.airportia.com/airlines/pal-airlines/arrivals/"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC218",
+   "origin": "YVR",
+   "destination": "YYC",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 120,
+   "source": "Airportia Air Canada arrivals updated 31 Dec 2026 01:43 GMT; Estimate lower-bound 120 Delayed >2h scheduled arrival 19:59; https://www.airportia.com/airlines/air-canada/arrivals/"
+  },
+  {
+   "region": "US",
+   "flight": "WN873",
+   "origin": "PHX",
+   "destination": "SAN",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 120,
+   "source": "Airportia Southwest arrivals updated 31 Dec 2026 01:43 GMT scheduled arrival 17:50 Delayed >2h lower-bound 120 Estimate https://www.airportia.com/airlines/southwest-airlines/arrivals/"
   },
   {
    "region": "Canada",
@@ -871,6 +1271,16 @@
    "source": "Airportia Dec 30 2026 landed 02:47; 1h58 late; https://www.airportia.com/flights/f8807/calgary/vancouver/"
   },
   {
+   "region": "US",
+   "flight": "UA5668",
+   "origin": "LAX",
+   "destination": "LAS",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 118,
+   "source": "PulseFlight LAS arrivals Dec 30 2026 scheduled arrival 15:59 delayed 17:57 Estimate https://pulseflight.co.uk/airport/LAS/arrivals/"
+  },
+  {
    "region": "Canada",
    "flight": "PD765",
    "origin": "YYZ",
@@ -882,6 +1292,26 @@
   },
   {
    "region": "US",
+   "flight": "DL1421",
+   "origin": "LAX",
+   "destination": "SFO",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 117,
+   "source": "sanfranciscoairports.net Delta arrivals SFO Dec 30 2026 scheduled arrival 09:08 landed Difference 117 https://www.sanfranciscoairports.net/sfo/airlines/delta-air-lines/arrivals/2026-12-30"
+  },
+  {
+   "region": "US",
+   "flight": "AA2327",
+   "origin": "ORD",
+   "destination": "SFO",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 116,
+   "source": "American arrivals at SFO board Dec 30 2026, scheduled arrival 09:49 PT, status Landed, arrival difference shown https://www.sanfranciscoairports.net/sfo/airlines/american-airlines/arrivals/2026-12-30"
+  },
+  {
+   "region": "US",
    "flight": "AA3073",
    "origin": "LAX",
    "destination": "SFO",
@@ -889,6 +1319,26 @@
    "status": "delayed",
    "delayMinutes": 113,
    "source": "https://www.sanfranciscoairports.net/sfo/airlines/american-airlines/arrivals"
+  },
+  {
+   "region": "US",
+   "flight": "AA3002",
+   "origin": "LGA",
+   "destination": "ORD",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 112,
+   "source": "American arrivals at ORD board Dec 30 2026, scheduled arrival 11:00 CT, status Landed, arrival difference shown https://www.chicagoairports.net/ohare/airlines/american-airlines/arrivals/2026-12-30"
+  },
+  {
+   "region": "Canada",
+   "flight": "F82854",
+   "origin": "YVR",
+   "destination": "GDL",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 108,
+   "source": "Airportia Flair arrivals updated 31 Dec 2026 01:43 GMT; Estimate scheduled arrival 19:45 arrival 21:33; https://www.airportia.com/airlines/flair-airlines/arrivals/"
   },
   {
    "region": "US",
@@ -911,6 +1361,26 @@
    "source": "Los Angeles airports Air Canada arrivals Dec 30 2026; scheduled 11:40; difference 107 min; Estimate; https://www.losangelesairports.net/lax/airlines/air-canada/arrivals"
   },
   {
+   "region": "US",
+   "flight": "DL672",
+   "origin": "ATL",
+   "destination": "SFO",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 107,
+   "source": "Delta arrivals at SFO board Dec 30 2026, scheduled arrival 12:47 PT, status In flight, arrival difference shown; Estimate (in flight at snapshot) https://www.sanfranciscoairports.net/sfo/airlines/delta-air-lines/arrivals/2026-12-30"
+  },
+  {
+   "region": "US",
+   "flight": "AA2035",
+   "origin": "MCO",
+   "destination": "ORD",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 107,
+   "source": "American arrivals at ORD board Dec 30 2026, scheduled arrival 20:33 CT, status In flight, arrival difference shown; Estimate (in flight at snapshot) https://www.chicagoairports.net/ohare/airlines/american-airlines/arrivals/2026-12-30"
+  },
+  {
    "region": "UK",
    "flight": "BA380",
    "origin": "LHR",
@@ -919,6 +1389,46 @@
    "status": "delayed",
    "delayMinutes": 106,
    "source": "Speedbird diversions crawled 30 Dec 2026: BA380 LHR-TIA diverted STR, onward landed TIA 13:51; Airportia/2LNR sched arrival 12:05 = 106 min (note Speedbird label says 2h15 after planned arrival, conflicting planned time) https://speedbird.online/diversions https://www.airportia.com/route/london-tirana-flights-lhr-tia/"
+  },
+  {
+   "region": "US",
+   "flight": "UA2449",
+   "origin": "SFO",
+   "destination": "LAS",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 105,
+   "source": "PulseFlight LAS arrivals Dec 30 2026 scheduled arrival 14:12 delayed 15:57 https://pulseflight.co.uk/airport/LAS/arrivals/"
+  },
+  {
+   "region": "US",
+   "flight": "AA2917",
+   "origin": "MIA",
+   "destination": "ORD",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 102,
+   "source": "American arrivals at ORD board Dec 30 2026, scheduled arrival 21:15 CT, status In flight, arrival difference shown; Estimate (in flight at snapshot) https://www.chicagoairports.net/ohare/airlines/american-airlines/arrivals/2026-12-30"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD404",
+   "origin": "YEG",
+   "destination": "YYZ",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 101,
+   "source": "Airportia Porter arrivals updated 31 Dec 2026 01:43 GMT; Estimate scheduled arrival 20:41 arrival 22:22; https://www.airportia.com/airlines/porter-airlines/arrivals/"
+  },
+  {
+   "region": "US",
+   "flight": "UA405",
+   "origin": "DEN",
+   "destination": "LAX",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 101,
+   "source": "losangelesairports.net United arrivals LAX Dec 30 2026 scheduled arrival 11:44 landed Difference 101 https://www.losangelesairports.net/lax/airlines/united-airlines/arrivals/2026-12-30"
   },
   {
    "region": "Canada",
@@ -931,6 +1441,26 @@
    "source": "Airportia Air Canada arrivals updated 30 Dec 2026 17:59 GMT; Estimate arrival 15:03 vs scheduled 13:26; https://www.airportia.com/airlines/air-canada/arrivals/"
   },
   {
+   "region": "US",
+   "flight": "UA2390",
+   "origin": "PHX",
+   "destination": "LAX",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 95,
+   "source": "losangelesairports.net United arrivals LAX Dec 30 2026 scheduled arrival 17:47 Difference 95 Estimate; Airportia UA arrivals Dec 30 Delayed >1h https://www.losangelesairports.net/lax/airlines/united-airlines/arrivals/2026-12-30"
+  },
+  {
+   "region": "US",
+   "flight": "DL469",
+   "origin": "DTW",
+   "destination": "SFO",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 94,
+   "source": "Delta arrivals at SFO board Dec 30 2026, scheduled arrival 14:30 PT, status In flight, arrival difference shown; Estimate (in flight at snapshot) https://www.sanfranciscoairports.net/sfo/airlines/delta-air-lines/arrivals/2026-12-30"
+  },
+  {
    "region": "Canada",
    "flight": "F8106",
    "origin": "YVR",
@@ -939,6 +1469,16 @@
    "status": "delayed",
    "delayMinutes": 93,
    "source": "Airportia Flair arrivals updated 30 Dec 2026 16:31 GMT; Estimate arrival 09:03 vs scheduled 07:30; https://www.airportia.com/airlines/flair-airlines/arrivals/"
+  },
+  {
+   "region": "US",
+   "flight": "WN4367",
+   "origin": "SFO",
+   "destination": "MCI",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 93,
+   "source": "Airportia Southwest arrivals updated 31 Dec 2026 01:43 GMT scheduled arrival 19:40 arrival 21:13 Estimate https://www.airportia.com/airlines/southwest-airlines/arrivals/"
   },
   {
    "region": "US",
@@ -961,6 +1501,66 @@
    "source": "Airportia WestJet arrivals updated 30 Dec 2026 17:59 GMT; Estimate; scheduled arrival 14:00; arrival 15:30; https://www.airportia.com/airlines/westjet/arrivals/"
   },
   {
+   "region": "US",
+   "flight": "WN3847",
+   "origin": "SFO",
+   "destination": "LAX",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 90,
+   "source": "losangelesairports.net Southwest arrivals LAX Dec 30 2026 scheduled arrival 17:45 Difference 90 Estimate; Airportia WN arrivals Dec 30 en-route; PulseFlight LAX board conflicting Cancelled not used https://www.losangelesairports.net/lax/airlines/southwest-airlines/arrivals/2026-12-30"
+  },
+  {
+   "region": "US",
+   "flight": "DL2267",
+   "origin": "SFO",
+   "destination": "LAX",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 88,
+   "source": "losangelesairports.net Delta arrivals LAX Dec 30 2026 scheduled arrival 18:44 Difference 88 Estimate departed SFO 17:20 https://www.losangelesairports.net/lax/airlines/delta-air-lines/arrivals/2026-12-30"
+  },
+  {
+   "region": "US",
+   "flight": "AA2800",
+   "origin": "DFW",
+   "destination": "ORD",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 87,
+   "source": "American arrivals at ORD board Dec 30 2026, scheduled arrival 18:23 CT, status In flight, arrival difference shown; Estimate (in flight at snapshot) https://www.chicagoairports.net/ohare/airlines/american-airlines/arrivals/2026-12-30"
+  },
+  {
+   "region": "US",
+   "flight": "UA1164",
+   "origin": "SFO",
+   "destination": "LAX",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 87,
+   "source": "losangelesairports.net United arrivals LAX Dec 30 2026 scheduled arrival 11:49 landed Difference 87 https://www.losangelesairports.net/lax/airlines/united-airlines/arrivals/2026-12-30"
+  },
+  {
+   "region": "US",
+   "flight": "AA2341",
+   "origin": "MIA",
+   "destination": "JFK",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 82,
+   "source": "American arrivals at JFK board Dec 30 2026, scheduled arrival 09:59 ET, status Landed, arrival difference shown https://www.newyorkairports.net/jfk/airlines/american-airlines/arrivals/2026-12-30"
+  },
+  {
+   "region": "US",
+   "flight": "UA737",
+   "origin": "SEA",
+   "destination": "SFO",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 82,
+   "source": "sanfranciscoairports.net United arrivals SFO Dec 30 2026 scheduled arrival 15:35 landed Difference 82 https://www.sanfranciscoairports.net/sfo/airlines/united-airlines/arrivals/2026-12-30"
+  },
+  {
    "region": "UK",
    "flight": "BA121",
    "origin": "LHR",
@@ -971,6 +1571,26 @@
    "source": "ESTIMATE arrival: Plane Finder 30 Dec 2026 live BA121 arriving CVG 20:16 EST vs sched arrival 18:55 EST (Speedbird/2LNR) = 81 min https://planefinder.net/data/flight/BA121 https://speedbird.online/flight?BA121 https://2lnr.com/routes/lhr-cvg"
   },
   {
+   "region": "US",
+   "flight": "AA408",
+   "origin": "DFW",
+   "destination": "SFO",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 81,
+   "source": "American arrivals at SFO board Dec 30 2026, scheduled arrival 15:10 PT, status Landed, arrival difference shown https://www.sanfranciscoairports.net/sfo/airlines/american-airlines/arrivals/2026-12-30"
+  },
+  {
+   "region": "Canada",
+   "flight": "F8652",
+   "origin": "YYZ",
+   "destination": "YHZ",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 79,
+   "source": "Airportia Flair arrivals updated 31 Dec 2026 01:43 GMT; Estimate scheduled arrival 21:20 arrival 22:39; https://www.airportia.com/airlines/flair-airlines/arrivals/"
+  },
+  {
    "region": "Canada",
    "flight": "PD747",
    "origin": "YYZ",
@@ -979,6 +1599,16 @@
    "status": "delayed",
    "delayMinutes": 77,
    "source": "Airportia Porter arrivals updated 30 Dec 2026 17:59 GMT; Estimate; scheduled arrival 13:22; arrival 14:39; https://www.airportia.com/airlines/porter-airlines/arrivals/"
+  },
+  {
+   "region": "US",
+   "flight": "AS1497",
+   "origin": "SFO",
+   "destination": "LAX",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 77,
+   "source": "losangelesairports.net Alaska arrivals LAX Dec 30 2026 scheduled arrival 14:52 landed Difference 77 https://www.losangelesairports.net/lax/airlines/alaska-airlines/arrivals/2026-12-30"
   },
   {
    "region": "Canada",
@@ -992,6 +1622,26 @@
   },
   {
    "region": "US",
+   "flight": "AA1461",
+   "origin": "CLT",
+   "destination": "EWR",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 76,
+   "source": "American arrivals at EWR board Dec 30 2026, scheduled arrival 20:29 ET, status In flight, arrival difference shown; Estimate (in flight at snapshot) https://www.newyorkairports.net/newark/airlines/american-airlines/arrivals/2026-12-30"
+  },
+  {
+   "region": "US",
+   "flight": "UA1013",
+   "origin": "DEN",
+   "destination": "LAX",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 76,
+   "source": "losangelesairports.net United arrivals LAX Dec 30 2026 scheduled arrival 13:10 landed Difference 76 https://www.losangelesairports.net/lax/airlines/united-airlines/arrivals/2026-12-30"
+  },
+  {
+   "region": "US",
    "flight": "AS331",
    "origin": "LAX",
    "destination": "SFO",
@@ -999,6 +1649,116 @@
    "status": "delayed",
    "delayMinutes": 76,
    "source": "https://www.sanfranciscoairports.net/sfo/airlines/alaska-airlines/arrivals"
+  },
+  {
+   "region": "US",
+   "flight": "AS91",
+   "origin": "LAX",
+   "destination": "SFO",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 76,
+   "source": "sanfranciscoairports.net Alaska arrivals SFO Dec 30 2026 scheduled arrival 17:24 in flight Difference 76 Estimate https://www.sanfranciscoairports.net/sfo/airlines/alaska-airlines/arrivals/2026-12-30"
+  },
+  {
+   "region": "US",
+   "flight": "WN1461",
+   "origin": "PHX",
+   "destination": "LAS",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 76,
+   "source": "PulseFlight LAS arrivals Dec 30 2026 scheduled arrival 13:55 delayed 15:11 https://pulseflight.co.uk/airport/LAS/arrivals/"
+  },
+  {
+   "region": "US",
+   "flight": "WN2440",
+   "origin": "LAS",
+   "destination": "SFO",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 75,
+   "source": "sanfranciscoairports.net Southwest arrivals SFO Dec 30 2026 scheduled arrival 16:40 in flight Difference 75 Estimate https://www.sanfranciscoairports.net/sfo/airlines/southwest-airlines/arrivals/2026-12-30"
+  },
+  {
+   "region": "US",
+   "flight": "UA469",
+   "origin": "LAX",
+   "destination": "SFO",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 75,
+   "source": "sanfranciscoairports.net United arrivals SFO Dec 30 2026 scheduled arrival 14:33 landed Difference 75 https://www.sanfranciscoairports.net/sfo/airlines/united-airlines/arrivals/2026-12-30"
+  },
+  {
+   "region": "US",
+   "flight": "AA3330",
+   "origin": "MIA",
+   "destination": "LGA",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 75,
+   "source": "American arrivals at LGA board Dec 30 2026, scheduled arrival 19:39 ET, status In flight, arrival difference shown; Estimate (in flight at snapshot) https://www.newyorkairports.net/laguardia/airlines/american-airlines/arrivals/2026-12-30"
+  },
+  {
+   "region": "Europe",
+   "flight": "AF718",
+   "origin": "CDG",
+   "destination": "DSS",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 74,
+   "source": "Airportia Dec 30 2026: left CDG 17:56, due Dakar 22:29, 1h14 late (estimate) https://www.airportia.com/flights/af718/paris/dakar/"
+  },
+  {
+   "region": "US",
+   "flight": "AA818",
+   "origin": "PHX",
+   "destination": "LAS",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 72,
+   "source": "PulseFlight LAS arrivals Dec 30 2026 scheduled arrival 13:21 delayed 14:33 https://pulseflight.co.uk/airport/LAS/arrivals/"
+  },
+  {
+   "region": "US",
+   "flight": "WN3011",
+   "origin": "PHX",
+   "destination": "HOU",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 72,
+   "source": "Airportia Southwest arrivals updated 31 Dec 2026 01:43 GMT scheduled arrival 19:50 arrival 21:02 Estimate https://www.airportia.com/airlines/southwest-airlines/arrivals/"
+  },
+  {
+   "region": "US",
+   "flight": "WN3400",
+   "origin": "PHX",
+   "destination": "BUR",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 72,
+   "source": "losangelesairports.net Southwest arrivals Burbank Dec 30 2026 scheduled arrival 13:15 landed Difference 72 https://www.losangelesairports.net/burbank/airlines/southwest-airlines/arrivals/2026-12-30"
+  },
+  {
+   "region": "US",
+   "flight": "WN3480",
+   "origin": "SFO",
+   "destination": "LAX",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 72,
+   "source": "losangelesairports.net Southwest arrivals LAX Dec 30 2026 scheduled arrival 15:40 landed Difference 72 https://www.losangelesairports.net/lax/airlines/southwest-airlines/arrivals/2026-12-30"
+  },
+  {
+   "region": "US",
+   "flight": "AA1692",
+   "origin": "MIA",
+   "destination": "EWR",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 71,
+   "source": "American arrivals at EWR board Dec 30 2026, scheduled arrival 11:36 ET, status Landed, arrival difference shown https://www.newyorkairports.net/newark/airlines/american-airlines/arrivals/2026-12-30"
   },
   {
    "region": "US",
@@ -1061,6 +1821,66 @@
    "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 midday update (arrival delay 45+ min)"
   },
   {
+   "region": "Europe",
+   "flight": "AF24",
+   "origin": "CDG",
+   "destination": "LAX",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 69,
+   "source": "AirNav Radar Dec 30 2026: departed CDG 15:20 CET, expected LAX 17:44 PST vs scheduled 16:35, 69 min late (estimate); LAX arrivals board showed 71 min difference https://www.airnavradar.com/data/flights/AF24 https://www.losangelesairports.net/lax/airlines/air-france/arrivals/2026-12-30"
+  },
+  {
+   "region": "US",
+   "flight": "WN1670",
+   "origin": "DEN",
+   "destination": "LAX",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 69,
+   "source": "losangelesairports.net Southwest arrivals LAX Dec 30 2026 scheduled arrival 16:30 in flight Difference 69 Estimate https://www.losangelesairports.net/lax/airlines/southwest-airlines/arrivals/2026-12-30"
+  },
+  {
+   "region": "US",
+   "flight": "UA2047",
+   "origin": "LAS",
+   "destination": "SFO",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 69,
+   "source": "sanfranciscoairports.net United arrivals SFO Dec 30 2026 scheduled arrival 17:09 in flight Difference 69 Estimate https://www.sanfranciscoairports.net/sfo/airlines/united-airlines/arrivals/2026-12-30"
+  },
+  {
+   "region": "Canada",
+   "flight": "WS1396",
+   "origin": "YWG",
+   "destination": "PHX",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 67,
+   "source": "Airportia WestJet arrivals updated 31 Dec 2026 00:57 GMT; Estimate scheduled arrival 17:45 arrival 18:52; https://www.airportia.com/airlines/westjet/arrivals/"
+  },
+  {
+   "region": "US",
+   "flight": "WN2325",
+   "origin": "LAS",
+   "destination": "DEN",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 67,
+   "source": "PulseFlight DEN arrivals Dec 30 2026 scheduled arrival 16:00 MST delayed 17:07 https://pulseflight.co.uk/airport/DEN/arrivals/"
+  },
+  {
+   "region": "US",
+   "flight": "WN2355",
+   "origin": "LAS",
+   "destination": "LAX",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 67,
+   "source": "losangelesairports.net Southwest arrivals LAX Dec 30 2026 scheduled arrival 17:10 in flight Difference 67 Estimate https://www.losangelesairports.net/lax/airlines/southwest-airlines/arrivals/2026-12-30"
+  },
+  {
    "region": "US",
    "flight": "UA3908",
    "origin": "SFO",
@@ -1069,6 +1889,96 @@
    "status": "delayed",
    "delayMinutes": 67,
    "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "Europe",
+   "flight": "UA135",
+   "origin": "ZRH",
+   "destination": "EWR",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 66,
+   "source": "Airportia LX3218 codeshare page Dec 30 2026: operating flight UA135 left ZRH 11:51, due New York 15:01, 1h06 late (estimate); codeshares LX3218 LH8898 OS7771 AC5047 deduped https://www.airportia.com/flights/lx3218/zurich/newark/"
+  },
+  {
+   "region": "UK",
+   "flight": "BA269",
+   "origin": "LHR",
+   "destination": "LAX",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 66,
+   "source": "Flightradar24 Dec 30 2026: estimated LAX arrival 19:41 vs scheduled 18:35, delayed 1h06 (estimate); AirAdvisor expected 19:54 and the LAX board showed a 60 to 62 min difference https://www.flightradar24.com/data/flights/ba269 https://airadvisor.com/en/flight-tracker/ba269"
+  },
+  {
+   "region": "US",
+   "flight": "DL2078",
+   "origin": "MSP",
+   "destination": "SFO",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 66,
+   "source": "Delta arrivals at SFO board Dec 30 2026, scheduled arrival 11:17 PT, status Landed, arrival difference shown https://www.sanfranciscoairports.net/sfo/airlines/delta-air-lines/arrivals/2026-12-30"
+  },
+  {
+   "region": "US",
+   "flight": "WN406",
+   "origin": "DEN",
+   "destination": "LAS",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 65,
+   "source": "PulseFlight LAS arrivals Dec 30 2026 scheduled arrival 13:40 delayed 14:45 https://pulseflight.co.uk/airport/LAS/arrivals/"
+  },
+  {
+   "region": "US",
+   "flight": "UA360",
+   "origin": "LAX",
+   "destination": "DEN",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 65,
+   "source": "PulseFlight DEN arrivals Dec 30 2026 scheduled arrival 16:30 MST delayed 17:35 https://pulseflight.co.uk/airport/DEN/arrivals/"
+  },
+  {
+   "region": "US",
+   "flight": "WN130",
+   "origin": "PHX",
+   "destination": "LAS",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 65,
+   "source": "PulseFlight LAS arrivals Dec 30 2026 scheduled arrival 15:10 delayed 16:15 https://pulseflight.co.uk/airport/LAS/arrivals/"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC171",
+   "origin": "YYZ",
+   "destination": "YEG",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 64,
+   "source": "Airportia Air Canada arrivals updated 31 Dec 2026 01:43 GMT; Estimate scheduled arrival 20:18 arrival 21:22; https://www.airportia.com/airlines/air-canada/arrivals/"
+  },
+  {
+   "region": "US",
+   "flight": "UA725",
+   "origin": "LAX",
+   "destination": "DEN",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 63,
+   "source": "PulseFlight DEN arrivals Dec 30 2026 scheduled arrival 17:55 MST delayed 18:58 Estimate https://pulseflight.co.uk/airport/DEN/arrivals/"
+  },
+  {
+   "region": "US",
+   "flight": "UA1986",
+   "origin": "SFO",
+   "destination": "OGG",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 63,
+   "source": "Airportia United arrivals updated 31 Dec 2026 01:45 GMT Dec 30 scheduled arrival 15:48 arrival 16:51 Estimate https://www.airportia.com/airlines/united-airlines/arrivals/"
   },
   {
    "region": "Canada",
@@ -1081,6 +1991,16 @@
    "source": "Airportia Air Canada Rouge arrivals updated 30 Dec 2026 18:00 GMT; Estimate; scheduled arrival 11:45; arrival 12:47; https://www.airportia.com/airlines/air-canada-rouge/arrivals/"
   },
   {
+   "region": "US",
+   "flight": "AA3376",
+   "origin": "PHX",
+   "destination": "DEN",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 62,
+   "source": "PulseFlight DEN arrivals Dec 30 2026 scheduled arrival 15:20 MST delayed 16:22 https://pulseflight.co.uk/airport/DEN/arrivals/"
+  },
+  {
    "region": "Canada",
    "flight": "F81846",
    "origin": "YVR",
@@ -1091,6 +2011,16 @@
    "source": "Airportia Flair arrivals updated 30 Dec 2026 17:59 GMT; Estimate arrival 09:31 vs scheduled 08:30; https://www.airportia.com/airlines/flair-airlines/arrivals/"
   },
   {
+   "region": "Europe",
+   "flight": "WK108",
+   "origin": "ZRH",
+   "destination": "SID",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 61,
+   "source": "Airportia Dec 30 2026: Edelweiss left ZRH 22 min late, landed Espargos 15:30, 1h01 late https://www.airportia.com/flights/wk108/zurich/espargos/"
+  },
+  {
    "region": "US",
    "flight": "WN1792",
    "origin": "DEN",
@@ -1099,6 +2029,16 @@
    "status": "delayed",
    "delayMinutes": 61,
    "source": "https://www.sanfranciscoairports.net/sfo/airlines/southwest-airlines/arrivals/2026-12-30"
+  },
+  {
+   "region": "Canada",
+   "flight": "PB7682",
+   "origin": "YHZ",
+   "destination": "YYT",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 60,
+   "source": "Airportia PAL arrivals updated 31 Dec 2026 01:43 GMT; Estimate lower-bound 60 Delayed >1h scheduled arrival 22:57; https://www.airportia.com/airlines/pal-airlines/arrivals/"
   },
   {
    "region": "Canada",
@@ -1141,6 +2081,66 @@
    "source": "Airportia Dec 30 2026 Delayed >1h lower bound; scheduled arrival 14:38; Estimate; https://www.airportia.com/flights/ac1292/vancouver/houston/"
   },
   {
+   "region": "Canada",
+   "flight": "F8613",
+   "origin": "YYZ",
+   "destination": "YVR",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 60,
+   "source": "Airportia Flair arrivals updated 31 Dec 2026 01:43 GMT; Estimate lower-bound 60 Delayed >1h scheduled arrival Dec 31 00:30 Dec 30 departure; https://www.airportia.com/airlines/flair-airlines/arrivals/"
+  },
+  {
+   "region": "Canada",
+   "flight": "F8629",
+   "origin": "YYZ",
+   "destination": "YYC",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 60,
+   "source": "Airportia Flair arrivals updated 31 Dec 2026 01:43 GMT; Estimate conservative lower-bound 60 Delayed >1h (one crawl >2h) scheduled arrival Dec 31 00:45 Dec 30 21:05 departure; https://www.airportia.com/airlines/flair-airlines/arrivals/"
+  },
+  {
+   "region": "Canada",
+   "flight": "F8637",
+   "origin": "YYZ",
+   "destination": "YEG",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 60,
+   "source": "Airportia Flair arrivals updated 31 Dec 2026 01:43 GMT; Estimate lower-bound 60 Delayed >1h scheduled arrival Dec 31 00:40 Dec 30 departure; https://www.airportia.com/airlines/flair-airlines/arrivals/"
+  },
+  {
+   "region": "Canada",
+   "flight": "F8665",
+   "origin": "YYZ",
+   "destination": "YXX",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 60,
+   "source": "Airportia Flair arrivals updated 31 Dec 2026 01:43 GMT; Estimate lower-bound 60 Delayed >1h scheduled arrival Dec 31 00:10 Dec 30 departure; https://www.airportia.com/airlines/flair-airlines/arrivals/"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD211",
+   "origin": "YYZ",
+   "destination": "YHZ",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 60,
+   "source": "Airportia Porter arrivals updated 31 Dec 2026 01:43 GMT; Estimate lower-bound 60 Delayed >1h scheduled arrival 23:50; https://www.airportia.com/airlines/porter-airlines/arrivals/"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD427",
+   "origin": "YYZ",
+   "destination": "YWG",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 60,
+   "source": "Airportia Porter arrivals updated 31 Dec 2026 01:43 GMT; Estimate lower-bound 60 Delayed >1h scheduled arrival 22:57; https://www.airportia.com/airlines/porter-airlines/arrivals/"
+  },
+  {
    "region": "US",
    "flight": "WN3502",
    "origin": "PHX",
@@ -1162,6 +2162,36 @@
   },
   {
    "region": "US",
+   "flight": "AA878",
+   "origin": "MIA",
+   "destination": "LAX",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 59,
+   "source": "American arrivals at LAX board Dec 30 2026, scheduled arrival 18:20 PT, status In flight, arrival difference shown; Estimate (in flight at snapshot) https://www.losangelesairports.net/lax/airlines/american-airlines/arrivals/2026-12-30"
+  },
+  {
+   "region": "US",
+   "flight": "AS595",
+   "origin": "SFO",
+   "destination": "LAX",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 59,
+   "source": "losangelesairports.net Alaska arrivals LAX Dec 30 2026 scheduled arrival 17:32 in flight Difference 59 Estimate https://www.losangelesairports.net/lax/airlines/alaska-airlines/arrivals/2026-12-30"
+  },
+  {
+   "region": "US",
+   "flight": "DL2272",
+   "origin": "SFO",
+   "destination": "LAX",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 59,
+   "source": "losangelesairports.net Delta arrivals LAX Dec 30 2026 scheduled arrival 14:32 landed Difference 59 https://www.losangelesairports.net/lax/airlines/delta-air-lines/arrivals/2026-12-30"
+  },
+  {
+   "region": "US",
    "flight": "WN4357",
    "origin": "SFO",
    "destination": "AUS",
@@ -1169,6 +2199,26 @@
    "status": "delayed",
    "delayMinutes": 59,
    "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "UK",
+   "flight": "BA135",
+   "origin": "LHR",
+   "destination": "BOM",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 57,
+   "source": "Airportia Dec 30 2026: left LHR 16:47, due Mumbai 06:37 next morning vs scheduled 05:40, 57 min late (estimate); easemytrip estimated 84 min late the same evening, both above the 45 min threshold https://www.airportia.com/flights/ba135/london/mumbai/ https://www.easemytrip.us/flights/flight-status/flights/ba-135"
+  },
+  {
+   "region": "US",
+   "flight": "UA2184",
+   "origin": "LAS",
+   "destination": "LAX",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 57,
+   "source": "losangelesairports.net United arrivals LAX Dec 30 2026 scheduled arrival 15:43 landed Difference 57 https://www.losangelesairports.net/lax/airlines/united-airlines/arrivals/2026-12-30"
   },
   {
    "region": "US",
@@ -1192,6 +2242,26 @@
   },
   {
    "region": "US",
+   "flight": "AA1885",
+   "origin": "CLT",
+   "destination": "LGA",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 56,
+   "source": "American arrivals at LGA board Dec 30 2026, scheduled arrival 11:29 ET, status Landed, arrival difference shown https://www.newyorkairports.net/laguardia/airlines/american-airlines/arrivals/2026-12-30"
+  },
+  {
+   "region": "US",
+   "flight": "AA943",
+   "origin": "DFW",
+   "destination": "LGA",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 56,
+   "source": "American arrivals at LGA board Dec 30 2026, scheduled arrival 18:23 ET, status Landed, arrival difference shown https://www.newyorkairports.net/laguardia/airlines/american-airlines/arrivals/2026-12-30"
+  },
+  {
+   "region": "US",
    "flight": "WN4307",
    "origin": "SAN",
    "destination": "SFO",
@@ -1199,6 +2269,26 @@
    "status": "delayed",
    "delayMinutes": 55,
    "source": "https://www.sanfranciscoairports.net/sfo/airlines/southwest-airlines/arrivals/2026-12-30"
+  },
+  {
+   "region": "US",
+   "flight": "AA1216",
+   "origin": "CLT",
+   "destination": "EWR",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 54,
+   "source": "American arrivals at EWR board Dec 30 2026, scheduled arrival 15:59 ET, status Landed, arrival difference shown https://www.newyorkairports.net/newark/airlines/american-airlines/arrivals/2026-12-30"
+  },
+  {
+   "region": "US",
+   "flight": "AA2997",
+   "origin": "DFW",
+   "destination": "LGA",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 53,
+   "source": "American arrivals at LGA board Dec 30 2026, scheduled arrival 15:02 ET, status Landed, arrival difference shown https://www.newyorkairports.net/laguardia/airlines/american-airlines/arrivals/2026-12-30"
   },
   {
    "region": "US",
@@ -1212,6 +2302,26 @@
   },
   {
    "region": "US",
+   "flight": "UA774",
+   "origin": "DEN",
+   "destination": "LAX",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 52,
+   "source": "losangelesairports.net United arrivals LAX Dec 30 2026 scheduled arrival 15:09 landed Difference 52 https://www.losangelesairports.net/lax/airlines/united-airlines/arrivals/2026-12-30"
+  },
+  {
+   "region": "US",
+   "flight": "WN1663",
+   "origin": "DEN",
+   "destination": "LAS",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 52,
+   "source": "PulseFlight LAS arrivals Dec 30 2026 scheduled arrival 14:30 delayed 15:22 https://pulseflight.co.uk/airport/LAS/arrivals/"
+  },
+  {
+   "region": "US",
    "flight": "UA1298",
    "origin": "LAX",
    "destination": "SFO",
@@ -1219,6 +2329,16 @@
    "status": "delayed",
    "delayMinutes": 52,
    "source": "https://www.sanfranciscoairports.net/sfo/airlines/united-airlines/arrivals/2026-12-30"
+  },
+  {
+   "region": "US",
+   "flight": "DL450",
+   "origin": "MIA",
+   "destination": "LAX",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 52,
+   "source": "Delta arrivals at LAX board Dec 30 2026, scheduled arrival 11:00 PT, status Landed, arrival difference shown https://www.losangelesairports.net/lax/airlines/delta-air-lines/arrivals/2026-12-30"
   },
   {
    "region": "US",
@@ -1249,6 +2369,16 @@
    "status": "delayed",
    "delayMinutes": 51,
    "source": "https://www.sanfranciscoairports.net/sfo/airlines/alaska-airlines/arrivals"
+  },
+  {
+   "region": "US",
+   "flight": "AS1540",
+   "origin": "LAX",
+   "destination": "SFO",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 51,
+   "source": "sanfranciscoairports.net Alaska arrivals SFO Dec 30 2026 scheduled arrival 13:36 landed Difference 51 https://www.sanfranciscoairports.net/sfo/airlines/alaska-airlines/arrivals/2026-12-30"
   },
   {
    "region": "Canada",
@@ -1302,6 +2432,36 @@
   },
   {
    "region": "US",
+   "flight": "UA2199",
+   "origin": "LAX",
+   "destination": "SFO",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 49,
+   "source": "sanfranciscoairports.net United arrivals SFO Dec 30 2026 scheduled arrival 12:24 landed Difference 49 https://www.sanfranciscoairports.net/sfo/airlines/united-airlines/arrivals/2026-12-30"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD607",
+   "origin": "YYZ",
+   "destination": "LGA",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 48,
+   "source": "Airportia Porter arrivals updated 31 Dec 2026 01:43 GMT; Estimate scheduled arrival 20:02 arrival 20:50; https://www.airportia.com/airlines/porter-airlines/arrivals/"
+  },
+  {
+   "region": "US",
+   "flight": "AA2632",
+   "origin": "ATL",
+   "destination": "MIA",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 48,
+   "source": "Airportia flight page Dec 30 2026, left ATL 15:48 ET, due MIA 17:21 ET, shown 48 min late; Estimate https://www.airportia.com/flights/aa2632/atlanta/miami/"
+  },
+  {
+   "region": "US",
    "flight": "SY234",
    "origin": "EWR",
    "destination": "MSP",
@@ -1319,6 +2479,46 @@
    "status": "delayed",
    "delayMinutes": 47,
    "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "AA607",
+   "origin": "DFW",
+   "destination": "ORD",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 47,
+   "source": "American arrivals at ORD board Dec 30 2026, scheduled arrival 15:11 CT, status Landed, arrival difference shown https://www.chicagoairports.net/ohare/airlines/american-airlines/arrivals/2026-12-30"
+  },
+  {
+   "region": "US",
+   "flight": "UA493",
+   "origin": "DEN",
+   "destination": "LAS",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 46,
+   "source": "PulseFlight LAS arrivals Dec 30 2026 scheduled arrival 14:27 delayed 15:13 https://pulseflight.co.uk/airport/LAS/arrivals/"
+  },
+  {
+   "region": "US",
+   "flight": "UA210",
+   "origin": "FLL",
+   "destination": "EWR",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 46,
+   "source": "United arrivals at EWR board Dec 30 2026, scheduled arrival 14:51 ET, status Landed, arrival difference shown https://www.newyorkairports.net/newark/airlines/united-airlines/arrivals/2026-12-30"
+  },
+  {
+   "region": "US",
+   "flight": "AA1748",
+   "origin": "ORD",
+   "destination": "SFO",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 45,
+   "source": "American arrivals at SFO board Dec 30 2026, scheduled arrival 11:05 PT, status Landed, arrival difference shown https://www.sanfranciscoairports.net/sfo/airlines/american-airlines/arrivals/2026-12-30"
   },
   {
    "region": "US",
