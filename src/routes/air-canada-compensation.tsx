@@ -1,4 +1,5 @@
 import ClaimPackCTA from "@/components/site/ClaimPackCTA";
+import DenialHelp from "@/components/site/DenialHelp";
 import { trackClaimCta } from "@/lib/site";
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
@@ -33,6 +34,10 @@ const FAQ = [
     q: "I missed my Air Canada connection. Which arrival time counts?",
     a: "Your arrival at the final destination on your ticket counts, not the first flight's departure delay. If a missed connection on the same booking got you there 3 hours or more late and the cause was within Air Canada's control and not needed for safety, the Canada amounts may apply. Separate tickets are not automatically one trip, so check the flight in the checker.",
   },
+  {
+    q: "Air Canada denied my claim for safety reasons. What next?",
+    a: "Ask for the specific cause, category and evidence in writing. Separate refund, care and fixed compensation. If 30 days pass after your written Canada claim with no pay or written explanation, prepare a Canadian Transportation Agency complaint. Checked Dec 31, 2026. No payout is promised.",
+  },
 ];
 
 const CTA_URL =
@@ -46,7 +51,7 @@ export const Route = createFileRoute("/air-canada-compensation")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/air-canada-compensation",
-      modified: "2026-12-22",
+      modified: "2026-12-31",
       css: toolsCss,
       crumbs: [
         { name: "Home", path: "/" },
@@ -261,6 +266,7 @@ function AirCanadaCompensation() {
           .
         </p>
 
+        <DenialHelp airline="Air Canada" source="air-canada-denial" pattern="Air Canada tool labels can be broad. Ask which flight leg, which timestamp, and whether the cause was crew, maintenance, weather, or a safety finding." />
         <ClaimPackCTA
           variant="pair"
           source="air-canada-compensation"

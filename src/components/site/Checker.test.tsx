@@ -343,7 +343,7 @@ describe("Checker component", () => {
         ["checker_step2", { country: "eu", entry: "board" }],
       ]);
       expect(events).toContainEqual([
-        "checker_result_shown",
+        "checker_result",
         {
           country: "eu",
           issue: "cancel",
@@ -641,7 +641,7 @@ describe("Checker funnel tracking order and once rules", () => {
       setSelect("How late did you arrive at your final destination? (required)", "4to6");
       submit();
       submit();
-      const results = () => get().filter(([n]) => n === "checker_result_shown").length;
+      const results = () => get().filter(([n]) => n === "checker_result").length;
       expect(results()).toBe(1);
       setSelect("How late did you arrive at your final destination? (required)", "6to9");
       submit();

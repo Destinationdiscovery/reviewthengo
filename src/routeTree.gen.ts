@@ -24,6 +24,7 @@ import { Route as CancelledFlightNextStepsRouteImport } from './routes/cancelled
 import { Route as CheckoutSuccessRouteImport } from './routes/checkout-success'
 import { Route as ChristmasFlightDisruptionRouteImport } from './routes/christmas-flight-disruption'
 import { Route as ClaimCheckerRouteImport } from './routes/claim-checker'
+import { Route as ClaimDeadlineCalculatorRouteImport } from './routes/claim-deadline-calculator'
 import { Route as ClaimPackRouteImport } from './routes/claim-pack'
 import { Route as ConnectionCheckRouteImport } from './routes/connection-check'
 import { Route as DeltaFlightCompensationRouteImport } from './routes/delta-flight-compensation'
@@ -37,6 +38,7 @@ import { Route as FlightStatusRouteImport } from './routes/flight-status'
 import { Route as FreeGuideRouteImport } from './routes/free-guide'
 import { Route as KlmFlightCompensationRouteImport } from './routes/klm-flight-compensation'
 import { Route as LufthansaFlightCompensationRouteImport } from './routes/lufthansa-flight-compensation'
+import { Route as MethodAndNotEligibleRouteImport } from './routes/method-and-not-eligible'
 import { Route as MissedFlightTravelInsuranceRouteImport } from './routes/missed-flight-travel-insurance'
 import { Route as MyFlightWasCancelledRouteImport } from './routes/my-flight-was-cancelled'
 import { Route as PackDownloadRouteImport } from './routes/pack-download'
@@ -144,6 +146,11 @@ const ClaimCheckerRoute = ClaimCheckerRouteImport.update({
   path: '/claim-checker',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ClaimDeadlineCalculatorRoute = ClaimDeadlineCalculatorRouteImport.update({
+  id: '/claim-deadline-calculator',
+  path: '/claim-deadline-calculator',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ClaimPackRoute = ClaimPackRouteImport.update({
   id: '/claim-pack',
   path: '/claim-pack',
@@ -212,6 +219,11 @@ const LufthansaFlightCompensationRoute =
     path: '/lufthansa-flight-compensation',
     getParentRoute: () => rootRouteImport,
   } as any)
+const MethodAndNotEligibleRoute = MethodAndNotEligibleRouteImport.update({
+  id: '/method-and-not-eligible',
+  path: '/method-and-not-eligible',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MissedFlightTravelInsuranceRoute =
   MissedFlightTravelInsuranceRouteImport.update({
     id: '/missed-flight-travel-insurance',
@@ -362,6 +374,7 @@ export interface FileRoutesByFullPath {
   '/checkout-success': typeof CheckoutSuccessRoute
   '/christmas-flight-disruption': typeof ChristmasFlightDisruptionRoute
   '/claim-checker': typeof ClaimCheckerRoute
+  '/claim-deadline-calculator': typeof ClaimDeadlineCalculatorRoute
   '/claim-pack': typeof ClaimPackRoute
   '/connection-check': typeof ConnectionCheckRoute
   '/delta-flight-compensation': typeof DeltaFlightCompensationRoute
@@ -375,6 +388,7 @@ export interface FileRoutesByFullPath {
   '/free-guide': typeof FreeGuideRoute
   '/klm-flight-compensation': typeof KlmFlightCompensationRoute
   '/lufthansa-flight-compensation': typeof LufthansaFlightCompensationRoute
+  '/method-and-not-eligible': typeof MethodAndNotEligibleRoute
   '/missed-flight-travel-insurance': typeof MissedFlightTravelInsuranceRoute
   '/my-flight-was-cancelled': typeof MyFlightWasCancelledRoute
   '/pack-download': typeof PackDownloadRoute
@@ -416,6 +430,7 @@ export interface FileRoutesByTo {
   '/checkout-success': typeof CheckoutSuccessRoute
   '/christmas-flight-disruption': typeof ChristmasFlightDisruptionRoute
   '/claim-checker': typeof ClaimCheckerRoute
+  '/claim-deadline-calculator': typeof ClaimDeadlineCalculatorRoute
   '/claim-pack': typeof ClaimPackRoute
   '/connection-check': typeof ConnectionCheckRoute
   '/delta-flight-compensation': typeof DeltaFlightCompensationRoute
@@ -429,6 +444,7 @@ export interface FileRoutesByTo {
   '/free-guide': typeof FreeGuideRoute
   '/klm-flight-compensation': typeof KlmFlightCompensationRoute
   '/lufthansa-flight-compensation': typeof LufthansaFlightCompensationRoute
+  '/method-and-not-eligible': typeof MethodAndNotEligibleRoute
   '/missed-flight-travel-insurance': typeof MissedFlightTravelInsuranceRoute
   '/my-flight-was-cancelled': typeof MyFlightWasCancelledRoute
   '/pack-download': typeof PackDownloadRoute
@@ -471,6 +487,7 @@ export interface FileRoutesById {
   '/checkout-success': typeof CheckoutSuccessRoute
   '/christmas-flight-disruption': typeof ChristmasFlightDisruptionRoute
   '/claim-checker': typeof ClaimCheckerRoute
+  '/claim-deadline-calculator': typeof ClaimDeadlineCalculatorRoute
   '/claim-pack': typeof ClaimPackRoute
   '/connection-check': typeof ConnectionCheckRoute
   '/delta-flight-compensation': typeof DeltaFlightCompensationRoute
@@ -484,6 +501,7 @@ export interface FileRoutesById {
   '/free-guide': typeof FreeGuideRoute
   '/klm-flight-compensation': typeof KlmFlightCompensationRoute
   '/lufthansa-flight-compensation': typeof LufthansaFlightCompensationRoute
+  '/method-and-not-eligible': typeof MethodAndNotEligibleRoute
   '/missed-flight-travel-insurance': typeof MissedFlightTravelInsuranceRoute
   '/my-flight-was-cancelled': typeof MyFlightWasCancelledRoute
   '/pack-download': typeof PackDownloadRoute
@@ -527,6 +545,7 @@ export interface FileRouteTypes {
     | '/checkout-success'
     | '/christmas-flight-disruption'
     | '/claim-checker'
+    | '/claim-deadline-calculator'
     | '/claim-pack'
     | '/connection-check'
     | '/delta-flight-compensation'
@@ -540,6 +559,7 @@ export interface FileRouteTypes {
     | '/free-guide'
     | '/klm-flight-compensation'
     | '/lufthansa-flight-compensation'
+    | '/method-and-not-eligible'
     | '/missed-flight-travel-insurance'
     | '/my-flight-was-cancelled'
     | '/pack-download'
@@ -581,6 +601,7 @@ export interface FileRouteTypes {
     | '/checkout-success'
     | '/christmas-flight-disruption'
     | '/claim-checker'
+    | '/claim-deadline-calculator'
     | '/claim-pack'
     | '/connection-check'
     | '/delta-flight-compensation'
@@ -594,6 +615,7 @@ export interface FileRouteTypes {
     | '/free-guide'
     | '/klm-flight-compensation'
     | '/lufthansa-flight-compensation'
+    | '/method-and-not-eligible'
     | '/missed-flight-travel-insurance'
     | '/my-flight-was-cancelled'
     | '/pack-download'
@@ -635,6 +657,7 @@ export interface FileRouteTypes {
     | '/checkout-success'
     | '/christmas-flight-disruption'
     | '/claim-checker'
+    | '/claim-deadline-calculator'
     | '/claim-pack'
     | '/connection-check'
     | '/delta-flight-compensation'
@@ -648,6 +671,7 @@ export interface FileRouteTypes {
     | '/free-guide'
     | '/klm-flight-compensation'
     | '/lufthansa-flight-compensation'
+    | '/method-and-not-eligible'
     | '/missed-flight-travel-insurance'
     | '/my-flight-was-cancelled'
     | '/pack-download'
@@ -690,6 +714,7 @@ export interface RootRouteChildren {
   CheckoutSuccessRoute: typeof CheckoutSuccessRoute
   ChristmasFlightDisruptionRoute: typeof ChristmasFlightDisruptionRoute
   ClaimCheckerRoute: typeof ClaimCheckerRoute
+  ClaimDeadlineCalculatorRoute: typeof ClaimDeadlineCalculatorRoute
   ClaimPackRoute: typeof ClaimPackRoute
   ConnectionCheckRoute: typeof ConnectionCheckRoute
   DeltaFlightCompensationRoute: typeof DeltaFlightCompensationRoute
@@ -703,6 +728,7 @@ export interface RootRouteChildren {
   FreeGuideRoute: typeof FreeGuideRoute
   KlmFlightCompensationRoute: typeof KlmFlightCompensationRoute
   LufthansaFlightCompensationRoute: typeof LufthansaFlightCompensationRoute
+  MethodAndNotEligibleRoute: typeof MethodAndNotEligibleRoute
   MissedFlightTravelInsuranceRoute: typeof MissedFlightTravelInsuranceRoute
   MyFlightWasCancelledRoute: typeof MyFlightWasCancelledRoute
   PackDownloadRoute: typeof PackDownloadRoute
@@ -835,6 +861,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ClaimCheckerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/claim-deadline-calculator': {
+      id: '/claim-deadline-calculator'
+      path: '/claim-deadline-calculator'
+      fullPath: '/claim-deadline-calculator'
+      preLoaderRoute: typeof ClaimDeadlineCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/claim-pack': {
       id: '/claim-pack'
       path: '/claim-pack'
@@ -924,6 +957,13 @@ declare module '@tanstack/react-router' {
       path: '/lufthansa-flight-compensation'
       fullPath: '/lufthansa-flight-compensation'
       preLoaderRoute: typeof LufthansaFlightCompensationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/method-and-not-eligible': {
+      id: '/method-and-not-eligible'
+      path: '/method-and-not-eligible'
+      fullPath: '/method-and-not-eligible'
+      preLoaderRoute: typeof MethodAndNotEligibleRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/missed-flight-travel-insurance': {
@@ -1126,6 +1166,7 @@ const rootRouteChildren: RootRouteChildren = {
   CheckoutSuccessRoute: CheckoutSuccessRoute,
   ChristmasFlightDisruptionRoute: ChristmasFlightDisruptionRoute,
   ClaimCheckerRoute: ClaimCheckerRoute,
+  ClaimDeadlineCalculatorRoute: ClaimDeadlineCalculatorRoute,
   ClaimPackRoute: ClaimPackRoute,
   ConnectionCheckRoute: ConnectionCheckRoute,
   DeltaFlightCompensationRoute: DeltaFlightCompensationRoute,
@@ -1139,6 +1180,7 @@ const rootRouteChildren: RootRouteChildren = {
   FreeGuideRoute: FreeGuideRoute,
   KlmFlightCompensationRoute: KlmFlightCompensationRoute,
   LufthansaFlightCompensationRoute: LufthansaFlightCompensationRoute,
+  MethodAndNotEligibleRoute: MethodAndNotEligibleRoute,
   MissedFlightTravelInsuranceRoute: MissedFlightTravelInsuranceRoute,
   MyFlightWasCancelledRoute: MyFlightWasCancelledRoute,
   PackDownloadRoute: PackDownloadRoute,

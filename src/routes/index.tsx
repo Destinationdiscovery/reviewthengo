@@ -63,7 +63,7 @@ export const Route = createFileRoute("/")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/",
-      modified: "2026-12-30",
+      modified: "2026-12-31",
       css: toolsCss,
       faq: FAQ,
     }),
@@ -99,12 +99,12 @@ function Home() {
       <section className="wrap hero-features">
         <MoneyTicker variant="plain" />
         <p className="hint christmas-hint">
-          {formatBoardDate(LATEST_DAY.date)}: {LATEST_DAY.flights.length} verified disrupted, {LATEST_DAY.flights.filter((f) => f.status === "cancelled").length} cancelled.{" "}
+          Archive Dec 18 to Dec 31, 2026: 3,199 verified rows checked Dec 31, 2026. {formatBoardDate(LATEST_DAY.date)}: {LATEST_DAY.flights.length} verified disrupted, {LATEST_DAY.flights.filter((f) => f.status === "cancelled").length} cancelled.{" "}
           <a href="/christmas-flight-disruption" onClick={() => trackHomepageCta("christmas", "hero")}>
             What to do if yours was one
           </a>
         </p>
-        <p className="hint"><strong>How to trust this:</strong> board rows are verified, not a census. Rules checked 12 Dec 2026. No percentage taken. <a href="/about">About</a> · <a href="/terms-of-sale">Refund terms</a> · <a href="mailto:reviewthengo@gmail.com">Contact</a></p>
+        <p className="hint"><strong>How to trust this:</strong> board rows are verified, not a census. Phase 1 denial and deadline pages checked Dec 31, 2026. No percentage taken. <a href="/about">About</a> · <a href="/terms-of-sale">Refund terms</a> · <a href="mailto:reviewthengo@gmail.com">Contact</a></p>
         <p className="hint">Share today&apos;s check: <a onClick={() => trackHomepageCta("share-facebook", "share")} href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.reviewthengo.com%2Fflight-status%3Futm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily-board" target="_blank" rel="noreferrer">Facebook</a> · <a onClick={() => trackHomepageCta("share-whatsapp", "share")} href="https://wa.me/?text=Was%20your%20flight%20delayed%20or%20cancelled%3F%20Check%20if%20you%20are%20owed%20money%20for%20free%20https%3A%2F%2Fwww.reviewthengo.com%2Fclaim-checker%3Futm_source%3Dwhatsapp%26utm_medium%3Dsocial%26utm_campaign%3Ddaily-check" target="_blank" rel="noreferrer">WhatsApp</a></p>
       </section>
       <section className="wrap board-first">

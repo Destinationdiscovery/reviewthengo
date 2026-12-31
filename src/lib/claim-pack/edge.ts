@@ -51,7 +51,10 @@ function oneOf<T extends string>(
   allowed: readonly T[],
   field: string,
 ): T {
-  if (typeof value === "string" && (allowed as readonly string[]).includes(value)) {
+  if (
+    typeof value === "string" &&
+    (allowed as readonly string[]).includes(value)
+  ) {
     return value as T;
   }
   throw new Error(`Claim Pack: ${field} is required.`);
@@ -70,13 +73,32 @@ const DELAYS: readonly DelayBand[] = [
 ];
 const DISTANCES: readonly Distance[] = ["short", "medium", "long"];
 const SIZES: readonly AirlineSize[] = ["large", "small", "unsure"];
-const NOTICES: readonly Notice[] = ["atAirport", "under7", "7to14", "over14", "unsure"];
+const NOTICES: readonly Notice[] = [
+  "atAirport",
+  "under7",
+  "7to14",
+  "over14",
+  "unsure",
+];
 const CAUSES: readonly Cause[] = ["within", "safety", "outside", "unsure"];
 const REROUTES: readonly Reroute[] = ["exception", "none", "unsure"];
 const US_TRIPS: readonly UsTrip[] = ["domestic", "international", "unsure"];
-const DENIED_DELAYS: readonly DeniedDelay[] = ["under1", "1to2", "2to4", "4plus", "unsure"];
-function optionalOneOf<T extends string>(value: unknown, allowed: readonly T[], fallback: T): T {
-  return typeof value === "string" && (allowed as readonly string[]).includes(value) ? value as T : fallback;
+const DENIED_DELAYS: readonly DeniedDelay[] = [
+  "under1",
+  "1to2",
+  "2to4",
+  "4plus",
+  "unsure",
+];
+function optionalOneOf<T extends string>(
+  value: unknown,
+  allowed: readonly T[],
+  fallback: T,
+): T {
+  return typeof value === "string" &&
+    (allowed as readonly string[]).includes(value)
+    ? (value as T)
+    : fallback;
 }
 
 /** Build generator input from the answers stored on the order. */
@@ -90,7 +112,9 @@ export function packInputFromOrder(
   const rawChecker = asRecord(raw["checker"]);
 
   const additionalPassengers = (
-    Array.isArray(raw["additionalPassengers"]) ? raw["additionalPassengers"] : []
+    Array.isArray(raw["additionalPassengers"])
+      ? raw["additionalPassengers"]
+      : []
   )
     .map((name) => text(name, 120))
     .filter(Boolean)
@@ -124,8 +148,30 @@ export function packInputFromOrder(
     ...optional("scheduledArrival", 60),
     ...optional("actualArrival", 60),
     ...optional("airlineReason", 600),
+    denial: (() => {
+      const d = asRecord(raw["denial"]);
+      return {
+        reasonWording: text(d["reasonWording"], 600),
+        claimSentDate: text(d["claimSentDate"], 10),
+        denialDate: text(d["denialDate"], 10),
+        acknowledged: d["acknowledged"] === true,
+      };
+    })(),
     ...optional("paymentMethod", 120),
-    ...(Array.isArray(raw["expenses"]) ? { expenses: raw["expenses"].slice(0, 20).map((e) => { const r = asRecord(e); return { description: text(r["description"], 120), amount: text(r["amount"], 40) }; }).filter((e) => e.description) } : {}),
+    ...(Array.isArray(raw["expenses"])
+      ? {
+          expenses: raw["expenses"]
+            .slice(0, 20)
+            .map((e) => {
+              const r = asRecord(e);
+              return {
+                description: text(r["description"], 120),
+                amount: text(r["amount"], 40),
+              };
+            })
+            .filter((e) => e.description),
+        }
+      : {}),
     ...(today ? { today, letterDate: today } : {}),
     checker: {
       country: oneOf(rawChecker["country"], COUNTRIES, "checker.country"),
@@ -138,10 +184,17 @@ export function packInputFromOrder(
       acceptedRebooking: typeof accepted === "boolean" ? accepted : null,
       passengers: 1 + additionalPassengers.length,
       cause: optionalOneOf(rawChecker["cause"], CAUSES, "unsure"),
-      intraRegion: typeof rawChecker["intraRegion"] === "boolean" ? rawChecker["intraRegion"] : null,
+      intraRegion:
+        typeof rawChecker["intraRegion"] === "boolean"
+          ? rawChecker["intraRegion"]
+          : null,
       reroute: optionalOneOf(rawChecker["reroute"], REROUTES, "unsure"),
       usTrip: optionalOneOf(rawChecker["usTrip"], US_TRIPS, "unsure"),
-      deniedDelay: optionalOneOf(rawChecker["deniedDelay"], DENIED_DELAYS, "unsure"),
+      deniedDelay: optionalOneOf(
+        rawChecker["deniedDelay"],
+        DENIED_DELAYS,
+        "unsure",
+      ),
     },
   };
 }

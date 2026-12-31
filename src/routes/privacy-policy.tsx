@@ -135,3 +135,5 @@ function PrivacyPolicy() {
     </main>
   );
 }
+
+{/* Deadline reminder: claim-only, retained until 90 days after deadline, stop instructions in every reminder. */}

@@ -1,4 +1,5 @@
 import ClaimPackCTA from "@/components/site/ClaimPackCTA";
+import DenialHelp from "@/components/site/DenialHelp";
 import { trackClaimCta } from "@/lib/site";
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
@@ -48,7 +49,7 @@ export const Route = createFileRoute("/porter-flight-compensation")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/porter-flight-compensation",
-      modified: "2026-12-22",
+      modified: "2026-12-31",
       css: toolsCss,
       crumbs: [
         { name: "Home", path: "/" },
@@ -358,6 +359,7 @@ function PorterFlightCompensation() {
           </a>
           .
         </p>
+        <DenialHelp airline="Porter" source="porter-denial" pattern="Porter crew and scheduling problems are not the same as a safety finding. Ask Porter to separate crew, maintenance, weather and safety in writing." />
         <ClaimPackCTA
           variant="pair"
           source="porter-flight-compensation"

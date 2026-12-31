@@ -9,11 +9,13 @@ export const CONTACT_EMAIL = "reviewthengo@gmail.com";
 // type and result category, so these can be marked as key events in GA.
 // If the root-shell stub is somehow absent, recreate the same dataLayer
 // queue instead of dropping the event: gtag.js drains it when it loads.
-export function trackSiteEvent(
-  name: string,
-  params?: Record<string, string>,
-) {
+export function trackSiteEvent(name: string, params?: Record<string, string>) {
   if (typeof window === "undefined") return;
+  try {
+    if (window.localStorage?.getItem("rtg_internal") === "1") return;
+  } catch {
+    /* ignore */
+  }
   const w = window as unknown as {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
@@ -37,6 +39,13 @@ let lastPageView: string | null = null;
 // only send SPA navigations: the first call records the initial URL
 // and sends nothing, later distinct URLs send one page_view each.
 export function trackPageView() {
+  try {
+    if (new URLSearchParams(window.location.search).get("rtg_internal") === "1")
+      localStorage.setItem("rtg_internal", "1");
+    if (localStorage.getItem("rtg_internal") === "1") return;
+  } catch {
+    /* ignore */
+  }
   if (typeof window === "undefined") return;
   const page = window.location.pathname + window.location.search;
   if (lastPageView === null) {
@@ -67,7 +76,10 @@ export function trackPageView() {
 // anything the visitor typed.
 export type ClaimCtaDestination = "claim-pack" | "free-guide" | "model-letter";
 
-export function trackClaimCta(source: string, destination: ClaimCtaDestination) {
+export function trackClaimCta(
+  source: string,
+  destination: ClaimCtaDestination,
+) {
   trackSiteEvent("claim_cta_click", { source, destination });
   if (destination === "claim-pack") {
     trackSiteEvent("claim_pack_click", { source });
@@ -115,7 +127,10 @@ export function createCheckerFunnel(
   entry: CheckerEntry,
   viewCountry: string,
   prefilled: "yes" | "no",
-  emit: (name: string, params?: Record<string, string>) => void = trackSiteEvent,
+  emit: (
+    name: string,
+    params?: Record<string, string>,
+  ) => void = trackSiteEvent,
 ) {
   const fired = { view: false, start: false, step2: false };
   let lastResultSignature: string | null = null;
@@ -147,4 +162,12 @@ export function createCheckerFunnel(
 // Test-only reset so pageview dedupe can be exercised from a clean state.
 export function resetPageViewTrackingForTests() {
   lastPageView = null;
+}
+
+export function trackDenialPackClick(source: string) {
+  trackSiteEvent("denial_pack_click", { source });
+  trackSiteEvent("claim_pack_click", { source });
+}
+export function trackReferralClick(source: string, destination: string) {
+  trackSiteEvent("referral_click", { source, destination });
 }

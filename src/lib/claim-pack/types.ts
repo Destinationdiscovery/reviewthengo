@@ -42,6 +42,12 @@ export interface ClaimPackInput {
   actualArrival?: string;
   /** The reason the airline gave, in its own words, if it gave one. */
   airlineReason?: string;
+  denial?: {
+    reasonWording?: string;
+    claimSentDate?: string;
+    denialDate?: string;
+    acknowledged?: boolean;
+  };
   expenses?: ClaimPackExpense[];
   /** How the buyer wants to be paid, for example "the original payment method". */
   paymentMethod?: string;

@@ -15,10 +15,10 @@ import { airportPath, type LaunchAirport } from "../src/lib/airport-pages";
 
 const SITE = "https://www.reviewthengo.com";
 const PAGES: { path: string; lastmod: string }[] = [
-  { path: "/", lastmod: "2026-12-30" },
+  { path: "/", lastmod: "2026-12-31" },
   { path: "/flight-status", lastmod: "2026-12-30" },
   { path: "/flights", lastmod: "2026-12-18" },
-  { path: "/claim-checker", lastmod: "2026-12-25" },
+  { path: "/claim-checker", lastmod: "2026-12-31" },
   { path: "/my-flight-was-cancelled", lastmod: "2026-12-18" },
   { path: "/do-i-get-money-back-delayed-flight", lastmod: "2026-12-18" },
   { path: "/disruption-watch", lastmod: "2026-12-18" },
@@ -26,14 +26,16 @@ const PAGES: { path: string; lastmod: string }[] = [
   { path: "/refund-vs-compensation", lastmod: "2026-12-18" },
   { path: "/diy-vs-claims-company", lastmod: "2026-12-18" },
   // Videos page hidden Dec 21 2026, excluded until re-added.
-  { path: "/claim-pack", lastmod: "2026-12-21" },
-  { path: "/about", lastmod: "2026-12-18" },
+  { path: "/claim-pack", lastmod: "2026-12-31" },
+  { path: "/claim-deadline-calculator", lastmod: "2026-12-31" },
+  { path: "/method-and-not-eligible", lastmod: "2026-12-31" },
+  { path: "/about", lastmod: "2026-12-31" },
   // Canada airline and airport pages. Legitimate Canada search pages,
   // listed after the global board, checker and guide pages.
   { path: "/canada-flight-delay-compensation", lastmod: "2026-12-22" },
-  { path: "/air-canada-compensation", lastmod: "2026-12-22" },
-  { path: "/westjet-flight-compensation", lastmod: "2026-12-22" },
-  { path: "/porter-flight-compensation", lastmod: "2026-12-22" },
+  { path: "/air-canada-compensation", lastmod: "2026-12-31" },
+  { path: "/westjet-flight-compensation", lastmod: "2026-12-31" },
+  { path: "/porter-flight-compensation", lastmod: "2026-12-31" },
   { path: "/ryanair-flight-compensation", lastmod: "2026-12-21" },
   { path: "/easyjet-flight-compensation", lastmod: "2026-12-21" },
   { path: "/british-airways-flight-compensation", lastmod: "2026-12-21" },

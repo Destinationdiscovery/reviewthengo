@@ -3,8 +3,7 @@
 // and board pages, airline and insurance guides. Honesty flips with the
 // checkout state: while sales are closed the free guide is the solid
 // button and the pack links to what is coming; when checkout is visible
-// the pack is the solid USD 29 button. Premium is coming soon, never
-// sold here. No payout is promised.
+// the pack is the solid USD 29 button. No Premium tier. No payout is promised.
 import { CHECKOUT_PRICE_SPEC, isClaimPackCheckoutVisible } from "@/lib/stripe";
 import { trackClaimCta } from "@/lib/site";
 
@@ -36,13 +35,13 @@ export default function ClaimPackCTA({
   const packHref =
     packHrefProp ?? (checkoutVisible ? "/claim-pack" : "/claim-pack#waitlist");
   const packButton = checkoutVisible
-    ? `Get the Claim Pack: ${price}`
+    ? `Get the Denial Pack: ${price} per booking`
     : "See what is coming";
   const packBody =
     body ??
     (checkoutVisible
-      ? `${price} one time. The free guide gives you a model letter to fill in; the pack fills it in from the flight details you enter, and adds both escalation letters, the regulator pack and a deadline sheet, in PDF and editable DOCX. No percentage, no payout promised. Premium is coming soon.`
-      : `The free guide gives you a model letter to fill in; the pack fills it in from the flight details you enter, and adds both escalation letters, the regulator pack and a deadline sheet. Claim Pack ${price}, checkout opening after our final delivery test. No payment is taken yet. Premium is coming soon.`);
+      ? `${price} per booking for the denial moment: airline said safety or outside control, or 30 days silence. Escalation letters, regulator pack and deadline sheet in PDF and editable DOCX. No percentage, no payout promised.`
+      : `For the denial moment: airline said safety or outside control, or 30 days silence. Escalation letters, regulator pack and deadline sheet. Denial Pack ${price} per booking, checkout opening after our final delivery test. No payment is taken yet.`);
   const click = (destination: "claim-pack" | "free-guide") => {
     trackClaimCta(source, destination);
   };
@@ -50,7 +49,7 @@ export default function ClaimPackCTA({
   if (variant === "compact") {
     return (
       <div className="pack-cta claim-cta-compact">
-        <h3>{headline ?? "Want the letter filled in for your flight?"}</h3>
+        <h3>{headline ?? "Airline denied it or went quiet?"}</h3>
         <p>{packBody}</p>
         <div className="btns">
           <a
@@ -74,7 +73,7 @@ export default function ClaimPackCTA({
     <div className="tool claim-cta-card">
       <img className="claim-cta-photo" src="/img/board/uk.jpg" alt="" loading="lazy" />
       <span className="chip ok">{checkoutVisible ? price : "Coming soon"}</span>
-      <h3>{headline ?? "The Claim Pack"}</h3>
+      <h3>{headline ?? "Denial and Escalation Pack"}</h3>
       <p>{packBody}</p>
       <a
         className={checkoutVisible ? "btn solid" : "btn"}

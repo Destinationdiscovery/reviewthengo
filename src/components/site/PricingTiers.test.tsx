@@ -4,11 +4,10 @@ import PricingTiers, { PRICING_TIERS, validatePackInputs } from "./PricingTiers"
 import { detailsFromSearch } from "./PackDetailsForm";
 
 describe("Claim Pack pricing tiers", () => {
-  it("has free, target, and decoy premium in order", () => {
+  it("has free guide and denial pack only", () => {
     expect(PRICING_TIERS.map((t) => t.id)).toEqual([
       "free-guide",
       "claim-pack",
-      "claim-pack-premium",
     ]);
     expect(PRICING_TIERS[1].featured).toBe(true);
   });
@@ -24,13 +23,13 @@ describe("Claim Pack pricing tiers", () => {
     expect(screen.queryByRole("button", { name: /Buy the/ })).toBeNull();
     expect(screen.getAllByText("Join the waitlist")).toHaveLength(1);
   });
-  it("shows only $29 buy button when checkout is enabled, Premium coming soon", () => {
+  it("shows only $29 denial pack buy button, no Premium", () => {
     render(<PricingTiers checkoutEnabled />);
     expect(
-      screen.getByRole("button", { name: "Buy the Claim Pack: $29 one time fee" }),
+      screen.getByRole("button", { name: "Buy the Denial and Escalation Pack: $29 one time fee" }),
     ).toBeTruthy();
     expect(screen.queryByRole("button", { name: /Premium/ })).toBeNull();
-    expect(screen.getByText(/Claim Pack Premium: Coming soon/)).toBeTruthy();
+    expect(screen.queryByText(/Premium/)).toBeNull();
     expect(screen.queryByText(/Coming soon\. Not for sale yet/)).toBeNull();
   });
 });
@@ -68,7 +67,7 @@ describe("validatePackInputs", () => {
         <PricingTiers checkoutEnabled packInputs={{}} />
       </>,
     );
-    fireEvent.click(screen.getByRole("button", { name: "Buy the Claim Pack: $29 one time fee" }));
+    fireEvent.click(screen.getByRole("button", { name: "Buy the Denial and Escalation Pack: $29 one time fee" }));
     expect(screen.getByText(/Before checkout, fill in these required fields/)).toBeTruthy();
     expect(screen.getByRole("link", { name: "Your full name" })).toBeTruthy();
     const name = document.getElementById("pd-name")!;

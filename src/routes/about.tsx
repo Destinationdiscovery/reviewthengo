@@ -13,7 +13,7 @@ export const Route = createFileRoute("/about")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/about",
-      modified: "2026-12-18",
+      modified: "2026-12-31",
       type: "AboutPage",
       crumbs: [
         { name: "Home", path: "/" },
@@ -82,8 +82,8 @@ function About() {
             claims company and not a travel agency. We do not file or send
             anything for you. This site does not sell trips or take bookings.
             {isClaimPackCheckoutVisible()
-              ? "The Claim Pack costs USD 29 one time. Premium is coming soon and not for sale. "
-              : "The Claim Pack is coming soon and is not for sale yet. "}
+              ? "The Denial and Escalation Pack costs USD 29 per booking. "
+              : "The Denial and Escalation Pack is coming soon and is not for sale yet. "}
             Read the <a href="/disclaimer">disclaimer</a>.
           </p>
           <h2 className="s">Contact.</h2>

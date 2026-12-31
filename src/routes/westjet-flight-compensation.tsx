@@ -1,4 +1,5 @@
 import ClaimPackCTA from "@/components/site/ClaimPackCTA";
+import DenialHelp from "@/components/site/DenialHelp";
 import { trackClaimCta } from "@/lib/site";
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
@@ -44,7 +45,7 @@ export const Route = createFileRoute("/westjet-flight-compensation")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/westjet-flight-compensation",
-      modified: "2026-12-22",
+      modified: "2026-12-31",
       css: toolsCss,
       crumbs: [
         { name: "Home", path: "/" },
@@ -304,6 +305,7 @@ function WestJetFlightCompensation() {
           handy.
         </p>
 
+        <DenialHelp airline="WestJet" source="westjet-denial" pattern="Screenshot the WestJet form and response. Ask whether the label came from weather, crew, maintenance, or a safety finding, and for the evidence behind it." />
         <ClaimPackCTA
           variant="pair"
           source="westjet-flight-compensation"

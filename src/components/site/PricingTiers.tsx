@@ -19,7 +19,7 @@ const CHECKOUT_ERROR_COPY: Record<string, string> = {
   checkout_disabled:
     "Public sales are not open yet while we finish delivery checks. Nothing was charged.",
   premium_coming_soon:
-    "Premium is coming soon and cannot be purchased. Nothing was charged.",
+    "That option is not sold. Nothing was charged.",
   pack_details_invalid:
     "Fill in the required flight details above first, so your pack can be written for your flight. Nothing was charged.",
   pack_not_eligible:
@@ -43,33 +43,18 @@ export const PRICING_TIERS = [
   },
   {
     id: "claim-pack",
-    name: "Claim Pack",
+    name: "Denial and Escalation Pack",
     price: "$29 one time fee",
-    tagline: "Best deal. One flat price, no percentage.",
+    tagline: "For denial or 30 days silence. $29 per booking, no percentage.",
     features: [
-      "Personalised claim letter for your exact flight",
-      "Evidence checklist and escalation letters",
+      "For airline said safety, outside control, or went quiet",
+      "Evidence checklist and escalation letters for the whole booking",
       "Regulator complaint pack and deadline sheet",
       "PDF plus editable DOCX, download and email delivery",
     ],
     cta: "Join the waitlist",
     href: "#waitlist",
     featured: true,
-  },
-  {
-    id: "claim-pack-premium",
-    name: "Claim Pack Premium",
-    price: "Coming soon",
-    tagline: "Not for sale. In development.",
-    features: [
-      "Everything in Claim Pack",
-      "Airline reply review template pack",
-      "Second escalation and regulator follow-up letters",
-      "Priority email support on using the pack",
-    ],
-    cta: "Join the waitlist",
-    href: "#waitlist",
-    featured: false,
   },
 ] as const;
 
@@ -224,18 +209,14 @@ export default function PricingTiers({
   return (
     <section
       className="band"
-      aria-label={
-        checkoutEnabled
-          ? "Claim Pack pricing"
-          : "Claim Pack pricing, coming soon"
-      }
+      aria-label="Denial and Escalation Pack pricing"
     >
       <div className="wrap">
         <h2 className="s">Flat price. No percentage.</h2>
         <p className="sub">
           Claims companies keep about 35%: EUR 210 of EUR 600, GBP 182 of GBP
-          520, CAD 350 of CAD 1,000, USD 752.50 of USD 2,150. The Claim Pack is
-          one flat price. You keep everything the airline pays. No amount is
+          520, CAD 350 of CAD 1,000, USD 752.50 of USD 2,150. The Denial and Escalation Pack is
+          one flat price per booking. You keep everything the airline pays. No amount is
           promised. The airline decides your claim.
         </p>
         <div className="tools">
@@ -268,8 +249,6 @@ export default function PricingTiers({
                 </p>
                 <CheckoutTrust />
                 </>
-              ) : tier.id === "claim-pack-premium" ? (
-                <p><button className="btn" type="button" disabled>Coming soon</button></p>
               ) : (
                 <p>
                   <a className="btn" href={tier.href} onClick={() => trackClaimCta("pricing-tiers", tier.id === "free-guide" ? "free-guide" : "claim-pack")}>{tier.cta}</a>

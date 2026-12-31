@@ -168,8 +168,29 @@ export function generateClaimPack(input: ClaimPackInput): ClaimPack {
     ...input.checker,
     flightDate: input.flightDate,
   };
-  const result =
+  let result =
     input.result ?? checkFlight(checkerInput, input.today ?? todayIso());
+  const denialMode = Boolean(
+    input.denial?.acknowledged &&
+    (input.denial.reasonWording || input.denial.claimSentDate),
+  );
+  if (result.eligible !== true && denialMode) {
+    const qualifyingDelay = [
+      "3to4",
+      "4to6",
+      "3to6",
+      "6to9",
+      "9plus",
+      "notravel",
+    ].includes(checkerInput.delay);
+    if (qualifyingDelay || checkerInput.issue === "cancel") {
+      const hypothetical = checkFlight(
+        { ...checkerInput, cause: "within" },
+        input.today ?? todayIso(),
+      );
+      if (hypothetical.eligible === true) result = hypothetical;
+    }
+  }
   if (result.eligible !== true) {
     throw new Error(
       "Claim Pack: the checker does not say this flight may be eligible, " +
