@@ -1,5 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 
+const internal = () => { try { return localStorage.getItem("rtg_internal") === "1"; } catch { return false; } };
 declare global {
   interface Window {
     gtag?: (...args: unknown[]) => void;
@@ -7,7 +8,7 @@ declare global {
 }
 
 export function trackAffiliateClick(platform: string, page: string, position: string) {
-  if (typeof window.gtag === "function") {
+  if (!internal() && typeof window.gtag === "function") {
     window.gtag("event", "affiliate_click", {
       event_category: "affiliate",
       event_label: platform,
@@ -23,7 +24,7 @@ export function trackAffiliateClick(platform: string, page: string, position: st
 }
 
 export function trackEmailSignup(source: string, leadMagnet?: string) {
-  if (typeof window.gtag === "function") {
+  if (!internal() && typeof window.gtag === "function") {
     window.gtag("event", "email_signup", {
       event_category: "conversion",
       event_label: source,
@@ -33,17 +34,17 @@ export function trackEmailSignup(source: string, leadMagnet?: string) {
 }
 
 export function trackToolSearch(toolName: string, query: string) {
-  if (typeof window.gtag === "function") {
+  if (!internal() && typeof window.gtag === "function") {
     window.gtag("event", "tool_search", {
       event_category: "tool",
       tool_name: toolName,
-      query: query.slice(0, 100),
+      query_length: String(Math.min(query.length, 100)),
     });
   }
 }
 
 export function trackBlogRead(postSlug: string, category?: string) {
-  if (typeof window.gtag === "function") {
+  if (!internal() && typeof window.gtag === "function") {
     window.gtag("event", "blog_read", {
       event_category: "content",
       post_slug: postSlug,
@@ -53,7 +54,7 @@ export function trackBlogRead(postSlug: string, category?: string) {
 }
 
 export function trackPropertySaved(propertyName: string, destination?: string) {
-  if (typeof window.gtag === "function") {
+  if (!internal() && typeof window.gtag === "function") {
     window.gtag("event", "property_saved", {
       event_category: "engagement",
       property_name: propertyName,
@@ -63,7 +64,7 @@ export function trackPropertySaved(propertyName: string, destination?: string) {
 }
 
 export function trackItineraryGenerated(destination: string, duration?: string | number) {
-  if (typeof window.gtag === "function") {
+  if (!internal() && typeof window.gtag === "function") {
     window.gtag("event", "itinerary_generated", {
       event_category: "tool",
       destination,

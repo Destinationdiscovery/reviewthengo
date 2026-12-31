@@ -1,6 +1,8 @@
 import { useMemo, useState } from "react";
 import { calculateDeadline } from "@/lib/deadline";
 import { CONTACT_EMAIL, trackSiteEvent } from "@/lib/site";
+import { DEADLINE_CONSENT_TEXT, DEADLINE_CONSENT_VERSION } from "@/lib/deadline-reminder";
+import { removeDeadlineReminder, submitDeadlineReminder } from "@/lib/deadline-reminder.functions";
 export default function DeadlineCalculator({
   initialCountry = "ca",
   initialFlightDate = "",
@@ -14,6 +16,9 @@ export default function DeadlineCalculator({
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
   const [msg, setMsg] = useState("");
+  const [website, setWebsite] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [deleteToken, setDeleteToken] = useState<string | null>(null);
   const r = useMemo(
     () => calculateDeadline({ country, flightDate, claimSentDate: sent }),
     [country, flightDate, sent],
@@ -44,7 +49,7 @@ export default function DeadlineCalculator({
         <select
           id="dc-country"
           value={country}
-          onChange={(e) => setCountry(e.target.value as typeof country)}
+          onChange={(e) => { setCountry(e.target.value as typeof country); setSent(""); }}
         >
           <option value="ca">Canada, APPR</option>
           <option value="eu">Europe, EU261</option>
@@ -98,54 +103,63 @@ export default function DeadlineCalculator({
       </p>
       <h3>Email me this deadline</h3>
       <p className="hint">
-        Honest route: this opens your own email app with a prefilled message to{" "}
-        {CONTACT_EMAIL}. This site does not store your email itself, and nothing
-        is sent until you press send there. We use it only for this deadline
-        reminder and follow-up about this claim. No newsletter. Ask us to delete
-        it at any time.
+        Save this deadline for one reminder and follow-up about this claim only.
+        No newsletter. We store your email, flight date, deadline dates, rule
+        and source tags until 90 days after the planning date, then purged.
+        Reminder sending is not switched on yet, so keep your own calendar note
+        too. Stop or delete any time with the delete button after saving, or
+        email {CONTACT_EMAIL}.
       </p>
       <div className="field">
-        <label htmlFor="dc-email">
-          Your email address, optional in the message
-        </label>
-        <input
-          id="dc-email"
-          type="email"
-          autoComplete="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder="you@example.com"
-        />
+        <label htmlFor="dc-email">Your email address</label>
+        <input id="dc-email" type="email" autoComplete="email" value={email}
+          onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
+      </div>
+      <div aria-hidden="true" style={{ position: "absolute", left: "-10000px" }}>
+        <label>Website<input tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} /></label>
       </div>
       <label className="checkline">
-        <input
-          type="checkbox"
-          checked={consent}
-          onChange={(e) => setConsent(e.target.checked)}
-        />{" "}
-        I consent to one deadline reminder and follow-up about this claim only.
+        <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />{" "}
+        {DEADLINE_CONSENT_TEXT}
       </label>
       <div className="btns">
-        <a
-          className="btn solid"
-          href={consent ? mailto : "#"}
-          aria-disabled={!consent || !flightDate}
-          onClick={(e) => {
-            if (!consent) {
-              e.preventDefault();
-              setMsg("Tick the consent box first.");
-              return;
-            }
-            trackSiteEvent("deadline_capture_click", {
-              country,
-              method: "mailto",
-            });
-            setMsg(
-              "Your email app should open. Press send there to ask for the reminder.",
-            );
-          }}
-        >
-          Open my email app for a reminder
+        <button className="btn solid" type="button" disabled={busy}
+          onClick={async () => {
+            if (!consent) { setMsg("Tick the consent box first."); return; }
+            if (!flightDate) { setMsg("Enter your flight date first."); return; }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) { setMsg("Enter a valid email address."); return; }
+            if (country === "uk" || country === "us") { setMsg("UK and USA have no single planning date here. Use the email fallback."); return; }
+            trackSiteEvent("deadline_capture_click", { country, method: "backend" });
+            setBusy(true);
+            try {
+              const q = new URLSearchParams(window.location.search);
+              const utm = (k: string) => (q.get(k) || "").replace(/[^A-Za-z0-9._~-]/g, "").slice(0, 120) || undefined;
+              const res = await submitDeadlineReminder({ data: {
+                email: email.trim(), consent: true, consentVersion: DEADLINE_CONSENT_VERSION,
+                country, flightDate, claimSentDate: sent || undefined,
+                claimByDate: r.claimByIso, airlineReplyByDate: r.airlineReplyByIso,
+                utmSource: utm("utm_source"), utmMedium: utm("utm_medium"),
+                utmCampaign: utm("utm_campaign"), utmContent: utm("utm_content"), website,
+              }});
+              setDeleteToken(res.deleteToken);
+              trackSiteEvent("deadline_capture_submit", { country, method: "backend" });
+              setMsg("Saved. Reminder sending is not switched on yet, so keep your own calendar note too.");
+            } catch {
+              setMsg("Could not save it here. Use the email fallback below.");
+            } finally { setBusy(false); }
+          }}>
+          {busy ? "Saving..." : "Save my deadline reminder"}
+        </button>
+        {deleteToken ? (
+          <button className="btn" type="button" onClick={async () => {
+            try { await removeDeadlineReminder({ data: { token: deleteToken } }); setDeleteToken(null); setMsg("Deleted. We will not use that email for this reminder."); }
+            catch { setMsg(`Delete failed here. Email ${CONTACT_EMAIL} to delete it.`); }
+          }}>Delete my saved email</button>
+        ) : null}
+        <a className="btn" href={consent ? mailto : "#"} aria-disabled={!consent}
+          onClick={(e) => { if (!consent) { e.preventDefault(); setMsg("Tick the consent box first."); return; }
+            trackSiteEvent("deadline_capture_click", { country, method: "mailto" }); }}>
+          Email fallback
         </a>
       </div>
       {msg ? (

@@ -6,9 +6,12 @@ export type DeadlineInput = {
 export type DeadlineResult = {
   claimBy: string | null;
   airlineReplyBy: string | null;
+  claimByIso: string | null;
+  airlineReplyByIso: string | null;
   label: string;
   warning: string;
 };
+const iso = (d: Date) => d.toISOString().slice(0, 10);
 const fmt = (d: Date) =>
   d.toLocaleDateString("en-CA", {
     year: "numeric",
@@ -44,6 +47,8 @@ export function calculateDeadline(i: DeadlineInput): DeadlineResult {
     return {
       claimBy: null,
       airlineReplyBy: null,
+      claimByIso: null,
+      airlineReplyByIso: null,
       label: "Enter your flight date.",
       warning: "No date entered yet.",
     };
@@ -52,6 +57,8 @@ export function calculateDeadline(i: DeadlineInput): DeadlineResult {
     return {
       claimBy: fmt(addYears(f, 1)),
       airlineReplyBy: sent ? fmt(addDays(sent, 30)) : null,
+      claimByIso: iso(addYears(f, 1)),
+      airlineReplyByIso: sent ? iso(addDays(sent, 30)) : null,
       label: "Canada: claim in writing within 1 year of your flight date.",
       warning:
         (f.getTime() > Date.now()
@@ -66,6 +73,8 @@ export function calculateDeadline(i: DeadlineInput): DeadlineResult {
     return {
       claimBy: fmt(addYears(f, 2)),
       airlineReplyBy: null,
+      claimByIso: iso(addYears(f, 2)),
+      airlineReplyByIso: null,
       label: "Europe: safest early date shown is 2 years after your flight.",
       warning:
         "The real limit is set by national law and can be 2 to 6 years. Do not treat this as a guaranteed last day. Proposed EU reform would change filing windows from Oct 23, 2027 if adopted as reported. File early.",
@@ -74,6 +83,8 @@ export function calculateDeadline(i: DeadlineInput): DeadlineResult {
     return {
       claimBy: null,
       airlineReplyBy: null,
+      claimByIso: null,
+      airlineReplyByIso: null,
       label: "UK: no single fixed airline filing deadline is shown here.",
       warning:
         "File as soon as possible. Court time limits and evidence problems can still hurt a late claim.",
@@ -81,6 +92,8 @@ export function calculateDeadline(i: DeadlineInput): DeadlineResult {
   return {
     claimBy: null,
     airlineReplyBy: null,
+    claimByIso: null,
+    airlineReplyByIso: null,
     label: "USA: no fixed delay compensation deadline.",
     warning:
       "Refund and denied boarding rules are separate. Keep the airline notice and receipts, and file promptly.",

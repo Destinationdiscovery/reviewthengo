@@ -9,7 +9,7 @@ export const CONTACT_EMAIL = "reviewthengo@gmail.com";
 // type and result category, so these can be marked as key events in GA.
 // If the root-shell stub is somehow absent, recreate the same dataLayer
 // queue instead of dropping the event: gtag.js drains it when it loads.
-export function trackSiteEvent(name: string, params?: Record<string, string>) {
+export function trackSiteEvent(name: string, params?: Record<string, unknown>) {
   if (typeof window === "undefined") return;
   try {
     if (window.localStorage?.getItem("rtg_internal") === "1") return;
@@ -40,14 +40,18 @@ let lastPageView: string | null = null;
 // and sends nothing, later distinct URLs send one page_view each.
 export function trackPageView() {
   try {
-    if (new URLSearchParams(window.location.search).get("rtg_internal") === "1")
-      localStorage.setItem("rtg_internal", "1");
+    const internalParam = new URLSearchParams(window.location.search).get("rtg_internal");
+    if (internalParam === "1") localStorage.setItem("rtg_internal", "1");
+    if (internalParam === "0") localStorage.removeItem("rtg_internal");
     if (localStorage.getItem("rtg_internal") === "1") return;
   } catch {
     /* ignore */
   }
   if (typeof window === "undefined") return;
-  const page = window.location.pathname + window.location.search;
+  const clean = new URLSearchParams(window.location.search);
+  clean.delete("session_id"); clean.delete("token");
+  const qs = clean.toString();
+  const page = window.location.pathname + (qs ? `?${qs}` : "");
   if (lastPageView === null) {
     lastPageView = page;
     return;
@@ -61,7 +65,7 @@ export function trackPageView() {
   ).gtag;
   if (typeof gtag === "function") {
     gtag("event", "page_view", {
-      page_location: window.location.href,
+      page_location: window.location.origin + page,
       page_path: page,
       page_title: document.title,
     });

@@ -12,7 +12,7 @@ export const Route = createFileRoute("/privacy-policy")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/privacy-policy",
-      modified: "2026-12-12",
+      modified: "2026-12-31",
       crumbs: [
         { name: "Home", path: "/" },
         { name: "Privacy policy", path: "/privacy-policy" },
@@ -25,7 +25,7 @@ function PrivacyPolicy() {
   return (
     <main className="plain">
       <h1>Privacy Policy</h1>
-      <p className="when">Last updated: December 12, 2026</p>
+      <p className="when">Last updated: December 31, 2026</p>
 
       <h2>1. Information we collect</h2>
       <p>
@@ -69,7 +69,20 @@ function PrivacyPolicy() {
         not.
       </p>
 
-      <h2>2b. Claim Pack orders</h2>
+      <h2>2b. Optional deadline reminder</h2>
+      <p>
+        The deadline calculator offers an optional saved reminder. If you tick
+        consent and save it, we store your email address, flight date, claim
+        sent date if entered, calculated deadline dates, country rule, consent
+        record, and source tags in our private database (Supabase through
+        Lovable). We use it only for one deadline reminder and follow-up about
+        that claim. No newsletter. Reminder sending is not switched on yet.
+        Records are kept until 90 days after the planning deadline, then
+        purged, and you can delete sooner with the delete button after saving
+        or by emailing us. Canada and Europe planning dates can be saved;
+        UK and USA use the email fallback because no single planning date is shown.
+      </p>
+      <h2>2c. Claim Pack orders</h2>
       <p>
         If you buy the Claim Pack, the flight details you enter on the Claim
         Pack page are sent to our server so your pack can be written, and are

@@ -145,7 +145,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} window.gtag = gtag; gtag('js', new Date()); gtag('config', 'G-2RYDPCSKCL', { send_page_view: true, debug_mode: window.location.search.indexOf('ga_debug=1') !== -1 });",
+              "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} window.gtag = gtag; var rtgInternal=false; try{ var q=new URLSearchParams(window.location.search); if(q.get('rtg_internal')==='1') localStorage.setItem('rtg_internal','1'); if(q.get('rtg_internal')==='0') localStorage.removeItem('rtg_internal'); rtgInternal=localStorage.getItem('rtg_internal')==='1'; }catch(e){} gtag('js', new Date()); gtag('config', 'G-2RYDPCSKCL', { send_page_view: !rtgInternal, traffic_type: rtgInternal ? 'internal' : undefined, debug_mode: window.location.search.indexOf('ga_debug=1') !== -1 });",
           }}
         />
         <script

@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import { fetchCheckoutStatus, type CheckoutStatus } from "@/lib/stripe";
+import { trackSiteEvent } from "@/lib/site";
 import toolsCss from "../tools.css?url";
 
 export const Route = createFileRoute("/checkout-success")({
@@ -26,6 +27,7 @@ export const Route = createFileRoute("/checkout-success")({
 function CheckoutSuccessPage() {
   const [status, setStatus] = useState<CheckoutStatus | null>(null);
   const [gaveUp, setGaveUp] = useState(false);
+  const [purchaseTracked, setPurchaseTracked] = useState(false);
 
   useEffect(() => {
     const sessionId = new URLSearchParams(window.location.search).get(
@@ -58,6 +60,17 @@ function CheckoutSuccessPage() {
       cancelled = true;
     };
   }, []);
+
+  useEffect(() => {
+    if (status?.status === "paid" && !purchaseTracked) {
+      setPurchaseTracked(true);
+      try {
+        if (sessionStorage.getItem("rtg_purchase_tracked") === "1") return;
+        sessionStorage.setItem("rtg_purchase_tracked", "1");
+      } catch { /* ignore */ }
+      trackSiteEvent("purchase", { currency: "USD", value: 29, items: [{ item_id: "denial-pack", item_name: "Denial and Escalation Pack", price: 29, quantity: 1 }] });
+    }
+  }, [status, purchaseTracked]);
 
   return (
     <main>

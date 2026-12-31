@@ -140,3 +140,40 @@ Search Console: no verification meta tag in code. Verify the domain
 property in Search Console (DNS or GA4 method), then submit
 https://www.reviewthengo.com/sitemap.xml (75 URLs, insurance excluded).
 robots.txt allows all crawlers and points at the sitemap.
+
+Dec 31, 2026 GA4 and email backend update:
+- Live tag verified in code and custom domain HTML: G-2RYDPCSKCL only.
+- Internal guard: ?rtg_internal=1 sets localStorage rtg_internal=1; root
+  config then send_page_view false and traffic_type internal, and
+  trackSiteEvent/trackPageView suppress events. GA4 Admin internal traffic
+  filter still needs Admin confirmation; code guard is not Admin proof.
+- Events: checker_start, checker_result, deadline_capture_click,
+  deadline_capture_submit, denial_pack_click, purchase (checkout success,
+  item/currency/value only, no transaction id or email).
+- Mark key events in GA4 Admin: checker_result, deadline_capture_submit,
+  denial_pack_click, purchase. Custom dimensions safe: country, entry,
+  source, destination, method, duplicate, item. No PII dimensions.
+- Deadline email backend: private deadline_reminders table, RLS on, no
+  anon/authenticated access, service role server function only. Consent
+  version 2026-12-31-v1, retention claim-by plus 90 days, delete token hash,
+  honeypot, per-email hourly cap, duplicate generic success. No email
+  sending enabled; reminder job design only until Tommy approves provider.
+- Schema note Dec 31, 2026: deadline_reminders table was applied through
+  Lovable query_database. Lovable warned this project records schema in
+  Drizzle migrations and a repo migration file would be rerun and fail, so
+  no migration file is kept for this table. If a later Lovable migration
+  fails because deadline_reminders already exists, contact Lovable support.
+- Live verification Dec 31, 2026: deadline_reminders RLS true, policies 0,
+  anon/authenticated grants none, indexes pkey, active_unique,
+  email_hash_created, due. Applied DDL reference, not a migration:
+  table deadline_reminders(id uuid pk, email text, email_hash text,
+  consent_at timestamptz, consent_version text, consent_text text,
+  country ca/eu/uk/us, flight_date date, claim_sent_date date,
+  claim_by_date date, airline_reply_by_date date, utm_source/medium/
+  campaign/content text, status active/stopped/deleted,
+  delete_token_hash text, retention_until timestamptz,
+  reminder_due_at timestamptz, deleted_at timestamptz,
+  created_at/updated_at timestamptz); unique active
+  (email_hash,country,flight_date); RLS on; revoke anon, authenticated.
+  Server recomputes dates, UK/US backend save blocked, opportunistic purge
+  hard-deletes expired/deleted rows on submit, delete hard-deletes row.
