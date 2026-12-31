@@ -76,8 +76,8 @@ function Home() {
       <NewsTicker variant="bar" />
       <section className="airport-hero" id="flight-board">
         <div className="wrap airport-hero-inner">
-          <h1>Was your flight delayed or cancelled?</h1>
-          <p className="board-first-sub">Check if you are owed money for free</p>
+          <h1>Ever feel the airline got away with it?</h1>
+          <p className="board-first-sub">Check for free if you are owed money</p>
           <div className="airport-hero-card">
             <FlightSearch label="✈  Flight search" compact />
             <div className="btns">
