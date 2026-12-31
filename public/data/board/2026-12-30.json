@@ -11,12 +11,12 @@
    "cancelled": 1
   },
   "Canada": {
-   "delayed": 53,
-   "cancelled": 13
+   "delayed": 56,
+   "cancelled": 19
   },
   "US": {
-   "delayed": 110,
-   "cancelled": 49
+   "delayed": 148,
+   "cancelled": 82
   }
  },
  "flights": [
@@ -32,6 +32,26 @@
   },
   {
    "region": "Canada",
+   "flight": "PB7669",
+   "origin": "YHZ",
+   "destination": "BOS",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "PB7696",
+   "origin": "YHZ",
+   "destination": "YQX",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
    "flight": "PB7708",
    "origin": "YHZ",
    "destination": "YYR",
@@ -39,6 +59,16 @@
    "status": "cancelled",
    "delayMinutes": null,
    "source": "Halifax Stanfield official departures retrieved Dec 30 2026 21:40 showing 7708 Goose Bay 20:35 CANCELLED plus Airportia PAL PB7708 cancelled; https://halifaxstanfield.ca/flights/departures/ https://www.airportia.com/airlines/pal-airlines/arrivals/"
+  },
+  {
+   "region": "Canada",
+   "flight": "PB7690",
+   "origin": "YOW",
+   "destination": "YHZ",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (cancelled flag + Cancelled status)"
   },
   {
    "region": "Canada",
@@ -59,6 +89,16 @@
    "status": "cancelled",
    "delayMinutes": null,
    "source": "Airportia AC403 flight page Dec 30 2026; 08:10 departure was cancelled; https://www.airportia.com/flights/ac403/montreal/toronto/"
+  },
+  {
+   "region": "Canada",
+   "flight": "RV1602",
+   "origin": "YUL",
+   "destination": "FLL",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (cancelled flag + Cancelled status)"
   },
   {
    "region": "Canada",
@@ -139,6 +179,26 @@
    "status": "cancelled",
    "delayMinutes": null,
    "source": "airportsboard.live YYC Dec 30 2026; 11:55 to Vancouver; Cancelled; https://airportsboard.live/en/airport/YYC"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC7252",
+   "origin": "YYZ",
+   "destination": "MIA",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "RV2004",
+   "origin": "YYZ",
+   "destination": "YFC",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (cancelled flag + Cancelled status)"
   },
   {
    "region": "Canada",
@@ -262,6 +322,36 @@
   },
   {
    "region": "US",
+   "flight": "DL9752",
+   "origin": "ATL",
+   "destination": "MUC",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "F91447",
+   "origin": "ATL",
+   "destination": "SFO",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "F93458",
+   "origin": "ATL",
+   "destination": "LGA",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
    "flight": "F94891",
    "origin": "ATL",
    "destination": "LAS",
@@ -292,6 +382,36 @@
   },
   {
    "region": "US",
+   "flight": "F91150",
+   "origin": "DEN",
+   "destination": "MSP",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "UA1414",
+   "origin": "DEN",
+   "destination": "JAC",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "UA3914",
+   "origin": "DEN",
+   "destination": "IAH",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
    "flight": "WN2104",
    "origin": "DEN",
    "destination": "SFO",
@@ -299,6 +419,36 @@
    "status": "cancelled",
    "delayMinutes": null,
    "source": "https://www.sanfranciscoairports.net/sfo/airlines/southwest-airlines/arrivals/2026-12-30"
+  },
+  {
+   "region": "US",
+   "flight": "WN264",
+   "origin": "DEN",
+   "destination": "SMF",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "WN440",
+   "origin": "DEN",
+   "destination": "AUS",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA343",
+   "origin": "DFW",
+   "destination": "RTB",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (cancelled flag + Cancelled status)"
   },
   {
    "region": "US",
@@ -332,6 +482,16 @@
   },
   {
    "region": "US",
+   "flight": "B62918",
+   "origin": "JFK",
+   "destination": "BOS",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
    "flight": "B6323",
    "origin": "JFK",
    "destination": "LAX",
@@ -342,6 +502,16 @@
   },
   {
    "region": "US",
+   "flight": "F91708",
+   "origin": "LAS",
+   "destination": "MSY",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
    "flight": "F92333",
    "origin": "LAS",
    "destination": "LAX",
@@ -349,6 +519,46 @@
    "status": "cancelled",
    "delayMinutes": null,
    "source": "https://www.losangelesairports.net/lax/airlines/frontier-airlines/arrivals/2026-12-30"
+  },
+  {
+   "region": "US",
+   "flight": "F93801",
+   "origin": "LAS",
+   "destination": "SFO",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "OO3055",
+   "origin": "LAS",
+   "destination": "SAN",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "WN158",
+   "origin": "LAS",
+   "destination": "SAN",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "WN2101",
+   "origin": "LAS",
+   "destination": "DAL",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (cancelled flag + Cancelled status)"
   },
   {
    "region": "US",
@@ -372,6 +582,16 @@
   },
   {
    "region": "US",
+   "flight": "B62124",
+   "origin": "LAX",
+   "destination": "JFK",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
    "flight": "F91062",
    "origin": "LAX",
    "destination": "PHX",
@@ -389,6 +609,56 @@
    "status": "cancelled",
    "delayMinutes": null,
    "source": "https://www.losangelesairports.net/lax/airlines/frontier-airlines/departures/2026-12-30"
+  },
+  {
+   "region": "US",
+   "flight": "OO3145",
+   "origin": "LAX",
+   "destination": "ZLO",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "UA2210",
+   "origin": "LAX",
+   "destination": "BOS",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "DL9750",
+   "origin": "MCO",
+   "destination": "SLC",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "F92585",
+   "origin": "MCO",
+   "destination": "BNA",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "UA2855",
+   "origin": "MCO",
+   "destination": "SFO",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (cancelled flag + Cancelled status)"
   },
   {
    "region": "US",
@@ -532,6 +802,26 @@
   },
   {
    "region": "US",
+   "flight": "DL1971",
+   "origin": "MIA",
+   "destination": "BOS",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "LA501",
+   "origin": "MIA",
+   "destination": "SCL",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
    "flight": "S6603",
    "origin": "MIA",
    "destination": "CAP",
@@ -549,6 +839,26 @@
    "status": "cancelled",
    "delayMinutes": null,
    "source": "https://www.airportia.com/flights/dl4625/minneapolis/omaha/"
+  },
+  {
+   "region": "US",
+   "flight": "OO5105",
+   "origin": "ORD",
+   "destination": "MCW",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "YX5875",
+   "origin": "ORD",
+   "destination": "IND",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (cancelled flag + Cancelled status)"
   },
   {
    "region": "US",
@@ -579,6 +889,46 @@
    "status": "cancelled",
    "delayMinutes": null,
    "source": "https://www.sanfranciscoairports.net/sfo/airlines/alaska-airlines/arrivals"
+  },
+  {
+   "region": "US",
+   "flight": "OO3460",
+   "origin": "SEA",
+   "destination": "BLI",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "QX2199",
+   "origin": "SEA",
+   "destination": "SUN",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "UA3909",
+   "origin": "SEA",
+   "destination": "SFO",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "UA3910",
+   "origin": "SEA",
+   "destination": "SFO",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (cancelled flag + Cancelled status)"
   },
   {
    "region": "US",
@@ -632,6 +982,26 @@
   },
   {
    "region": "US",
+   "flight": "F93582",
+   "origin": "SFO",
+   "destination": "SNA",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "OO3465",
+   "origin": "SFO",
+   "destination": "SNA",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
    "flight": "OO5751",
    "origin": "SFO",
    "destination": "SUN",
@@ -639,6 +1009,16 @@
    "status": "cancelled",
    "delayMinutes": null,
    "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "OO6001",
+   "origin": "SFO",
+   "destination": "MTY",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (cancelled flag + Cancelled status)"
   },
   {
    "region": "US",
@@ -659,6 +1039,16 @@
    "status": "cancelled",
    "delayMinutes": null,
    "source": "https://www.sanfranciscoairports.net/sfo/airlines/united-airlines/departures/2026-12-30"
+  },
+  {
+   "region": "US",
+   "flight": "UA29",
+   "origin": "SFO",
+   "destination": "SIN",
+   "date": "2026-12-30",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (cancelled flag + Cancelled status)"
   },
   {
    "region": "US",
@@ -752,6 +1142,176 @@
   },
   {
    "region": "US",
+   "flight": "CI5265",
+   "origin": "DFW",
+   "destination": "ANC",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 1510,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "AA1605",
+   "origin": "DFW",
+   "destination": "RDU",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 1220,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "OO6370",
+   "origin": "CLT",
+   "destination": "LWB",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 1099,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "DL2306",
+   "origin": "DFW",
+   "destination": "MSP",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 932,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "AA1205",
+   "origin": "MCO",
+   "destination": "LAX",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 874,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "OO4098",
+   "origin": "LAX",
+   "destination": "ABQ",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 810,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "AA1329",
+   "origin": "DFW",
+   "destination": "STL",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 796,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "OO5004",
+   "origin": "LAX",
+   "destination": "OMA",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 760,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "FX1612",
+   "origin": "JFK",
+   "destination": "IND",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 673,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "OO6068",
+   "origin": "ORD",
+   "destination": "OWB",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 637,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "DL722",
+   "origin": "LAS",
+   "destination": "ATL",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 635,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "F91450",
+   "origin": "DEN",
+   "destination": "ATL",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 626,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "MQ3574",
+   "origin": "DFW",
+   "destination": "PIA",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 567,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "OH5451",
+   "origin": "CLT",
+   "destination": "PIA",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 540,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "AA2568",
+   "origin": "DFW",
+   "destination": "SAN",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 522,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "MQ3715",
+   "origin": "ORD",
+   "destination": "EVV",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 464,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "OO6455",
+   "origin": "ORD",
+   "destination": "MWA",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 417,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
    "flight": "9E5467",
    "origin": "ATL",
    "destination": "TYS",
@@ -819,6 +1379,16 @@
    "status": "delayed",
    "delayMinutes": 200,
    "source": "PulseFlight LAS arrivals Dec 30 2026 scheduled arrival 16:43 delayed 20:03 Estimate https://pulseflight.co.uk/airport/LAS/arrivals/"
+  },
+  {
+   "region": "US",
+   "flight": "DL2930",
+   "origin": "IAH",
+   "destination": "LGA",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 199,
+   "source": "newyorkairports.net Delta arrivals at LGA board Dec 30 2026 scheduled arrival 23:06 ET route IAH status Landed arrival Difference 199 min https://www.newyorkairports.net/laguardia/airlines/delta-air-lines/arrivals/2026-12-30"
   },
   {
    "region": "Europe",
@@ -931,6 +1501,16 @@
    "source": "Airportia Dec 30 2026: scheduled dep 20:25 arr 20:45, status Delayed >3h, expected departure about 3h35 late; 180 is a lower-bound estimate following the midday file convention https://www.airportia.com/flights/u22776/paris/bristol/"
   },
   {
+   "region": "US",
+   "flight": "DL2195",
+   "origin": "LGA",
+   "destination": "TPA",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 180,
+   "source": "Airportia DL2195 flight page Dec 30 2026 left 3 h 23 min late landed 17:36 ET 3 hours late https://www.airportia.com/flights/dl2195/new-york/tampa/"
+  },
+  {
    "region": "Canada",
    "flight": "F82634",
    "origin": "YYZ",
@@ -962,6 +1542,16 @@
   },
   {
    "region": "US",
+   "flight": "AA638",
+   "origin": "PHX",
+   "destination": "ORD",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 175,
+   "source": "chicagoairports.net American arrivals at ORD board Dec 30 2026 scheduled arrival 23:40 CT status Landed arrival Difference 175 min https://www.chicagoairports.net/ohare/airlines/american-airlines/arrivals/2026-12-30"
+  },
+  {
+   "region": "US",
    "flight": "AS8",
    "origin": "SFO",
    "destination": "DCA",
@@ -969,6 +1559,16 @@
    "status": "delayed",
    "delayMinutes": 170,
    "source": "AirNav Radar AS8 Dec 30 2026 departed SFO 13:02 PST expected DCA 20:46 EST 170 min late Estimate scheduled arrival 17:56 EST https://www.airnavradar.com/data/flights/AS8"
+  },
+  {
+   "region": "Canada",
+   "flight": "WS1396",
+   "origin": "YWG",
+   "destination": "PHX",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 167,
+   "source": "Airportia WS1396 page: On 30 December 2026 left 1 h 26 min late and landed at 20:31, 2 h 47 min late https://www.airportia.com/flights/ws1396/winnipeg/phoenix/"
   },
   {
    "region": "US",
@@ -1009,6 +1609,16 @@
    "status": "delayed",
    "delayMinutes": 160,
    "source": "PulseFlight LAS arrivals Dec 30 2026 scheduled arrival 12:27 delayed 15:07; separate leg from midday UA611 PDX-SFO cancelled https://pulseflight.co.uk/airport/LAS/arrivals/"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC166",
+   "origin": "YEG",
+   "destination": "YYZ",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 156,
+   "source": "Airportia AC166 page: On 30 December 2026 left 2 h 53 min late and landed at 20:17, 2 h 36 min late https://www.airportia.com/flights/ac166/edmonton/toronto/"
   },
   {
    "region": "UK",
@@ -1201,6 +1811,26 @@
    "source": "Airportia Air Canada arrivals updated 30 Dec 2026 17:59 GMT; Estimate arrival 14:46 vs scheduled 12:45; https://www.airportia.com/airlines/air-canada/arrivals/"
   },
   {
+   "region": "US",
+   "flight": "B6387",
+   "origin": "BOS",
+   "destination": "LAX",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 121,
+   "source": "Airportia B6387 flight page Dec 30 2026 left 2 h 43 min late landed 14:47 PT 2 h 1 min late https://www.airportia.com/flights/b6387/boston/los-angeles/"
+  },
+  {
+   "region": "US",
+   "flight": "B6277",
+   "origin": "FLL",
+   "destination": "SFO",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 121,
+   "source": "Estimate Airportia B6277 flight page Dec 30 2026 left 21:22 ET 2 h 22 min late due SFO 00:28 PT next morning 2 h 1 min late https://www.airportia.com/flights/b6277/fort-lauderdale/san-francisco/"
+  },
+  {
    "region": "Canada",
    "flight": "PB7778",
    "origin": "YOW",
@@ -1331,6 +1961,16 @@
    "source": "American arrivals at ORD board Dec 30 2026, scheduled arrival 11:00 CT, status Landed, arrival difference shown https://www.chicagoairports.net/ohare/airlines/american-airlines/arrivals/2026-12-30"
   },
   {
+   "region": "US",
+   "flight": "UA1342",
+   "origin": "IAH",
+   "destination": "DSM",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 110,
+   "source": "Estimate willmyflightbedelayed UA1342 Wed 30 Dec 2026 scheduled arrival DSM 22:25 CT estimated landing 00:15 CT Thu +110 min https://willmyflightbedelayed.com/united/UA1342/iah/"
+  },
+  {
    "region": "Canada",
    "flight": "F82854",
    "origin": "YVR",
@@ -1349,6 +1989,16 @@
    "status": "delayed",
    "delayMinutes": 108,
    "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "B61371",
+   "origin": "LGA",
+   "destination": "FLL",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 108,
+   "source": "Estimate Airportia B61371 flight page Dec 30 2026 left 23:15 ET 2 h 20 min late due FLL 01:55 ET next morning 1 h 48 min late https://www.airportia.com/flights/b61371/new-york/fort-lauderdale/"
   },
   {
    "region": "Canada",
@@ -1389,6 +2039,16 @@
    "status": "delayed",
    "delayMinutes": 106,
    "source": "Speedbird diversions crawled 30 Dec 2026: BA380 LHR-TIA diverted STR, onward landed TIA 13:51; Airportia/2LNR sched arrival 12:05 = 106 min (note Speedbird label says 2h15 after planned arrival, conflicting planned time) https://speedbird.online/diversions https://www.airportia.com/route/london-tirana-flights-lhr-tia/"
+  },
+  {
+   "region": "US",
+   "flight": "B6687",
+   "origin": "BOS",
+   "destination": "LAX",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 106,
+   "source": "losangelesairports.net JetBlue arrivals at LAX board Dec 30 2026 scheduled arrival 14:03 PT route BOS arrival Difference 106 min https://www.losangelesairports.net/lax/airlines/jetblue-airways/arrivals/2026-12-30"
   },
   {
    "region": "US",
@@ -1472,6 +2132,16 @@
   },
   {
    "region": "US",
+   "flight": "B61833",
+   "origin": "BOS",
+   "destination": "SFO",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 93,
+   "source": "sanfranciscoairports.net JetBlue arrivals at SFO board Dec 30 2026 scheduled arrival 21:54 PT route BOS arrival Difference 93 min https://www.sanfranciscoairports.net/sfo/airlines/jetblue-airways/arrivals/2026-12-30"
+  },
+  {
+   "region": "US",
    "flight": "WN4367",
    "origin": "SFO",
    "destination": "MCI",
@@ -1512,6 +2182,16 @@
   },
   {
    "region": "US",
+   "flight": "B61221",
+   "origin": "BOS",
+   "destination": "DJT",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 89,
+   "source": "AirNav Radar B61221 Dec 30 2026 scheduled arrival 09:23 ET landed 10:52 ET destination West Palm Beach DJT https://www.airnavradar.com/data/flights/B61221"
+  },
+  {
+   "region": "US",
    "flight": "DL2267",
    "origin": "SFO",
    "destination": "LAX",
@@ -1532,6 +2212,26 @@
   },
   {
    "region": "US",
+   "flight": "AA813",
+   "origin": "DFW",
+   "destination": "SJU",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 87,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 Pass B morning Dec 31 2026 (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "DL4615",
+   "origin": "MSP",
+   "destination": "MCI",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 87,
+   "source": "Airportia DL4615 flight page Dec 30 2026 left 1 h 15 min late landed 08:52 CT 1 h 27 min late https://www.airportia.com/flights/dl4615/minneapolis/kansas-city/"
+  },
+  {
+   "region": "US",
    "flight": "UA1164",
    "origin": "SFO",
    "destination": "LAX",
@@ -1539,6 +2239,26 @@
    "status": "delayed",
    "delayMinutes": 87,
    "source": "losangelesairports.net United arrivals LAX Dec 30 2026 scheduled arrival 11:49 landed Difference 87 https://www.losangelesairports.net/lax/airlines/united-airlines/arrivals/2026-12-30"
+  },
+  {
+   "region": "US",
+   "flight": "B6133",
+   "origin": "BOS",
+   "destination": "SFO",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 86,
+   "source": "sanfranciscoairports.net JetBlue arrivals at SFO board Dec 30 2026 scheduled arrival 11:57 PT route BOS arrival Difference 86 min https://www.sanfranciscoairports.net/sfo/airlines/jetblue-airways/arrivals/2026-12-30"
+  },
+  {
+   "region": "Canada",
+   "flight": "RV1902",
+   "origin": "YYJ",
+   "destination": "YYZ",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 84,
+   "source": "Airportia RV1902 (Air Canada Rouge, also listed AC1902) Estimate: 30 December 2026 flight left 14:07, due Toronto 20:24, 1 h 24 min late https://www.airportia.com/flights/rv1902/victoria/toronto/"
   },
   {
    "region": "US",
@@ -1599,6 +2319,26 @@
    "status": "delayed",
    "delayMinutes": 77,
    "source": "Airportia Porter arrivals updated 30 Dec 2026 17:59 GMT; Estimate; scheduled arrival 13:22; arrival 14:39; https://www.airportia.com/airlines/porter-airlines/arrivals/"
+  },
+  {
+   "region": "US",
+   "flight": "UA1697",
+   "origin": "IAH",
+   "destination": "TPA",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 77,
+   "source": "Airportia UA1697 flight page Dec 30 2026 left 1 h 45 min late landed 13:59 ET 1 h 17 min late https://www.airportia.com/flights/ua1697/houston/tampa/"
+  },
+  {
+   "region": "US",
+   "flight": "AA2427",
+   "origin": "PHX",
+   "destination": "SFO",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 77,
+   "source": "sanfranciscoairports.net American arrivals at SFO board Dec 30 2026 scheduled arrival 22:54 PT status Landed arrival Difference 77 min https://www.sanfranciscoairports.net/sfo/airlines/american-airlines/arrivals/2026-12-30"
   },
   {
    "region": "US",
@@ -1709,6 +2449,36 @@
    "status": "delayed",
    "delayMinutes": 74,
    "source": "Airportia Dec 30 2026: left CDG 17:56, due Dakar 22:29, 1h14 late (estimate) https://www.airportia.com/flights/af718/paris/dakar/"
+  },
+  {
+   "region": "US",
+   "flight": "DL546",
+   "origin": "PHX",
+   "destination": "JFK",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 74,
+   "source": "Airportia DL546 flight page Dec 30 2026 left 1 h 42 min late landed 13:51 ET 1 h 14 min late https://www.airportia.com/flights/dl546/phoenix/new-york/"
+  },
+  {
+   "region": "US",
+   "flight": "DL619",
+   "origin": "DTW",
+   "destination": "CUN",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 73,
+   "source": "Airportia DL619 flight page Dec 30 2026 left 1 h 31 min late landed 13:59 EST 1 h 13 min late https://www.airportia.com/flights/dl619/detroit/cancun/"
+  },
+  {
+   "region": "US",
+   "flight": "UA245",
+   "origin": "IAH",
+   "destination": "YVR",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 73,
+   "source": "Airportia UA245 flight page Dec 30 2026 left 1 h 36 min late landed 14:55 PT 1 h 13 min late https://www.airportia.com/flights/ua245/houston/vancouver/"
   },
   {
    "region": "US",
@@ -1851,16 +2621,6 @@
    "source": "sanfranciscoairports.net United arrivals SFO Dec 30 2026 scheduled arrival 17:09 in flight Difference 69 Estimate https://www.sanfranciscoairports.net/sfo/airlines/united-airlines/arrivals/2026-12-30"
   },
   {
-   "region": "Canada",
-   "flight": "WS1396",
-   "origin": "YWG",
-   "destination": "PHX",
-   "date": "2026-12-30",
-   "status": "delayed",
-   "delayMinutes": 67,
-   "source": "Airportia WestJet arrivals updated 31 Dec 2026 00:57 GMT; Estimate scheduled arrival 17:45 arrival 18:52; https://www.airportia.com/airlines/westjet/arrivals/"
-  },
-  {
    "region": "US",
    "flight": "WN2325",
    "origin": "LAS",
@@ -1919,6 +2679,16 @@
    "status": "delayed",
    "delayMinutes": 66,
    "source": "Delta arrivals at SFO board Dec 30 2026, scheduled arrival 11:17 PT, status Landed, arrival difference shown https://www.sanfranciscoairports.net/sfo/airlines/delta-air-lines/arrivals/2026-12-30"
+  },
+  {
+   "region": "US",
+   "flight": "B61877",
+   "origin": "BOS",
+   "destination": "SXM",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 65,
+   "source": "AirNav Radar B61877 Dec 30 2026 scheduled arrival 12:21 AST landed 13:26 AST https://www.airnavradar.com/data/flights/B61877"
   },
   {
    "region": "US",
@@ -2039,16 +2809,6 @@
    "status": "delayed",
    "delayMinutes": 60,
    "source": "Airportia PAL arrivals updated 31 Dec 2026 01:43 GMT; Estimate lower-bound 60 Delayed >1h scheduled arrival 22:57; https://www.airportia.com/airlines/pal-airlines/arrivals/"
-  },
-  {
-   "region": "Canada",
-   "flight": "PB7696",
-   "origin": "YHZ",
-   "destination": "YQX",
-   "date": "2026-12-30",
-   "status": "delayed",
-   "delayMinutes": 60,
-   "source": "Airportia PAL arrivals updated 30 Dec 2026 17:59 GMT; Estimate; lower-bound 60 because source says Delayed >1h; scheduled arrival 14:51; https://www.airportia.com/airlines/pal-airlines/arrivals/"
   },
   {
    "region": "Canada",
@@ -2201,6 +2961,16 @@
    "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-30 midday update (arrival delay 45+ min)"
   },
   {
+   "region": "US",
+   "flight": "AA3165",
+   "origin": "PHX",
+   "destination": "ORD",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 58,
+   "source": "chicagoairports.net American arrivals at ORD board Dec 30 2026 scheduled arrival 17:55 CT status Landed arrival Difference 58 min https://www.chicagoairports.net/ohare/airlines/american-airlines/arrivals/2026-12-30"
+  },
+  {
    "region": "UK",
    "flight": "BA135",
    "origin": "LHR",
@@ -2269,6 +3039,16 @@
    "status": "delayed",
    "delayMinutes": 55,
    "source": "https://www.sanfranciscoairports.net/sfo/airlines/southwest-airlines/arrivals/2026-12-30"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC266",
+   "origin": "YWG",
+   "destination": "YYZ",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 54,
+   "source": "Airportia AC266 page: On 30 December 2026 left 1 h 20 min late and landed at 17:09, 54 minutes late https://www.airportia.com/flights/ac266/winnipeg/toronto/"
   },
   {
    "region": "US",
@@ -2392,6 +3172,16 @@
   },
   {
    "region": "US",
+   "flight": "UA699",
+   "origin": "IAH",
+   "destination": "DEN",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 50,
+   "source": "Estimate willmyflightbedelayed UA699 Wed 30 Dec 2026 scheduled arrival DEN 18:10 MT estimated landing 19:00 MT +50 min https://willmyflightbedelayed.com/united/UA699/fll/2026-12-21/"
+  },
+  {
+   "region": "US",
    "flight": "KE82",
    "origin": "JFK",
    "destination": "ICN",
@@ -2439,6 +3229,16 @@
    "status": "delayed",
    "delayMinutes": 49,
    "source": "sanfranciscoairports.net United arrivals SFO Dec 30 2026 scheduled arrival 12:24 landed Difference 49 https://www.sanfranciscoairports.net/sfo/airlines/united-airlines/arrivals/2026-12-30"
+  },
+  {
+   "region": "Canada",
+   "flight": "WS272",
+   "origin": "YYJ",
+   "destination": "YYC",
+   "date": "2026-12-30",
+   "status": "delayed",
+   "delayMinutes": 48,
+   "source": "Airportia WS272 page: On 30 December 2026 left 1 h 14 min late and landed at 14:03, 48 minutes late https://www.airportia.com/flights/ws272/victoria/calgary/"
   },
   {
    "region": "Canada",
