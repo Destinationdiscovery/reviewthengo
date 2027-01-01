@@ -1,49 +1,49 @@
 {
- "updatedAt": "2027-01-01T07:14:44-05:00",
+ "updatedAt": "2027-01-01T13:03:45-05:00",
  "items": [
+  {
+   "id": "las-ground-delay-jan1",
+   "headline": "Las Vegas ground delay program, average delay 4h 34m",
+   "text": "FAA ground delay program at Las Vegas (LAS) for wind, 24 arrivals per hour, average assigned delay 4 hours 34 minutes, maximum 15 hours 3 minutes, as of 12:46 p.m. ET Jan 1. Program runs through 11:59 p.m. PT Jan 1 and covers departures from across the contiguous U.S. plus 11 Canadian airports including Toronto, Montreal, Vancouver and Calgary. Check your airline app for a revised departure time before going to the airport.",
+   "source": "FlightQuant, reporting FAA NAS Status data at 17:46 UTC Jan 1 and FAA ATCSCC advisories",
+   "sourceUrl": "https://flightquant.com/news/faa-ground-delay-at-las-vegas-averages-4-hours-34-minutes-as-wind-slows-flights/",
+   "observedAt": "2027-01-01T12:46:00-05:00",
+   "expiresAt": "2027-01-01T18:46:00-05:00"
+  },
   {
    "id": "southwest-socal-waiver-jan1",
    "headline": "Southwest weather waiver: Southern California, January 1",
    "text": "Southwest says scheduled service may be disrupted on Friday, January 1, 2027 at Burbank, Long Beach, Los Angeles, Ontario, Orange County, San Diego and Santa Barbara. Affected customers may rebook or travel standby within 14 days of the original travel date between the original city pairs without paying a change in airfare, or may be eligible for a refund if Southwest cancels or significantly delays the flight and they choose to cancel.",
-   "source": "Southwest Airlines travel advisories, re-read Jan 1 2027 morning",
+   "source": "Southwest Airlines travel advisories, re-read Jan 1 2027 midday",
    "sourceUrl": "https://www.southwest.com/travel-advisory/",
-   "observedAt": "2027-01-01T07:12:00-05:00",
+   "observedAt": "2027-01-01T12:59:00-05:00",
    "expiresAt": "2027-01-01T20:40:00-05:00"
   },
   {
    "id": "southwest-havana-jan4",
    "headline": "Southwest cancels Havana flights through January 4",
    "text": "Southwest says all its flights to and from Havana are cancelled December 28, 2026 to January 4, 2027 due to airport restrictions in Havana, with another update due January 4. Affected customers may rebook or travel standby within 14 days between the original city pairs without paying a change in airfare, or may be eligible for a refund. Southwest also warns routes using Cuban airspace to Aruba, Belize City, Cancun, Grand Cayman, Liberia, Montego Bay and San Jose may be delayed or cancelled December 28 to January 4.",
-   "source": "Southwest Airlines travel advisories, re-read Jan 1 2027 morning",
+   "source": "Southwest Airlines travel advisories, re-read Jan 1 2027 midday",
    "sourceUrl": "https://www.southwest.com/travel-advisory/",
-   "observedAt": "2027-01-01T07:12:00-05:00",
+   "observedAt": "2027-01-01T12:59:00-05:00",
    "expiresAt": "2027-01-01T20:40:00-05:00"
   },
   {
-   "id": "cuba-faa-eastern-jan1",
-   "headline": "FAA eastern Cuba flight ban runs to 2 p.m. ET today",
-   "text": "FAA NOTAM KICZ A0064/26 prohibits covered U.S. operators from flying at all altitudes in a defined area of eastern Cuba, citing safety-of-flight risks from ongoing military activity. Havana is outside the closed area. The order runs until 2:00 p.m. ET on Friday, January 1, 2027, unless extended or replaced. Check your airline.",
-   "source": "FAA NOTAM KICZ A0064/26, created Dec 30 2026, rechecked Jan 1 2027 morning",
-   "sourceUrl": "https://www.faa.gov/air_traffic/publications/us_restrictions/KICZ_NOTAM_A0064_26_CUBA.pdf",
-   "observedAt": "2026-12-30T11:07:00-05:00",
-   "expiresAt": "2027-01-01T14:00:00-05:00"
-  },
-  {
-   "id": "american-cuba-alert-jan1",
-   "headline": "American Cuban airspace alert: book changes by January 1",
-   "text": "American's alert covers travel December 28, 2026 to January 1, 2027 to, from or through Camaguey, Caracas, Havana, Holguin, Maracaibo, Ocho Rios, Santa Clara, Santiago de Cuba, Tulum and Varadero. Eligible customers who bought by December 27, 2026 may change with no change fee for travel December 28, 2026 to January 15, 2027, same cities, same cabin or pay the difference. Changes must be booked by January 1, 2027.",
-   "source": "American Airlines travel alerts, current Dec 29 2026, re-read Jan 1 2027 morning",
+   "id": "american-cuba-alert-jan6",
+   "headline": "American Cuban airspace alert extended: book changes by January 6",
+   "text": "American's Cuban airspace closure alert, information current as of January 1, 2027, covers travel December 28, 2026 to January 6, 2027 to, from or through Camaguey, Havana, Holguin, Santa Clara, Santiago de Cuba and Varadero. Eligible customers who bought tickets by December 27, 2026 may change with no change fee for travel December 28, 2026 to January 15, 2027, same origin and destination, same cabin or pay the difference. Changes must be booked by January 6, 2027.",
+   "source": "American Airlines travel alerts, re-read Jan 1 2027 midday",
    "sourceUrl": "https://www.aa.com/web/i18n/travel-info/travel-alerts.html",
-   "observedAt": "2027-01-01T07:12:00-05:00",
+   "observedAt": "2027-01-01T12:59:00-05:00",
    "expiresAt": "2027-01-01T20:40:00-05:00"
   },
   {
    "id": "easyjet-portugal-strike-jan3",
    "headline": "easyJet Portugal strike to January 3, 280 flights cancelled",
-   "text": "easyJet cabin crew based in Portugal are on strike December 30, 2026 to January 3, 2027 at Lisbon, Porto and Faro. easyJet cancelled 280 flights to and from Portugal in advance and expects to operate about 61 percent of its scheduled Portugal flights, using crews from other bases where possible. Portugal ordered 118 minimum-service flights from Lisbon and Porto. Check your booking before travelling.",
-   "source": "Travel Weekly reporting easyJet statement to Lusa, Jan 1 2027 update",
+   "text": "easyJet cabin crew based in Portugal are on strike December 30, 2026 to January 3, 2027 at Lisbon, Porto and Faro. easyJet cancelled 280 flights to and from Portugal in advance and expects to operate about 61% of its scheduled Portugal flights during the strike, using crews from other bases where possible. Check your booking before travelling.",
+   "source": "Travel Weekly, reporting easyJet statement to Lusa, re-read Jan 1 2027 midday",
    "sourceUrl": "https://travelweekly.co.uk/news/easyjet-cancels-280-portugal-flights-due-to-new-year-strike",
-   "observedAt": "2027-01-01T00:01:00-05:00",
+   "observedAt": "2026-12-31T04:26:26-05:00",
    "expiresAt": "2027-01-01T20:40:00-05:00"
   }
  ]

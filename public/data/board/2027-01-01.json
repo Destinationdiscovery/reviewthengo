@@ -1,0 +1,574 @@
+{
+ "date": "2027-01-01",
+ "label": "Delayed and cancelled flights tracked daily",
+ "stats": {
+  "Europe": {
+   "delayed": 0,
+   "cancelled": 5
+  },
+  "UK": {
+   "delayed": 6,
+   "cancelled": 2
+  },
+  "Canada": {
+   "delayed": 4,
+   "cancelled": 4
+  },
+  "US": {
+   "delayed": 15,
+   "cancelled": 19
+  }
+ },
+ "flights": [
+  {
+   "region": "Canada",
+   "flight": "AC7724",
+   "origin": "YUL",
+   "destination": "YSJ",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "jakdolece YUL board Jan 1 08:07 EST + AirNavRadar AC7724 Jan 1 cancelled"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC598",
+   "origin": "YVR",
+   "destination": "SNA",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Pulseflight YVR departures + Airportia AC598 Jan 1 cancelled + AirNavRadar Jan 1 cancelled"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD151",
+   "origin": "YYZ",
+   "destination": "YOW",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2027-01-01 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD405",
+   "origin": "YYZ",
+   "destination": "YEG",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2027-01-01 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "AF1292",
+   "origin": "CDG",
+   "destination": "BSL",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Sortiraparis Jan 1 2027 + Travelling for Business Jan 1 2027"
+  },
+  {
+   "region": "Europe",
+   "flight": "AF7508",
+   "origin": "CDG",
+   "destination": "NTE",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Sortiraparis Jan 1 2027 + Airportia CDG-NTE Jan 1 2027"
+  },
+  {
+   "region": "Europe",
+   "flight": "AF7528",
+   "origin": "CDG",
+   "destination": "BES",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Sortiraparis Jan 1 2027 + Travelling for Business Jan 1 2027"
+  },
+  {
+   "region": "Europe",
+   "flight": "AD8751",
+   "origin": "LIS",
+   "destination": "VCP",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia Jan 1 2027 + Aeropuertos.net LIS departures Jan 1 2027"
+  },
+  {
+   "region": "Europe",
+   "flight": "YU8751",
+   "origin": "LIS",
+   "destination": "VCP",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2027-01-01 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "UK",
+   "flight": "GR603",
+   "origin": "LGW",
+   "destination": "GCI",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Amaranthus LGW list Jan 1 2027 + AeroCorner Guernsey Airport board Jan 1 2027"
+  },
+  {
+   "region": "UK",
+   "flight": "U2873",
+   "origin": "LGW",
+   "destination": "JER",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Amaranthus LGW list Jan 1 2027 + AeroCorner Jersey Airport board Jan 1 2027"
+  },
+  {
+   "region": "US",
+   "flight": "B61853",
+   "origin": "JFK",
+   "destination": "DJT",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2027-01-01 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "B68375",
+   "origin": "JFK",
+   "destination": "SFO",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2027-01-01 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AS3063",
+   "origin": "LAS",
+   "destination": "SAN",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "track.fly Alaska page + airportia.com"
+  },
+  {
+   "region": "US",
+   "flight": "AS1406",
+   "origin": "LAX",
+   "destination": "SEA",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "flylax.com official LAX departures board"
+  },
+  {
+   "region": "US",
+   "flight": "AS1496",
+   "origin": "LAX",
+   "destination": "SFO",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "flylax.com official LAX departures board"
+  },
+  {
+   "region": "US",
+   "flight": "AS495",
+   "origin": "LAX",
+   "destination": "SEA",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "losangelesairports.net Alaska LAX departures board + airportia.com"
+  },
+  {
+   "region": "US",
+   "flight": "AS801",
+   "origin": "LAX",
+   "destination": "HNL",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "losangelesairports.net Alaska LAX departures board + airnavradar.com"
+  },
+  {
+   "region": "US",
+   "flight": "F93292",
+   "origin": "LAX",
+   "destination": "LAS",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "flylax.com official LAX departures board"
+  },
+  {
+   "region": "US",
+   "flight": "UA4729",
+   "origin": "LAX",
+   "destination": "LAS",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "flylax.com official LAX departures board"
+  },
+  {
+   "region": "US",
+   "flight": "UA5668",
+   "origin": "LAX",
+   "destination": "LAS",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "flylax.com official LAX departures board"
+  },
+  {
+   "region": "US",
+   "flight": "AA1491",
+   "origin": "MIA",
+   "destination": "HOG",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "AirNav Radar AA1491 1 Jan cancelled + American Cuba pause through Jan 1 via Reuters/CBS"
+  },
+  {
+   "region": "US",
+   "flight": "AA17",
+   "origin": "MIA",
+   "destination": "HAV",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "aeropuertos.net MIA departures board Jan 1 + Airportia AA17 Jan 1 cancelled + American Cuba pause through Jan 1 via Reuters/CBS"
+  },
+  {
+   "region": "US",
+   "flight": "AA1755",
+   "origin": "MIA",
+   "destination": "SNU",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "aeropuertos.net MIA departures board Jan 1 + American Cuba pause through Jan 1 via Reuters/CBS"
+  },
+  {
+   "region": "US",
+   "flight": "AA252",
+   "origin": "MIA",
+   "destination": "HAV",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "AirNav Radar AA252 1 Jan cancelled + American Cuba pause through Jan 1 via Reuters/CBS"
+  },
+  {
+   "region": "US",
+   "flight": "AA2705",
+   "origin": "MIA",
+   "destination": "HAV",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2027-01-01 midday update (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "DL1789",
+   "origin": "MIA",
+   "destination": "HAV",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "AirNav Radar DL1789 1 Jan cancelled + Delta MIA-HAV suspended until Jan 2 via CBS reports"
+  },
+  {
+   "region": "US",
+   "flight": "WN835",
+   "origin": "PHX",
+   "destination": "SNA",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "airportia.com + losangelesairports.net SNA arrivals board"
+  },
+  {
+   "region": "US",
+   "flight": "AS63",
+   "origin": "SEA",
+   "destination": "LAX",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "track.fly Alaska page + losangelesairports.net Alaska LAX arrivals board"
+  },
+  {
+   "region": "US",
+   "flight": "QF74",
+   "origin": "SFO",
+   "destination": "SYD",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "NonRev Travel News + Karryon"
+  },
+  {
+   "region": "UK",
+   "flight": "BA1346",
+   "origin": "LHR",
+   "destination": "JER",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 505,
+   "source": "AeroCorner Jersey Airport board Jan 1 2027 (estimated arrival 18:05 vs scheduled 09:40)"
+  },
+  {
+   "region": "US",
+   "flight": "B62380",
+   "origin": "IAH",
+   "destination": "FLL",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 427,
+   "source": "track.fly B62380 Jan 1 12:00 CST estimate arr 17:45 EST was 10:38"
+  },
+  {
+   "region": "US",
+   "flight": "AA2814",
+   "origin": "ORD",
+   "destination": "CLT",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 427,
+   "source": "track.fly AA2814 Jan 1 12:00 CST estimate arr 18:12 EST was 11:05"
+  },
+  {
+   "region": "US",
+   "flight": "AA3204",
+   "origin": "EWR",
+   "destination": "CLT",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 405,
+   "source": "track.fly AA3204 EWR-CLT Jan 1 13:00 EST estimate arr 22:16 was 15:31"
+  },
+  {
+   "region": "US",
+   "flight": "WN2794",
+   "origin": "MCO",
+   "destination": "LAS",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 367,
+   "source": "track.fly WN2794 Jan 1 13:00 EST estimate arr 21:32 PST was 15:25 FAA LAS hold"
+  },
+  {
+   "region": "US",
+   "flight": "B6149",
+   "origin": "JFK",
+   "destination": "GND",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 356,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2027-01-01 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "UK",
+   "flight": "GR605",
+   "origin": "LGW",
+   "destination": "GCI",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 325,
+   "source": "MDE Insights Guernsey Airport board Jan 1 2027 (estimated arrival 18:20 vs scheduled 12:55)"
+  },
+  {
+   "region": "US",
+   "flight": "AS677",
+   "origin": "PHX",
+   "destination": "LAX",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 263,
+   "source": "losangelesairports.net Alaska LAX arrivals board estimated arrival difference + track.fly (estimate)"
+  },
+  {
+   "region": "US",
+   "flight": "AA691",
+   "origin": "MCO",
+   "destination": "CLT",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 237,
+   "source": "track.fly CLT arrivals Jan 1 12:59 EST estimate arr 15:57 was 12:00"
+  },
+  {
+   "region": "US",
+   "flight": "F93156",
+   "origin": "LAX",
+   "destination": "DEN",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 191,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2027-01-01 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "UK",
+   "flight": "GR705",
+   "origin": "BHX",
+   "destination": "GCI",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 190,
+   "source": "MDE Insights Guernsey Airport board Jan 1 2027 (estimated arrival 19:10 vs scheduled 16:00)"
+  },
+  {
+   "region": "UK",
+   "flight": "U2875",
+   "origin": "LGW",
+   "destination": "JER",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 189,
+   "source": "Plane Finder Jan 1 2027 arrival 16:14 + Airportia scheduled arrival 13:05"
+  },
+  {
+   "region": "Canada",
+   "flight": "WS2542",
+   "origin": "YYZ",
+   "destination": "SXM",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 170,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2027-01-01 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "B6137",
+   "origin": "JFK",
+   "destination": "STI",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 170,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2027-01-01 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "UK",
+   "flight": "GR679",
+   "origin": "MAN",
+   "destination": "GCI",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 150,
+   "source": "MDE Insights Guernsey Airport board Jan 1 2027 (estimated arrival 23:05 vs scheduled 20:35)"
+  },
+  {
+   "region": "US",
+   "flight": "AA3204",
+   "origin": "CLT",
+   "destination": "EWR",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 131,
+   "source": "track.fly AA3204 Jan 1 13:00 EST estimate CLT-EWR due EWR 14:45 2h11 late"
+  },
+  {
+   "region": "Canada",
+   "flight": "WS2506",
+   "origin": "YYZ",
+   "destination": "POP",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 91,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2027-01-01 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "M6755",
+   "origin": "MIA",
+   "destination": "KIN",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 90,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2027-01-01 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "AA2878",
+   "origin": "DFW",
+   "destination": "MCO",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 86,
+   "source": "track.fly MCO arrivals Jan 1 10:40 EST estimate in air arr 11:00 was 09:34"
+  },
+  {
+   "region": "UK",
+   "flight": "FR347",
+   "origin": "STN",
+   "destination": "MAD",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 73,
+   "source": "WillMyFlightBeDelayed Jan 1 2027 (estimated landing 19:53 vs scheduled 18:40; board showed 45 min late)"
+  },
+  {
+   "region": "US",
+   "flight": "DL2775",
+   "origin": "JFK",
+   "destination": "MCO",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 71,
+   "source": "track.fly MCO arrivals Jan 1 12:59 EST estimate in air arr 15:16 was 14:05"
+  },
+  {
+   "region": "US",
+   "flight": "AA1782",
+   "origin": "ORD",
+   "destination": "MCO",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 70,
+   "source": "track.fly MCO arrivals Jan 1 12:59 EST estimate left gate arr 15:36 was 14:26"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD2426",
+   "origin": "YHZ",
+   "destination": "YHM",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 67,
+   "source": "TorontoAirports Hamilton Porter arrivals Jan 1 scheduled 11:24 difference 67 min (estimate); Halifax Stanfield departures delayed"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC1212",
+   "origin": "YYZ",
+   "destination": "MIA",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 53,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2027-01-01 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "AA3045",
+   "origin": "MCO",
+   "destination": "CLT",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 45,
+   "source": "track.fly CLT arrivals Jan 1 12:59 EST estimate in air arr 14:03 was 13:18"
+  }
+ ]
+}
