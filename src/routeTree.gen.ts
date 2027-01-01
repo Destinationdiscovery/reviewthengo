@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AirCanadaClaimDeniedRouteImport } from './routes/air-canada-claim-denied'
 import { Route as AirCanadaCompensationRouteImport } from './routes/air-canada-compensation'
 import { Route as AirFranceFlightCompensationRouteImport } from './routes/air-france-flight-compensation'
 import { Route as AirlineStrikeFlightCancelledRouteImport } from './routes/airline-strike-flight-cancelled'
@@ -78,6 +79,11 @@ const AboutRoute = AboutRouteImport.update({
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AirCanadaClaimDeniedRoute = AirCanadaClaimDeniedRouteImport.update({
+  id: '/air-canada-claim-denied',
+  path: '/air-canada-claim-denied',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AirCanadaCompensationRoute = AirCanadaCompensationRouteImport.update({
@@ -368,6 +374,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
+  '/air-canada-claim-denied': typeof AirCanadaClaimDeniedRoute
   '/air-canada-compensation': typeof AirCanadaCompensationRoute
   '/air-france-flight-compensation': typeof AirFranceFlightCompensationRoute
   '/airline-strike-flight-cancelled': typeof AirlineStrikeFlightCancelledRoute
@@ -425,6 +432,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
+  '/air-canada-claim-denied': typeof AirCanadaClaimDeniedRoute
   '/air-canada-compensation': typeof AirCanadaCompensationRoute
   '/air-france-flight-compensation': typeof AirFranceFlightCompensationRoute
   '/airline-strike-flight-cancelled': typeof AirlineStrikeFlightCancelledRoute
@@ -483,6 +491,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
+  '/air-canada-claim-denied': typeof AirCanadaClaimDeniedRoute
   '/air-canada-compensation': typeof AirCanadaCompensationRoute
   '/air-france-flight-compensation': typeof AirFranceFlightCompensationRoute
   '/airline-strike-flight-cancelled': typeof AirlineStrikeFlightCancelledRoute
@@ -542,6 +551,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/admin'
+    | '/air-canada-claim-denied'
     | '/air-canada-compensation'
     | '/air-france-flight-compensation'
     | '/airline-strike-flight-cancelled'
@@ -599,6 +609,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/admin'
+    | '/air-canada-claim-denied'
     | '/air-canada-compensation'
     | '/air-france-flight-compensation'
     | '/airline-strike-flight-cancelled'
@@ -656,6 +667,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/admin'
+    | '/air-canada-claim-denied'
     | '/air-canada-compensation'
     | '/air-france-flight-compensation'
     | '/airline-strike-flight-cancelled'
@@ -714,6 +726,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AdminRoute: typeof AdminRoute
+  AirCanadaClaimDeniedRoute: typeof AirCanadaClaimDeniedRoute
   AirCanadaCompensationRoute: typeof AirCanadaCompensationRoute
   AirFranceFlightCompensationRoute: typeof AirFranceFlightCompensationRoute
   AirlineStrikeFlightCancelledRoute: typeof AirlineStrikeFlightCancelledRoute
@@ -788,6 +801,13 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/air-canada-claim-denied': {
+      id: '/air-canada-claim-denied'
+      path: '/air-canada-claim-denied'
+      fullPath: '/air-canada-claim-denied'
+      preLoaderRoute: typeof AirCanadaClaimDeniedRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/air-canada-compensation': {
@@ -1173,6 +1193,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AdminRoute: AdminRoute,
+  AirCanadaClaimDeniedRoute: AirCanadaClaimDeniedRoute,
   AirCanadaCompensationRoute: AirCanadaCompensationRoute,
   AirFranceFlightCompensationRoute: AirFranceFlightCompensationRoute,
   AirlineStrikeFlightCancelledRoute: AirlineStrikeFlightCancelledRoute,

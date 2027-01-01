@@ -52,6 +52,7 @@ export default function SiteFooter() {
             <li><a href="/claim-deadline-calculator">Claim deadline calculator</a></li>
             <li><a href="/method-and-not-eligible">Method and not eligible</a></li>
             <li><a href="/westjet-claim-denied">WestJet claim denied</a></li>
+            <li><a href="/air-canada-claim-denied">Air Canada claim denied</a></li>
             <li>
               {onGuide ? (
                 <a href="#steps">Guide Step 1</a>

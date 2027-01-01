@@ -216,7 +216,7 @@ function CanadaFlightDelayCompensation() {
           guideHref="/free-guide#ca"
         />
         <h2 className="s">Common questions.</h2>
-        <p>Denied? <a href="/westjet-claim-denied">WestJet claim denied</a>.</p>
+        <p>Denied? <a href="/westjet-claim-denied">WestJet claim denied</a> · <a href="/air-canada-claim-denied">Air Canada claim denied</a>.</p>
         <div className="faq">
           {FAQ.map((f) => (
             <div className="faq-item" key={f.q}>

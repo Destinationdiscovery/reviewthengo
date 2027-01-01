@@ -38,6 +38,7 @@ export const PAGE_DATES: Record<string, string> = {
   "/privacy-policy": "2027-01-01",
   "/terms-of-sale": "2026-12-19",
   "/westjet-claim-denied": "2027-01-01",
+  "/air-canada-claim-denied": "2027-01-01",
 };
 
 export const SITEMAP_PAGES = Object.entries(PAGE_DATES).map(([path, lastmod]) => ({ path, lastmod }));

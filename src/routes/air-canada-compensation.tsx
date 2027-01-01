@@ -268,6 +268,7 @@ function AirCanadaCompensation() {
           .
         </p>
 
+        <p><a href="/air-canada-claim-denied">Air Canada denied your claim? Free reply letter</a></p>
         <DenialHelp airline="Air Canada" source="air-canada-denial" pattern="Air Canada tool labels can be broad. Ask which flight leg, which timestamp, and whether the cause was crew, maintenance, weather, or a safety finding." />
         <ClaimPackCTA
           variant="pair"
