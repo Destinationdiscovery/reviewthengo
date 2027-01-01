@@ -7,6 +7,7 @@ import FlightBoard from "@/components/site/FlightBoard";
 import MoneyTicker from "@/components/site/MoneyTicker";
 import NewsTicker from "@/components/site/NewsTicker";
 import FlightSearch from "@/components/site/FlightSearch";
+import AirlineGuidePicker from "@/components/site/AirlineGuidePicker";
 import { LATEST_DAY, formatBoardDate } from "@/lib/board";
 import { pageHead, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
@@ -94,6 +95,7 @@ function Home() {
                 Read the free guide
               </a>
             </div>
+            <AirlineGuidePicker source="home-hero" />
           </div>
           <div className="hero-stats-pill" aria-label={`${formatBoardDate(LATEST_DAY.date)} verified board`}>
             <span><i className="dot dot-ok" aria-hidden="true" />{LATEST_DAY.flights.length} verified</span>

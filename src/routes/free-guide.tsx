@@ -3,6 +3,7 @@ import { PAGE_DATES } from "@/lib/page-dates";
 import { RULES_LAST_CHECKED } from "@/lib/rule-dates";
 import { createFileRoute } from "@tanstack/react-router";
 import ClaimPackCTA from "@/components/site/ClaimPackCTA";
+import AirlineGuidePicker from "@/components/site/AirlineGuidePicker";
 import { ComparisonTable } from "@/components/site/CheckerTables";
 import { pageHead } from "@/lib/seo";
 
@@ -184,6 +185,7 @@ function FreeGuide() {
       </p>
 
       <h2>Find your airline claim guide</h2>
+      <AirlineGuidePicker source="free-guide" />
       <p>
         <strong>North America:</strong>{" "}
         <a href="/air-canada-compensation">Air Canada</a> ·{" "}
