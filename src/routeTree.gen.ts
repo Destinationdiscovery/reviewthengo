@@ -57,6 +57,7 @@ import { Route as TravelInsurancePreExistingConditionDeniedRouteImport } from '.
 import { Route as TravelIntelRouteImport } from './routes/travel-intel'
 import { Route as UnitedFlightCompensationRouteImport } from './routes/united-flight-compensation'
 import { Route as VideosRouteImport } from './routes/videos'
+import { Route as WestjetClaimDeniedRouteImport } from './routes/westjet-claim-denied'
 import { Route as WestjetFlightCompensationRouteImport } from './routes/westjet-flight-compensation'
 import { Route as ArticlesSplatRouteImport } from './routes/articles.$'
 import { Route as FlightsIndexRouteImport } from './routes/flights.index'
@@ -324,6 +325,11 @@ const VideosRoute = VideosRouteImport.update({
   path: '/videos',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WestjetClaimDeniedRoute = WestjetClaimDeniedRouteImport.update({
+  id: '/westjet-claim-denied',
+  path: '/westjet-claim-denied',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WestjetFlightCompensationRoute =
   WestjetFlightCompensationRouteImport.update({
     id: '/westjet-flight-compensation',
@@ -407,6 +413,7 @@ export interface FileRoutesByFullPath {
   '/travel-intel': typeof TravelIntelRoute
   '/united-flight-compensation': typeof UnitedFlightCompensationRoute
   '/videos': typeof VideosRoute
+  '/westjet-claim-denied': typeof WestjetClaimDeniedRoute
   '/westjet-flight-compensation': typeof WestjetFlightCompensationRoute
   '/articles/$': typeof ArticlesSplatRoute
   '/flights/$airport': typeof FlightsAirportRoute
@@ -463,6 +470,7 @@ export interface FileRoutesByTo {
   '/travel-intel': typeof TravelIntelRoute
   '/united-flight-compensation': typeof UnitedFlightCompensationRoute
   '/videos': typeof VideosRoute
+  '/westjet-claim-denied': typeof WestjetClaimDeniedRoute
   '/westjet-flight-compensation': typeof WestjetFlightCompensationRoute
   '/articles/$': typeof ArticlesSplatRoute
   '/flights/$airport': typeof FlightsAirportRoute
@@ -520,6 +528,7 @@ export interface FileRoutesById {
   '/travel-intel': typeof TravelIntelRoute
   '/united-flight-compensation': typeof UnitedFlightCompensationRoute
   '/videos': typeof VideosRoute
+  '/westjet-claim-denied': typeof WestjetClaimDeniedRoute
   '/westjet-flight-compensation': typeof WestjetFlightCompensationRoute
   '/articles/$': typeof ArticlesSplatRoute
   '/flights/$airport': typeof FlightsAirportRoute
@@ -578,6 +587,7 @@ export interface FileRouteTypes {
     | '/travel-intel'
     | '/united-flight-compensation'
     | '/videos'
+    | '/westjet-claim-denied'
     | '/westjet-flight-compensation'
     | '/articles/$'
     | '/flights/$airport'
@@ -634,6 +644,7 @@ export interface FileRouteTypes {
     | '/travel-intel'
     | '/united-flight-compensation'
     | '/videos'
+    | '/westjet-claim-denied'
     | '/westjet-flight-compensation'
     | '/articles/$'
     | '/flights/$airport'
@@ -690,6 +701,7 @@ export interface FileRouteTypes {
     | '/travel-intel'
     | '/united-flight-compensation'
     | '/videos'
+    | '/westjet-claim-denied'
     | '/westjet-flight-compensation'
     | '/articles/$'
     | '/flights/$airport'
@@ -747,6 +759,7 @@ export interface RootRouteChildren {
   TravelIntelRoute: typeof TravelIntelRoute
   UnitedFlightCompensationRoute: typeof UnitedFlightCompensationRoute
   VideosRoute: typeof VideosRoute
+  WestjetClaimDeniedRoute: typeof WestjetClaimDeniedRoute
   WestjetFlightCompensationRoute: typeof WestjetFlightCompensationRoute
   FlightsAirportRoute: typeof FlightsAirportRoute
   FlightsIndexRoute: typeof FlightsIndexRoute
@@ -1092,6 +1105,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VideosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/westjet-claim-denied': {
+      id: '/westjet-claim-denied'
+      path: '/westjet-claim-denied'
+      fullPath: '/westjet-claim-denied'
+      preLoaderRoute: typeof WestjetClaimDeniedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/westjet-flight-compensation': {
       id: '/westjet-flight-compensation'
       path: '/westjet-flight-compensation'
@@ -1201,6 +1221,7 @@ const rootRouteChildren: RootRouteChildren = {
   TravelIntelRoute: TravelIntelRoute,
   UnitedFlightCompensationRoute: UnitedFlightCompensationRoute,
   VideosRoute: VideosRoute,
+  WestjetClaimDeniedRoute: WestjetClaimDeniedRoute,
   WestjetFlightCompensationRoute: WestjetFlightCompensationRoute,
   FlightsAirportRoute: FlightsAirportRoute,
   FlightsIndexRoute: FlightsIndexRoute,

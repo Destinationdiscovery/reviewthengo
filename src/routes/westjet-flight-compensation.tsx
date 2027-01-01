@@ -307,6 +307,7 @@ function WestJetFlightCompensation() {
           handy.
         </p>
 
+        <p><a href="/westjet-claim-denied">WestJet denied your claim? Free reply letter</a></p>
         <DenialHelp airline="WestJet" source="westjet-denial" pattern="Screenshot the WestJet form and response. Ask whether the label came from weather, crew, maintenance, or a safety finding, and for the evidence behind it." />
         <ClaimPackCTA
           variant="pair"

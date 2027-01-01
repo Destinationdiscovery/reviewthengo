@@ -722,6 +722,7 @@ function FreeGuide() {
 
 
       <ClaimPackCTA variant="pack" source="free-guide-end" />
+      <p>Denied? <a href="/westjet-claim-denied">WestJet claim denied free reply letter</a>.</p>
 
       <h2 id="not">10. What this guide is not</h2>
       <p>

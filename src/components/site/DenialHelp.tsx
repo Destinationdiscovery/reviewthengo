@@ -55,6 +55,7 @@ export default function DenialHelp({
           Check my deadline dates
         </a>
       </div>
+      <p><a href={airline === "WestJet" ? "/westjet-claim-denied" : airline === "Air Canada" ? "/air-canada-claim-denied" : airline === "Flair" ? "/flair-claim-denied" : airline === "Air Transat" ? "/air-transat-claim-denied" : "/claim-deadline-calculator"}>{airline} denied your claim? Read the free reply letter</a></p>
       <p className="hint">
         Prefer hands-off help? Compare any claims company fee before you click
         or sign. We do not sell your details.{" "}
