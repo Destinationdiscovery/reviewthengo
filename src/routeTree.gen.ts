@@ -64,6 +64,7 @@ import { Route as VideosRouteImport } from './routes/videos'
 import { Route as WestjetClaimDeniedRouteImport } from './routes/westjet-claim-denied'
 import { Route as WestjetFlightCompensationRouteImport } from './routes/westjet-flight-compensation'
 import { Route as ArticlesSplatRouteImport } from './routes/articles.$'
+import { Route as DisruptionsEventRouteImport } from './routes/disruptions.$event'
 import { Route as FlightsIndexRouteImport } from './routes/flights.index'
 import { Route as FlightsAirportRouteImport } from './routes/flights.$airport'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
@@ -366,6 +367,11 @@ const ArticlesSplatRoute = ArticlesSplatRouteImport.update({
   path: '/$',
   getParentRoute: () => ArticlesRoute,
 } as any)
+const DisruptionsEventRoute = DisruptionsEventRouteImport.update({
+  id: '/disruptions/$event',
+  path: '/disruptions/$event',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FlightsIndexRoute = FlightsIndexRouteImport.update({
   id: '/flights/',
   path: '/flights/',
@@ -445,6 +451,7 @@ export interface FileRoutesByFullPath {
   '/westjet-claim-denied': typeof WestjetClaimDeniedRoute
   '/westjet-flight-compensation': typeof WestjetFlightCompensationRoute
   '/articles/$': typeof ArticlesSplatRoute
+  '/disruptions/$event': typeof DisruptionsEventRoute
   '/flights/$airport': typeof FlightsAirportRoute
   '/flights/': typeof FlightsIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
@@ -506,6 +513,7 @@ export interface FileRoutesByTo {
   '/westjet-claim-denied': typeof WestjetClaimDeniedRoute
   '/westjet-flight-compensation': typeof WestjetFlightCompensationRoute
   '/articles/$': typeof ArticlesSplatRoute
+  '/disruptions/$event': typeof DisruptionsEventRoute
   '/flights/$airport': typeof FlightsAirportRoute
   '/flights': typeof FlightsIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
@@ -568,6 +576,7 @@ export interface FileRoutesById {
   '/westjet-claim-denied': typeof WestjetClaimDeniedRoute
   '/westjet-flight-compensation': typeof WestjetFlightCompensationRoute
   '/articles/$': typeof ArticlesSplatRoute
+  '/disruptions/$event': typeof DisruptionsEventRoute
   '/flights/$airport': typeof FlightsAirportRoute
   '/flights/': typeof FlightsIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
@@ -631,6 +640,7 @@ export interface FileRouteTypes {
     | '/westjet-claim-denied'
     | '/westjet-flight-compensation'
     | '/articles/$'
+    | '/disruptions/$event'
     | '/flights/$airport'
     | '/flights/'
     | '/api/public/payments/webhook'
@@ -692,6 +702,7 @@ export interface FileRouteTypes {
     | '/westjet-claim-denied'
     | '/westjet-flight-compensation'
     | '/articles/$'
+    | '/disruptions/$event'
     | '/flights/$airport'
     | '/flights'
     | '/api/public/payments/webhook'
@@ -753,6 +764,7 @@ export interface FileRouteTypes {
     | '/westjet-claim-denied'
     | '/westjet-flight-compensation'
     | '/articles/$'
+    | '/disruptions/$event'
     | '/flights/$airport'
     | '/flights/'
     | '/api/public/payments/webhook'
@@ -814,6 +826,7 @@ export interface RootRouteChildren {
   VideosRoute: typeof VideosRoute
   WestjetClaimDeniedRoute: typeof WestjetClaimDeniedRoute
   WestjetFlightCompensationRoute: typeof WestjetFlightCompensationRoute
+  DisruptionsEventRoute: typeof DisruptionsEventRoute
   FlightsAirportRoute: typeof FlightsAirportRoute
   FlightsIndexRoute: typeof FlightsIndexRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
@@ -1207,6 +1220,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ArticlesSplatRouteImport
       parentRoute: typeof ArticlesRoute
     }
+    '/disruptions/$event': {
+      id: '/disruptions/$event'
+      path: '/disruptions/$event'
+      fullPath: '/disruptions/$event'
+      preLoaderRoute: typeof DisruptionsEventRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/flights/': {
       id: '/flights/'
       path: '/flights'
@@ -1308,6 +1328,7 @@ const rootRouteChildren: RootRouteChildren = {
   VideosRoute: VideosRoute,
   WestjetClaimDeniedRoute: WestjetClaimDeniedRoute,
   WestjetFlightCompensationRoute: WestjetFlightCompensationRoute,
+  DisruptionsEventRoute: DisruptionsEventRoute,
   FlightsAirportRoute: FlightsAirportRoute,
   FlightsIndexRoute: FlightsIndexRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
