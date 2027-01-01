@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import ClaimPackCTA from "@/components/site/ClaimPackCTA";
 import NewsTicker from "@/components/site/NewsTicker";
+import RegionPhotoImg from "@/components/site/RegionPhotoImg";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   REGION_ORDER,
@@ -13,6 +14,7 @@ import {
   LATEST_DAY,
   weeklyAirportCounts,
 } from "@/lib/board";
+import { regionPhotoKey } from "@/lib/region-photos";
 import { pageHead } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
 
@@ -116,10 +118,9 @@ function FlightsIndexPage() {
             <ul className="airport-cards">
               {shownAirports.filter((a) => a.region === region).map((a) => {
                 const counts = weeklyAirportCounts(a.iata);
-                const img = region === "Europe" ? "/img/board/europe.jpg" : region === "UK" ? "/img/board/uk.jpg" : region === "Canada" ? "/img/board/canada.jpg" : "/img/board/usa.jpg";
                 return (
                   <li key={a.iata} className="airport-card">
-                    <img src={img} alt="" loading="lazy" />
+                    <RegionPhotoImg region={regionPhotoKey(region)} sizes="(max-width: 640px) 50vw, 300px" />
                     <div className="airport-card-shade" />
                     <a href={airportPath(a)}>
                       <strong>{a.city} ({a.iata})</strong>

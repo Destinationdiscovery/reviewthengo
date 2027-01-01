@@ -65,6 +65,7 @@ export const Route = createFileRoute("/")({
       path: "/",
       modified: "2026-12-31",
       css: toolsCss,
+      preloadHero: true,
       faq: FAQ,
     }),
   component: Home,

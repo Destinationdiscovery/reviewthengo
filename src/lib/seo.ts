@@ -42,6 +42,9 @@ type Options = {
   type?: "WebPage" | "AboutPage" | "Article";
   published?: string;
   noindex?: boolean;
+  // Set on pages that open with the airport window photo, so the browser
+  // fetches it early instead of finding it late in the stylesheet.
+  preloadHero?: boolean;
 };
 
 export function pageHead(o: Options) {
@@ -181,6 +184,26 @@ export function pageHead(o: Options) {
     ],
     links: [
       { rel: "canonical", href: url },
+      ...(o.preloadHero
+        ? [
+            {
+              rel: "preload",
+              as: "image",
+              type: "image/webp",
+              href: "/airport-window-hero-1080.webp",
+              media: "(max-width: 640px)",
+              fetchPriority: "high" as const,
+            },
+            {
+              rel: "preload",
+              as: "image",
+              type: "image/webp",
+              href: "/airport-window-hero-1920.webp",
+              media: "(min-width: 640.02px)",
+              fetchPriority: "high" as const,
+            },
+          ]
+        : []),
       ...(o.css ? [{ rel: "stylesheet", href: o.css }] : []),
     ],
     scripts: [

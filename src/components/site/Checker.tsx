@@ -23,6 +23,8 @@ import {
   type CheckerEntry,
 } from "@/lib/site";
 import { isClaimPackCheckoutVisible } from "@/lib/stripe";
+import RegionPhotoImg from "@/components/site/RegionPhotoImg";
+import type { RegionPhotoKey } from "@/lib/region-photos";
 import {
   checkFlight,
   COUNTRY_LABEL,
@@ -58,30 +60,30 @@ const COUNTRIES: Country[] = ["eu", "uk", "ca", "us"];
 // same background photo, dark gradient and white name treatment.
 const COUNTRY_CARD: Record<
   Country,
-  { name: string; rule: string; img: string; alt: string }
+  { name: string; rule: string; photo: RegionPhotoKey; alt: string }
 > = {
   eu: {
     name: "Europe",
     rule: "EU261",
-    img: "/img/board/europe.jpg",
+    photo: "europe",
     alt: "Amsterdam Schiphol airport",
   },
   uk: {
     name: "UK",
     rule: "UK261",
-    img: "/img/board/uk.jpg",
+    photo: "uk",
     alt: "London Heathrow airport",
   },
   ca: {
     name: "Canada",
     rule: "APPR",
-    img: "/img/board/canada.jpg",
+    photo: "canada",
     alt: "Toronto Pearson airport",
   },
   us: {
     name: "USA",
     rule: "US DOT",
-    img: "/img/board/usa.jpg",
+    photo: "usa",
     alt: "New York JFK airport",
   },
 };
@@ -1225,7 +1227,7 @@ export default function Checker({
                 }
                 onClick={() => onCountry(c)}
               >
-                <img src={COUNTRY_CARD[c].img} alt="" aria-hidden="true" />
+                <RegionPhotoImg region={COUNTRY_CARD[c].photo} sizes="(max-width: 640px) 50vw, 420px" />
                 <span className="country-option-shade" aria-hidden="true" />
                 {selectedCountry === c ? (
                   <span className="country-option-selected">Selected</span>

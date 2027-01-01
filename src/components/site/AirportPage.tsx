@@ -7,6 +7,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import ClaimPackCTA from "@/components/site/ClaimPackCTA";
+import RegionPhotoImg from "@/components/site/RegionPhotoImg";
+import { regionPhotoKey } from "@/lib/region-photos";
 import { BoardFlightList, BoardLegend } from "@/components/site/BoardRows";
 import {
   airportFaq,
@@ -75,14 +77,6 @@ export default function AirportPage({ airport }: { airport: LaunchAirport }) {
     () => airportCounts(day, airport.iata),
     [day, airport.iata],
   );
-  const img =
-    airport.region === "Europe"
-      ? "/img/board/europe.jpg"
-      : airport.region === "UK"
-        ? "/img/board/uk.jpg"
-        : airport.region === "Canada"
-          ? "/img/board/canada.jpg"
-          : "/img/board/usa.jpg";
   const sameRegion = LAUNCH_AIRPORTS.filter(
     (a) => a.region === airport.region && a.iata !== airport.iata,
   );
@@ -279,7 +273,7 @@ export default function AirportPage({ airport }: { airport: LaunchAirport }) {
               const c = weeklyAirportCounts(a.iata);
               return (
                 <li key={a.iata} className="airport-card">
-                  <img src={img} alt="" loading="lazy" />
+                  <RegionPhotoImg region={regionPhotoKey(airport.region)} sizes="(max-width: 640px) 50vw, 300px" />
                   <div className="airport-card-shade" />
                   <a href={airportPath(a)}>
                     <strong>
