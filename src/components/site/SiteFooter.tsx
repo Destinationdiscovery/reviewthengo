@@ -48,7 +48,6 @@ export default function SiteFooter() {
                 Flight checker: where did your flight start?
               </a>
             </li>
-            <li></li>
             <li>
               {onGuide ? (
                 <a href="#steps">Guide Step 1</a>
@@ -93,6 +92,9 @@ export default function SiteFooter() {
             </li>
             <li>
               <a href="/refund-vs-compensation">Refund vs compensation</a>
+            </li>
+            <li>
+              <a href="/claim-deadline-calculator">Claim deadline calculator</a>
             </li>
             <li>
               <a href="/christmas-flight-disruption">
@@ -170,6 +172,11 @@ export default function SiteFooter() {
             </li>
             <li>
               <a href="/about">About and how we check</a>
+            </li>
+            <li>
+              <a href="/method-and-not-eligible">
+                Our method, and when you are not eligible
+              </a>
             </li>
             <li>
               <a href="/disclaimer">Disclaimer</a>
