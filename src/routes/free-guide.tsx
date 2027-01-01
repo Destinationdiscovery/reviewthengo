@@ -159,85 +159,9 @@ function CopyModelLetter() {
 function FreeGuide() {
   return (
     <main className="plain">
-      <h1>Free Flight Claim Guide: File It Yourself and Keep Every Dollar</h1>
-      <p className="when">
-        Free guide. Rules checked {RULES_LAST_CHECKED}. Model letter and airline filing
-        links added Dec 12, 2026.
-      </p>
-
-      <p>
-        A meal voucher is care while you wait, not compensation for a delayed
-        or cancelled flight. This guide shows you how to file a flight delayed
-        compensation claim yourself, step by step, under the rule for where
-        your flight started: Europe, the UK, Canada or the USA. It is free,
-        and it stays on this site. It is general information, not legal advice.
-        No amount in this guide is a promise you will get it. The airline
-        decides your claim.
-      </p>
-      <p>
-        Still checking flight status or flight times? See{" "}
-        <a href="/flight-status">delayed and cancelled flights today</a> on the
-        disruption board. Ready to check compensation?{" "}
-        <a href="/claim-checker">Run the free checker first</a>. It asks where
-        your flight started and names the rule, the amount and your deadline
-        as a calendar date where the rule sets one; for EU261 it shows the
-        national time limit for the country you claim in.
-      </p>
-
-      <h2>Find your airline claim guide</h2>
+      <h1>Free Flight Claim Guide</h1>
+      <p>Choose your airline. We show you how to file free on that airline site and keep every dollar.</p>
       <AirlineGuidePicker source="free-guide" />
-      <p>
-        <strong>North America:</strong>{" "}
-        <a href="/air-canada-compensation">Air Canada</a> ·{" "}
-        <a href="/westjet-flight-compensation">WestJet</a> ·{" "}
-        <a href="/porter-flight-compensation">Porter</a> ·{" "}
-        <a href="/american-airlines-flight-compensation">American Airlines</a> ·{" "}
-        <a href="/delta-flight-compensation">Delta</a> ·{" "}
-        <a href="/united-flight-compensation">United</a>
-      </p>
-      <p>
-        <strong>Europe and UK:</strong>{" "}
-        <a href="/british-airways-flight-compensation">British Airways</a> ·{" "}
-        <a href="/air-france-flight-compensation">Air France</a> ·{" "}
-        <a href="/klm-flight-compensation">KLM</a> ·{" "}
-        <a href="/lufthansa-flight-compensation">Lufthansa</a> ·{" "}
-        <a href="/easyjet-flight-compensation">easyJet</a> ·{" "}
-        <a href="/ryanair-flight-compensation">Ryanair</a>
-      </p>
-      <p>
-        Each airline guide links to the official airline claim page. File the
-        first claim free, screenshot the confirmation, and keep the reference
-        number.
-      </p>
-
-      <nav className="guide-contents" aria-label="Guide contents">
-        <span>Jump to:</span>
-        <a href="#steps">1. Steps</a>
-        <a href="#letter">2. Letter</a>
-        <a href="#model-letter">Model letter</a>
-        <a href="#filing-links">Where to file</a>
-        <a href="#evidence">3. Evidence</a>
-        <a href="#eu">4. Europe, EU261</a>
-        <a href="#uk">5. UK, UK261</a>
-        <a href="#ca">6. Canada, APPR</a>
-        <a href="#us">7. USA, US DOT</a>
-        <a href="#refusals">8. If the airline refuses</a>
-        <a href="#replies">9. Common replies</a>
-        <a href="#not">10. What this guide is not</a>
-      </nav>
-
-      <p className="guide-start-cue">
-        <strong>Landed on your country first?</strong>{" "}
-        <a href="#steps">Start at Step 1</a>, then come back to your country
-        section for its amounts and deadline.
-      </p>
-
-      <ClaimPackCTA
-        variant="compact"
-        source="free-guide-top"
-        showGuide={false}
-        headline="Already denied, ignored, or paid less than the full entitlement?"
-      />
 
       <h2 id="steps">1. The steps, in order</h2>
       <ol>
