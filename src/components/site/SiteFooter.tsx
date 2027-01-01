@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { RULES_LAST_CHECKED, NEXT_FULL_REVIEW } from "@/lib/rule-dates";
 import { CONTACT_EMAIL, trackClaimCta } from "@/lib/site";
 import PreferredSourceButton from "@/components/site/PreferredSourceButton";
 import { isClaimPackCheckoutVisible } from "@/lib/stripe";
@@ -163,8 +164,8 @@ export default function SiteFooter() {
         <div>
           <h4>About the rules here</h4>
           <ul>
-            <li>Rules last checked: 12 Dec 2026</li>
-            <li>Next full review: first week of Jan 2027</li>
+            <li>Rules last checked: {RULES_LAST_CHECKED}</li>
+            <li>Next full review: {NEXT_FULL_REVIEW}</li>
             <li>
               Every checker result names its official source and the day it was
               last checked.

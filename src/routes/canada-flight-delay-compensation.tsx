@@ -1,4 +1,5 @@
 import ClaimPackCTA from "@/components/site/ClaimPackCTA";
+import { RULES_LAST_CHECKED } from "@/lib/rule-dates";
 import { trackClaimCta } from "@/lib/site";
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
@@ -87,7 +88,7 @@ function CanadaFlightDelayCompensation() {
             Delayed and cancelled flights today
           </a>
         </div>
-        <p className="hint">Amounts checked Dec 22, 2026.</p>
+        <p className="hint">Amounts checked {RULES_LAST_CHECKED}.</p>
       </div>
       <div className="wrap">
         <h2 className="s">Canada compensation amounts.</h2>

@@ -1,4 +1,5 @@
 import ClaimPackCTA from "@/components/site/ClaimPackCTA";
+import { RULES_LAST_CHECKED } from "@/lib/rule-dates";
 import { trackClaimCta } from "@/lib/site";
 
 export type AirlinePageConfig = {
@@ -32,7 +33,7 @@ export default function AirlineCompensationPage({ c }: { c: AirlinePageConfig })
             <tr><td>Denied boarding, bumped</td><td>200% of one-way fare up to US$1,075, or 400% up to US$2,150</td><td>€250 to €600 or £220 to £520 may apply</td></tr>
           </tbody></table></div>
         <p>Where your flight started decides the rule, not the airline logo. A {c.name} flight departing Europe or the UK can carry fixed compensation even though a USA departure generally cannot for delay alone. Canada departures can carry CAD 400, 700 or 1,000 on a large airline when conditions are met.</p>
-        <p className="hint">USA refund and denied boarding rules checked Dec 21, 2026 against the <a href="https://www.transportation.gov/airconsumer">US Department of Transportation</a>. No payout is promised.</p>
+        <p className="hint">USA refund and denied boarding rules checked {RULES_LAST_CHECKED} against the <a href="https://www.transportation.gov/airconsumer">US Department of Transportation</a>. No payout is promised.</p>
         </>) : (<>
         <div style={{ overflowX: "auto" }}><table>
           <thead><tr><th scope="col">Flight distance</th><th scope="col">Europe departure</th><th scope="col">UK departure</th></tr></thead>
@@ -42,7 +43,7 @@ export default function AirlineCompensationPage({ c }: { c: AirlinePageConfig })
             <tr><td>Over 3,500 km</td><td>€600</td><td>£520</td></tr>
           </tbody></table></div>
         <p>These are per passenger amounts for a qualifying cancellation, denied boarding, or arrival at your final destination 3 hours or more late. On a flight over 3,500 km, rerouting that gets you there 3 to under 4 hours late can reduce the amount by half, to €300 in Europe or £260 in the UK. A shorter intra-Europe flight over 3,500 km is €400, not €600. The checker works through distance, notice and rerouting for your flight.</p>
-        <p className="hint">Amounts checked Dec 21, 2026 against the <a href="https://transport.ec.europa.eu/background/questions-and-answers-revised-eu-air-passenger-rights_en">European Commission</a> and the <a href="https://www.caa.co.uk/air-passengers/travel-problems-and-rights/travel-complaints/consumer-protection-law">UK Civil Aviation Authority</a>.</p>
+        <p className="hint">Amounts checked {RULES_LAST_CHECKED} against the <a href="https://transport.ec.europa.eu/background/questions-and-answers-revised-eu-air-passenger-rights_en">European Commission</a> and the <a href="https://www.caa.co.uk/air-passengers/travel-problems-and-rights/travel-complaints/consumer-protection-law">UK Civil Aviation Authority</a>.</p>
         </>)}
 
         <h2 className="s">When the amounts apply.</h2>

@@ -1,4 +1,5 @@
 import ClaimPackCTA from "@/components/site/ClaimPackCTA";
+import { RULES_LAST_CHECKED } from "@/lib/rule-dates";
 import DenialHelp from "@/components/site/DenialHelp";
 import { trackClaimCta } from "@/lib/site";
 import { createFileRoute } from "@tanstack/react-router";
@@ -376,7 +377,7 @@ function PorterFlightCompensation() {
         </div>
 
         <p className="hint">
-          Amounts checked Dec 22, 2026 at the{" "}
+          Amounts checked {RULES_LAST_CHECKED} at the{" "}
           <a href="https://protection-passager-passenger.otc-cta.gc.ca/en/refunds-and-compensation/flight-delays-cancellations-rebooking-refunds-compensation">
             Canadian Transportation Agency
           </a>

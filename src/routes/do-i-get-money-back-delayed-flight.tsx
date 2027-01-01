@@ -1,4 +1,5 @@
 import ClaimPackCTA from "@/components/site/ClaimPackCTA";
+import { RULES_LAST_CHECKED } from "@/lib/rule-dates";
 import { trackClaimCta } from "@/lib/site";
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
@@ -324,7 +325,7 @@ function MoneyBackDelayedFlight() {
         </div>
 
         <p className="hint">
-          Amounts checked Dec 12, 2026 at{" "}
+          Amounts checked {RULES_LAST_CHECKED} at{" "}
           <a href="https://transport.ec.europa.eu/transport-themes/passenger-rights/air_en">
             the European Commission
           </a>

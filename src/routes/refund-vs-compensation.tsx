@@ -1,4 +1,5 @@
 import ClaimPackCTA from "@/components/site/ClaimPackCTA";
+import { RULES_LAST_CHECKED } from "@/lib/rule-dates";
 import { trackClaimCta } from "@/lib/site";
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
@@ -109,7 +110,7 @@ function RefundVsCompensation() {
           </a>
         </div>
         <p className="hint">
-          Amounts checked Dec 10, 2026 at{" "}
+          Amounts checked {RULES_LAST_CHECKED} at{" "}
           <a href="https://transport.ec.europa.eu/transport-themes/passenger-rights/air_en">
             the European Commission
           </a>

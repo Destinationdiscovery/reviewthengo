@@ -1,4 +1,5 @@
 import ClaimPackCTA from "@/components/site/ClaimPackCTA";
+import { RULES_LAST_CHECKED } from "@/lib/rule-dates";
 import { trackClaimCta } from "@/lib/site";
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
@@ -68,7 +69,7 @@ function TorontoPearsonCompensation() {
           page covers Canada flights.
         </p>
         <p className="hint">
-          Page checked Dec 12, 2026. Amounts last verified Dec 10, 2026 at the
+          Page checked Dec 12, 2026. Amounts last verified {RULES_LAST_CHECKED} at the
           Canadian Transportation Agency.
         </p>
       </div>
@@ -124,7 +125,7 @@ function TorontoPearsonCompensation() {
           </table>
         </div>
         <p className="hint">
-          Amounts checked Dec 10, 2026 at the{" "}
+          Amounts checked {RULES_LAST_CHECKED} at the{" "}
           <a href={CTA_URL}>Canadian Transportation Agency</a>. These are the
           amounts the rule sets when the conditions are met, not promised
           payouts.

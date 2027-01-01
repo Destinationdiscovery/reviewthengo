@@ -1,4 +1,5 @@
 import ClaimPackCTA from "@/components/site/ClaimPackCTA";
+import { RULES_LAST_CHECKED } from "@/lib/rule-dates";
 import { trackClaimCta } from "@/lib/site";
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
@@ -80,7 +81,7 @@ function CancelledFlightNextSteps() {
             Delayed and cancelled flights today
           </a>
         </div>
-        <p className="hint">Rules checked Dec 22, 2026.</p>
+        <p className="hint">Rules checked {RULES_LAST_CHECKED}.</p>
       </div>
       <div className="wrap">
         <h2 className="s">First hour after a cancellation.</h2>
@@ -228,7 +229,7 @@ function CancelledFlightNextSteps() {
           ))}
         </div>
         <p className="hint">
-          Rules checked Dec 22, 2026 at the European Commission, the UK Civil
+          Rules checked {RULES_LAST_CHECKED} at the European Commission, the UK Civil
           Aviation Authority, the Canadian Transportation Agency and the US
           Department of Transportation. The airline decides your claim. General
           information only, not legal advice.

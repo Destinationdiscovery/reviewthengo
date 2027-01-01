@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { RULES_LAST_CHECKED, NEXT_FULL_REVIEW } from "@/lib/rule-dates";
 import { CONTACT_EMAIL } from "@/lib/site";
 import { pageHead } from "@/lib/seo";
 import { isClaimPackCheckoutVisible } from "@/lib/stripe";
@@ -68,8 +69,7 @@ function About() {
           </p>
           <p>
             <strong>Always dated.</strong> Each checker result shows the day we
-            last checked it, not the day we wrote it. Rules last checked 9 Dec
-            2026, next full review first week of Jan 2027.
+            last checked it, not the day we wrote it. Rules last checked {RULES_LAST_CHECKED}, next full review {NEXT_FULL_REVIEW}.
           </p>
           <p>
             <strong>Honest about limits.</strong> The checker says what you may
