@@ -3,9 +3,10 @@
 # are followed even when no static asset matches the request path.
 # 301 is explicit on every line: Cloudflare defaults to 302 if omitted.
 # Both slash and no-slash forms are listed because static rules match
-# exact paths. Query strings are preserved by Cloudflare. The same four
-# redirects are also handled inside the Worker in src/server.ts, so the
-# 301 holds even if this file is not picked up by the deploy.
+# exact paths. Query strings are preserved by Cloudflare. The same list
+# is kept in src/lib/legacy-redirects.ts and handled inside the Worker, so
+# the 301 holds even if this file is not picked up by the deploy. Change
+# both together: legacy-redirects.test.ts checks that they match.
 
 /flight-claims /claim-checker 301
 /flight-claims/ /claim-checker 301
@@ -15,6 +16,21 @@
 /checker/ /claim-checker 301
 /check /claim-checker 301
 /check/ /claim-checker 301
+
+/corrections /about 301
+/corrections/ /about 301
+
+# Retired articles with a matching page. Others return 404 on purpose.
+/articles/flight-cancelled-your-options-by-region /cancelled-flight-next-steps 301
+/articles/flight-cancelled-your-options-by-region/ /cancelled-flight-next-steps 301
+/articles/flight-delayed-food-hotel-costs /refund-vs-compensation 301
+/articles/flight-delayed-food-hotel-costs/ /refund-vs-compensation 301
+/articles/extraordinary-circumstances-explained /method-and-not-eligible 301
+/articles/extraordinary-circumstances-explained/ /method-and-not-eligible 301
+/articles/eu261-uk261-appr-which-rules-apply /free-guide 301
+/articles/eu261-uk261-appr-which-rules-apply/ /free-guide 301
+/articles/denied-boarding-compensation-by-region /free-guide 301
+/articles/denied-boarding-compensation-by-region/ /free-guide 301
 
 # Old-style home addresses that crawlers and ad tools still probe.
 /index.html / 301
