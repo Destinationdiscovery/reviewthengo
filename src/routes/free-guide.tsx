@@ -6,9 +6,9 @@ import ClaimPackCTA from "@/components/site/ClaimPackCTA";
 import { ComparisonTable } from "@/components/site/CheckerTables";
 import { pageHead } from "@/lib/seo";
 
-const TITLE = "How to Claim Flight Delayed Compensation: Free Guide";
+const TITLE = "Free Flight Claim Guide by Airline | ReviewThenGo";
 const DESCRIPTION =
-  "Delayed or cancelled flight? Where to file in Europe, the UK, Canada and the USA, with steps, amounts, deadlines and a model letter. Free guide.";
+  "Free flight claim guide: find your airline in North America, Europe or the UK, file on the official airline claim page, and keep every dollar. Amounts, deadlines and model letter.";
 
 const FAQ = [
   {
@@ -158,7 +158,7 @@ function CopyModelLetter() {
 function FreeGuide() {
   return (
     <main className="plain">
-      <h1>How To Claim Flight Delayed Compensation Yourself</h1>
+      <h1>Free Flight Claim Guide: File It Yourself and Keep Every Dollar</h1>
       <p className="when">
         Free guide. Rules checked {RULES_LAST_CHECKED}. Model letter and airline filing
         links added Dec 12, 2026.
@@ -181,6 +181,31 @@ function FreeGuide() {
         your flight started and names the rule, the amount and your deadline
         as a calendar date where the rule sets one; for EU261 it shows the
         national time limit for the country you claim in.
+      </p>
+
+      <h2>Find your airline claim guide</h2>
+      <p>
+        <strong>North America:</strong>{" "}
+        <a href="/air-canada-compensation">Air Canada</a> ·{" "}
+        <a href="/westjet-flight-compensation">WestJet</a> ·{" "}
+        <a href="/porter-flight-compensation">Porter</a> ·{" "}
+        <a href="/american-airlines-flight-compensation">American Airlines</a> ·{" "}
+        <a href="/delta-flight-compensation">Delta</a> ·{" "}
+        <a href="/united-flight-compensation">United</a>
+      </p>
+      <p>
+        <strong>Europe and UK:</strong>{" "}
+        <a href="/british-airways-flight-compensation">British Airways</a> ·{" "}
+        <a href="/air-france-flight-compensation">Air France</a> ·{" "}
+        <a href="/klm-flight-compensation">KLM</a> ·{" "}
+        <a href="/lufthansa-flight-compensation">Lufthansa</a> ·{" "}
+        <a href="/easyjet-flight-compensation">easyJet</a> ·{" "}
+        <a href="/ryanair-flight-compensation">Ryanair</a>
+      </p>
+      <p>
+        Each airline guide links to the official airline claim page. File the
+        first claim free, screenshot the confirmation, and keep the reference
+        number.
       </p>
 
       <nav className="guide-contents" aria-label="Guide contents">
@@ -209,7 +234,7 @@ function FreeGuide() {
         variant="compact"
         source="free-guide-top"
         showGuide={false}
-        headline="Reading the free guide, or want it done for your flight?"
+        headline="Already denied, ignored, or paid less than the full entitlement?"
       />
 
       <h2 id="steps">1. The steps, in order</h2>
@@ -308,7 +333,7 @@ function FreeGuide() {
         variant="compact"
         source="free-guide-model-letter"
         showGuide={false}
-        headline="Want this letter filled in for your flight?"
+        headline="Airline denied it or offered less than the full entitlement?"
       />
 
       <h2 id="filing-links">Where to file by country</h2>
@@ -721,7 +746,7 @@ function FreeGuide() {
       </p>
 
 
-      <ClaimPackCTA variant="pack" source="free-guide-end" />
+      <ClaimPackCTA variant="compact" source="free-guide-end" />
       <p>Denied? <a href="/westjet-claim-denied">WestJet claim denied free reply letter</a> · <a href="/air-canada-claim-denied">Air Canada claim denied</a>. · <a href="/bill-c-31-air-passenger-complaints">Bill C-31 complaints</a> · <a href="/flair-claim-denied">Flair claim denied</a> · <a href="/air-transat-claim-denied">Air Transat claim denied</a>.</p>
 
       <h2 id="not">10. What this guide is not</h2>

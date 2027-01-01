@@ -7,9 +7,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
 
-const TITLE = "WestJet Flight Delay Compensation | ReviewThenGo";
+const TITLE = "How to File a WestJet Flight Claim Free | ReviewThenGo";
 const DESCRIPTION =
-  "WestJet delayed or cancelled? Canada amounts CAD 400, 700 or 1,000, refund choice, 72-hour claim window and filing steps. Check free.";
+  "How to file a WestJet delayed or cancelled flight claim free: official claim form, 72-hour wait, CAD 400, 700 or 1,000, 1-year deadline and 30-day answer.";
 
 const WESTJET_CLAIMS_URL =
   "https://www.westjet.com/en-ca/interruptions/compensation-claims";
@@ -66,8 +66,8 @@ function WestJetFlightCompensation() {
   return (
     <main>
       <div className="wrap toolhead">
-        <p className="eyebrow">WestJet compensation, Canada</p>
-        <h1>WestJet Flight Delay And Cancelled Flight Compensation</h1>
+        <p className="eyebrow">Free WestJet claim guide, Canada</p>
+        <h1>How to File a WestJet Flight Claim Free</h1>
         <p className="lede">
           WestJet is a large airline in Canada. If you arrived 3 hours or more
           late and the cause was within WestJet&apos;s control and not needed

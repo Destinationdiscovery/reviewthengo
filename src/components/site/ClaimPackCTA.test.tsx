@@ -15,7 +15,7 @@ describe("Claim Pack CTA", () => {
     expect(screen.getByText("Get the Denial Pack: USD 29 per booking")).toBeTruthy();
     expect(screen.queryByText(/Premium/)).toBeNull();
     expect(screen.getByText(/no payout promised/i)).toBeTruthy();
-    expect(screen.getByText(/denial moment/)).toBeTruthy();
+    expect(screen.getByText(/denial step/)).toBeTruthy();
     expect(screen.queryByText(/exact flight/)).toBeNull();
   });
 });

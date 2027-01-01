@@ -83,15 +83,15 @@ function Home() {
       <section className="airport-hero" id="flight-board">
         <div className="wrap airport-hero-inner">
           <h1>Ever feel the airline got away with it?</h1>
-          <p className="board-first-sub">Check for free if you are owed money</p>
+          <p className="board-first-sub">Free flight claim guide. Check if you are owed money, find your airline, file it yourself and keep every dollar.</p>
           <div className="airport-hero-card">
             <FlightSearch label="✈  Flight search" compact />
             <div className="btns">
               <a className="btn solid" href="#checker" onClick={() => trackHomepageCta("checker", "hero")}>
                 Check my flight free
               </a>
-              <a className="btn" href="/flight-status" onClick={() => trackHomepageCta("flight-status", "hero")}>
-                Find today&apos;s delayed or cancelled flight
+              <a className="btn" href="/free-guide" onClick={() => trackHomepageCta("free-guide", "hero")}>
+                Read the free guide
               </a>
             </div>
           </div>
@@ -259,6 +259,37 @@ function Home() {
               </a>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="band" id="airline-guides">
+        <div className="wrap">
+          <h2 className="s">Free airline claim guides.</h2>
+          <p className="sub">
+            Find your airline, read the free steps, then file on the official
+            airline claim page linked in each guide. Filing the first claim is
+            free. Keep every dollar the airline pays.
+          </p>
+          <div className="tools">
+            <div className="tool">
+              <h3>North America</h3>
+              <p><a href="/air-canada-compensation">Air Canada claim guide</a> · <a href="/westjet-flight-compensation">WestJet claim guide</a> · <a href="/porter-flight-compensation">Porter claim guide</a> · <a href="/american-airlines-flight-compensation">American Airlines claim guide</a> · <a href="/delta-flight-compensation">Delta claim guide</a> · <a href="/united-flight-compensation">United claim guide</a></p>
+            </div>
+            <div className="tool">
+              <h3>Europe</h3>
+              <p><a href="/air-france-flight-compensation">Air France claim guide</a> · <a href="/klm-flight-compensation">KLM claim guide</a> · <a href="/lufthansa-flight-compensation">Lufthansa claim guide</a> · <a href="/easyjet-flight-compensation">easyJet claim guide</a> · <a href="/ryanair-flight-compensation">Ryanair claim guide</a></p>
+            </div>
+            <div className="tool">
+              <h3>UK</h3>
+              <p><a href="/british-airways-flight-compensation">British Airways claim guide</a> · <a href="/easyjet-flight-compensation">easyJet claim guide</a> · <a href="/ryanair-flight-compensation">Ryanair claim guide</a></p>
+              <p>Start with the <a href="/free-guide">free flight claim guide</a> for amounts, deadlines and the model letter.</p>
+            </div>
+          </div>
+          <p className="sub">
+            Airline denied your claim, ignored you for 30 days, or offered less
+            than the full entitlement? That is the separate denial step:{" "}
+            <a href="/claim-pack#denial">Denial and Escalation Pack, $29 per booking</a>.
+          </p>
         </div>
       </section>
 

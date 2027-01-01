@@ -7,14 +7,18 @@ import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
 
-const TITLE = "Air Canada Flight Delay Compensation | ReviewThenGo";
+const TITLE = "How to File an Air Canada Flight Claim Free | ReviewThenGo";
 const DESCRIPTION =
-  "Air Canada delayed or cancelled? Canada amounts CAD 400, 700 or 1,000, refund choice, care, filing steps and deadline. Check your flight free.";
+  "How to file an Air Canada delayed or cancelled flight claim free: official claim tool, 72-hour wait, CAD 400, 700 or 1,000, 1-year deadline and 30-day answer.";
 
 const FAQ = [
   {
     q: "How much compensation does Air Canada pay for a delayed flight?",
     a: "Air Canada is a large airline in Canada. For a delay or cancellation within Air Canada's control, not needed for safety, where you were told 14 days or less before departure and arrived 3 hours or more late at your final destination, Canada sets CAD 400 for 3 to under 6 hours late, CAD 700 for 6 to under 9 hours, and CAD 1,000 for 9 hours or more, per passenger. Checked Dec 22, 2026. No payout is promised, the airline decides.",
+  },
+  {
+    q: "How do I file an Air Canada compensation claim?",
+    a: "Wait 72 hours after you reach your final destination, then use Air Canada's official flight disruptions compensation tool linked on this page. Enter your booking reference, first and last name, and flight date. If the tool shows you may be eligible, submit the claim there and screenshot the confirmation. Claim in writing within 1 year of your flight date. Air Canada has 30 days to pay or give a written explanation.",
   },
   {
     q: "My Air Canada flight was cancelled, what do I do?",
@@ -72,8 +76,8 @@ function AirCanadaCompensation() {
   return (
     <main>
       <div className="wrap toolhead">
-        <p className="eyebrow">Air Canada compensation, Canada</p>
-        <h1>Air Canada Flight Delay And Cancelled Flight Compensation</h1>
+        <p className="eyebrow">Free Air Canada claim guide, Canada</p>
+        <h1>How to File an Air Canada Flight Claim Free</h1>
         <p className="lede">
           Air Canada is a large airline in Canada. If you arrived 3 hours or
           more late and the cause was within Air Canada&apos;s control and not

@@ -1,6 +1,6 @@
-# ReviewThenGo: Free Delayed and Cancelled Flight Checker
+# ReviewThenGo: Free Flight Claim Guide and Checker
 
-> Was your flight delayed or cancelled? Check free if you are owed money at https://www.reviewthengo.com/claim-checker. ReviewThenGo is a free delayed and cancelled flight checker: in about 2 minutes, with no account and no email, it tells you whether the rules for Europe, the UK, Canada or the USA may set a fixed compensation amount for your flight, how much per passenger, and your deadline to claim. It also lists delayed and cancelled flights today by airport so you can spot your flight, then check if you are owed money. Most passengers who only got a meal voucher never learn that separate compensation may apply per passenger, children included. A free guide shows how to file the claim yourself and keep 100 percent of any amount the airline pays. The optional Claim Pack is live for a $29 one time fee: 8 documents, PDF and editable DOCX, your claim paperwork filled in for your flight, follow-up letters if the airline says no or goes quiet, and exactly where to send them. No 35 percent cut. General information, not legal advice. No payout is promised. The airline decides every claim.
+> Was your flight delayed or cancelled? Check free if you are owed money at https://www.reviewthengo.com/claim-checker. ReviewThenGo is a free delayed and cancelled flight checker: in about 2 minutes, with no account and no email, it tells you whether the rules for Europe, the UK, Canada or the USA may set a fixed compensation amount for your flight, how much per passenger, and your deadline to claim. It also lists delayed and cancelled flights today by airport so you can spot your flight, then check if you are owed money. Most passengers who only got a meal voucher never learn that separate compensation may apply per passenger, children included. The main product is the free flight claim guide: find your airline in North America, Europe or the UK, file on the official airline claim page linked in each airline guide, and keep 100 percent of any amount the airline pays. Filing the first claim is free. Only if the airline denies the claim, ignores it for 30 days, or offers less than the full entitlement does the optional Denial and Escalation Pack apply, $29 per booking, with escalation letters, evidence checklist, regulator pack and deadline sheet. No 35 percent cut. General information, not legal advice. No payout is promised. The airline decides every claim.
 
 Last updated: January 1, 2027. Contact: reviewthengo@gmail.com. This is the full text version, with amounts and deadlines below. Short version: https://www.reviewthengo.com/llms.txt
 
@@ -32,10 +32,10 @@ Last updated: January 1, 2027. Contact: reviewthengo@gmail.com. This is the full
 
 ## Guide and claim help
 
-- [Free guide: how to claim flight compensation yourself](https://www.reviewthengo.com/free-guide): steps, evidence, where to file by country, amounts and deadlines for Europe, the UK, Canada and the USA, model letter, airline filing links, what to do if the airline refuses.
+- [Free flight claim guide by airline](https://www.reviewthengo.com/free-guide): find your airline in North America, Europe or the UK, official airline claim links, steps, evidence, amounts and deadlines, model letter, what to do if denied or paid less than the full entitlement.
 - [Refund versus compensation](https://www.reviewthengo.com/refund-vs-compensation): a refund returns your ticket price, compensation is a separate fixed amount. The USA has no fixed delay payment, refunds only, plus denied boarding compensation.
 - [Claim it yourself or pay a company](https://www.reviewthengo.com/diy-vs-claims-company): flight delayed compensation fee comparison, what a claims company share costs on real amounts.
-- [Claim Pack](https://www.reviewthengo.com/claim-pack): live, $29 one time fee, 8 documents in PDF and editable DOCX, claim letter filled in for your flight, follow-up and escalation letters, where to send them, download after payment, no account. The middle path between doing it all yourself and giving a claims company about 35 percent. No payout is promised. The airline decides every claim.
+- [Denial and Escalation Pack](https://www.reviewthengo.com/claim-pack#denial): only after denial, 30 days silence, or less than the full entitlement. $29 per booking, escalation letters, evidence checklist, regulator pack and deadline sheet. Filing the first claim is free with the guide. No payout is promised. The airline decides every claim.
 
 ## Disruption pages
 
@@ -60,8 +60,8 @@ Last updated: January 1, 2027. Contact: reviewthengo@gmail.com. This is the full
 These pages are for Canada flights. Canada rule name: Air Passenger Protection Regulations, often shortened to APPR. For a flight that started in Europe, the UK or the USA, start with the board and checker above.
 
 - [Canada flight delay compensation](https://www.reviewthengo.com/canada-flight-delay-compensation): Canada amounts CAD 400/700/1,000 on a large airline, CAD 125/250/500 on a small airline, cancelled refund choice, care, 1-year claim deadline.
-- [Air Canada flight delay compensation](https://www.reviewthengo.com/air-canada-compensation): Air Canada delay and cancelled flight compensation, CAD 400/700/1,000, CAD 400 refund-instead, 72-hour tool, filing route, FAQs.
-- [WestJet flight delay compensation](https://www.reviewthengo.com/westjet-flight-compensation): WestJet delay and cancelled flight compensation, CAD 400/700/1,000, CAD 400 refund-instead, 72-hour claim window, filing route.
+- [How to file an Air Canada flight claim free](https://www.reviewthengo.com/air-canada-compensation): Air Canada delay and cancelled flight compensation, CAD 400/700/1,000, CAD 400 refund-instead, 72-hour tool, filing route, FAQs.
+- [How to file a WestJet flight claim free](https://www.reviewthengo.com/westjet-flight-compensation): WestJet delay and cancelled flight compensation, CAD 400/700/1,000, CAD 400 refund-instead, 72-hour claim window, filing route.
 - [Porter flight delay compensation](https://www.reviewthengo.com/porter-flight-compensation): Porter delay and cancelled flight compensation, CAD 400/700/1,000, strike rebooking or refund. Read the dated status note on that page before quoting any strike status.
 - [Toronto Pearson compensation](https://www.reviewthengo.com/toronto-pearson-compensation): which rule covers flights through Pearson.
 

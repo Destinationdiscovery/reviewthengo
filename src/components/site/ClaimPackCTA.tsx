@@ -41,8 +41,8 @@ export default function ClaimPackCTA({
   const packBody =
     body ??
     (checkoutVisible
-      ? `${price} per booking for the denial moment: airline said safety or outside control, or 30 days silence. Escalation letters, regulator pack and deadline sheet in PDF and editable DOCX. No percentage, no payout promised.`
-      : `For the denial moment: airline said safety or outside control, or 30 days silence. Escalation letters, regulator pack and deadline sheet. Denial Pack ${price} per booking, checkout opening after our final delivery test. No payment is taken yet.`);
+      ? `${price} per booking only for the denial step: airline denied you, ignored you for 30 days, or offered less than the full entitlement. Escalation letters, regulator pack and deadline sheet in PDF and editable DOCX. No percentage, no payout promised.`
+      : `Only for the denial step: airline denied you, ignored you for 30 days, or offered less than the full entitlement. Escalation letters, regulator pack and deadline sheet. Denial Pack ${price} per booking, checkout opening after our final delivery test. No payment is taken yet.`);
   const click = (destination: "claim-pack" | "free-guide") => {
     trackClaimCta(source, destination);
   };
@@ -50,11 +50,11 @@ export default function ClaimPackCTA({
   if (variant === "compact") {
     return (
       <div className="pack-cta claim-cta-compact">
-        <h3>{headline ?? "Airline denied it or went quiet?"}</h3>
+        <h3>{headline ?? "Airline denied it, ignored you, or paid less?"}</h3>
         <p>{packBody}</p>
         <div className="btns">
           <a
-            className={checkoutVisible ? "btn solid" : "btn"}
+            className="btn"
             href={packHref}
             onClick={() => click("claim-pack")}
           >
@@ -74,10 +74,10 @@ export default function ClaimPackCTA({
     <div className="tool claim-cta-card">
       <img className="claim-cta-photo" src="/img/board/uk.jpg" srcSet={boardSrcSet("/img/board/uk.jpg")} sizes={BOARD_SIZES} width={960} height={640} alt="" loading="lazy" />
       <span className="chip ok">{checkoutVisible ? price : "Coming soon"}</span>
-      <h3>{headline ?? "Denial and Escalation Pack"}</h3>
+      <h3>{headline ?? "Denied or paid less than the full entitlement?"}</h3>
       <p>{packBody}</p>
       <a
-        className={checkoutVisible ? "btn solid" : "btn"}
+        className="btn"
         href={packHref}
         onClick={() => click("claim-pack")}
       >
@@ -93,15 +93,14 @@ export default function ClaimPackCTA({
       <div className="tool claim-cta-card">
         <img className="claim-cta-photo" src="/img/board/canada.jpg" srcSet={boardSrcSet("/img/board/canada.jpg")} sizes={BOARD_SIZES} width={960} height={640} alt="" loading="lazy" />
         <span className="chip ok">Free</span>
-        <h3>The free guide: how to claim it yourself</h3>
+        <h3>Free guide: file the first claim yourself</h3>
         <p>
-          The steps, the evidence to gather, what to put in your letter, the
-          amounts and deadlines for Europe, the UK, Canada and the USA, and
-          what to do if the airline refuses or does not reply. Free, no
-          email, no account.
+          Filing the first claim is free. Find your airline, read the steps,
+          use the official airline claim link, and keep every dollar. Amounts,
+          deadlines and model letter included. No email, no account.
         </p>
         <a
-          className={checkoutVisible ? "btn" : "btn solid"}
+          className="btn solid"
           href={guideHref}
           onClick={() => click("free-guide")}
         >

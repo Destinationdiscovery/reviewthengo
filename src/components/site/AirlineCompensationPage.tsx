@@ -20,6 +20,10 @@ export default function AirlineCompensationPage({ c }: { c: AirlinePageConfig })
         <p className="eyebrow">{c.eyebrow}</p>
         <h1>{c.h1}</h1>
         <p className="lede">{c.lede}</p>
+        <div className="btns">
+          <a className="btn solid" href={c.claimUrl} target="_blank" rel="noreferrer">Official {c.name} claim page</a>
+          <a className="btn" href={`/free-guide#${primary}`}>Free guide steps</a>
+        </div>
         <p>Checking flight status today? See <a href="/flight-status">delayed and cancelled flights today</a>, then check if money may be owed for your flight.</p>
       </div>
       <div className="wrap">
@@ -76,7 +80,7 @@ export default function AirlineCompensationPage({ c }: { c: AirlinePageConfig })
         </div>
         <p>Cancelled outright? Start with <a href="/my-flight-was-cancelled">my flight was cancelled, what happens now</a>. Choosing between money back and fixed compensation? Read <a href="/refund-vs-compensation">refund vs compensation</a>.</p>
 
-        <ClaimPackCTA variant="pair" source={c.slug} guideHref={`/free-guide#${primary}`} />
+        <ClaimPackCTA variant="compact" source={c.slug} guideHref={`/free-guide#${primary}`} />
         <h2 className="s">Common questions.</h2>
         <div className="faq">{c.faq.map((f) => (<div className="faq-item" key={f.q}><h3>{f.q}</h3><p>{f.a}</p></div>))}</div>
         <p className="hint">Official claim link checked Dec 21, 2026. The airline decides your claim. General information only, not legal advice. No payout is promised.</p>

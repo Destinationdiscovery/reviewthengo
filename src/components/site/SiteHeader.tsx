@@ -36,8 +36,8 @@ export default function SiteHeader() {
             {home ? (
               <>
                 <a href="#how-it-works">How it works</a>
-                <a href="/claim-checker">Claims</a>
-                <a href="/free-guide" onClick={() => trackClaimCta("header", "free-guide")}>Help</a>
+                <a href="/claim-checker">Checker</a>
+                <a href="/free-guide" onClick={() => trackClaimCta("header", "free-guide")}>Free Guide</a>
                 <a href="/admin">Sign in</a>
               </>
             ) : (
@@ -45,8 +45,8 @@ export default function SiteHeader() {
                 <a href="/" aria-current={current("/")}>Home</a>
                 <a href="/flights" aria-current={current("/flights")}>Airports</a>
                 <a href="/claim-checker" aria-current={current("/claim-checker")}>Checker</a>
-                <a href="/claim-pack" aria-current={current("/claim-pack")} onClick={() => trackClaimCta("header", "claim-pack")}>Claim Pack</a>
-                {path === "/free-guide" ? <a href="#steps" aria-current="page">Guide</a> : <a href="/free-guide" onClick={() => trackClaimCta("header", "free-guide")}>Guide</a>}
+                <a href="/claim-pack#denial" aria-current={current("/claim-pack")} onClick={() => trackClaimCta("header", "claim-pack")}>Denied?</a>
+                {path === "/free-guide" ? <a href="#steps" aria-current="page">Free Guide</a> : <a href="/free-guide" onClick={() => trackClaimCta("header", "free-guide")}>Guide</a>}
               </>
             )}
           </nav>

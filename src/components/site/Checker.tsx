@@ -444,19 +444,20 @@ export function CheckerResultCard({
           </div>
           <p className="note">
             <strong>Keep more:</strong> claims companies typically keep 25% to
-            44%. Filing yourself keeps 100% of what the airline pays. Optional
-            Denial Pack is $29 per booking if airline denies or goes quiet, no
-            percentage.
+            44%. Filing yourself keeps 100% of what the airline pays. Only if
+            the airline later denies you, ignores you, or pays less than the
+            full entitlement is there an optional Denial Pack, $29 per booking,
+            no percentage.
           </p>
           <p className="note">
-            Prefer the letter written for your exact flight?{" "}
+            Already denied or paid less than the full entitlement?{" "}
             <a
               href={buildClaimPackHref(input, identity)}
               onClick={() => trackClaimCta("checker-eligible", "claim-pack")}
             >
               {isClaimPackCheckoutVisible()
-                ? "Get the Claim Pack"
-                : "See the Claim Pack"}
+                ? "Get the Denial Pack"
+                : "See the Denial Pack"}
             </a>
             .
           </p>
