@@ -15,6 +15,7 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AirCanadaClaimDeniedRouteImport } from './routes/air-canada-claim-denied'
 import { Route as AirCanadaCompensationRouteImport } from './routes/air-canada-compensation'
 import { Route as AirFranceFlightCompensationRouteImport } from './routes/air-france-flight-compensation'
+import { Route as AirTransatClaimDeniedRouteImport } from './routes/air-transat-claim-denied'
 import { Route as AirlineStrikeFlightCancelledRouteImport } from './routes/airline-strike-flight-cancelled'
 import { Route as AmericanAirlinesFlightCompensationRouteImport } from './routes/american-airlines-flight-compensation'
 import { Route as ArticlesRouteImport } from './routes/articles'
@@ -99,6 +100,11 @@ const AirFranceFlightCompensationRoute =
     path: '/air-france-flight-compensation',
     getParentRoute: () => rootRouteImport,
   } as any)
+const AirTransatClaimDeniedRoute = AirTransatClaimDeniedRouteImport.update({
+  id: '/air-transat-claim-denied',
+  path: '/air-transat-claim-denied',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AirlineStrikeFlightCancelledRoute =
   AirlineStrikeFlightCancelledRouteImport.update({
     id: '/airline-strike-flight-cancelled',
@@ -390,6 +396,7 @@ export interface FileRoutesByFullPath {
   '/air-canada-claim-denied': typeof AirCanadaClaimDeniedRoute
   '/air-canada-compensation': typeof AirCanadaCompensationRoute
   '/air-france-flight-compensation': typeof AirFranceFlightCompensationRoute
+  '/air-transat-claim-denied': typeof AirTransatClaimDeniedRoute
   '/airline-strike-flight-cancelled': typeof AirlineStrikeFlightCancelledRoute
   '/american-airlines-flight-compensation': typeof AmericanAirlinesFlightCompensationRoute
   '/articles': typeof ArticlesRouteWithChildren
@@ -450,6 +457,7 @@ export interface FileRoutesByTo {
   '/air-canada-claim-denied': typeof AirCanadaClaimDeniedRoute
   '/air-canada-compensation': typeof AirCanadaCompensationRoute
   '/air-france-flight-compensation': typeof AirFranceFlightCompensationRoute
+  '/air-transat-claim-denied': typeof AirTransatClaimDeniedRoute
   '/airline-strike-flight-cancelled': typeof AirlineStrikeFlightCancelledRoute
   '/american-airlines-flight-compensation': typeof AmericanAirlinesFlightCompensationRoute
   '/articles': typeof ArticlesRouteWithChildren
@@ -511,6 +519,7 @@ export interface FileRoutesById {
   '/air-canada-claim-denied': typeof AirCanadaClaimDeniedRoute
   '/air-canada-compensation': typeof AirCanadaCompensationRoute
   '/air-france-flight-compensation': typeof AirFranceFlightCompensationRoute
+  '/air-transat-claim-denied': typeof AirTransatClaimDeniedRoute
   '/airline-strike-flight-cancelled': typeof AirlineStrikeFlightCancelledRoute
   '/american-airlines-flight-compensation': typeof AmericanAirlinesFlightCompensationRoute
   '/articles': typeof ArticlesRouteWithChildren
@@ -573,6 +582,7 @@ export interface FileRouteTypes {
     | '/air-canada-claim-denied'
     | '/air-canada-compensation'
     | '/air-france-flight-compensation'
+    | '/air-transat-claim-denied'
     | '/airline-strike-flight-cancelled'
     | '/american-airlines-flight-compensation'
     | '/articles'
@@ -633,6 +643,7 @@ export interface FileRouteTypes {
     | '/air-canada-claim-denied'
     | '/air-canada-compensation'
     | '/air-france-flight-compensation'
+    | '/air-transat-claim-denied'
     | '/airline-strike-flight-cancelled'
     | '/american-airlines-flight-compensation'
     | '/articles'
@@ -693,6 +704,7 @@ export interface FileRouteTypes {
     | '/air-canada-claim-denied'
     | '/air-canada-compensation'
     | '/air-france-flight-compensation'
+    | '/air-transat-claim-denied'
     | '/airline-strike-flight-cancelled'
     | '/american-airlines-flight-compensation'
     | '/articles'
@@ -754,6 +766,7 @@ export interface RootRouteChildren {
   AirCanadaClaimDeniedRoute: typeof AirCanadaClaimDeniedRoute
   AirCanadaCompensationRoute: typeof AirCanadaCompensationRoute
   AirFranceFlightCompensationRoute: typeof AirFranceFlightCompensationRoute
+  AirTransatClaimDeniedRoute: typeof AirTransatClaimDeniedRoute
   AirlineStrikeFlightCancelledRoute: typeof AirlineStrikeFlightCancelledRoute
   AmericanAirlinesFlightCompensationRoute: typeof AmericanAirlinesFlightCompensationRoute
   ArticlesRoute: typeof ArticlesRouteWithChildren
@@ -849,6 +862,13 @@ declare module '@tanstack/react-router' {
       path: '/air-france-flight-compensation'
       fullPath: '/air-france-flight-compensation'
       preLoaderRoute: typeof AirFranceFlightCompensationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/air-transat-claim-denied': {
+      id: '/air-transat-claim-denied'
+      path: '/air-transat-claim-denied'
+      fullPath: '/air-transat-claim-denied'
+      preLoaderRoute: typeof AirTransatClaimDeniedRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/airline-strike-flight-cancelled': {
@@ -1237,6 +1257,7 @@ const rootRouteChildren: RootRouteChildren = {
   AirCanadaClaimDeniedRoute: AirCanadaClaimDeniedRoute,
   AirCanadaCompensationRoute: AirCanadaCompensationRoute,
   AirFranceFlightCompensationRoute: AirFranceFlightCompensationRoute,
+  AirTransatClaimDeniedRoute: AirTransatClaimDeniedRoute,
   AirlineStrikeFlightCancelledRoute: AirlineStrikeFlightCancelledRoute,
   AmericanAirlinesFlightCompensationRoute:
     AmericanAirlinesFlightCompensationRoute,
