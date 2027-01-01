@@ -139,8 +139,9 @@ export function pageHead(o: Options) {
       description: o.video.description,
       uploadDate: /^\d{4}-\d{2}-\d{2}$/.test(o.video.uploadDate) ? `${o.video.uploadDate}T12:00:00-05:00` : o.video.uploadDate,
       duration: o.video.duration,
+      // No embedUrl: it must be a player address, and the video plays from
+      // the file itself, which contentUrl already gives.
       contentUrl: `${SITE_URL}${o.video.contentPath}`,
-      embedUrl: url,
       thumbnailUrl: `${SITE_URL}${o.video.thumbnailPath}`,
       inLanguage: "en-CA",
       publisher: { "@id": `${SITE_URL}/#organization` },
