@@ -55,7 +55,8 @@ function About() {
           </p>
           <h2 className="s">Who runs this.</h2>
           <p>
-            ReviewThenGo is run by an independent publisher. It is not a law
+            Built by Tom in Brantford, Ontario. ReviewThenGo is run by an
+            independent publisher. It is not a law
             firm, not a claims company, and not a travel agency. The rules
             here are checked against the official regulator text, with the
             source and the date of each check shown, and the checker runs in
