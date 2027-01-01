@@ -2,6 +2,7 @@ import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import ClaimPackCTA from "@/components/site/ClaimPackCTA";
 import { ComparisonTable } from "@/components/site/CheckerTables";
+import { formatRuleDate, RULE_DATES } from "@/lib/rule-dates";
 import { pageHead } from "@/lib/seo";
 
 const TITLE = "How to Claim Flight Delayed Compensation: Free Guide";
@@ -158,8 +159,8 @@ function FreeGuide() {
     <main className="plain">
       <h1>How To Claim Flight Delayed Compensation Yourself</h1>
       <p className="when">
-        Free guide. Rules checked Dec 9, 2026. Model letter and airline filing
-        links added Dec 12, 2026.
+        Free guide. Rules checked {formatRuleDate(RULE_DATES.rules)}. Model letter
+        and airline filing links added Dec 12, 2026.
       </p>
 
       <p>

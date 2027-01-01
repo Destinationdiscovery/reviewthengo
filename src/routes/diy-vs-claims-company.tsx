@@ -1,6 +1,7 @@
 import ClaimPackCTA from "@/components/site/ClaimPackCTA";
 import { trackClaimCta } from "@/lib/site";
 import { createFileRoute } from "@tanstack/react-router";
+import { formatRuleDate, RULE_DATES } from "@/lib/rule-dates";
 import { pageHead } from "@/lib/seo";
 import { ComparisonTable } from "@/components/site/CheckerTables";
 
@@ -52,7 +53,7 @@ function DiyVsClaimsCompany() {
         <h2 className="s">The fees, and what you keep.</h2>
         <ComparisonTable />
         <p className="hint">
-          Fees checked Dec 10, 2026 at each company&apos;s price page. The
+          Fees checked {formatRuleDate(RULE_DATES.companyFees)} at each company&apos;s price page. The
           figures match the comparison table on the free guide.
         </p>
         <h2 className="s">Who does the work.</h2>

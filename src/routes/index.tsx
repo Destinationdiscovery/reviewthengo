@@ -6,6 +6,7 @@ import MoneyTicker from "@/components/site/MoneyTicker";
 import NewsTicker from "@/components/site/NewsTicker";
 import FlightSearch from "@/components/site/FlightSearch";
 import { LATEST_DAY, formatBoardDate } from "@/lib/board";
+import { formatRuleDate, NEXT_FULL_REVIEW, RULE_DATES } from "@/lib/rule-dates";
 import { pageHead, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
 import { isClaimPackCheckoutVisible } from "@/lib/stripe";
@@ -105,7 +106,7 @@ function Home() {
             What to do if yours was one
           </a>
         </p>
-        <p className="hint"><strong>How to trust this:</strong> board rows are verified, not a census. Phase 1 denial and deadline pages checked Dec 31, 2026. No percentage taken. <a href="/about">About</a> · <a href="/terms-of-sale">Refund terms</a> · <a href="mailto:reviewthengo@gmail.com">Contact</a></p>
+        <p className="hint"><strong>How to trust this:</strong> board rows are verified, not a census. Refused-claim and deadline pages checked {formatRuleDate(RULE_DATES.denial)}. No percentage taken. <a href="/about">About</a> · <a href="/terms-of-sale">Refund terms</a> · <a href="mailto:reviewthengo@gmail.com">Contact</a></p>
         <p className="hint">Share today&apos;s check: <a onClick={() => trackHomepageCta("share-facebook", "share")} href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.reviewthengo.com%2Fflight-status%3Futm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily-board" target="_blank" rel="noreferrer">Facebook</a> · <a onClick={() => trackHomepageCta("share-whatsapp", "share")} href="https://wa.me/?text=Was%20your%20flight%20delayed%20or%20cancelled%3F%20Check%20if%20you%20are%20owed%20money%20for%20free%20https%3A%2F%2Fwww.reviewthengo.com%2Fclaim-checker%3Futm_source%3Dwhatsapp%26utm_medium%3Dsocial%26utm_campaign%3Ddaily-check" target="_blank" rel="noreferrer">WhatsApp</a></p>
       </section>
       <section className="wrap board-first">
@@ -165,8 +166,10 @@ function Home() {
             </p>
           </div>
           <p className="hint" style={{ marginTop: 16 }}>
-            <strong>Rules last checked 12 Dec 2026.</strong> Next full review:
-            first week of Jan 2027. Sources: EU Regulation 261/2004, UK261,
+            <strong>
+              Rules last checked {formatRuleDate(RULE_DATES.rules)}.
+            </strong>{" "}
+            Next full review: {NEXT_FULL_REVIEW}. Sources: EU Regulation 261/2004, UK261,
             Canada APPR (SOR/2019-150), US DOT refund and denied boarding rules.
           </p>
         </div>

@@ -1,6 +1,7 @@
 import ClaimPackCTA from "@/components/site/ClaimPackCTA";
 import { trackClaimCta } from "@/lib/site";
 import { createFileRoute } from "@tanstack/react-router";
+import { formatRuleDate, RULE_DATES } from "@/lib/rule-dates";
 import { pageHead } from "@/lib/seo";
 
 const TITLE =
@@ -109,7 +110,7 @@ function RefundVsCompensation() {
           </a>
         </div>
         <p className="hint">
-          Amounts checked Dec 10, 2026 at{" "}
+          Amounts checked {formatRuleDate(RULE_DATES.amounts)} at{" "}
           <a href="https://transport.ec.europa.eu/transport-themes/passenger-rights/air_en">
             the European Commission
           </a>

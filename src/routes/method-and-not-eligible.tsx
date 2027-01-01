@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { formatRuleDate, NEXT_FULL_REVIEW, RULE_DATES } from "@/lib/rule-dates";
 import { pageHead } from "@/lib/seo";
 import { CONTACT_EMAIL } from "@/lib/site";
 import toolsCss from "../tools.css?url";
@@ -39,8 +40,8 @@ function Page() {
             does not mean it did not happen.
           </li>
           <li>
-            Rules checked Dec 31, 2026 for this page. Next full review first
-            week of Jan 2027.
+            Rules checked {formatRuleDate(RULE_DATES.method)} for this page. Next
+            full review {NEXT_FULL_REVIEW}.
           </li>
           <li>
             Corrections go to{" "}
