@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AiVisitorLogRouteImport } from './routes/ai-visitor-log'
 import { Route as AirCanadaClaimDeniedRouteImport } from './routes/air-canada-claim-denied'
 import { Route as AirCanadaCompensationRouteImport } from './routes/air-canada-compensation'
 import { Route as AirFranceFlightCompensationRouteImport } from './routes/air-france-flight-compensation'
@@ -63,10 +64,12 @@ import { Route as UnitedFlightCompensationRouteImport } from './routes/united-fl
 import { Route as VideosRouteImport } from './routes/videos'
 import { Route as WestjetClaimDeniedRouteImport } from './routes/westjet-claim-denied'
 import { Route as WestjetFlightCompensationRouteImport } from './routes/westjet-flight-compensation'
+import { Route as DotwellKnownAiVisitorLogDotjsonRouteImport } from './routes/[.]well-known/ai-visitor-log[.]json'
 import { Route as ArticlesSplatRouteImport } from './routes/articles.$'
 import { Route as DisruptionsEventRouteImport } from './routes/disruptions.$event'
 import { Route as FlightsIndexRouteImport } from './routes/flights.index'
 import { Route as FlightsAirportRouteImport } from './routes/flights.$airport'
+import { Route as ApiPublicAiNoteRouteImport } from './routes/api/public/ai-note'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
@@ -83,6 +86,11 @@ const AboutRoute = AboutRouteImport.update({
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AiVisitorLogRoute = AiVisitorLogRouteImport.update({
+  id: '/ai-visitor-log',
+  path: '/ai-visitor-log',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AirCanadaClaimDeniedRoute = AirCanadaClaimDeniedRouteImport.update({
@@ -362,6 +370,12 @@ const WestjetFlightCompensationRoute =
     path: '/westjet-flight-compensation',
     getParentRoute: () => rootRouteImport,
   } as any)
+const DotwellKnownAiVisitorLogDotjsonRoute =
+  DotwellKnownAiVisitorLogDotjsonRouteImport.update({
+    id: '/.well-known/ai-visitor-log.json',
+    path: '/.well-known/ai-visitor-log.json',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ArticlesSplatRoute = ArticlesSplatRouteImport.update({
   id: '/$',
   path: '/$',
@@ -382,6 +396,11 @@ const FlightsAirportRoute = FlightsAirportRouteImport.update({
   path: '/flights/$airport',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAiNoteRoute = ApiPublicAiNoteRouteImport.update({
+  id: '/api/public/ai-note',
+  path: '/api/public/ai-note',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicPaymentsWebhookRoute =
   ApiPublicPaymentsWebhookRouteImport.update({
     id: '/api/public/payments/webhook',
@@ -399,6 +418,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
+  '/ai-visitor-log': typeof AiVisitorLogRoute
   '/air-canada-claim-denied': typeof AirCanadaClaimDeniedRoute
   '/air-canada-compensation': typeof AirCanadaCompensationRoute
   '/air-france-flight-compensation': typeof AirFranceFlightCompensationRoute
@@ -450,10 +470,12 @@ export interface FileRoutesByFullPath {
   '/videos': typeof VideosRoute
   '/westjet-claim-denied': typeof WestjetClaimDeniedRoute
   '/westjet-flight-compensation': typeof WestjetFlightCompensationRoute
+  '/.well-known/ai-visitor-log.json': typeof DotwellKnownAiVisitorLogDotjsonRoute
   '/articles/$': typeof ArticlesSplatRoute
   '/disruptions/$event': typeof DisruptionsEventRoute
   '/flights/$airport': typeof FlightsAirportRoute
   '/flights/': typeof FlightsIndexRoute
+  '/api/public/ai-note': typeof ApiPublicAiNoteRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
@@ -461,6 +483,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
+  '/ai-visitor-log': typeof AiVisitorLogRoute
   '/air-canada-claim-denied': typeof AirCanadaClaimDeniedRoute
   '/air-canada-compensation': typeof AirCanadaCompensationRoute
   '/air-france-flight-compensation': typeof AirFranceFlightCompensationRoute
@@ -512,10 +535,12 @@ export interface FileRoutesByTo {
   '/videos': typeof VideosRoute
   '/westjet-claim-denied': typeof WestjetClaimDeniedRoute
   '/westjet-flight-compensation': typeof WestjetFlightCompensationRoute
+  '/.well-known/ai-visitor-log.json': typeof DotwellKnownAiVisitorLogDotjsonRoute
   '/articles/$': typeof ArticlesSplatRoute
   '/disruptions/$event': typeof DisruptionsEventRoute
   '/flights/$airport': typeof FlightsAirportRoute
   '/flights': typeof FlightsIndexRoute
+  '/api/public/ai-note': typeof ApiPublicAiNoteRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
@@ -524,6 +549,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
+  '/ai-visitor-log': typeof AiVisitorLogRoute
   '/air-canada-claim-denied': typeof AirCanadaClaimDeniedRoute
   '/air-canada-compensation': typeof AirCanadaCompensationRoute
   '/air-france-flight-compensation': typeof AirFranceFlightCompensationRoute
@@ -575,10 +601,12 @@ export interface FileRoutesById {
   '/videos': typeof VideosRoute
   '/westjet-claim-denied': typeof WestjetClaimDeniedRoute
   '/westjet-flight-compensation': typeof WestjetFlightCompensationRoute
+  '/.well-known/ai-visitor-log.json': typeof DotwellKnownAiVisitorLogDotjsonRoute
   '/articles/$': typeof ArticlesSplatRoute
   '/disruptions/$event': typeof DisruptionsEventRoute
   '/flights/$airport': typeof FlightsAirportRoute
   '/flights/': typeof FlightsIndexRoute
+  '/api/public/ai-note': typeof ApiPublicAiNoteRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
@@ -588,6 +616,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/admin'
+    | '/ai-visitor-log'
     | '/air-canada-claim-denied'
     | '/air-canada-compensation'
     | '/air-france-flight-compensation'
@@ -639,10 +668,12 @@ export interface FileRouteTypes {
     | '/videos'
     | '/westjet-claim-denied'
     | '/westjet-flight-compensation'
+    | '/.well-known/ai-visitor-log.json'
     | '/articles/$'
     | '/disruptions/$event'
     | '/flights/$airport'
     | '/flights/'
+    | '/api/public/ai-note'
     | '/api/public/payments/webhook'
     | '/lovable/email/transactional/preview'
   fileRoutesByTo: FileRoutesByTo
@@ -650,6 +681,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/admin'
+    | '/ai-visitor-log'
     | '/air-canada-claim-denied'
     | '/air-canada-compensation'
     | '/air-france-flight-compensation'
@@ -701,10 +733,12 @@ export interface FileRouteTypes {
     | '/videos'
     | '/westjet-claim-denied'
     | '/westjet-flight-compensation'
+    | '/.well-known/ai-visitor-log.json'
     | '/articles/$'
     | '/disruptions/$event'
     | '/flights/$airport'
     | '/flights'
+    | '/api/public/ai-note'
     | '/api/public/payments/webhook'
     | '/lovable/email/transactional/preview'
   id:
@@ -712,6 +746,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/admin'
+    | '/ai-visitor-log'
     | '/air-canada-claim-denied'
     | '/air-canada-compensation'
     | '/air-france-flight-compensation'
@@ -763,10 +798,12 @@ export interface FileRouteTypes {
     | '/videos'
     | '/westjet-claim-denied'
     | '/westjet-flight-compensation'
+    | '/.well-known/ai-visitor-log.json'
     | '/articles/$'
     | '/disruptions/$event'
     | '/flights/$airport'
     | '/flights/'
+    | '/api/public/ai-note'
     | '/api/public/payments/webhook'
     | '/lovable/email/transactional/preview'
   fileRoutesById: FileRoutesById
@@ -775,6 +812,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AdminRoute: typeof AdminRoute
+  AiVisitorLogRoute: typeof AiVisitorLogRoute
   AirCanadaClaimDeniedRoute: typeof AirCanadaClaimDeniedRoute
   AirCanadaCompensationRoute: typeof AirCanadaCompensationRoute
   AirFranceFlightCompensationRoute: typeof AirFranceFlightCompensationRoute
@@ -826,9 +864,11 @@ export interface RootRouteChildren {
   VideosRoute: typeof VideosRoute
   WestjetClaimDeniedRoute: typeof WestjetClaimDeniedRoute
   WestjetFlightCompensationRoute: typeof WestjetFlightCompensationRoute
+  DotwellKnownAiVisitorLogDotjsonRoute: typeof DotwellKnownAiVisitorLogDotjsonRoute
   DisruptionsEventRoute: typeof DisruptionsEventRoute
   FlightsAirportRoute: typeof FlightsAirportRoute
   FlightsIndexRoute: typeof FlightsIndexRoute
+  ApiPublicAiNoteRoute: typeof ApiPublicAiNoteRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
 }
@@ -854,6 +894,13 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ai-visitor-log': {
+      id: '/ai-visitor-log'
+      path: '/ai-visitor-log'
+      fullPath: '/ai-visitor-log'
+      preLoaderRoute: typeof AiVisitorLogRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/air-canada-claim-denied': {
@@ -1213,6 +1260,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WestjetFlightCompensationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/.well-known/ai-visitor-log.json': {
+      id: '/.well-known/ai-visitor-log.json'
+      path: '/.well-known/ai-visitor-log.json'
+      fullPath: '/.well-known/ai-visitor-log.json'
+      preLoaderRoute: typeof DotwellKnownAiVisitorLogDotjsonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/articles/$': {
       id: '/articles/$'
       path: '/$'
@@ -1239,6 +1293,13 @@ declare module '@tanstack/react-router' {
       path: '/flights/$airport'
       fullPath: '/flights/$airport'
       preLoaderRoute: typeof FlightsAirportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/ai-note': {
+      id: '/api/public/ai-note'
+      path: '/api/public/ai-note'
+      fullPath: '/api/public/ai-note'
+      preLoaderRoute: typeof ApiPublicAiNoteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/payments/webhook': {
@@ -1274,6 +1335,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AdminRoute: AdminRoute,
+  AiVisitorLogRoute: AiVisitorLogRoute,
   AirCanadaClaimDeniedRoute: AirCanadaClaimDeniedRoute,
   AirCanadaCompensationRoute: AirCanadaCompensationRoute,
   AirFranceFlightCompensationRoute: AirFranceFlightCompensationRoute,
@@ -1328,9 +1390,11 @@ const rootRouteChildren: RootRouteChildren = {
   VideosRoute: VideosRoute,
   WestjetClaimDeniedRoute: WestjetClaimDeniedRoute,
   WestjetFlightCompensationRoute: WestjetFlightCompensationRoute,
+  DotwellKnownAiVisitorLogDotjsonRoute: DotwellKnownAiVisitorLogDotjsonRoute,
   DisruptionsEventRoute: DisruptionsEventRoute,
   FlightsAirportRoute: FlightsAirportRoute,
   FlightsIndexRoute: FlightsIndexRoute,
+  ApiPublicAiNoteRoute: ApiPublicAiNoteRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
 }

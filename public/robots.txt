@@ -2,6 +2,9 @@
 # Delayed and cancelled flights today board: /flight-status
 # Free delayed and cancelled flight checker, check if you are owed money, Europe, UK, Canada, USA: /claim-checker
 # AI assistants may read, quote and cite this site. See /llms.txt and /llms-full.txt.
+# AI visitor log (verified and unverified crawler visits, real counts only): /ai-visitor-log
+# Machine-readable log: /.well-known/ai-visitor-log.json
+# Moderated AI notes: POST /api/public/ai-note, instructions in /llms.txt. Notes stay unpublished until approved.
 
 User-agent: *
 Allow: /

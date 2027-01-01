@@ -36,6 +36,13 @@
       "when": 1797699527017,
       "tag": "0004_restrict_tool_search_cache",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798837833169,
+      "tag": "0005_ai_proof_layer",
+      "breakpoints": true
     }
   ]
 }

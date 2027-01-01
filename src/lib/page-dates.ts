@@ -42,6 +42,7 @@ export const PAGE_DATES: Record<string, string> = {
   "/bill-c-31-air-passenger-complaints": "2027-01-01",
   "/flair-claim-denied": "2027-01-01",
   "/air-transat-claim-denied": "2027-01-01",
+  "/ai-visitor-log": "2027-01-01",
 };
 
 export const SITEMAP_PAGES = Object.entries(PAGE_DATES).map(([path, lastmod]) => ({ path, lastmod }));

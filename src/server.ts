@@ -92,6 +92,15 @@ export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     const redirect = redirectResponse(request);
     if (redirect) return redirect;
+    // AI Proof Layer: log known AI crawler visits in the background.
+    // Dynamic import keeps the entry lean, waitUntil keeps the page
+    // fast, and recordAiVisit swallows its own failures. The request
+    // IP is checked against vendor ranges, then discarded, never stored.
+    const logVisit = import("./lib/ai-proof.server")
+      .then((m) => m.recordAiVisit(request))
+      .catch(() => undefined);
+    const waitUntil = (ctx as { waitUntil?: (p: Promise<unknown>) => void } | null)?.waitUntil;
+    if (typeof waitUntil === "function") waitUntil.call(ctx, logVisit);
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

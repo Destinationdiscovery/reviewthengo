@@ -179,6 +179,9 @@ export default function SiteFooter() {
               <a href="/about">About and how we check</a>
             </li>
             <li>
+              <a href="/ai-visitor-log">AI Visitor Log</a>
+            </li>
+            <li>
               <a href="/disclaimer">Disclaimer</a>
             </li>
             <li>
