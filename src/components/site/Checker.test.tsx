@@ -632,7 +632,7 @@ describe("Checker funnel tracking order and once rules", () => {
     }
   });
 
-  it("result re-fires only after answers change, not on unchanged re-check", () => {
+  it("one check sends one start and one result; result re-fires only after answers change", () => {
     const get = stubEvents();
     try {
       render(<Checker />);
@@ -643,6 +643,7 @@ describe("Checker funnel tracking order and once rules", () => {
       submit();
       const results = () => get().filter(([n]) => n === "checker_result").length;
       expect(results()).toBe(1);
+      expect(funnelNames(get()).filter((n) => n === "checker_start")).toHaveLength(1);
       setSelect("How late did you arrive at your final destination? (required)", "6to9");
       submit();
       expect(results()).toBe(2);

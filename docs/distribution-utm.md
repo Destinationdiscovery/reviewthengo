@@ -13,7 +13,7 @@ values.
 - Board: https://www.reviewthengo.com/flight-status?utm_source=facebook&utm_medium=social&utm_campaign=daily-board
 - Checker: https://www.reviewthengo.com/claim-checker?utm_source=tiktok&utm_medium=social&utm_campaign=daily-check
 
-GA4 key events to mark: checker_result_shown, claim_cta_click,
+GA4 key events to mark: checker_result, claim_cta_click,
 claim_pack_click. Judge checker starts and results per 100 real visits
 (engaged, non-Direct or UTM-tagged sessions, excluding ga_debug and
 test campaigns), result rate per start, and Claim Pack clicks per 100

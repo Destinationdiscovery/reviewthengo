@@ -31,13 +31,13 @@ Published from Tommy direction Dec 22, 2026: do all phases, quality over speed, 
 Every week, same weekday, record by page and by query:
 - GSC impressions, clicks, CTR, average position
 - Indexed or not, last crawl if shown
-- Checker starts from page: GA event checker_start with entry/source where available, plus checker_step2 and checker_result_shown
+- Checker starts from page: GA event checker_start with entry/source where available, plus checker_step2 and checker_result
 - Claim Pack clicks from page: GA event claim_cta_click with source = page slug and destination = claim-pack
 - Free guide clicks from page: claim_cta_click destination = free-guide
 - Board row checker clicks where available: checker_start entry board, flight_lookup found/not found
 - Notes: strike/event spikes, board coverage, publish changes, title/internal-link fixes
 
-Do not invent GA dimensions. Existing events verified in code Dec 22, 2026: checker_start, checker_step2, checker_result_shown, claim_cta_click, flight_lookup.
+Do not invent GA dimensions. Existing events verified in code Dec 22, 2026: checker_start, checker_step2, checker_result, claim_cta_click, flight_lookup.
 
 ## Success and kill checks, Feb 15, 2027
 
