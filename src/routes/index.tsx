@@ -66,6 +66,10 @@ export const Route = createFileRoute("/")({
       modified: "2026-12-31",
       css: toolsCss,
       faq: FAQ,
+      preloadImage: [
+        { href: "/airport-window-hero-phone.webp", media: "(max-width: 640px)" },
+        { href: "/airport-window-hero-desktop.webp", media: "(min-width: 641px)" },
+      ],
     }),
   component: Home,
 });

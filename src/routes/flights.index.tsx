@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { boardSrcSet, BOARD_SIZES } from "@/lib/board-images";
 import ClaimPackCTA from "@/components/site/ClaimPackCTA";
 import NewsTicker from "@/components/site/NewsTicker";
 import { createFileRoute } from "@tanstack/react-router";
@@ -119,7 +120,7 @@ function FlightsIndexPage() {
                 const img = region === "Europe" ? "/img/board/europe.jpg" : region === "UK" ? "/img/board/uk.jpg" : region === "Canada" ? "/img/board/canada.jpg" : "/img/board/usa.jpg";
                 return (
                   <li key={a.iata} className="airport-card">
-                    <img src={img} alt="" loading="lazy" />
+                    <img src={img} srcSet={boardSrcSet(img)} sizes={BOARD_SIZES} width={960} height={640} loading="lazy" alt="" />
                     <div className="airport-card-shade" />
                     <a href={airportPath(a)}>
                       <strong>{a.city} ({a.iata})</strong>

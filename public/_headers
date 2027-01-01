@@ -1,0 +1,13 @@
+# Photos and videos: 30 days. Daily board files stay short.
+/img/*
+  Cache-Control: public, max-age=2592000
+/videos/*
+  Cache-Control: public, max-age=2592000
+/airport-window-hero*.webp
+  Cache-Control: public, max-age=2592000
+/*.jpg
+  Cache-Control: public, max-age=2592000
+/*.png
+  Cache-Control: public, max-age=2592000
+/data/*
+  Cache-Control: public, max-age=300

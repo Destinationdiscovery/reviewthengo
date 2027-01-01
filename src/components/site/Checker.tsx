@@ -15,6 +15,7 @@
 // Dec 18, 2026 onward, the start of the verified board archive.
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { boardSrcSet, BOARD_SIZES } from "@/lib/board-images";
 import {
   createCheckerFunnel,
   trackClaimCta,
@@ -1225,7 +1226,7 @@ export default function Checker({
                 }
                 onClick={() => onCountry(c)}
               >
-                <img src={COUNTRY_CARD[c].img} alt="" aria-hidden="true" />
+                <img src={COUNTRY_CARD[c].img} srcSet={boardSrcSet(COUNTRY_CARD[c].img)} sizes={BOARD_SIZES} width={960} height={640} loading="lazy" alt="" aria-hidden="true" />
                 <span className="country-option-shade" aria-hidden="true" />
                 {selectedCountry === c ? (
                   <span className="country-option-selected">Selected</span>

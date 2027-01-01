@@ -32,12 +32,6 @@ const HEAD_LINKS = [
   { rel: "icon", type: "image/png", href: "/favicon.png" },
   { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
   { rel: "manifest", href: "/manifest.webmanifest" },
-  { rel: "preconnect", href: "https://fonts.googleapis.com" },
-  { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" as const },
-  {
-    rel: "stylesheet",
-    href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap",
-  },
 ];
 
 // Head for a URL that matches no route. The root notFoundComponent renders
@@ -108,13 +102,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         src: "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7122383865667044",
         async: true,
         crossOrigin: "anonymous",
-      },
-      // Google Preferred Sources library in manual mode. Our footer button
-      // triggers the flow through src/lib/preferred-source.ts.
-      {
-        src: "https://news.google.com/swg/js/v1/publisher.js",
-        async: true,
-        ...({ "preferred-sources-control": "manual" } as Record<string, string>),
       },
       {
         type: "application/ld+json",

@@ -6,6 +6,7 @@
 // this page needs no per-airport data of its own.
 
 import { useEffect, useMemo, useState } from "react";
+import { boardSrcSet, BOARD_SIZES } from "@/lib/board-images";
 import ClaimPackCTA from "@/components/site/ClaimPackCTA";
 import { BoardFlightList, BoardLegend } from "@/components/site/BoardRows";
 import {
@@ -279,7 +280,7 @@ export default function AirportPage({ airport }: { airport: LaunchAirport }) {
               const c = weeklyAirportCounts(a.iata);
               return (
                 <li key={a.iata} className="airport-card">
-                  <img src={img} alt="" loading="lazy" />
+                  <img src={img} srcSet={boardSrcSet(img)} sizes={BOARD_SIZES} width={960} height={640} loading="lazy" alt="" />
                   <div className="airport-card-shade" />
                   <a href={airportPath(a)}>
                     <strong>

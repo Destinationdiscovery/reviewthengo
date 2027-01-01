@@ -42,6 +42,7 @@ type Options = {
   type?: "WebPage" | "AboutPage" | "Article";
   published?: string;
   noindex?: boolean;
+  preloadImage?: { href: string; media?: string }[];
 };
 
 export function pageHead(o: Options) {
@@ -182,6 +183,12 @@ export function pageHead(o: Options) {
     links: [
       { rel: "canonical", href: url },
       ...(o.css ? [{ rel: "stylesheet", href: o.css }] : []),
+      ...(o.preloadImage ?? []).map((img) => ({
+        rel: "preload",
+        as: "image",
+        href: img.href,
+        ...(img.media ? { media: img.media } : {}),
+      })),
     ],
     scripts: [
       {

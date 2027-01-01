@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { boardSrcSet, BOARD_SIZES } from "@/lib/board-images";
 import {
   BoardAmounts,
   BoardCheckerCta,
@@ -223,7 +224,7 @@ export default function FlightBoard({
               if (trackBoardFilterChange(region, next, `region_${r.key}`, next ? "on" : "off")) setRegion(next);
             }}
           >
-            <img src={r.img} alt={r.alt} />
+            <img src={r.img} srcSet={boardSrcSet(r.img)} sizes={BOARD_SIZES} width={960} height={640} loading="lazy" alt={r.alt} />
             <div className="board-stat-shade" />
             <div className="board-stat-body">
               <strong>{r.label}{region === r.key ? " · showing" : ""}</strong>

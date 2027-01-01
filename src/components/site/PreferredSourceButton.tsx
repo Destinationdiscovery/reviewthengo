@@ -1,14 +1,30 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { addPreferredSource, initPreferredSource } from "@/lib/preferred-source";
 
 // Footer version of the Preferred Sources prompt, styled for the dark footer.
 export default function PreferredSourceButton() {
+  const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    initPreferredSource();
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      initPreferredSource();
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          initPreferredSource();
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "600px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   return (
-    <div className="wrap" style={{ paddingTop: "1.5rem", paddingBottom: "0.5rem" }}>
+    <div ref={ref} className="wrap" style={{ paddingTop: "1.5rem", paddingBottom: "0.5rem" }}>
       <style>{`
         .rtg-ps-foot {
           display: inline-flex;

@@ -21,6 +21,15 @@ let queued = false;
 export function initPreferredSource() {
   if (typeof window === "undefined" || queued) return;
   queued = true;
+  // Load Google's library only when the footer button is near the screen
+  // (the button calls this from an IntersectionObserver).
+  if (!document.querySelector('script[src*="news.google.com/swg"]')) {
+    const script = document.createElement("script");
+    script.src = "https://news.google.com/swg/js/v1/publisher.js";
+    script.async = true;
+    script.setAttribute("preferred-sources-control", "manual");
+    document.head.appendChild(script);
+  }
   const queue = (window.PREFERRED_SOURCE = window.PREFERRED_SOURCE || []);
   queue.push((ps) => {
     try {
