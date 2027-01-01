@@ -14370,7 +14370,7 @@
    "stats": {
     "Europe": {
      "delayed": 0,
-     "cancelled": 5
+     "cancelled": 4
     },
     "UK": {
      "delayed": 6,
@@ -14445,15 +14445,6 @@
      "flight": "AF7528",
      "origin": "CDG",
      "destination": "BES",
-     "date": "2027-01-01",
-     "status": "cancelled",
-     "delayMinutes": null
-    },
-    {
-     "region": "Europe",
-     "flight": "AD8751",
-     "origin": "LIS",
-     "destination": "VCP",
      "date": "2027-01-01",
      "status": "cancelled",
      "delayMinutes": null

@@ -4,7 +4,7 @@
  "stats": {
   "Europe": {
    "delayed": 0,
-   "cancelled": 5
+   "cancelled": 4
   },
   "UK": {
    "delayed": 6,
@@ -89,16 +89,6 @@
    "status": "cancelled",
    "delayMinutes": null,
    "source": "Sortiraparis Jan 1 2027 + Travelling for Business Jan 1 2027"
-  },
-  {
-   "region": "Europe",
-   "flight": "AD8751",
-   "origin": "LIS",
-   "destination": "VCP",
-   "date": "2027-01-01",
-   "status": "cancelled",
-   "delayMinutes": null,
-   "source": "Airportia Jan 1 2027 + Aeropuertos.net LIS departures Jan 1 2027"
   },
   {
    "region": "Europe",
