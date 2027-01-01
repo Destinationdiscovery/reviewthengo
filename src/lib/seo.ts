@@ -138,7 +138,6 @@ export function pageHead(o: Options) {
       uploadDate: /^\d{4}-\d{2}-\d{2}$/.test(o.video.uploadDate) ? `${o.video.uploadDate}T12:00:00-05:00` : o.video.uploadDate,
       duration: o.video.duration,
       contentUrl: `${SITE_URL}${o.video.contentPath}`,
-      embedUrl: url,
       thumbnailUrl: `${SITE_URL}${o.video.thumbnailPath}`,
       inLanguage: "en-CA",
       publisher: { "@id": `${SITE_URL}/#organization` },
