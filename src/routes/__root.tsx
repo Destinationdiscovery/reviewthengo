@@ -105,13 +105,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         async: true,
         crossOrigin: "anonymous",
       },
-      // Google Preferred Sources library in manual mode. Our footer button
-      // triggers the flow through src/lib/preferred-source.ts.
-      {
-        src: "https://news.google.com/swg/js/v1/publisher.js",
-        async: true,
-        ...({ "preferred-sources-control": "manual" } as Record<string, string>),
-      },
+      // The Google Preferred Sources library is not loaded here. The footer
+      // button loads it when it nears the screen, see preferred-source.ts.
       {
         type: "application/ld+json",
         children: JSON.stringify(siteGraph),

@@ -1,14 +1,16 @@
-import { useEffect } from "react";
-import { addPreferredSource, initPreferredSource } from "@/lib/preferred-source";
+import { useEffect, useRef } from "react";
+import { addPreferredSource, initPreferredSourceNear } from "@/lib/preferred-source";
 
 // Footer version of the Preferred Sources prompt, styled for the dark footer.
 export default function PreferredSourceButton() {
+  const rootRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    initPreferredSource();
+    if (!rootRef.current) return undefined;
+    return initPreferredSourceNear(rootRef.current);
   }, []);
 
   return (
-    <div className="wrap" style={{ paddingTop: "1.5rem", paddingBottom: "0.5rem" }}>
+    <div ref={rootRef} className="wrap" style={{ paddingTop: "1.5rem", paddingBottom: "0.5rem" }}>
       <style>{`
         .rtg-ps-foot {
           display: inline-flex;
