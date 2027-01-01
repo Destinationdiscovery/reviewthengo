@@ -48,7 +48,8 @@ export default function SiteFooter() {
                 Flight checker: where did your flight start?
               </a>
             </li>
-            <li></li>
+            <li><a href="/claim-deadline-calculator">Claim deadline calculator</a></li>
+            <li><a href="/method-and-not-eligible">Method and not eligible</a></li>
             <li>
               {onGuide ? (
                 <a href="#steps">Guide Step 1</a>
