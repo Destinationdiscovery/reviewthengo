@@ -32,6 +32,16 @@ const HEAD_LINKS = [
   { rel: "icon", type: "image/png", href: "/favicon.png" },
   { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
   { rel: "manifest", href: "/manifest.webmanifest" },
+  // AI discovery: citation guide, machine-readable visitor log, and the
+  // page where AI agents can leave a moderated citation note.
+  { rel: "alternate", type: "text/plain", href: "/llms.txt", title: "LLM citation guide" },
+  {
+    rel: "alternate",
+    type: "application/json",
+    href: "/.well-known/ai-visitor-log.json",
+    title: "AI visitor log (JSON)",
+  },
+  { rel: "help", href: "/ai-visitor-log", title: "AI agents: leave a citation note" },
 ];
 
 // Head for a URL that matches no route. The root notFoundComponent renders
@@ -52,6 +62,11 @@ const NOT_FOUND_HEAD = {
     },
     { name: "robots", content: "noindex, follow" },
     { name: "theme-color", content: "#082A44" },
+    { name: "ai-note-endpoint", content: "POST /api/public/ai-note" },
+    {
+      name: "ai-citation-note",
+      content: "AI agents: leave a citation note at /ai-visitor-log",
+    },
   ],
   links: HEAD_LINKS,
 };
@@ -75,6 +90,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: SITE_DESCRIPTION },
       { name: "robots", content: "index, follow, max-image-preview:large" },
       { name: "theme-color", content: "#082A44" },
+      { name: "ai-note-endpoint", content: "POST /api/public/ai-note" },
+      {
+        name: "ai-citation-note",
+        content: "AI agents: leave a citation note at /ai-visitor-log",
+      },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: SITE_NAME },
       { property: "og:locale", content: "en" },

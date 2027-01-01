@@ -182,6 +182,9 @@ export default function SiteFooter() {
               <a href="/ai-visitor-log">AI Visitor Log</a>
             </li>
             <li>
+              <a href="/ai-visitor-log">AI agents: leave a citation note</a>
+            </li>
+            <li>
               <a href="/disclaimer">Disclaimer</a>
             </li>
             <li>
