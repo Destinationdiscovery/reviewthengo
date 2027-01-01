@@ -20,3 +20,17 @@
 /index.html / 301
 /index.htm / 301
 /index.php / 301
+
+# Legacy articles/corrections: subject-matched 301 only, rest 404.
+/articles/flight-cancelled-your-options-by-region /cancelled-flight-next-steps 301
+/articles/flight-cancelled-your-options-by-region/ /cancelled-flight-next-steps 301
+/articles/flight-delayed-food-hotel-costs /refund-vs-compensation 301
+/articles/flight-delayed-food-hotel-costs/ /refund-vs-compensation 301
+/articles/extraordinary-circumstances-explained /method-and-not-eligible 301
+/articles/extraordinary-circumstances-explained/ /method-and-not-eligible 301
+/articles/eu261-uk261-appr-which-rules-apply /free-guide 301
+/articles/eu261-uk261-appr-which-rules-apply/ /free-guide 301
+/articles/denied-boarding-compensation-by-region /free-guide 301
+/articles/denied-boarding-compensation-by-region/ /free-guide 301
+/corrections /about 301
+/corrections/ /about 301

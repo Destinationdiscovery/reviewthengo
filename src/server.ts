@@ -26,6 +26,13 @@ const REDIRECTS: Record<string, string> = {
   "/index.html": "/",
   "/index.htm": "/",
   "/index.php": "/",
+  // Legacy articles/corrections: subject-matched 301 only, rest 404.
+  "/articles/flight-cancelled-your-options-by-region": "/cancelled-flight-next-steps",
+  "/articles/flight-delayed-food-hotel-costs": "/refund-vs-compensation",
+  "/articles/extraordinary-circumstances-explained": "/method-and-not-eligible",
+  "/articles/eu261-uk261-appr-which-rules-apply": "/free-guide",
+  "/articles/denied-boarding-compensation-by-region": "/free-guide",
+  "/corrections": "/about",
 };
 
 function redirectResponse(request: Request): Response | undefined {
