@@ -15,7 +15,7 @@ export const PAGE_DATES: Record<string, string> = {
   "/claim-pack": "2026-12-31",
   "/claim-deadline-calculator": "2026-12-31",
   "/method-and-not-eligible": "2026-12-31",
-  "/about": "2026-12-31",
+  "/about": "2027-01-01",
   "/canada-flight-delay-compensation": "2026-12-22",
   "/air-canada-compensation": "2026-12-31",
   "/westjet-flight-compensation": "2026-12-31",
