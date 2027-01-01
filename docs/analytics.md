@@ -138,7 +138,7 @@ lowercase with hyphens, one campaign per posting series.
 
 Search Console: no verification meta tag in code. Verify the domain
 property in Search Console (DNS or GA4 method), then submit
-https://www.reviewthengo.com/sitemap.xml (75 URLs, insurance excluded).
+https://www.reviewthengo.com/sitemap.xml (89 URLs on Jan 1, 2027, insurance excluded).
 robots.txt allows all crawlers and points at the sitemap.
 
 Dec 31, 2026 GA4 and email backend update:

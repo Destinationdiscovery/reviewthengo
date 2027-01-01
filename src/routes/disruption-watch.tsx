@@ -1,6 +1,7 @@
 import ClaimPackCTA from "@/components/site/ClaimPackCTA";
 import { trackClaimCta } from "@/lib/site";
 import { createFileRoute } from "@tanstack/react-router";
+import { PAGE_DATES } from "@/lib/page-dates";
 import { pageHead } from "@/lib/seo";
 
 const TITLE = "Disruption Watch: Delayed Flights Today | ReviewThenGo";
@@ -13,7 +14,7 @@ export const Route = createFileRoute("/disruption-watch")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/disruption-watch",
-      modified: "2026-12-18",
+      modified: PAGE_DATES["/disruption-watch"],
       crumbs: [
         { name: "Home", path: "/" },
         { name: "Disruption watch", path: "/disruption-watch" },

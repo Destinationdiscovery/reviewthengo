@@ -2,6 +2,7 @@ import ClaimPackCTA from "@/components/site/ClaimPackCTA";
 import DenialHelp from "@/components/site/DenialHelp";
 import { trackClaimCta } from "@/lib/site";
 import { createFileRoute } from "@tanstack/react-router";
+import { PAGE_DATES } from "@/lib/page-dates";
 import { pageHead } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
 
@@ -45,7 +46,7 @@ export const Route = createFileRoute("/westjet-flight-compensation")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/westjet-flight-compensation",
-      modified: "2026-12-31",
+      modified: PAGE_DATES["/westjet-flight-compensation"],
       css: toolsCss,
       crumbs: [
         { name: "Home", path: "/" },

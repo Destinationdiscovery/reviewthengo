@@ -5,6 +5,7 @@ import PackDetailsForm from "@/components/site/PackDetailsForm";
 import { isClaimPackCheckoutVisible } from "@/lib/stripe";
 import WaitlistForm from "@/components/site/WaitlistForm";
 import PricingTiers from "@/components/site/PricingTiers";
+import { PAGE_DATES } from "@/lib/page-dates";
 import { pageHead } from "@/lib/seo";
 import { CONTACT_EMAIL } from "@/lib/site";
 import toolsCss from "../tools.css?url";
@@ -20,7 +21,7 @@ export const Route = createFileRoute("/claim-pack")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/claim-pack",
-      modified: "2026-12-31",
+      modified: PAGE_DATES["/claim-pack"],
       css: toolsCss,
       crumbs: [
         { name: "Home", path: "/" },

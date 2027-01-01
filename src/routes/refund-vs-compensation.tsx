@@ -2,6 +2,7 @@ import ClaimPackCTA from "@/components/site/ClaimPackCTA";
 import { trackClaimCta } from "@/lib/site";
 import { createFileRoute } from "@tanstack/react-router";
 import { formatRuleDate, RULE_DATES } from "@/lib/rule-dates";
+import { PAGE_DATES } from "@/lib/page-dates";
 import { pageHead } from "@/lib/seo";
 
 const TITLE =
@@ -15,7 +16,7 @@ export const Route = createFileRoute("/refund-vs-compensation")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/refund-vs-compensation",
-      modified: "2026-12-18",
+      modified: PAGE_DATES["/refund-vs-compensation"],
       crumbs: [
         { name: "Home", path: "/" },
         { name: "Refund vs compensation", path: "/refund-vs-compensation" },

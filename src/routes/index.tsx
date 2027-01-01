@@ -7,6 +7,7 @@ import NewsTicker from "@/components/site/NewsTicker";
 import FlightSearch from "@/components/site/FlightSearch";
 import { LATEST_DAY, formatBoardDate } from "@/lib/board";
 import { formatRuleDate, NEXT_FULL_REVIEW, RULE_DATES } from "@/lib/rule-dates";
+import { PAGE_DATES } from "@/lib/page-dates";
 import { pageHead, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
 import { isClaimPackCheckoutVisible } from "@/lib/stripe";
@@ -64,7 +65,7 @@ export const Route = createFileRoute("/")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/",
-      modified: "2026-12-31",
+      modified: PAGE_DATES["/"],
       css: toolsCss,
       preloadHero: true,
       faq: FAQ,

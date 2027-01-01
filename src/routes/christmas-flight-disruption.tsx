@@ -1,6 +1,7 @@
 import ClaimPackCTA from "@/components/site/ClaimPackCTA";
 import MoneyTicker from "@/components/site/MoneyTicker";
 import { createFileRoute } from "@tanstack/react-router";
+import { PAGE_DATES } from "@/lib/page-dates";
 import { pageHead } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
 import { trackSiteEvent, trackClaimCta } from "@/lib/site";
@@ -38,7 +39,7 @@ export const Route = createFileRoute("/christmas-flight-disruption")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/christmas-flight-disruption",
-      modified: "2026-12-25",
+      modified: PAGE_DATES["/christmas-flight-disruption"],
       css: toolsCss,
       crumbs: [
         { name: "Home", path: "/" },

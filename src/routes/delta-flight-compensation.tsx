@@ -1,5 +1,6 @@
 import AirlineCompensationPage, { type AirlinePageConfig } from "@/components/site/AirlineCompensationPage";
 import { createFileRoute } from "@tanstack/react-router";
+import { PAGE_DATES } from "@/lib/page-dates";
 import { pageHead } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
 const TITLE = "Delta Air Lines Flight Compensation: Refunds | ReviewThenGo";
@@ -40,7 +41,7 @@ const CONFIG: AirlinePageConfig = {
   ]
 };
 export const Route = createFileRoute("/delta-flight-compensation")({
-  head: () => pageHead({ title: TITLE, description: DESCRIPTION, path: "/delta-flight-compensation", modified: "2026-12-21", css: toolsCss, crumbs: [{name:"Home",path:"/"},{name:"Delta compensation",path:"/delta-flight-compensation"}], faq: CONFIG.faq }),
+  head: () => pageHead({ title: TITLE, description: DESCRIPTION, path: "/delta-flight-compensation", modified: PAGE_DATES["/delta-flight-compensation"], css: toolsCss, crumbs: [{name:"Home",path:"/"},{name:"Delta compensation",path:"/delta-flight-compensation"}], faq: CONFIG.faq }),
   component: DeltaFlightCompensation,
 });
 function DeltaFlightCompensation() { return <AirlineCompensationPage c={CONFIG} />; }

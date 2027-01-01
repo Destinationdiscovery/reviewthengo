@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import ClaimPackCTA from "@/components/site/ClaimPackCTA";
 import { ComparisonTable } from "@/components/site/CheckerTables";
 import { formatRuleDate, RULE_DATES } from "@/lib/rule-dates";
+import { PAGE_DATES } from "@/lib/page-dates";
 import { pageHead } from "@/lib/seo";
 
 const TITLE = "How to Claim Flight Delayed Compensation: Free Guide";
@@ -78,7 +79,7 @@ export const Route = createFileRoute("/free-guide")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/free-guide",
-      modified: "2026-12-18",
+      modified: PAGE_DATES["/free-guide"],
       crumbs: [
         { name: "Home", path: "/" },
         { name: "Free guide", path: "/free-guide" },

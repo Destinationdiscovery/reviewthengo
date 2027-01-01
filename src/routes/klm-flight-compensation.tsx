@@ -1,5 +1,6 @@
 import AirlineCompensationPage, { type AirlinePageConfig } from "@/components/site/AirlineCompensationPage";
 import { createFileRoute } from "@tanstack/react-router";
+import { PAGE_DATES } from "@/lib/page-dates";
 import { pageHead } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
 
@@ -48,7 +49,7 @@ export const Route = createFileRoute("/klm-flight-compensation")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/klm-flight-compensation",
-      modified: "2026-12-21",
+      modified: PAGE_DATES["/klm-flight-compensation"],
       css: toolsCss,
       crumbs: [
         { name: "Home", path: "/" },
