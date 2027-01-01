@@ -1,4 +1,5 @@
 import AirlineCompensationPage, { type AirlinePageConfig } from "@/components/site/AirlineCompensationPage";
+import { PAGE_DATES } from "@/lib/page-dates";
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
@@ -40,7 +41,7 @@ const CONFIG: AirlinePageConfig = {
   ]
 };
 export const Route = createFileRoute("/united-flight-compensation")({
-  head: () => pageHead({ title: TITLE, description: DESCRIPTION, path: "/united-flight-compensation", modified: "2026-12-21", css: toolsCss, crumbs: [{name:"Home",path:"/"},{name:"United compensation",path:"/united-flight-compensation"}], faq: CONFIG.faq }),
+  head: () => pageHead({ title: TITLE, description: DESCRIPTION, path: "/united-flight-compensation", modified: PAGE_DATES["/united-flight-compensation"], css: toolsCss, crumbs: [{name:"Home",path:"/"},{name:"United compensation",path:"/united-flight-compensation"}], faq: CONFIG.faq }),
   component: UnitedFlightCompensation,
 });
 function UnitedFlightCompensation() { return <AirlineCompensationPage c={CONFIG} />; }

@@ -12,48 +12,10 @@
 import { writeFileSync, mkdirSync, readFileSync } from "fs";
 import { resolve, dirname } from "path";
 import { airportPath, type LaunchAirport } from "../src/lib/airport-pages";
+import { SITEMAP_PAGES } from "../src/lib/page-dates";
 
 const SITE = "https://www.reviewthengo.com";
-const PAGES: { path: string; lastmod: string }[] = [
-  { path: "/", lastmod: "2026-12-31" },
-  { path: "/flight-status", lastmod: "2026-12-30" },
-  { path: "/flights", lastmod: "2026-12-18" },
-  { path: "/claim-checker", lastmod: "2026-12-31" },
-  { path: "/my-flight-was-cancelled", lastmod: "2026-12-18" },
-  { path: "/do-i-get-money-back-delayed-flight", lastmod: "2026-12-18" },
-  { path: "/disruption-watch", lastmod: "2026-12-18" },
-  { path: "/free-guide", lastmod: "2026-12-21" },
-  { path: "/refund-vs-compensation", lastmod: "2026-12-18" },
-  { path: "/diy-vs-claims-company", lastmod: "2026-12-18" },
-  // Videos page hidden Dec 21 2026, excluded until re-added.
-  { path: "/claim-pack", lastmod: "2026-12-31" },
-  { path: "/claim-deadline-calculator", lastmod: "2026-12-31" },
-  { path: "/method-and-not-eligible", lastmod: "2026-12-31" },
-  { path: "/about", lastmod: "2026-12-31" },
-  // Canada airline and airport pages. Legitimate Canada search pages,
-  // listed after the global board, checker and guide pages.
-  { path: "/canada-flight-delay-compensation", lastmod: "2026-12-22" },
-  { path: "/air-canada-compensation", lastmod: "2026-12-31" },
-  { path: "/westjet-flight-compensation", lastmod: "2026-12-31" },
-  { path: "/porter-flight-compensation", lastmod: "2026-12-31" },
-  { path: "/ryanair-flight-compensation", lastmod: "2026-12-21" },
-  { path: "/easyjet-flight-compensation", lastmod: "2026-12-21" },
-  { path: "/british-airways-flight-compensation", lastmod: "2026-12-21" },
-  { path: "/lufthansa-flight-compensation", lastmod: "2026-12-21" },
-  { path: "/air-france-flight-compensation", lastmod: "2026-12-21" },
-  { path: "/klm-flight-compensation", lastmod: "2026-12-21" },
-  { path: "/american-airlines-flight-compensation", lastmod: "2026-12-21" },
-  { path: "/delta-flight-compensation", lastmod: "2026-12-21" },
-  { path: "/united-flight-compensation", lastmod: "2026-12-21" },
-  { path: "/christmas-flight-disruption", lastmod: "2026-12-25" },
-  { path: "/airline-strike-flight-cancelled", lastmod: "2026-12-22" },
-  { path: "/flight-delayed-3-hours", lastmod: "2026-12-22" },
-  { path: "/cancelled-flight-next-steps", lastmod: "2026-12-22" },
-  { path: "/toronto-pearson-compensation", lastmod: "2026-12-18" },
-  { path: "/disclaimer", lastmod: "2026-12-12" },
-  { path: "/privacy-policy", lastmod: "2026-12-12" },
-  { path: "/terms-of-sale", lastmod: "2026-12-19" },
-];
+const PAGES: { path: string; lastmod: string }[] = [...SITEMAP_PAGES];
 // Airport pages, straight from the board index: same list and same slug
 // logic as the routes, lastmod = newest archived board date.
 try {
@@ -65,6 +27,10 @@ try {
     path: airportPath(a),
     lastmod,
   }));
+  // Board pages show the newest board date as modified, so sitemap matches.
+  for (const p of PAGES) {
+    if (p.path === "/flight-status" || p.path === "/flights") p.lastmod = lastmod;
+  }
   const at = PAGES.findIndex((p) => p.path === "/claim-checker");
   PAGES.splice(at < 0 ? PAGES.length : at, 0, ...airportPages);
   console.log(`sitemap: ${airportPages.length} airport pages included`);

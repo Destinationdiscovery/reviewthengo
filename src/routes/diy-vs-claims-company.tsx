@@ -1,4 +1,5 @@
 import ClaimPackCTA from "@/components/site/ClaimPackCTA";
+import { PAGE_DATES } from "@/lib/page-dates";
 import { trackClaimCta } from "@/lib/site";
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
@@ -14,7 +15,7 @@ export const Route = createFileRoute("/diy-vs-claims-company")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/diy-vs-claims-company",
-      modified: "2026-12-18",
+      modified: PAGE_DATES["/diy-vs-claims-company"],
       crumbs: [
         { name: "Home", path: "/" },
         {

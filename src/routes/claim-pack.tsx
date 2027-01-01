@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { PAGE_DATES } from "@/lib/page-dates";
 import { trackClaimCta } from "@/lib/site";
 import { createFileRoute } from "@tanstack/react-router";
 import PackDetailsForm from "@/components/site/PackDetailsForm";
@@ -20,7 +21,7 @@ export const Route = createFileRoute("/claim-pack")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/claim-pack",
-      modified: "2026-12-31",
+      modified: PAGE_DATES["/claim-pack"],
       css: toolsCss,
       crumbs: [
         { name: "Home", path: "/" },

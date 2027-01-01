@@ -1,4 +1,5 @@
 import ClaimPackCTA from "@/components/site/ClaimPackCTA";
+import { PAGE_DATES } from "@/lib/page-dates";
 import { RULES_LAST_CHECKED } from "@/lib/rule-dates";
 import { trackClaimCta } from "@/lib/site";
 import { createFileRoute } from "@tanstack/react-router";
@@ -55,7 +56,7 @@ export const Route = createFileRoute("/my-flight-was-cancelled")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/my-flight-was-cancelled",
-      modified: "2026-12-18",
+      modified: PAGE_DATES["/my-flight-was-cancelled"],
       css: toolsCss,
       crumbs: [
         { name: "Home", path: "/" },

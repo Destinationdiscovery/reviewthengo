@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { PAGE_DATES } from "@/lib/page-dates";
 import { RULES_LAST_CHECKED, NEXT_FULL_REVIEW } from "@/lib/rule-dates";
 import ClaimPackCTA from "@/components/site/ClaimPackCTA";
 import Checker from "@/components/site/Checker";
@@ -64,7 +65,7 @@ export const Route = createFileRoute("/")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/",
-      modified: "2026-12-31",
+      modified: PAGE_DATES["/"],
       css: toolsCss,
       faq: FAQ,
       preloadImage: [

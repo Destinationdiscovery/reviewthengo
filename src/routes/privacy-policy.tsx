@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { PAGE_DATES } from "@/lib/page-dates";
 import { CONTACT_EMAIL } from "@/lib/site";
 import { pageHead } from "@/lib/seo";
 
@@ -12,7 +13,7 @@ export const Route = createFileRoute("/privacy-policy")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/privacy-policy",
-      modified: "2026-12-31",
+      modified: PAGE_DATES["/privacy-policy"],
       crumbs: [
         { name: "Home", path: "/" },
         { name: "Privacy policy", path: "/privacy-policy" },

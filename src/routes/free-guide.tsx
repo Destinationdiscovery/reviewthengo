@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { PAGE_DATES } from "@/lib/page-dates";
 import { RULES_LAST_CHECKED } from "@/lib/rule-dates";
 import { createFileRoute } from "@tanstack/react-router";
 import ClaimPackCTA from "@/components/site/ClaimPackCTA";
@@ -78,7 +79,7 @@ export const Route = createFileRoute("/free-guide")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/free-guide",
-      modified: "2026-12-18",
+      modified: PAGE_DATES["/free-guide"],
       crumbs: [
         { name: "Home", path: "/" },
         { name: "Free guide", path: "/free-guide" },

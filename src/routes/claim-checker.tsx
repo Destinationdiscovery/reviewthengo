@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { PAGE_DATES } from "@/lib/page-dates";
 import Checker from "@/components/site/Checker";
 import {
   AmountTable,
@@ -18,7 +19,7 @@ export const Route = createFileRoute("/claim-checker")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/claim-checker",
-      modified: "2026-12-25",
+      modified: PAGE_DATES["/claim-checker"],
       css: toolsCss,
       application: true,
       faq: [

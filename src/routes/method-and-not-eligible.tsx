@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { PAGE_DATES } from "@/lib/page-dates";
 import { RULES_LAST_CHECKED, NEXT_FULL_REVIEW } from "@/lib/rule-dates";
 import { pageHead } from "@/lib/seo";
 import { CONTACT_EMAIL } from "@/lib/site";
@@ -10,7 +11,7 @@ export const Route = createFileRoute("/method-and-not-eligible")({
       description:
         "How ReviewThenGo checks flight compensation rules, sources and dates, corrections, and when compensation does not apply.",
       path: "/method-and-not-eligible",
-      modified: "2026-12-31",
+      modified: PAGE_DATES["/method-and-not-eligible"],
       css: toolsCss,
       crumbs: [
         { name: "Home", path: "/" },

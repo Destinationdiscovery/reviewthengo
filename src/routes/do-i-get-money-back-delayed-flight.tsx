@@ -1,4 +1,5 @@
 import ClaimPackCTA from "@/components/site/ClaimPackCTA";
+import { PAGE_DATES } from "@/lib/page-dates";
 import { RULES_LAST_CHECKED } from "@/lib/rule-dates";
 import { trackClaimCta } from "@/lib/site";
 import { createFileRoute } from "@tanstack/react-router";
@@ -55,7 +56,7 @@ export const Route = createFileRoute("/do-i-get-money-back-delayed-flight")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/do-i-get-money-back-delayed-flight",
-      modified: "2026-12-18",
+      modified: PAGE_DATES["/do-i-get-money-back-delayed-flight"],
       css: toolsCss,
       crumbs: [
         { name: "Home", path: "/" },

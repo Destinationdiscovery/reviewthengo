@@ -1,4 +1,5 @@
 import ClaimPackCTA from "@/components/site/ClaimPackCTA";
+import { PAGE_DATES } from "@/lib/page-dates";
 import { RULES_LAST_CHECKED } from "@/lib/rule-dates";
 import DenialHelp from "@/components/site/DenialHelp";
 import { trackClaimCta } from "@/lib/site";
@@ -52,7 +53,7 @@ export const Route = createFileRoute("/air-canada-compensation")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/air-canada-compensation",
-      modified: "2026-12-31",
+      modified: PAGE_DATES["/air-canada-compensation"],
       css: toolsCss,
       crumbs: [
         { name: "Home", path: "/" },
