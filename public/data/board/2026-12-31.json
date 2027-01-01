@@ -12,114 +12,14 @@
   },
   "Canada": {
    "delayed": 25,
-   "cancelled": 10
+   "cancelled": 27
   },
   "US": {
-   "delayed": 66,
-   "cancelled": 22
+   "delayed": 72,
+   "cancelled": 63
   }
  },
  "flights": [
-  {
-   "region": "Canada",
-   "flight": "9M777",
-   "origin": "YEG",
-   "destination": "YOJ",
-   "date": "2026-12-31",
-   "status": "cancelled",
-   "delayMinutes": null,
-   "source": "Future dep 14:10 MT; airportsboard.live YEG board Dec 31 10:00 GMT-6 14:10 9M777 High Level Cancelled https://airportsboard.live/en/airport/YEG + Airportia Central Mountain Air departures updated Dec 31 18:00 GMT 9M777 YEG-YOJ sched 14:10 Cancelled https://www.airportia.com/airlines/central-mountain-air/departures/ ; codeshare AC2837 deduped"
-  },
-  {
-   "region": "Canada",
-   "flight": "9M2751",
-   "origin": "YLW",
-   "destination": "YVR",
-   "date": "2026-12-31",
-   "status": "cancelled",
-   "delayMinutes": null,
-   "source": "Central Mountain Air 9M2751 sched dep 16:05 YLW arr 17:25 YVR 31 Dec 2026 cancelled: Airportia route page updated 31 Dec 18:48 YLW time https://www.airportia.com/route/kelowna-vancouver-flights-ylw-yvr/ and airportsboard.live YLW board data 31 Dec 15:00 GMT-7 https://airportsboard.live/en/airport/YLW"
-  },
-  {
-   "region": "Canada",
-   "flight": "9M726",
-   "origin": "YLW",
-   "destination": "YVR",
-   "date": "2026-12-31",
-   "status": "cancelled",
-   "delayMinutes": null,
-   "source": "Central Mountain Air 9M726 sched dep 15:15 YLW arr 16:15 YVR 31 Dec 2026 cancelled: Airportia route page updated 31 Dec 18:48 YLW time https://www.airportia.com/route/kelowna-vancouver-flights-ylw-yvr/ and airportsboard.live YLW board data 31 Dec 15:00 GMT-7 https://airportsboard.live/en/airport/YLW"
-  },
-  {
-   "region": "Canada",
-   "flight": "WS3559",
-   "origin": "YLW",
-   "destination": "YVR",
-   "date": "2026-12-31",
-   "status": "cancelled",
-   "delayMinutes": null,
-   "source": "WestJet Encore operating WR3559 marketed WS3559 sched dep 15:05 YLW arr 16:15 YVR 31 Dec 2026 cancelled: Airportia route page updated 31 Dec 18:48 YLW time https://www.airportia.com/route/kelowna-vancouver-flights-ylw-yvr/ and airportsboard.live YLW board data 31 Dec 15:00 GMT-7 https://airportsboard.live/en/airport/YLW"
-  },
-  {
-   "region": "Canada",
-   "flight": "WS3567",
-   "origin": "YLW",
-   "destination": "YVR",
-   "date": "2026-12-31",
-   "status": "cancelled",
-   "delayMinutes": null,
-   "source": "WestJet Encore operating WR3567 marketed WS3567 sched dep 18:35 YLW arr 19:45 YVR 31 Dec 2026 cancelled: Airportia route page updated 31 Dec 18:48 YLW time https://www.airportia.com/route/kelowna-vancouver-flights-ylw-yvr/ and airportsboard.live YLW board data 31 Dec 15:00 GMT-7 https://airportsboard.live/en/airport/YLW"
-  },
-  {
-   "region": "Canada",
-   "flight": "PB832",
-   "origin": "YUL",
-   "destination": "YQB",
-   "date": "2026-12-31",
-   "status": "cancelled",
-   "delayMinutes": null,
-   "source": "PAL Airlines PB832 sched dep 07:40 YUL arr 08:40 YQB 31 Dec 2026 cancelled: Airportia flight page https://www.airportia.com/flights/pb832/montreal/quebec/ and AirNavRadar https://www.airnavradar.com/data/flights/PVL832"
-  },
-  {
-   "region": "Canada",
-   "flight": "AC110",
-   "origin": "YVR",
-   "destination": "YYZ",
-   "date": "2026-12-31",
-   "status": "cancelled",
-   "delayMinutes": null,
-   "source": "Future dep 11:20 PT; airportsboard.live YVR board Dec 31 10:00 GMT-7 11:20 AC110 Toronto Cancelled https://airportsboard.live/en/airport/YVR + Airportia AC110 sched dep 11:20 sched arr 17:55 Cancelled https://www.airportia.com/flights/ac110/vancouver/toronto/ + TorontoAirports YYZ AC arrivals Dec 31 17:55 AC110 YVR Cancelled https://www.torontoairports.net/pearson/airlines/air-canada/arrivals/2026-12-31"
-  },
-  {
-   "region": "Canada",
-   "flight": "AC598",
-   "origin": "YVR",
-   "destination": "SNA",
-   "date": "2026-12-31",
-   "status": "cancelled",
-   "delayMinutes": null,
-   "source": "Future dep 10:45 PT; AirNavRadar updated 2026-12-31 13:40 UTC 31 Dec AC598 Cancelled 10:45 YVR to 12:55 SNA https://www.airnavradar.com/data/flights/AC598/2778097281 + LosAngelesAirports SNA Air Canada arrivals Dec 31 12:55 AC598 Vancouver Canceled https://www.losangelesairports.net/john-wayne/airlines/air-canada/arrivals"
-  },
-  {
-   "region": "Canada",
-   "flight": "WS2250",
-   "origin": "YYC",
-   "destination": "PVR",
-   "date": "2026-12-31",
-   "status": "cancelled",
-   "delayMinutes": null,
-   "source": "Airportia sched dep 07:00 sched arr 11:45 Cancelled https://www.airportia.com/flights/ws2250/calgary/puerto-vallarta/ + Flighty YYC departures 07:00 WestJet PVR Canceled https://flighty.com/airports/calgary-intl-yyc/departures"
-  },
-  {
-   "region": "Canada",
-   "flight": "AC103",
-   "origin": "YYZ",
-   "destination": "YVR",
-   "date": "2026-12-31",
-   "status": "cancelled",
-   "delayMinutes": null,
-   "source": "TorontoAirports Air Canada YYZ departures Dec 31 sched dep 07:00 Cancelled https://www.torontoairports.net/pearson/airlines/air-canada/departures/2026-12-31 + Airportia AC103 YYZ-YVR 07:00-10:23 Cancelled 31 Dec 2026 https://www.airportia.com/flights/ac103/toronto/vancouver/ ; codeshares AV6923/CA7464 deduped"
-  },
   {
    "region": "Europe",
    "flight": "AF1196",
@@ -201,6 +101,306 @@
    "source": "map.flights LHR departures 2026-12-31 19:00 BA1356 Jersey cancelled https://map.flights/airport/EGLL/departures + Airportia codeshare CZ7261 LHR-JER 19:00-20:10 Cancelled 31 Dec 2026 https://www.airportia.com/flights/cz7261/london/saint-helier/ + Speedbird cancelled list 31 Dec BA1356 LHR-JER https://speedbird.online/"
   },
   {
+   "region": "Canada",
+   "flight": "9M777",
+   "origin": "YEG",
+   "destination": "YOJ",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Future dep 14:10 MT; airportsboard.live YEG board Dec 31 10:00 GMT-6 14:10 9M777 High Level Cancelled https://airportsboard.live/en/airport/YEG + Airportia Central Mountain Air departures updated Dec 31 18:00 GMT 9M777 YEG-YOJ sched 14:10 Cancelled https://www.airportia.com/airlines/central-mountain-air/departures/ ; codeshare AC2837 deduped"
+  },
+  {
+   "region": "Canada",
+   "flight": "PB7665",
+   "origin": "YHZ",
+   "destination": "EWR",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "8P694",
+   "origin": "YLW",
+   "destination": "YXC",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "9M2751",
+   "origin": "YLW",
+   "destination": "YVR",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Central Mountain Air 9M2751 sched dep 16:05 YLW arr 17:25 YVR 31 Dec 2026 cancelled: Airportia route page updated 31 Dec 18:48 YLW time https://www.airportia.com/route/kelowna-vancouver-flights-ylw-yvr/ and airportsboard.live YLW board data 31 Dec 15:00 GMT-7 https://airportsboard.live/en/airport/YLW"
+  },
+  {
+   "region": "Canada",
+   "flight": "9M726",
+   "origin": "YLW",
+   "destination": "YVR",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Central Mountain Air 9M726 sched dep 15:15 YLW arr 16:15 YVR 31 Dec 2026 cancelled: Airportia route page updated 31 Dec 18:48 YLW time https://www.airportia.com/route/kelowna-vancouver-flights-ylw-yvr/ and airportsboard.live YLW board data 31 Dec 15:00 GMT-7 https://airportsboard.live/en/airport/YLW"
+  },
+  {
+   "region": "Canada",
+   "flight": "WR3559",
+   "origin": "YLW",
+   "destination": "YVR",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "WR3567",
+   "origin": "YLW",
+   "destination": "YVR",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "WS3559",
+   "origin": "YLW",
+   "destination": "YVR",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "WestJet Encore operating WR3559 marketed WS3559 sched dep 15:05 YLW arr 16:15 YVR 31 Dec 2026 cancelled: Airportia route page updated 31 Dec 18:48 YLW time https://www.airportia.com/route/kelowna-vancouver-flights-ylw-yvr/ and airportsboard.live YLW board data 31 Dec 15:00 GMT-7 https://airportsboard.live/en/airport/YLW"
+  },
+  {
+   "region": "Canada",
+   "flight": "WS3567",
+   "origin": "YLW",
+   "destination": "YVR",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "WestJet Encore operating WR3567 marketed WS3567 sched dep 18:35 YLW arr 19:45 YVR 31 Dec 2026 cancelled: Airportia route page updated 31 Dec 18:48 YLW time https://www.airportia.com/route/kelowna-vancouver-flights-ylw-yvr/ and airportsboard.live YLW board data 31 Dec 15:00 GMT-7 https://airportsboard.live/en/airport/YLW"
+  },
+  {
+   "region": "Canada",
+   "flight": "PB832",
+   "origin": "YQB",
+   "destination": "YZV",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "RV1981",
+   "origin": "YQB",
+   "destination": "YUL",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD2487",
+   "origin": "YTZ",
+   "destination": "YUL",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "PB7775",
+   "origin": "YUL",
+   "destination": "YOW",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "PB832",
+   "origin": "YUL",
+   "destination": "YQB",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "PAL Airlines PB832 sched dep 07:40 YUL arr 08:40 YQB 31 Dec 2026 cancelled: Airportia flight page https://www.airportia.com/flights/pb832/montreal/quebec/ and AirNavRadar https://www.airnavradar.com/data/flights/PVL832"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD2486",
+   "origin": "YUL",
+   "destination": "YTZ",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "RV1976",
+   "origin": "YUL",
+   "destination": "YQB",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC110",
+   "origin": "YVR",
+   "destination": "YYZ",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Future dep 11:20 PT; airportsboard.live YVR board Dec 31 10:00 GMT-7 11:20 AC110 Toronto Cancelled https://airportsboard.live/en/airport/YVR + Airportia AC110 sched dep 11:20 sched arr 17:55 Cancelled https://www.airportia.com/flights/ac110/vancouver/toronto/ + TorontoAirports YYZ AC arrivals Dec 31 17:55 AC110 YVR Cancelled https://www.torontoairports.net/pearson/airlines/air-canada/arrivals/2026-12-31"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC598",
+   "origin": "YVR",
+   "destination": "SNA",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Future dep 10:45 PT; AirNavRadar updated 2026-12-31 13:40 UTC 31 Dec AC598 Cancelled 10:45 YVR to 12:55 SNA https://www.airnavradar.com/data/flights/AC598/2778097281 + LosAngelesAirports SNA Air Canada arrivals Dec 31 12:55 AC598 Vancouver Canceled https://www.losangelesairports.net/john-wayne/airlines/air-canada/arrivals"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD318",
+   "origin": "YVR",
+   "destination": "YYZ",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "WR3564",
+   "origin": "YVR",
+   "destination": "YLW",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "WR3568",
+   "origin": "YVR",
+   "destination": "YLW",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "WR3703",
+   "origin": "YVR",
+   "destination": "YXT",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "UA2409",
+   "origin": "YYC",
+   "destination": "SFO",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "UA3918",
+   "origin": "YYC",
+   "destination": "SFO",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Canada",
+   "flight": "WS2250",
+   "origin": "YYC",
+   "destination": "PVR",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia sched dep 07:00 sched arr 11:45 Cancelled https://www.airportia.com/flights/ws2250/calgary/puerto-vallarta/ + Flighty YYC departures 07:00 WestJet PVR Canceled https://flighty.com/airports/calgary-intl-yyc/departures"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC103",
+   "origin": "YYZ",
+   "destination": "YVR",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "TorontoAirports Air Canada YYZ departures Dec 31 sched dep 07:00 Cancelled https://www.torontoairports.net/pearson/airlines/air-canada/departures/2026-12-31 + Airportia AC103 YYZ-YVR 07:00-10:23 Cancelled 31 Dec 2026 https://www.airportia.com/flights/ac103/toronto/vancouver/ ; codeshares AV6923/CA7464 deduped"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD137",
+   "origin": "YYZ",
+   "destination": "YHU",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "B61765",
+   "origin": "BOS",
+   "destination": "RSW",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "UA360",
+   "origin": "BOS",
+   "destination": "LAX",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "F93004",
+   "origin": "CLT",
+   "destination": "SJU",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
    "region": "US",
    "flight": "F91280",
    "origin": "DEN",
@@ -209,6 +409,66 @@
    "status": "cancelled",
    "delayMinutes": null,
    "source": "Future dep 23:52 MT; AirNavRadar Dec 31 F91280 Cancelled 23:52 DEN to 05:46 MIA https://www.airnavradar.com/data/flights/FFT1280 + Airportia DEN-MIA 23:52-05:46 Cancelled (latest operated Dec 30) https://www.airportia.com/flights/f91280/denver/miami/ ; codeshare Y42110 deduped"
+  },
+  {
+   "region": "US",
+   "flight": "F91450",
+   "origin": "DEN",
+   "destination": "ATL",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "F92520",
+   "origin": "DEN",
+   "destination": "MCO",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "OO5080",
+   "origin": "DEN",
+   "destination": "JMS",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "UA1210",
+   "origin": "DEN",
+   "destination": "HNL",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "UA3911",
+   "origin": "DEN",
+   "destination": "SFO",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "B61882",
+   "origin": "DFW",
+   "destination": "FLL",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
   },
   {
    "region": "US",
@@ -242,6 +502,26 @@
   },
   {
    "region": "US",
+   "flight": "B61553",
+   "origin": "FLL",
+   "destination": "SJU",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "B6160",
+   "origin": "FLL",
+   "destination": "BDL",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
    "flight": "B62",
    "origin": "FLL",
    "destination": "JFK",
@@ -249,6 +529,16 @@
    "status": "cancelled",
    "delayMinutes": null,
    "source": "airportsboard.live FLL Dec 31 20:30 EST 20:59 B62 New York Cancelled https://airportsboard.live/en/airport/FLL + Airportia JetBlue departures B62 FLL-JFK 20:59 Cancelled https://www.airportia.com/airlines/jetblue-airways/departures/ ; codeshares AD7407/QR3870 deduped"
+  },
+  {
+   "region": "US",
+   "flight": "B62182",
+   "origin": "FLL",
+   "destination": "DFW",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
   },
   {
    "region": "US",
@@ -262,6 +552,26 @@
   },
   {
    "region": "US",
+   "flight": "G4488",
+   "origin": "FLL",
+   "destination": "TTN",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "B61382",
+   "origin": "IAH",
+   "destination": "JFK",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
    "flight": "B62380",
    "origin": "IAH",
    "destination": "FLL",
@@ -269,6 +579,26 @@
    "status": "cancelled",
    "delayMinutes": null,
    "source": "Airportia B62380 IAH-FLL 07:00-10:38 31 December 2026 flight was cancelled https://www.airportia.com/flights/b62380/houston/fort-lauderdale/ + willmyflightbedelayed B62380 Thu 31 Dec cancelled https://willmyflightbedelayed.com/jetblue/B62380/ ; codeshare AD6884 deduped"
+  },
+  {
+   "region": "US",
+   "flight": "F91882",
+   "origin": "IAH",
+   "destination": "ORD",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AZ611",
+   "origin": "JFK",
+   "destination": "FCO",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
   },
   {
    "region": "US",
@@ -292,6 +622,16 @@
   },
   {
    "region": "US",
+   "flight": "B62615",
+   "origin": "JFK",
+   "destination": "SFO",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status); supersedes Pass A delayed estimate"
+  },
+  {
+   "region": "US",
    "flight": "B6521",
    "origin": "JFK",
    "destination": "NAS",
@@ -302,6 +642,126 @@
   },
   {
    "region": "US",
+   "flight": "F91589",
+   "origin": "LAS",
+   "destination": "SJC",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "F92045",
+   "origin": "LAS",
+   "destination": "OAK",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "F92069",
+   "origin": "LAS",
+   "destination": "SMF",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "F93418",
+   "origin": "LAS",
+   "destination": "SAT",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "UA3908",
+   "origin": "LAS",
+   "destination": "LAX",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "WN1587",
+   "origin": "LAS",
+   "destination": "RNO",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "LX41",
+   "origin": "LAX",
+   "destination": "ZRH",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "OO5717",
+   "origin": "LAX",
+   "destination": "SEA",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "OO5890",
+   "origin": "LAX",
+   "destination": "SUN",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "QF16",
+   "origin": "LAX",
+   "destination": "BNE",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "SK932",
+   "origin": "LAX",
+   "destination": "CPH",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "UA2390",
+   "origin": "LAX",
+   "destination": "HNL",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
    "flight": "UA3913",
    "origin": "LAX",
    "destination": "SFO",
@@ -309,6 +769,36 @@
    "status": "cancelled",
    "delayMinutes": null,
    "source": "Airportia Dec 31 06:00-07:31 Cancelled https://www.airportia.com/flights/ua3913/los-angeles/san-francisco/ + FlightStatus.io Cancelled LAX Dec 31 06:00 to SFO https://flightstatus.io/en/UA3913/2026-12-28/IAH/KIAH"
+  },
+  {
+   "region": "US",
+   "flight": "B6961",
+   "origin": "LGA",
+   "destination": "DJT",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "B61152",
+   "origin": "MCO",
+   "destination": "BOS",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status); supersedes Pass A delayed estimate"
+  },
+  {
+   "region": "US",
+   "flight": "B62584",
+   "origin": "MCO",
+   "destination": "JFK",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
   },
   {
    "region": "US",
@@ -419,6 +909,156 @@
    "status": "cancelled",
    "delayMinutes": null,
    "source": "https://www.airportia.com/route/miami-havana-flights-mia-hav/"
+  },
+  {
+   "region": "US",
+   "flight": "F91519",
+   "origin": "MIA",
+   "destination": "DEN",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "MQ3541",
+   "origin": "MIA",
+   "destination": "EIS",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "MQ3780",
+   "origin": "MIA",
+   "destination": "AXA",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "F93135",
+   "origin": "ORD",
+   "destination": "IAH",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "OO4961",
+   "origin": "ORD",
+   "destination": "ASE",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "UA2610",
+   "origin": "ORD",
+   "destination": "SFO",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "UA909",
+   "origin": "ORD",
+   "destination": "AMS",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "QX2253",
+   "origin": "SEA",
+   "destination": "SUN",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "OO5986",
+   "origin": "SFO",
+   "destination": "SUN",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "US",
+   "flight": "AA997",
+   "origin": "DFW",
+   "destination": "EZE",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 946,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "OO4809",
+   "origin": "DEN",
+   "destination": "SUN",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 782,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "OO4776",
+   "origin": "DEN",
+   "destination": "BIS",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 673,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "AA3247",
+   "origin": "DFW",
+   "destination": "XNA",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 660,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "OO5111",
+   "origin": "DEN",
+   "destination": "PIR",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 610,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "AA2922",
+   "origin": "MIA",
+   "destination": "SLC",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 539,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass B morning Jan 1 2027 (arrival delay 45+ min)"
   },
   {
    "region": "US",
@@ -812,16 +1452,6 @@
   },
   {
    "region": "US",
-   "flight": "B62615",
-   "origin": "JFK",
-   "destination": "SFO",
-   "date": "2026-12-31",
-   "status": "delayed",
-   "delayMinutes": 120,
-   "source": "Estimate lower bound; Airportia JetBlue departures B62615 JFK-SFO sched dep 21:10 actual 23:10 Delayed >2h https://www.airportia.com/airlines/jetblue-airways/departures/ ; arrival estimated by scheduled block"
-  },
-  {
-   "region": "US",
    "flight": "B62027",
    "origin": "EWR",
    "destination": "MCO",
@@ -1181,6 +1811,16 @@
    "source": "Estimate; Airportia left ORY 13:44 due TUN 15:43 1h23 late https://www.airportia.com/flights/tu719/paris/tunis/"
   },
   {
+   "region": "Europe",
+   "flight": "KL635",
+   "origin": "AMS",
+   "destination": "LAS",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 82,
+   "source": "AirNav Radar expected LAS 15:37 PST vs sched 14:15 = 82 min late https://www.airnavradar.com/data/flights/KL635 ; Airportia sched 12:25-14:15 delayed over 1h https://www.airportia.com/flights/kl635/amsterdam/las-vegas/; Estimate"
+  },
+  {
    "region": "Canada",
    "flight": "PD795",
    "origin": "YOW",
@@ -1199,16 +1839,6 @@
    "status": "delayed",
    "delayMinutes": 82,
    "source": "Estimate; Airportia Porter arrivals updated 31 Dec 17:59 GMT sched arr 13:05 est arr 14:27 Delayed https://www.airportia.com/airlines/porter-airlines/arrivals/"
-  },
-  {
-   "region": "Europe",
-   "flight": "KL635",
-   "origin": "AMS",
-   "destination": "LAS",
-   "date": "2026-12-31",
-   "status": "delayed",
-   "delayMinutes": 82,
-   "source": "AirNav Radar expected LAS 15:37 PST vs sched 14:15 = 82 min late https://www.airnavradar.com/data/flights/KL635 ; Airportia sched 12:25-14:15 delayed over 1h https://www.airportia.com/flights/kl635/amsterdam/las-vegas/; Estimate"
   },
   {
    "region": "US",
@@ -1239,16 +1869,6 @@
    "status": "delayed",
    "delayMinutes": 78,
    "source": "Airportia 31 Dec left 1h34 late landed 18:13 1h18 late https://www.airportia.com/flights/fr2715/london/alicante/"
-  },
-  {
-   "region": "US",
-   "flight": "B61152",
-   "origin": "MCO",
-   "destination": "BOS",
-   "date": "2026-12-31",
-   "status": "delayed",
-   "delayMinutes": 78,
-   "source": "Estimate; Airportia JetBlue departures B61152 MCO-BOS sched dep 20:40 actual 21:58 Delayed >1h https://www.airportia.com/airlines/jetblue-airways/departures/ ; arrival estimated by scheduled block; codeshares AD7641/EI5175 deduped"
   },
   {
    "region": "Canada",
@@ -1299,6 +1919,16 @@
    "status": "delayed",
    "delayMinutes": 73,
    "source": "Airportia schedule 08:25-11:45 https://www.airportia.com/flights/w61002/luton/katowice/ + FlightStatus.io Dec 31 dep 09:56 GMT arr 12:58 GMT+1 = 73 min vs 11:45 STA https://flightstatus.io/en/W61002/2026-12-28/LTN/EGGW"
+  },
+  {
+   "region": "US",
+   "flight": "DL369",
+   "origin": "DTW",
+   "destination": "SAN",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 71,
+   "source": "AirNavRadar: DTW-SAN 31 Dec 2026 STA 18:19 PST, landed/gate 19:30 PST =71 min https://www.airnavradar.com/data/flights/DL369/2774221129 ; Airportia confirms route/sched 16:25-18:19 https://www.airportia.com/flights/dl369/detroit/san-diego/"
   },
   {
    "region": "Europe",
@@ -1402,6 +2032,16 @@
   },
   {
    "region": "US",
+   "flight": "F92801",
+   "origin": "DTW",
+   "destination": "LAS",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 63,
+   "source": "EaseMyTrip dated 31 Dec 2026: sched gate LAS 09:16 PST, at gate about 10:19 PST (estimate), arrived 63 min late https://www.easemytrip.us/flights/flight-status/flights/f9-2801 ; Airportia confirms DTW-LAS 31 Dec departure landed late (its 11:59/2h44 figure appears timezone-shifted, not used for minutes) https://www.airportia.com/flights/f92801/detroit/las-vegas/"
+  },
+  {
+   "region": "US",
    "flight": "UA1111",
    "origin": "SFO",
    "destination": "LIH",
@@ -1431,6 +2071,16 @@
    "source": "Estimate; Flightera LAX arrivals Dec 31 AS595 from SFO sched arr 17:32 est 18:33 1h01 late https://www.flightera.net/en/airport/Los%20Angeles/KLAX"
   },
   {
+   "region": "UK",
+   "flight": "U268",
+   "origin": "NCL",
+   "destination": "BFS",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 60,
+   "source": "Airportia 31 Dec landed 10:25 1 hour late sched dep 08:25 https://www.airportia.com/flights/u268/newcastle/belfast/"
+  },
+  {
    "region": "Canada",
    "flight": "PB831",
    "origin": "YQB",
@@ -1449,16 +2099,6 @@
    "status": "delayed",
    "delayMinutes": 60,
    "source": "Estimate lower bound; Airportia Flair arrivals updated 31 Dec 17:59 GMT sched arr 12:40 status Delayed >1h no est arr shown https://www.airportia.com/airlines/flair-airlines/arrivals/"
-  },
-  {
-   "region": "UK",
-   "flight": "U268",
-   "origin": "NCL",
-   "destination": "BFS",
-   "date": "2026-12-31",
-   "status": "delayed",
-   "delayMinutes": 60,
-   "source": "Airportia 31 Dec landed 10:25 1 hour late sched dep 08:25 https://www.airportia.com/flights/u268/newcastle/belfast/"
   },
   {
    "region": "US",
@@ -1501,16 +2141,6 @@
    "source": "Airportia Dec 31 landed 11:23 58 min late sched 09:15-10:25 https://www.airportia.com/flights/az1311/rome/bologna/ + AirNavRadar gate arrival 11:33 https://www.airnavradar.com/data/flights/az1311 ; codeshares deduped"
   },
   {
-   "region": "Canada",
-   "flight": "PD747",
-   "origin": "YYZ",
-   "destination": "MBJ",
-   "date": "2026-12-31",
-   "status": "delayed",
-   "delayMinutes": 56,
-   "source": "Estimate; Airportia Porter arrivals updated 31 Dec 17:59 GMT sched arr 12:12 est arr 13:08 Delayed https://www.airportia.com/airlines/porter-airlines/arrivals/"
-  },
-  {
    "region": "Europe",
    "flight": "AT765",
    "origin": "ORY",
@@ -1519,6 +2149,16 @@
    "status": "delayed",
    "delayMinutes": 56,
    "source": "Estimate; Airportia left 17:50 due Casablanca 19:31 56 min late sched 16:40-18:35 https://www.airportia.com/flights/at765/paris/casablanca/"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD747",
+   "origin": "YYZ",
+   "destination": "MBJ",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 56,
+   "source": "Estimate; Airportia Porter arrivals updated 31 Dec 17:59 GMT sched arr 12:12 est arr 13:08 Delayed https://www.airportia.com/airlines/porter-airlines/arrivals/"
   },
   {
    "region": "UK",
