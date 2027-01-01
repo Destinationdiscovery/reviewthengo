@@ -50,7 +50,13 @@ not stored either, only the matched crawler name.
 ## Storage
 
 Drizzle migration `drizzle/migrations/0005_ai_proof_layer.sql`
-(idempotent, IF NOT EXISTS throughout):
+(idempotent, IF NOT EXISTS throughout). Applied Jan 1, 2027 through
+Lovable `query_database` with the exact SQL in that file, because the
+publish did not apply the migration and the live log reported storage
+unavailable. Lovable warned the schema change is not recorded in its
+migrations and a rerun could fail; this migration is idempotent, so a
+rerun is a no-op. Same route as `deadline_reminders` (docs/analytics.md).
+No Lovable AI agent, no credits:
 
 - `ai_visitor_log(id, visited_at, path, crawler, vendor, verification,
   verification_method, content_checked_on)`
