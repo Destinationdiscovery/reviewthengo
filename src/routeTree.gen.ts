@@ -35,6 +35,7 @@ import { Route as DisruptionWatchRouteImport } from './routes/disruption-watch'
 import { Route as DiyVsClaimsCompanyRouteImport } from './routes/diy-vs-claims-company'
 import { Route as DoIGetMoneyBackDelayedFlightRouteImport } from './routes/do-i-get-money-back-delayed-flight'
 import { Route as EasyjetFlightCompensationRouteImport } from './routes/easyjet-flight-compensation'
+import { Route as FlairClaimDeniedRouteImport } from './routes/flair-claim-denied'
 import { Route as FlightDelayed3HoursRouteImport } from './routes/flight-delayed-3-hours'
 import { Route as FlightStatusRouteImport } from './routes/flight-status'
 import { Route as FreeGuideRouteImport } from './routes/free-guide'
@@ -207,6 +208,11 @@ const EasyjetFlightCompensationRoute =
     path: '/easyjet-flight-compensation',
     getParentRoute: () => rootRouteImport,
   } as any)
+const FlairClaimDeniedRoute = FlairClaimDeniedRouteImport.update({
+  id: '/flair-claim-denied',
+  path: '/flair-claim-denied',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FlightDelayed3HoursRoute = FlightDelayed3HoursRouteImport.update({
   id: '/flight-delayed-3-hours',
   path: '/flight-delayed-3-hours',
@@ -404,6 +410,7 @@ export interface FileRoutesByFullPath {
   '/diy-vs-claims-company': typeof DiyVsClaimsCompanyRoute
   '/do-i-get-money-back-delayed-flight': typeof DoIGetMoneyBackDelayedFlightRoute
   '/easyjet-flight-compensation': typeof EasyjetFlightCompensationRoute
+  '/flair-claim-denied': typeof FlairClaimDeniedRoute
   '/flight-delayed-3-hours': typeof FlightDelayed3HoursRoute
   '/flight-status': typeof FlightStatusRoute
   '/free-guide': typeof FreeGuideRoute
@@ -463,6 +470,7 @@ export interface FileRoutesByTo {
   '/diy-vs-claims-company': typeof DiyVsClaimsCompanyRoute
   '/do-i-get-money-back-delayed-flight': typeof DoIGetMoneyBackDelayedFlightRoute
   '/easyjet-flight-compensation': typeof EasyjetFlightCompensationRoute
+  '/flair-claim-denied': typeof FlairClaimDeniedRoute
   '/flight-delayed-3-hours': typeof FlightDelayed3HoursRoute
   '/flight-status': typeof FlightStatusRoute
   '/free-guide': typeof FreeGuideRoute
@@ -523,6 +531,7 @@ export interface FileRoutesById {
   '/diy-vs-claims-company': typeof DiyVsClaimsCompanyRoute
   '/do-i-get-money-back-delayed-flight': typeof DoIGetMoneyBackDelayedFlightRoute
   '/easyjet-flight-compensation': typeof EasyjetFlightCompensationRoute
+  '/flair-claim-denied': typeof FlairClaimDeniedRoute
   '/flight-delayed-3-hours': typeof FlightDelayed3HoursRoute
   '/flight-status': typeof FlightStatusRoute
   '/free-guide': typeof FreeGuideRoute
@@ -584,6 +593,7 @@ export interface FileRouteTypes {
     | '/diy-vs-claims-company'
     | '/do-i-get-money-back-delayed-flight'
     | '/easyjet-flight-compensation'
+    | '/flair-claim-denied'
     | '/flight-delayed-3-hours'
     | '/flight-status'
     | '/free-guide'
@@ -643,6 +653,7 @@ export interface FileRouteTypes {
     | '/diy-vs-claims-company'
     | '/do-i-get-money-back-delayed-flight'
     | '/easyjet-flight-compensation'
+    | '/flair-claim-denied'
     | '/flight-delayed-3-hours'
     | '/flight-status'
     | '/free-guide'
@@ -702,6 +713,7 @@ export interface FileRouteTypes {
     | '/diy-vs-claims-company'
     | '/do-i-get-money-back-delayed-flight'
     | '/easyjet-flight-compensation'
+    | '/flair-claim-denied'
     | '/flight-delayed-3-hours'
     | '/flight-status'
     | '/free-guide'
@@ -762,6 +774,7 @@ export interface RootRouteChildren {
   DiyVsClaimsCompanyRoute: typeof DiyVsClaimsCompanyRoute
   DoIGetMoneyBackDelayedFlightRoute: typeof DoIGetMoneyBackDelayedFlightRoute
   EasyjetFlightCompensationRoute: typeof EasyjetFlightCompensationRoute
+  FlairClaimDeniedRoute: typeof FlairClaimDeniedRoute
   FlightDelayed3HoursRoute: typeof FlightDelayed3HoursRoute
   FlightStatusRoute: typeof FlightStatusRoute
   FreeGuideRoute: typeof FreeGuideRoute
@@ -976,6 +989,13 @@ declare module '@tanstack/react-router' {
       path: '/easyjet-flight-compensation'
       fullPath: '/easyjet-flight-compensation'
       preLoaderRoute: typeof EasyjetFlightCompensationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/flair-claim-denied': {
+      id: '/flair-claim-denied'
+      path: '/flair-claim-denied'
+      fullPath: '/flair-claim-denied'
+      preLoaderRoute: typeof FlairClaimDeniedRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/flight-delayed-3-hours': {
@@ -1238,6 +1258,7 @@ const rootRouteChildren: RootRouteChildren = {
   DiyVsClaimsCompanyRoute: DiyVsClaimsCompanyRoute,
   DoIGetMoneyBackDelayedFlightRoute: DoIGetMoneyBackDelayedFlightRoute,
   EasyjetFlightCompensationRoute: EasyjetFlightCompensationRoute,
+  FlairClaimDeniedRoute: FlairClaimDeniedRoute,
   FlightDelayed3HoursRoute: FlightDelayed3HoursRoute,
   FlightStatusRoute: FlightStatusRoute,
   FreeGuideRoute: FreeGuideRoute,
