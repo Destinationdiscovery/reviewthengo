@@ -3,20 +3,20 @@
  "label": "Delayed and cancelled flights tracked daily",
  "stats": {
   "Europe": {
-   "delayed": 2,
-   "cancelled": 2
+   "delayed": 15,
+   "cancelled": 6
   },
   "UK": {
-   "delayed": 3,
-   "cancelled": 0
+   "delayed": 17,
+   "cancelled": 2
   },
   "Canada": {
-   "delayed": 22,
-   "cancelled": 5
+   "delayed": 25,
+   "cancelled": 10
   },
   "US": {
-   "delayed": 37,
-   "cancelled": 15
+   "delayed": 66,
+   "cancelled": 22
   }
  },
  "flights": [
@@ -29,6 +29,56 @@
    "status": "cancelled",
    "delayMinutes": null,
    "source": "Future dep 14:10 MT; airportsboard.live YEG board Dec 31 10:00 GMT-6 14:10 9M777 High Level Cancelled https://airportsboard.live/en/airport/YEG + Airportia Central Mountain Air departures updated Dec 31 18:00 GMT 9M777 YEG-YOJ sched 14:10 Cancelled https://www.airportia.com/airlines/central-mountain-air/departures/ ; codeshare AC2837 deduped"
+  },
+  {
+   "region": "Canada",
+   "flight": "9M2751",
+   "origin": "YLW",
+   "destination": "YVR",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Central Mountain Air 9M2751 sched dep 16:05 YLW arr 17:25 YVR 31 Dec 2026 cancelled: Airportia route page updated 31 Dec 18:48 YLW time https://www.airportia.com/route/kelowna-vancouver-flights-ylw-yvr/ and airportsboard.live YLW board data 31 Dec 15:00 GMT-7 https://airportsboard.live/en/airport/YLW"
+  },
+  {
+   "region": "Canada",
+   "flight": "9M726",
+   "origin": "YLW",
+   "destination": "YVR",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Central Mountain Air 9M726 sched dep 15:15 YLW arr 16:15 YVR 31 Dec 2026 cancelled: Airportia route page updated 31 Dec 18:48 YLW time https://www.airportia.com/route/kelowna-vancouver-flights-ylw-yvr/ and airportsboard.live YLW board data 31 Dec 15:00 GMT-7 https://airportsboard.live/en/airport/YLW"
+  },
+  {
+   "region": "Canada",
+   "flight": "WS3559",
+   "origin": "YLW",
+   "destination": "YVR",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "WestJet Encore operating WR3559 marketed WS3559 sched dep 15:05 YLW arr 16:15 YVR 31 Dec 2026 cancelled: Airportia route page updated 31 Dec 18:48 YLW time https://www.airportia.com/route/kelowna-vancouver-flights-ylw-yvr/ and airportsboard.live YLW board data 31 Dec 15:00 GMT-7 https://airportsboard.live/en/airport/YLW"
+  },
+  {
+   "region": "Canada",
+   "flight": "WS3567",
+   "origin": "YLW",
+   "destination": "YVR",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "WestJet Encore operating WR3567 marketed WS3567 sched dep 18:35 YLW arr 19:45 YVR 31 Dec 2026 cancelled: Airportia route page updated 31 Dec 18:48 YLW time https://www.airportia.com/route/kelowna-vancouver-flights-ylw-yvr/ and airportsboard.live YLW board data 31 Dec 15:00 GMT-7 https://airportsboard.live/en/airport/YLW"
+  },
+  {
+   "region": "Canada",
+   "flight": "PB832",
+   "origin": "YUL",
+   "destination": "YQB",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "PAL Airlines PB832 sched dep 07:40 YUL arr 08:40 YQB 31 Dec 2026 cancelled: Airportia flight page https://www.airportia.com/flights/pb832/montreal/quebec/ and AirNavRadar https://www.airnavradar.com/data/flights/PVL832"
   },
   {
    "region": "Canada",
@@ -72,6 +122,26 @@
   },
   {
    "region": "Europe",
+   "flight": "AF1196",
+   "origin": "CDG",
+   "destination": "CMN",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 Pass A evening (cancelled flag + Cancelled status)"
+  },
+  {
+   "region": "Europe",
+   "flight": "DE4064",
+   "origin": "FRA",
+   "destination": "MUC",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia 31 Dec 2026 flight cancelled 14:25-15:25 https://www.airportia.com/flights/de4064/frankfurt-am-main/munich/ + fra-airport.com Dec 31 list 14:25 DE4064 Frankfurt-Munchen Cancelled Condor https://www.fra-airport.com/en/delayed-flights"
+  },
+  {
+   "region": "Europe",
    "flight": "U27635",
    "origin": "LIS",
    "destination": "FNC",
@@ -82,6 +152,16 @@
   },
   {
    "region": "Europe",
+   "flight": "U28514",
+   "origin": "LIS",
+   "destination": "LGW",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia route table U28514 LIS-LGW Dec 31 07:00-09:45 Cancelled https://www.airportia.com/route/lisbon-london-flights-lis-lgw/ + FlightStatus.io Cancelled LIS Dec 31 07:00 GMT to LGW https://flightstatus.io/en/U28514/2026-12-04/LIS/LPPT"
+  },
+  {
+   "region": "Europe",
    "flight": "UX51",
    "origin": "MAD",
    "destination": "HAV",
@@ -89,6 +169,46 @@
    "status": "cancelled",
    "delayMinutes": null,
    "source": "Air Europa official announcements UX051 Madrid-Havana cancelled Dec 30 2026-Jan 4 2027 https://www.aireuropa.com/fr/en/aea/comunicados/anuncios.html ; Airportia Dec 31 flight cancelled https://www.airportia.com/flights/ux51/madrid/havana/"
+  },
+  {
+   "region": "Europe",
+   "flight": "DE4065",
+   "origin": "MUC",
+   "destination": "FRA",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia Dec 31 flight cancelled 16:45-17:45 https://www.airportia.com/flights/de4065/munich/frankfurt-am-main/ + fra-airport.com Dec 31 DE4065 Munchen-Frankfurt Cancelled Condor https://www.fra-airport.com/en/delayed-flights"
+  },
+  {
+   "region": "UK",
+   "flight": "U28515",
+   "origin": "LGW",
+   "destination": "LIS",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia LGW-LIS 10:45-13:35 Cancelled 31 Dec 2026 https://www.airportia.com/flights/u28515/london/lisbon/ + FlightStatus.io Cancelled LGW Dec 31 10:45 GMT to LIS https://flightstatus.io/en/U28515/2026-12-28/LGW/EGKK"
+  },
+  {
+   "region": "UK",
+   "flight": "BA1356",
+   "origin": "LHR",
+   "destination": "JER",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "map.flights LHR departures 2026-12-31 19:00 BA1356 Jersey cancelled https://map.flights/airport/EGLL/departures + Airportia codeshare CZ7261 LHR-JER 19:00-20:10 Cancelled 31 Dec 2026 https://www.airportia.com/flights/cz7261/london/saint-helier/ + Speedbird cancelled list 31 Dec BA1356 LHR-JER https://speedbird.online/"
+  },
+  {
+   "region": "US",
+   "flight": "F91280",
+   "origin": "DEN",
+   "destination": "MIA",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Future dep 23:52 MT; AirNavRadar Dec 31 F91280 Cancelled 23:52 DEN to 05:46 MIA https://www.airnavradar.com/data/flights/FFT1280 + Airportia DEN-MIA 23:52-05:46 Cancelled (latest operated Dec 30) https://www.airportia.com/flights/f91280/denver/miami/ ; codeshare Y42110 deduped"
   },
   {
    "region": "US",
@@ -102,6 +222,16 @@
   },
   {
    "region": "US",
+   "flight": "B61088",
+   "origin": "FLL",
+   "destination": "ALB",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "airportsboard.live FLL Dec 31 20:30 EST 20:54 B61088 Albany Cancelled https://airportsboard.live/en/airport/FLL + Flightera FLL Thu 31 Dec B61088 Cancelled dep 20:54 https://www.flightera.net/en/airport/Fort%20Lauderdale/KFLL + Airportia JetBlue departures updated 1 Jan 01:34 GMT B61088 FLL-ALB 20:54 Cancelled https://www.airportia.com/airlines/jetblue-airways/departures/ ; codeshare AD7446 deduped"
+  },
+  {
+   "region": "US",
    "flight": "B61502",
    "origin": "FLL",
    "destination": "JFK",
@@ -109,6 +239,36 @@
    "status": "cancelled",
    "delayMinutes": null,
    "source": "https://www.airportia.com/flights/b61502/fort-lauderdale/new-york/"
+  },
+  {
+   "region": "US",
+   "flight": "B62",
+   "origin": "FLL",
+   "destination": "JFK",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "airportsboard.live FLL Dec 31 20:30 EST 20:59 B62 New York Cancelled https://airportsboard.live/en/airport/FLL + Airportia JetBlue departures B62 FLL-JFK 20:59 Cancelled https://www.airportia.com/airlines/jetblue-airways/departures/ ; codeshares AD7407/QR3870 deduped"
+  },
+  {
+   "region": "US",
+   "flight": "B6376",
+   "origin": "FLL",
+   "destination": "PHL",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "airportsboard.live FLL Dec 31 20:30 EST 21:10 B6376 Philadelphia Cancelled https://airportsboard.live/en/airport/FLL + Airportia JetBlue departures B6376 FLL-PHL 21:10 Cancelled https://www.airportia.com/airlines/jetblue-airways/departures/ ; codeshare AD7668 deduped"
+  },
+  {
+   "region": "US",
+   "flight": "B62380",
+   "origin": "IAH",
+   "destination": "FLL",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia B62380 IAH-FLL 07:00-10:38 31 December 2026 flight was cancelled https://www.airportia.com/flights/b62380/houston/fort-lauderdale/ + willmyflightbedelayed B62380 Thu 31 Dec cancelled https://willmyflightbedelayed.com/jetblue/B62380/ ; codeshare AD6884 deduped"
   },
   {
    "region": "US",
@@ -142,6 +302,16 @@
   },
   {
    "region": "US",
+   "flight": "UA3913",
+   "origin": "LAX",
+   "destination": "SFO",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia Dec 31 06:00-07:31 Cancelled https://www.airportia.com/flights/ua3913/los-angeles/san-francisco/ + FlightStatus.io Cancelled LAX Dec 31 06:00 to SFO https://flightstatus.io/en/UA3913/2026-12-28/IAH/KIAH"
+  },
+  {
+   "region": "US",
    "flight": "AA1319",
    "origin": "MIA",
    "destination": "CMW",
@@ -149,6 +319,16 @@
    "status": "cancelled",
    "delayMinutes": null,
    "source": "https://www.airportia.com/flights/aa1319/miami/camaguey/"
+  },
+  {
+   "region": "US",
+   "flight": "AA1491",
+   "origin": "MIA",
+   "destination": "HOG",
+   "date": "2026-12-31",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia AA1491 MIA-HOG 12:18-15:00 31 December 2026 flight was cancelled https://www.airportia.com/flights/aa1491/miami/holguin/ + AirNavRadar AA1491 Past 31 Dec Cancelled 12:18EST-15:00CDT https://www.airnavradar.com/data/flights/AA1491/2787427505 + American Cuba suspension through Jan 1 reported Dec 31 https://airspacetimes.com/en/live/airlines-flying-to-cuba/"
   },
   {
    "region": "US",
@@ -252,6 +432,26 @@
   },
   {
    "region": "US",
+   "flight": "AA2398",
+   "origin": "ORD",
+   "destination": "SEA",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 505,
+   "source": "Estimate; Flightera ORD board Thu 31 Dec 2026 sched dep 10:05 actual/est 18:30 8h25 late https://www.flightera.net/en/airport/Chicago/KORD ; arrival estimated by scheduled block"
+  },
+  {
+   "region": "US",
+   "flight": "B688",
+   "origin": "FLL",
+   "destination": "ALB",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 368,
+   "source": "Estimate; airportsboard.live FLL board Dec 31 20:30 EST sched dep 14:40 revised 20:48 Delayed 6h8 https://airportsboard.live/en/airport/FLL + Airportia B688 sched arr ALB 17:44 status Delayed >3h expected dep 21:04 at 14:57 update https://www.airportia.com/flights/b688/fort-lauderdale/albany/ ; codeshare AD7403 deduped"
+  },
+  {
+   "region": "US",
    "flight": "AA1357",
    "origin": "LAX",
    "destination": "CLT",
@@ -281,6 +481,16 @@
    "source": "flylax.com official departures board crawled 2026-12-31 17:58 UTC (sched 08:30 PT delayed 12:45 PT) + flightera.net LAX board Dec 31 (217 min late at earlier capture); codeshares AS4453/JL7574/QF3188 deduped; Estimate"
   },
   {
+   "region": "Europe",
+   "flight": "KL1275",
+   "origin": "AMS",
+   "destination": "CPH",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 254,
+   "source": "Diverted then arrived; Flightera AMS dep Dec 31 17:47 Copenhagen arrival 22:29 vs sched 18:15 = 254 min late https://www.flightera.net/en/airport/Amsterdam/EHAM + Airportia route page Dec 31 dep 17:46 https://www.airportia.com/route/amsterdam-copenhagen-flights-ams-cph/"
+  },
+  {
    "region": "US",
    "flight": "QT4037",
    "origin": "MIA",
@@ -289,6 +499,36 @@
    "status": "delayed",
    "delayMinutes": 253,
    "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "Europe",
+   "flight": "UA914",
+   "origin": "CDG",
+   "destination": "IAD",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 241,
+   "source": "Estimate; Airportia left CDG 16:48 due IAD 19:01 vs sched 15:00 = 241 min late https://www.airportia.com/flights/ua914/paris/washington/ + AirNavRadar expected 237 min late https://www.airnavradar.com/data/flights/UAL914 ; codeshares deduped"
+  },
+  {
+   "region": "US",
+   "flight": "AA2002",
+   "origin": "DFW",
+   "destination": "PNS",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 230,
+   "source": "Estimate; Flightera DFW board Thu 31 Dec 2026 sched dep 13:39 actual/est 17:29 3h50 late https://www.flightera.net/en/airport/Dallas/KDFW ; arrival estimated by scheduled block"
+  },
+  {
+   "region": "US",
+   "flight": "B61801",
+   "origin": "JFK",
+   "destination": "FLL",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 222,
+   "source": "Estimate; Airportia JetBlue departures updated 31 Dec 23:55 GMT B61801 JFK-FLL sched dep 18:55 actual 22:37 Delayed >3h https://www.airportia.com/airlines/jetblue-airways/departures/ ; arrival estimated by scheduled block; codeshares AD7437/EI5318/QR3921/EY8262 deduped"
   },
   {
    "region": "US",
@@ -312,6 +552,16 @@
   },
   {
    "region": "US",
+   "flight": "UA5718",
+   "origin": "LAX",
+   "destination": "SEA",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 208,
+   "source": "Flightera LAX board Dec 31 dep 08:33 arr SEA sched 11:43 actual 15:11 3h28 late https://www.flightera.net/en/airport/Los%20Angeles/KLAX"
+  },
+  {
+   "region": "US",
    "flight": "B61533",
    "origin": "JFK",
    "destination": "CTG",
@@ -319,6 +569,26 @@
    "status": "delayed",
    "delayMinutes": 207,
    "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "B62823",
+   "origin": "FLL",
+   "destination": "MSY",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 198,
+   "source": "Estimate; Airportia JetBlue departures updated 1 Jan 01:34 GMT B62823 FLL-MSY sched dep 20:59 actual 00:17 Delayed >3h https://www.airportia.com/airlines/jetblue-airways/departures/ ; arrival estimated by scheduled block; codeshare AD7672 deduped"
+  },
+  {
+   "region": "Europe",
+   "flight": "AF344",
+   "origin": "CDG",
+   "destination": "YUL",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 195,
+   "source": "Estimate; Airportia left 17:09 due Montreal 18:35 vs sched arrival 15:20 = 195 min late https://www.airportia.com/flights/af344/paris/montreal/ + route page sched 13:30-15:20 https://www.airportia.com/route/paris-montreal-flights-cdg-yul/"
   },
   {
    "region": "US",
@@ -352,6 +622,36 @@
   },
   {
    "region": "US",
+   "flight": "WN659",
+   "origin": "ATL",
+   "destination": "MCO",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 168,
+   "source": "Estimate; airportsboard.live ATL Dec 31 20:00 EST sched dep 18:40 revised 21:28 Delayed 2h48 https://airportsboard.live/en/airport/ATL + ArrowCast MCO FIDS Southwest 659 Atlanta sched arr Thu 20:10 now 22:58 https://www.arrowcast.net/fids/mco/fids.asp?airline=&number=&city=&start=300&end=1620&limit=&search=Search&sort=city&sortorder=asc&adi=A&hidFlightTotal=0"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC1210",
+   "origin": "YYZ",
+   "destination": "MIA",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 163,
+   "source": "Air Canada AC1210 sched dep 07:40 YYZ arr 11:09 MIA 31 Dec 2026; departed 11:07 landed 13:51, arrival delay 163 min: Airportia https://www.airportia.com/flights/ac1210/toronto/miami/ ; corroborated dated board https://www.torontoairports.net/pearson/airlines/air-canada/departures/2026-12-31"
+  },
+  {
+   "region": "US",
+   "flight": "DL3812",
+   "origin": "LAX",
+   "destination": "SMF",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 162,
+   "source": "Estimate; flight-status.com Dec 31 sched dep 12:43 est 15:25 sched arr 14:16 est arr 16:58 https://flight-status.com/delta-airlines/dl-3812/ + Flightera dep 147 min late at earlier capture"
+  },
+  {
+   "region": "US",
    "flight": "AA3256",
    "origin": "MIA",
    "destination": "IAH",
@@ -359,6 +659,26 @@
    "status": "delayed",
    "delayMinutes": 161,
    "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "US",
+   "flight": "AA2634",
+   "origin": "FLL",
+   "destination": "DFW",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 158,
+   "source": "Estimate; airportsboard.live FLL Dec 31 20:30 EST sched dep 19:14 revised 21:52 Delayed 2h38 https://airportsboard.live/en/airport/FLL + Airportia FLL-DFW AA2634 sched 19:14-21:43 https://www.airportia.com/route/fort-lauderdale-dallas-fort-worth-flights-fll-dfw/ ; est arr by scheduled block"
+  },
+  {
+   "region": "US",
+   "flight": "AA560",
+   "origin": "DFW",
+   "destination": "SAT",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 155,
+   "source": "Estimate; Flightera DFW board Thu 31 Dec 2026 sched dep 19:50 est 22:25 2h35 late https://www.flightera.net/en/airport/Dallas/KDFW + Airportia AA560 sched arr SAT 21:01 https://www.airportia.com/flights/aa560/dallas-fort-worth/san-antonio/ ; est arr 23:36 by scheduled block; codeshare AS4152 deduped"
   },
   {
    "region": "Canada",
@@ -402,6 +722,26 @@
   },
   {
    "region": "US",
+   "flight": "B6403",
+   "origin": "JFK",
+   "destination": "SJU",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 145,
+   "source": "Estimate; Airportia JetBlue departures updated 1 Jan 01:34 GMT B6403 JFK-SJU sched dep 20:20 actual 22:45 Delayed >2h https://www.airportia.com/airlines/jetblue-airways/departures/ ; arrival estimated by scheduled block; codeshares deduped"
+  },
+  {
+   "region": "US",
+   "flight": "F94916",
+   "origin": "FLL",
+   "destination": "SJU",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 144,
+   "source": "Estimate; Flightera FLL Thu 31 Dec F94916 sched dep 20:38 est 23:02 2h24 late https://www.flightera.net/en/airport/Fort%20Lauderdale/KFLL + airportsboard.live FLL Dec 31 20:30 EST same times Delayed 2h24 https://airportsboard.live/en/airport/FLL ; arrival estimated by scheduled block"
+  },
+  {
+   "region": "US",
    "flight": "F91184",
    "origin": "LAX",
    "destination": "LAS",
@@ -422,6 +762,16 @@
   },
   {
    "region": "US",
+   "flight": "WN2436",
+   "origin": "PHX",
+   "destination": "BUR",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 136,
+   "source": "AirNavRadar Dec 31 dep PHX 12:48 MT landed BUR 13:11 PT arrived 136 min late sched arr 10:55 PT https://www.airnavradar.com/data/flights/WN2436 + losangelesairports.net BUR Southwest arrivals Dec 31 WN2436 diff 136 min"
+  },
+  {
+   "region": "US",
    "flight": "F91403",
    "origin": "ATL",
    "destination": "IAH",
@@ -429,6 +779,46 @@
    "status": "delayed",
    "delayMinutes": 133,
    "source": "https://www.flightradar24.com/data/flights/f91403"
+  },
+  {
+   "region": "US",
+   "flight": "B6470",
+   "origin": "FLL",
+   "destination": "BOS",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 133,
+   "source": "Estimate; airportsboard.live FLL Dec 31 20:30 EST sched dep 21:10 revised 23:13 Delayed 2h3 https://airportsboard.live/en/airport/FLL + Airportia JetBlue departures B6470 FLL-BOS 21:10 actual 23:23 Delayed >2h https://www.airportia.com/airlines/jetblue-airways/departures/ ; codeshare AD7414 deduped"
+  },
+  {
+   "region": "US",
+   "flight": "B61947",
+   "origin": "MCO",
+   "destination": "FLL",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 129,
+   "source": "Estimate; Airportia JetBlue departures updated 31 Dec 23:55 GMT B61947 MCO-FLL sched dep 18:51 actual 21:00 Delayed >2h https://www.airportia.com/airlines/jetblue-airways/departures/ ; arrival estimated by scheduled block"
+  },
+  {
+   "region": "US",
+   "flight": "AA3859",
+   "origin": "DFW",
+   "destination": "XNA",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 120,
+   "source": "Flightera DFW board Thu 31 Dec 2026 dep 14:32/15:08 arr XNA sched 15:49 actual 17:49 2h0 late (returned then operated) https://www.flightera.net/en/airport/Dallas/KDFW"
+  },
+  {
+   "region": "US",
+   "flight": "B62615",
+   "origin": "JFK",
+   "destination": "SFO",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 120,
+   "source": "Estimate lower bound; Airportia JetBlue departures B62615 JFK-SFO sched dep 21:10 actual 23:10 Delayed >2h https://www.airportia.com/airlines/jetblue-airways/departures/ ; arrival estimated by scheduled block"
   },
   {
    "region": "US",
@@ -461,6 +851,46 @@
    "source": "Plane Finder live Dec 31 departed LHR 12:59 GMT arriving HKG 09:24 HKT https://planefinder.net/data/flight/CX252 ; Airportia sched arrival 07:30 HKT Jan 1 https://www.airportia.com/flights/cx252/london/hong-kong/; Estimate"
   },
   {
+   "region": "Europe",
+   "flight": "KL1933",
+   "origin": "AMS",
+   "destination": "GVA",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 111,
+   "source": "Diverted then arrived; Flightera AMS dep 12:38 Geneva arrival 15:41 vs sched 13:50 = 111 min late https://www.flightera.net/en/airport/Amsterdam/EHAM + Airportia Dec 31 diverted arrival 15:42 https://www.airportia.com/flights/kl1933/amsterdam/geneva/"
+  },
+  {
+   "region": "US",
+   "flight": "VB511",
+   "origin": "LAX",
+   "destination": "GDL",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 111,
+   "source": "Flightera LAX board Dec 31 dep 09:55 arr GDL sched 15:10 actual 17:01 1h51 late https://www.flightera.net/en/airport/Los%20Angeles/KLAX"
+  },
+  {
+   "region": "UK",
+   "flight": "U22337",
+   "origin": "LTN",
+   "destination": "AGP",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 110,
+   "source": "Airportia 31 Dec landed 12:54 1h50 late sched 07:05-11:05 https://www.airportia.com/flights/u22337/luton/malaga/ + AirNavRadar STA 11:05 CET landed 12:57 CET https://www.airnavradar.com/data/flights/EZY2337"
+  },
+  {
+   "region": "Europe",
+   "flight": "KL1167",
+   "origin": "AMS",
+   "destination": "BGO",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 109,
+   "source": "Diverted then arrived; Flightera Bergen arrival 15:14 vs sched 13:25 = 109 min late https://www.flightera.net/en/airport/Amsterdam/EHAM + Airportia Dec 31 diverted https://www.airportia.com/flights/kl1167/amsterdam/bergen/"
+  },
+  {
    "region": "Canada",
    "flight": "PD202",
    "origin": "YHZ",
@@ -481,6 +911,56 @@
    "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 midday update (arrival delay 45+ min)"
   },
   {
+   "region": "UK",
+   "flight": "BA45",
+   "origin": "LHR",
+   "destination": "CPT",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 106,
+   "source": "Estimate en route; Cape Town airport status mirror dep LHR 31 Dec sched 20:40 est 22:40 arr CPT 1 Jan sched 10:30 est 12:16 delay 106 min https://www.capetown-airport.com/flight-status.php?arrival=BA45 + Airportia schedule https://www.airportia.com/flights/ba45/london/cape-town/ ; codeshares deduped; recheck after landing"
+  },
+  {
+   "region": "UK",
+   "flight": "PK702",
+   "origin": "MAN",
+   "destination": "ISB",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 105,
+   "source": "Estimate recheck; Airportia left 22:20 en route arrival 09:05 vs sched 07:20 = 105 min https://www.airportia.com/flights/pk702/manchester/islamabad/ + AirNavRadar schedule 18:30-07:20 https://www.airnavradar.com/data/flights/PK702 ; note Pakistan board mirror showed 55 min delay on different sched basis still 45+"
+  },
+  {
+   "region": "UK",
+   "flight": "FR250",
+   "origin": "STN",
+   "destination": "ACE",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 104,
+   "source": "AirNavRadar Dec 31 STD 12:45 GMT STA 16:55 WET landed 18:39 WET = 104 min https://www.airnavradar.com/data/flights/FR250 + Airportia due 18:32 1h37 late https://www.airportia.com/flights/fr250/london/lanzarote-island/"
+  },
+  {
+   "region": "US",
+   "flight": "AA5566",
+   "origin": "DFW",
+   "destination": "MOB",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 103,
+   "source": "Estimate; Flightera DFW board Thu 31 Dec 2026 sched dep 16:48 est 18:31 1h43 late https://www.flightera.net/en/airport/Dallas/KDFW ; arrival estimated by scheduled block"
+  },
+  {
+   "region": "UK",
+   "flight": "AA109",
+   "origin": "LHR",
+   "destination": "BOS",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 102,
+   "source": "Airportia 31 Dec left 2h11 late landed 17:36 1h42 late https://www.airportia.com/flights/aa109/london/boston/"
+  },
+  {
    "region": "US",
    "flight": "F9392",
    "origin": "LAX",
@@ -489,6 +969,16 @@
    "status": "delayed",
    "delayMinutes": 102,
    "source": "flylax.com official departures board crawled 2026-12-31 17:58 UTC (sched 09:28 PT delayed 11:10 PT); Estimate"
+  },
+  {
+   "region": "US",
+   "flight": "B62481",
+   "origin": "FLL",
+   "destination": "BNA",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 98,
+   "source": "Estimate; Airportia JetBlue departures updated 1 Jan 01:34 GMT B62481 FLL-BNA sched dep 20:55 actual 22:33 Delayed >1h https://www.airportia.com/airlines/jetblue-airways/departures/ ; arrival estimated by scheduled block; codeshare AD7788 deduped"
   },
   {
    "region": "Canada",
@@ -511,6 +1001,16 @@
    "source": "https://www.newyorkairports.net/jfk/airlines/american-airlines/arrivals/2026-12-31"
   },
   {
+   "region": "UK",
+   "flight": "U270",
+   "origin": "NCL",
+   "destination": "BFS",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 96,
+   "source": "Estimate recheck; FlightStatus.io NCL board Dec 31 delayed dep 20:17 arr 21:06 vs sched 18:35-19:30 = 96 min https://flightstatus.io/en/airport/newcastle-ncl-egnt + Airportia schedule https://www.airportia.com/flights/u270/newcastle/belfast/"
+  },
+  {
    "region": "US",
    "flight": "AA387",
    "origin": "LAX",
@@ -519,6 +1019,16 @@
    "status": "delayed",
    "delayMinutes": 96,
    "source": "flylax.com official departures board crawled 2026-12-31 17:58 UTC (sched 08:59 PT delayed 10:35 PT); codeshares deduped; Estimate"
+  },
+  {
+   "region": "US",
+   "flight": "AS776",
+   "origin": "SFO",
+   "destination": "LAS",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 96,
+   "source": "Estimate; willmyflightbedelayed Dec 31 sched dep 15:03 est 16:37 sched arr 16:43 est landing 18:19 +96 https://willmyflightbedelayed.com/alaska-airlines/AS776/ + sanfranciscoairports.net Alaska departures Dec 31 AS776 diff 72 min; codeshares AA7518/CX7934/JL5452 deduped"
   },
   {
    "region": "US",
@@ -549,6 +1059,26 @@
    "status": "delayed",
    "delayMinutes": 92,
    "source": "San Francisco Airports Virgin Atlantic arrivals Dec 31 sched 14:50 in flight difference 92 min https://www.sanfranciscoairports.net/sfo/airlines/virgin-atlantic/arrivals/2026-12-31 ; Airportia sched arrival 14:50 PST https://www.airportia.com/flights/vs19/london/san-francisco/; Estimate"
+  },
+  {
+   "region": "US",
+   "flight": "DL2881",
+   "origin": "ATL",
+   "destination": "MCO",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 90,
+   "source": "Estimate; airportsboard.live ATL board Dec 31 20:00 EST sched dep 19:05 revised 20:35 Delayed 1h30 https://airportsboard.live/en/airport/ATL + Airportia ATL-MCO sched arr 20:40 https://www.airportia.com/route/atlanta-orlando-flights-atl-mco/ ; est arr 22:10 by scheduled block"
+  },
+  {
+   "region": "US",
+   "flight": "B61738",
+   "origin": "FLL",
+   "destination": "SYR",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 90,
+   "source": "Estimate; airportsboard.live FLL Dec 31 20:30 EST sched dep 21:00 revised 22:20 Delayed 1h20 https://airportsboard.live/en/airport/FLL + Airportia JetBlue departures B61738 FLL-SYR 21:00 actual 22:30 Delayed >1h https://www.airportia.com/airlines/jetblue-airways/departures/"
   },
   {
    "region": "US",
@@ -591,6 +1121,26 @@
    "source": "TorontoAirports YYZ AC arrivals Dec 31 sched 06:02 AC176 YEG Landed 88 min difference https://www.torontoairports.net/pearson/airlines/air-canada/arrivals/2026-12-31 ; AirNavRadar STA 06:02 EST Landed 07:30 EST https://www.airnavradar.com/data/flights/AC176/2787167903 ; Airportia landing 07:12 noted in notes"
   },
   {
+   "region": "Europe",
+   "flight": "G9971",
+   "origin": "VIE",
+   "destination": "SHJ",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 87,
+   "source": "Estimate; Airportia left VIE 14:21 due Sharjah 22:17 1h27 late sched arrival 20:50 https://www.airportia.com/flights/g9971/vienna/sharjah/"
+  },
+  {
+   "region": "US",
+   "flight": "AA2233",
+   "origin": "DFW",
+   "destination": "MEX",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 86,
+   "source": "Estimate; Flightera DFW board Thu 31 Dec 2026 sched dep 16:51 est 18:17 1h26 late https://www.flightera.net/en/airport/Dallas/KDFW ; arrival estimated by scheduled block"
+  },
+  {
    "region": "US",
    "flight": "UA1807",
    "origin": "LAX",
@@ -619,6 +1169,16 @@
    "status": "delayed",
    "delayMinutes": 84,
    "source": "Estimate; Airportia Flair arrivals updated 31 Dec 17:59 GMT sched arr 13:30 est arr 14:54 Delayed https://www.airportia.com/airlines/flair-airlines/arrivals/"
+  },
+  {
+   "region": "Europe",
+   "flight": "TU719",
+   "origin": "ORY",
+   "destination": "TUN",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 83,
+   "source": "Estimate; Airportia left ORY 13:44 due TUN 15:43 1h23 late https://www.airportia.com/flights/tu719/paris/tunis/"
   },
   {
    "region": "Canada",
@@ -671,6 +1231,36 @@
    "source": "Miami airport official WebFIDS sched 15:15 Dec 31 now 16:35 https://webvids.miami-airport.com/webfids/webfids ; AirNav Radar expected 16:35 EST 80 min late https://www.airnavradar.com/data/flights/KL627; Estimate"
   },
   {
+   "region": "UK",
+   "flight": "FR2715",
+   "origin": "LGW",
+   "destination": "ALC",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 78,
+   "source": "Airportia 31 Dec left 1h34 late landed 18:13 1h18 late https://www.airportia.com/flights/fr2715/london/alicante/"
+  },
+  {
+   "region": "US",
+   "flight": "B61152",
+   "origin": "MCO",
+   "destination": "BOS",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 78,
+   "source": "Estimate; Airportia JetBlue departures B61152 MCO-BOS sched dep 20:40 actual 21:58 Delayed >1h https://www.airportia.com/airlines/jetblue-airways/departures/ ; arrival estimated by scheduled block; codeshares AD7641/EI5175 deduped"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC450",
+   "origin": "YYZ",
+   "destination": "YOW",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 77,
+   "source": "Air Canada AC450 sched dep 12:00 YYZ arr 13:10 YOW 31 Dec 2026; departed 13:46 landed 14:27, arrival delay 77 min by displayed times: Airportia https://www.airportia.com/flights/ac450/toronto/ottawa/ ; corroborated dated board https://www.torontoairports.net/pearson/airlines/air-canada/departures/2026-12-31"
+  },
+  {
    "region": "Canada",
    "flight": "WS234",
    "origin": "YYC",
@@ -691,6 +1281,56 @@
    "source": "Estimate; Airportia Porter arrivals updated 31 Dec 17:59 GMT sched arr 13:34 est arr 14:48 Delayed https://www.airportia.com/airlines/porter-airlines/arrivals/"
   },
   {
+   "region": "Europe",
+   "flight": "DL131",
+   "origin": "MUC",
+   "destination": "ATL",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 73,
+   "source": "Airportia Dec 31 left 13:06 landed ATL 17:04 1h13 late sched arrival 15:51 https://www.airportia.com/flights/dl131/munich/atlanta/"
+  },
+  {
+   "region": "UK",
+   "flight": "W61002",
+   "origin": "LTN",
+   "destination": "KTW",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 73,
+   "source": "Airportia schedule 08:25-11:45 https://www.airportia.com/flights/w61002/luton/katowice/ + FlightStatus.io Dec 31 dep 09:56 GMT arr 12:58 GMT+1 = 73 min vs 11:45 STA https://flightstatus.io/en/W61002/2026-12-28/LTN/EGGW"
+  },
+  {
+   "region": "Europe",
+   "flight": "U22462",
+   "origin": "LIS",
+   "destination": "LTN",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 70,
+   "source": "Airportia Dec 31 left 21:03 sched arrival LTN 22:40 https://www.airportia.com/flights/u22462/lisbon/luton/ + AirNavRadar Dec 31 STA 22:40 GMT landed 23:50 GMT = 70 min https://www.airnavradar.com/data/flights/U22462/2767003313"
+  },
+  {
+   "region": "Europe",
+   "flight": "LH1344",
+   "origin": "FRA",
+   "destination": "WAW",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 69,
+   "source": "Airportia Dec 31 landed WAW 15:03 1h09 late sched 12:15-13:55 https://www.airportia.com/flights/lh1344/frankfurt-am-main/warsaw/ ; codeshare LO4892 deduped"
+  },
+  {
+   "region": "UK",
+   "flight": "G9266",
+   "origin": "LGW",
+   "destination": "SHJ",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 68,
+   "source": "Estimate; Airportia 31 Dec left 10:42 due Sharjah 21:03 1h08 late sched 08:45-19:55 https://www.airportia.com/flights/g9266/london/sharjah/"
+  },
+  {
    "region": "US",
    "flight": "AA353",
    "origin": "LAX",
@@ -699,6 +1339,46 @@
    "status": "delayed",
    "delayMinutes": 68,
    "source": "flylax.com official departures board crawled 2026-12-31 17:58 UTC (sched 09:06 PT delayed 10:14 PT); codeshares deduped; Estimate"
+  },
+  {
+   "region": "UK",
+   "flight": "U22461",
+   "origin": "LTN",
+   "destination": "LIS",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 67,
+   "source": "Airportia 31 Dec landed 20:22 1h07 late sched 16:25-19:15 https://www.airportia.com/flights/u22461/luton/lisbon/"
+  },
+  {
+   "region": "US",
+   "flight": "B6225",
+   "origin": "JFK",
+   "destination": "TPA",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 67,
+   "source": "Estimate; Airportia JetBlue departures B6225 JFK-TPA sched dep 20:40 actual 21:47 Delayed >1h https://www.airportia.com/airlines/jetblue-airways/departures/ ; arrival estimated by scheduled block; codeshares deduped"
+  },
+  {
+   "region": "Europe",
+   "flight": "TO8284",
+   "origin": "ORY",
+   "destination": "TUN",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 64,
+   "source": "Estimate; Airportia left ORY 18:28 due TUN 20:24 1h04 late https://www.airportia.com/flights/to8284/paris/tunis/"
+  },
+  {
+   "region": "UK",
+   "flight": "U2838",
+   "origin": "BFS",
+   "destination": "LGW",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 64,
+   "source": "Estimate; ProFlightSearch LGW arrivals updated 31 Dec 20:48 UTC U2838 from BFS sched 20:00 est 21:04 +64 https://proflightsearch.com/airport-arrivals/london-LGW + Airportia route 31 Dec 18:35-20:00 Delayed over 1h https://www.airportia.com/route/belfast-london-flights-bfs-lgw/ ; recheck final"
   },
   {
    "region": "US",
@@ -732,6 +1412,26 @@
   },
   {
    "region": "Canada",
+   "flight": "AC789",
+   "origin": "YYZ",
+   "destination": "LAX",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 61,
+   "source": "ESTIMATE: Air Canada AC789 sched dep 14:05 YYZ arr 16:39 LAX 31 Dec 2026; estimated arrival 17:40, estimated arrival delay 61 min: dated LAX arrivals board https://www.losangelesairports.net/lax/airlines/air-canada/arrivals ; Airportia route page shows Dec 31 departure 15:18 en route https://www.airportia.com/route/toronto-los-angeles-flights-yyz-lax/"
+  },
+  {
+   "region": "US",
+   "flight": "AS595",
+   "origin": "SFO",
+   "destination": "LAX",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 61,
+   "source": "Estimate; Flightera LAX arrivals Dec 31 AS595 from SFO sched arr 17:32 est 18:33 1h01 late https://www.flightera.net/en/airport/Los%20Angeles/KLAX"
+  },
+  {
+   "region": "Canada",
    "flight": "PB831",
    "origin": "YQB",
    "destination": "YUL",
@@ -749,6 +1449,16 @@
    "status": "delayed",
    "delayMinutes": 60,
    "source": "Estimate lower bound; Airportia Flair arrivals updated 31 Dec 17:59 GMT sched arr 12:40 status Delayed >1h no est arr shown https://www.airportia.com/airlines/flair-airlines/arrivals/"
+  },
+  {
+   "region": "UK",
+   "flight": "U268",
+   "origin": "NCL",
+   "destination": "BFS",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 60,
+   "source": "Airportia 31 Dec landed 10:25 1 hour late sched dep 08:25 https://www.airportia.com/flights/u268/newcastle/belfast/"
   },
   {
    "region": "US",
@@ -781,6 +1491,16 @@
    "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2026-12-31 midday update (arrival delay 45+ min)"
   },
   {
+   "region": "Europe",
+   "flight": "AZ1311",
+   "origin": "FCO",
+   "destination": "BLQ",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 58,
+   "source": "Airportia Dec 31 landed 11:23 58 min late sched 09:15-10:25 https://www.airportia.com/flights/az1311/rome/bologna/ + AirNavRadar gate arrival 11:33 https://www.airnavradar.com/data/flights/az1311 ; codeshares deduped"
+  },
+  {
    "region": "Canada",
    "flight": "PD747",
    "origin": "YYZ",
@@ -789,6 +1509,26 @@
    "status": "delayed",
    "delayMinutes": 56,
    "source": "Estimate; Airportia Porter arrivals updated 31 Dec 17:59 GMT sched arr 12:12 est arr 13:08 Delayed https://www.airportia.com/airlines/porter-airlines/arrivals/"
+  },
+  {
+   "region": "Europe",
+   "flight": "AT765",
+   "origin": "ORY",
+   "destination": "CMN",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 56,
+   "source": "Estimate; Airportia left 17:50 due Casablanca 19:31 56 min late sched 16:40-18:35 https://www.airportia.com/flights/at765/paris/casablanca/"
+  },
+  {
+   "region": "UK",
+   "flight": "FR2151",
+   "origin": "BHX",
+   "destination": "ALC",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 55,
+   "source": "Alicante arrivals board 31 Dec FR2151 from BHX sched 22:10 actual 23:05 landed 55 min late https://www.alicanteairports.com/arrivals + Airportia schedule 18:35-22:10 https://www.airportia.com/flights/fr2151/birmingham/alicante/"
   },
   {
    "region": "US",
@@ -841,6 +1581,16 @@
    "source": "AirNavRadar Dec 31 STD 00:20 ATD 01:20 STA 01:15 Landed 02:07 https://www.airnavradar.com/data/flights/F8825/2787052623"
   },
   {
+   "region": "US",
+   "flight": "DL3918",
+   "origin": "SEA",
+   "destination": "PDX",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 51,
+   "source": "AirNavRadar Dec 31 STD 14:30 PT ATD 15:31 STA 15:33 landed 16:24 PT https://www.airnavradar.com/data/flights/DL3918/2774264609 + track.fly SEA dep 71 min late"
+  },
+  {
    "region": "UK",
    "flight": "BA506",
    "origin": "LHR",
@@ -849,6 +1599,26 @@
    "status": "delayed",
    "delayMinutes": 49,
    "source": "Airportia sched arrival LIS 14:55 https://www.airportia.com/flights/ba506/london/lisbon/ ; FlightStatus.io arrived LIS 15:44 GMT Dec 31 delayed = 49 min"
+  },
+  {
+   "region": "US",
+   "flight": "WN440",
+   "origin": "PHX",
+   "destination": "BNA",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 48,
+   "source": "Estimate; AirNavRadar Dec 31 dep PHX 12:13 MT sched arr BNA 15:30 CT expected 16:18 CT 48 min late https://www.airnavradar.com/data/flights/SWA440"
+  },
+  {
+   "region": "UK",
+   "flight": "EY62",
+   "origin": "LHR",
+   "destination": "AUH",
+   "date": "2026-12-31",
+   "status": "delayed",
+   "delayMinutes": 47,
+   "source": "Airportia via codeshare SK6552 31 Dec landed 20:27 47 min late sched 08:40-19:40 https://www.airportia.com/flights/sk6552/london/abu-dhabi/ + AirNavRadar STA 19:40 GST landed 20:31 GST https://www.airnavradar.com/data/flights/EY62/2771154602"
   },
   {
    "region": "US",
