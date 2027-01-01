@@ -139,7 +139,8 @@ h2.s { font-family: var(--display); font-weight: 800; font-size: clamp(32px, 4.6
 .foot { background: linear-gradient(118deg, #082A44, #0A4A6B); border-top: 4px solid var(--sunset); color: #DCEFF9; padding: 48px 0 56px; }
 .foot-cta { padding-bottom: 28px; }
 .foot-cta p { margin: 0; max-width: none; }
-.foot-cta .btn { border-color: #DCEFF9; color: #DCEFF9; }
+.foot-cta .btn { background: transparent; border-color: #DCEFF9; color: #DCEFF9; }
+.foot-cta .btn:hover { background: #DCEFF9; border-color: #DCEFF9; color: #082A44; }
 .foot-cta a:not(.btn) { align-self: center; }
 .foot .cols { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; font-size: 15px; }
 .foot .mark { font-size: 26px; }
