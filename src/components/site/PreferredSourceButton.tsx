@@ -18,7 +18,7 @@ export default function PreferredSourceButton() {
           background: transparent;
           color: #e7eae3;
           border: 2px solid #e7eae3;
-          font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+          font-family: var(--body);
           font-size: 13px;
           cursor: pointer;
         }

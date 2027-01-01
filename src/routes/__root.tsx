@@ -25,6 +25,8 @@ import SiteFooter from "@/components/site/SiteFooter";
 import appCss from "../styles.css?url";
 import toolsCss from "../tools.css?url";
 
+// No web fonts: styles.css sets its fonts to the system font. The Google
+// font families that used to load here were shown on one footer button only.
 const HEAD_LINKS = [
   { rel: "stylesheet", href: appCss },
   { rel: "stylesheet", href: toolsCss },
@@ -32,12 +34,6 @@ const HEAD_LINKS = [
   { rel: "icon", type: "image/png", href: "/favicon.png" },
   { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
   { rel: "manifest", href: "/manifest.webmanifest" },
-  { rel: "preconnect", href: "https://fonts.googleapis.com" },
-  { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" as const },
-  {
-    rel: "stylesheet",
-    href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap",
-  },
 ];
 
 // Head for a URL that matches no route. The root notFoundComponent renders
