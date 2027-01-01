@@ -19,6 +19,7 @@ import { Route as AirlineStrikeFlightCancelledRouteImport } from './routes/airli
 import { Route as AmericanAirlinesFlightCompensationRouteImport } from './routes/american-airlines-flight-compensation'
 import { Route as ArticlesRouteImport } from './routes/articles'
 import { Route as BeforeYouFlyRouteImport } from './routes/before-you-fly'
+import { Route as BillC31AirPassengerComplaintsRouteImport } from './routes/bill-c-31-air-passenger-complaints'
 import { Route as BritishAirwaysFlightCompensationRouteImport } from './routes/british-airways-flight-compensation'
 import { Route as CanadaFlightDelayCompensationRouteImport } from './routes/canada-flight-delay-compensation'
 import { Route as CancelledFlightNextStepsRouteImport } from './routes/cancelled-flight-next-steps'
@@ -119,6 +120,12 @@ const BeforeYouFlyRoute = BeforeYouFlyRouteImport.update({
   path: '/before-you-fly',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BillC31AirPassengerComplaintsRoute =
+  BillC31AirPassengerComplaintsRouteImport.update({
+    id: '/bill-c-31-air-passenger-complaints',
+    path: '/bill-c-31-air-passenger-complaints',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BritishAirwaysFlightCompensationRoute =
   BritishAirwaysFlightCompensationRouteImport.update({
     id: '/british-airways-flight-compensation',
@@ -381,6 +388,7 @@ export interface FileRoutesByFullPath {
   '/american-airlines-flight-compensation': typeof AmericanAirlinesFlightCompensationRoute
   '/articles': typeof ArticlesRouteWithChildren
   '/before-you-fly': typeof BeforeYouFlyRoute
+  '/bill-c-31-air-passenger-complaints': typeof BillC31AirPassengerComplaintsRoute
   '/british-airways-flight-compensation': typeof BritishAirwaysFlightCompensationRoute
   '/canada-flight-delay-compensation': typeof CanadaFlightDelayCompensationRoute
   '/cancelled-flight-next-steps': typeof CancelledFlightNextStepsRoute
@@ -439,6 +447,7 @@ export interface FileRoutesByTo {
   '/american-airlines-flight-compensation': typeof AmericanAirlinesFlightCompensationRoute
   '/articles': typeof ArticlesRouteWithChildren
   '/before-you-fly': typeof BeforeYouFlyRoute
+  '/bill-c-31-air-passenger-complaints': typeof BillC31AirPassengerComplaintsRoute
   '/british-airways-flight-compensation': typeof BritishAirwaysFlightCompensationRoute
   '/canada-flight-delay-compensation': typeof CanadaFlightDelayCompensationRoute
   '/cancelled-flight-next-steps': typeof CancelledFlightNextStepsRoute
@@ -498,6 +507,7 @@ export interface FileRoutesById {
   '/american-airlines-flight-compensation': typeof AmericanAirlinesFlightCompensationRoute
   '/articles': typeof ArticlesRouteWithChildren
   '/before-you-fly': typeof BeforeYouFlyRoute
+  '/bill-c-31-air-passenger-complaints': typeof BillC31AirPassengerComplaintsRoute
   '/british-airways-flight-compensation': typeof BritishAirwaysFlightCompensationRoute
   '/canada-flight-delay-compensation': typeof CanadaFlightDelayCompensationRoute
   '/cancelled-flight-next-steps': typeof CancelledFlightNextStepsRoute
@@ -558,6 +568,7 @@ export interface FileRouteTypes {
     | '/american-airlines-flight-compensation'
     | '/articles'
     | '/before-you-fly'
+    | '/bill-c-31-air-passenger-complaints'
     | '/british-airways-flight-compensation'
     | '/canada-flight-delay-compensation'
     | '/cancelled-flight-next-steps'
@@ -616,6 +627,7 @@ export interface FileRouteTypes {
     | '/american-airlines-flight-compensation'
     | '/articles'
     | '/before-you-fly'
+    | '/bill-c-31-air-passenger-complaints'
     | '/british-airways-flight-compensation'
     | '/canada-flight-delay-compensation'
     | '/cancelled-flight-next-steps'
@@ -674,6 +686,7 @@ export interface FileRouteTypes {
     | '/american-airlines-flight-compensation'
     | '/articles'
     | '/before-you-fly'
+    | '/bill-c-31-air-passenger-complaints'
     | '/british-airways-flight-compensation'
     | '/canada-flight-delay-compensation'
     | '/cancelled-flight-next-steps'
@@ -733,6 +746,7 @@ export interface RootRouteChildren {
   AmericanAirlinesFlightCompensationRoute: typeof AmericanAirlinesFlightCompensationRoute
   ArticlesRoute: typeof ArticlesRouteWithChildren
   BeforeYouFlyRoute: typeof BeforeYouFlyRoute
+  BillC31AirPassengerComplaintsRoute: typeof BillC31AirPassengerComplaintsRoute
   BritishAirwaysFlightCompensationRoute: typeof BritishAirwaysFlightCompensationRoute
   CanadaFlightDelayCompensationRoute: typeof CanadaFlightDelayCompensationRoute
   CancelledFlightNextStepsRoute: typeof CancelledFlightNextStepsRoute
@@ -850,6 +864,13 @@ declare module '@tanstack/react-router' {
       path: '/before-you-fly'
       fullPath: '/before-you-fly'
       preLoaderRoute: typeof BeforeYouFlyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bill-c-31-air-passenger-complaints': {
+      id: '/bill-c-31-air-passenger-complaints'
+      path: '/bill-c-31-air-passenger-complaints'
+      fullPath: '/bill-c-31-air-passenger-complaints'
+      preLoaderRoute: typeof BillC31AirPassengerComplaintsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/british-airways-flight-compensation': {
@@ -1201,6 +1222,7 @@ const rootRouteChildren: RootRouteChildren = {
     AmericanAirlinesFlightCompensationRoute,
   ArticlesRoute: ArticlesRouteWithChildren,
   BeforeYouFlyRoute: BeforeYouFlyRoute,
+  BillC31AirPassengerComplaintsRoute: BillC31AirPassengerComplaintsRoute,
   BritishAirwaysFlightCompensationRoute: BritishAirwaysFlightCompensationRoute,
   CanadaFlightDelayCompensationRoute: CanadaFlightDelayCompensationRoute,
   CancelledFlightNextStepsRoute: CancelledFlightNextStepsRoute,

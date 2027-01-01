@@ -53,6 +53,7 @@ export default function SiteFooter() {
             <li><a href="/method-and-not-eligible">Method and not eligible</a></li>
             <li><a href="/westjet-claim-denied">WestJet claim denied</a></li>
             <li><a href="/air-canada-claim-denied">Air Canada claim denied</a></li>
+            <li><a href="/bill-c-31-air-passenger-complaints">Bill C-31 complaints</a></li>
             <li>
               {onGuide ? (
                 <a href="#steps">Guide Step 1</a>
