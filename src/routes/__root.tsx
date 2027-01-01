@@ -97,12 +97,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       // Google Analytics lives in RootShell as static tags, not here:
       // TanStack manages head scripts per route and can unload/reorder
       // them, which left GA4 realtime empty. See RootShell below.
-      // Google AdSense, unchanged from before
-      {
-        src: "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7122383865667044",
-        async: true,
-        crossOrigin: "anonymous",
-      },
       {
         type: "application/ld+json",
         children: JSON.stringify(siteGraph),

@@ -35,7 +35,7 @@ export const PAGE_DATES: Record<string, string> = {
   "/cancelled-flight-next-steps": "2026-12-22",
   "/toronto-pearson-compensation": "2026-12-18",
   "/disclaimer": "2026-12-12",
-  "/privacy-policy": "2026-12-31",
+  "/privacy-policy": "2027-01-01",
   "/terms-of-sale": "2026-12-19",
 };
 

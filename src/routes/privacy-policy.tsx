@@ -109,8 +109,7 @@ function PrivacyPolicy() {
       <h2>4. Cookies and tracking</h2>
       <p>
         We use Google Analytics to understand how the site is used. Google
-        Analytics uses cookies. The site also loads Google AdSense, which can
-        use cookies to serve and measure ads. We also store a random session ID
+        Analytics uses cookies. We also store a random session ID
         in your browser for the length of your visit, so we can count visits and
         time on each page without identifying you. That ID is removed when you
         close the tab. You can block cookies in your browser settings, but parts
