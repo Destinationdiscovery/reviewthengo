@@ -1,6 +1,5 @@
 // Shared trigger for Google's Preferred Sources flow.
-// Google's library loads in manual mode, so nothing renders by itself, and only
-// when the footer button nears the screen, so it never slows the page opening.
+// The root route loads Google's library in manual mode, so nothing renders by itself.
 // Both the footer button and the floating badge call addPreferredSource() below.
 
 type PreferredSourceApi = {
@@ -19,37 +18,6 @@ export const PREFERRED_SOURCE_DEEPLINK = "https://www.google.com/preferences/sou
 let api: PreferredSourceApi | null = null;
 let queued = false;
 
-const LIBRARY_SRC = "https://news.google.com/swg/js/v1/publisher.js";
-
-function loadLibrary() {
-  if (document.querySelector(`script[src="${LIBRARY_SRC}"]`)) return;
-  const script = document.createElement("script");
-  script.src = LIBRARY_SRC;
-  script.async = true;
-  script.setAttribute("preferred-sources-control", "manual");
-  document.head.appendChild(script);
-}
-
-// Calls initPreferredSource() once the element is within 400px of the screen.
-// Returns a cleanup function. A click before the library is ready still works,
-// because addPreferredSource() falls back to the plain link.
-export function initPreferredSourceNear(element: Element): () => void {
-  if (typeof IntersectionObserver === "undefined") {
-    initPreferredSource();
-    return () => {};
-  }
-  const observer = new IntersectionObserver(
-    (entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
-      observer.disconnect();
-      initPreferredSource();
-    },
-    { rootMargin: "400px" },
-  );
-  observer.observe(element);
-  return () => observer.disconnect();
-}
-
 export function initPreferredSource() {
   if (typeof window === "undefined" || queued) return;
   queued = true;
@@ -62,7 +30,6 @@ export function initPreferredSource() {
       api = null;
     }
   });
-  loadLibrary();
 }
 
 export function addPreferredSource() {

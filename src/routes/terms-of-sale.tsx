@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CONTACT_EMAIL } from "@/lib/site";
-import { PAGE_DATES } from "@/lib/page-dates";
 import { pageHead } from "@/lib/seo";
 
 const TITLE = "Terms of Sale and Refund Policy | ReviewThenGo";
@@ -13,7 +12,7 @@ export const Route = createFileRoute("/terms-of-sale")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/terms-of-sale",
-      modified: PAGE_DATES["/terms-of-sale"],
+      modified: "2026-12-19",
       crumbs: [
         { name: "Home", path: "/" },
         { name: "Terms of sale", path: "/terms-of-sale" },

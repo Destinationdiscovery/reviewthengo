@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { CONTACT_EMAIL, trackClaimCta } from "@/lib/site";
 import PreferredSourceButton from "@/components/site/PreferredSourceButton";
 import { isClaimPackCheckoutVisible } from "@/lib/stripe";
-import { formatRuleDate, NEXT_FULL_REVIEW, RULE_DATES } from "@/lib/rule-dates";
 
 export default function SiteFooter() {
   const [onGuide, setOnGuide] = useState(false);
@@ -49,6 +48,7 @@ export default function SiteFooter() {
                 Flight checker: where did your flight start?
               </a>
             </li>
+            <li></li>
             <li>
               {onGuide ? (
                 <a href="#steps">Guide Step 1</a>
@@ -93,9 +93,6 @@ export default function SiteFooter() {
             </li>
             <li>
               <a href="/refund-vs-compensation">Refund vs compensation</a>
-            </li>
-            <li>
-              <a href="/claim-deadline-calculator">Claim deadline calculator</a>
             </li>
             <li>
               <a href="/christmas-flight-disruption">
@@ -165,19 +162,14 @@ export default function SiteFooter() {
         <div>
           <h4>About the rules here</h4>
           <ul>
-            <li>Rules last checked: {formatRuleDate(RULE_DATES.rules)}</li>
-            <li>Next full review: {NEXT_FULL_REVIEW}</li>
+            <li>Rules last checked: 12 Dec 2026</li>
+            <li>Next full review: first week of Jan 2027</li>
             <li>
               Every checker result names its official source and the day it was
               last checked.
             </li>
             <li>
               <a href="/about">About and how we check</a>
-            </li>
-            <li>
-              <a href="/method-and-not-eligible">
-                Our method, and when you are not eligible
-              </a>
             </li>
             <li>
               <a href="/disclaimer">Disclaimer</a>

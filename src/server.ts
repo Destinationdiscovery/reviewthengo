@@ -2,7 +2,6 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
-import { legacyRedirectFor } from "./lib/legacy-redirects";
 
 type ServerEntry = {
   fetch: (
@@ -14,13 +13,25 @@ type ServerEntry = {
 
 let serverEntryPromise: Promise<ServerEntry> | undefined;
 
-// 301 redirects for retired addresses, listed in src/lib/legacy-redirects.ts.
-// Cloudflare also applies public/_redirects at the edge before the Worker
-// runs; this is the in-Worker fallback so the redirect holds even if that
-// file is not picked up by the deploy. Real 301 responses, no client redirect.
+// 301 redirects for retired checker URLs. Cloudflare also applies
+// public/_redirects at the edge before the Worker runs; this is the
+// in-Worker fallback so the redirect holds even if that file is not
+// picked up by the deploy. Real 301 responses, no client redirect.
+const REDIRECTS: Record<string, string> = {
+  "/flight-claims": "/claim-checker",
+  "/flight-cancelled": "/claim-checker",
+  "/checker": "/claim-checker",
+  "/check": "/claim-checker",
+  // Old-style home addresses that crawlers and ad tools still probe.
+  "/index.html": "/",
+  "/index.htm": "/",
+  "/index.php": "/",
+};
+
 function redirectResponse(request: Request): Response | undefined {
   const url = new URL(request.url);
-  const target = legacyRedirectFor(url.pathname);
+  const path = url.pathname.replace(/\/$/, "") || "/";
+  const target = REDIRECTS[path];
   if (!target) return undefined;
   return new Response(null, {
     status: 301,

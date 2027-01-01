@@ -1,7 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CONTACT_EMAIL } from "@/lib/site";
-import { formatRuleDate, NEXT_FULL_REVIEW, RULE_DATES } from "@/lib/rule-dates";
-import { PAGE_DATES } from "@/lib/page-dates";
 import { pageHead } from "@/lib/seo";
 import { isClaimPackCheckoutVisible } from "@/lib/stripe";
 
@@ -15,7 +13,7 @@ export const Route = createFileRoute("/about")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/about",
-      modified: PAGE_DATES["/about"],
+      modified: "2026-12-31",
       type: "AboutPage",
       crumbs: [
         { name: "Home", path: "/" },
@@ -70,9 +68,8 @@ function About() {
           </p>
           <p>
             <strong>Always dated.</strong> Each checker result shows the day we
-            last checked it, not the day we wrote it. Rules last checked{" "}
-            {formatRuleDate(RULE_DATES.rules)}, next full review{" "}
-            {NEXT_FULL_REVIEW}.
+            last checked it, not the day we wrote it. Rules last checked 9 Dec
+            2026, next full review first week of Jan 2027.
           </p>
           <p>
             <strong>Honest about limits.</strong> The checker says what you may

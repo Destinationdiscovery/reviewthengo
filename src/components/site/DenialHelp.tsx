@@ -1,4 +1,3 @@
-import { formatRuleDate, RULE_DATES } from "@/lib/rule-dates";
 import { trackDenialPackClick } from "@/lib/site";
 export default function DenialHelp({
   airline,
@@ -65,8 +64,7 @@ export default function DenialHelp({
         .
       </p>
       <p className="hint">
-        Checked {formatRuleDate(RULE_DATES.denial)} against Canadian Transportation
-        Agency guidance.
+        Checked Dec 31, 2026 against Canadian Transportation Agency guidance.
         Corrections: reviewthengo@gmail.com. The airline decides your claim.
       </p>
     </section>

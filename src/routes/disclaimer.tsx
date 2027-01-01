@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CONTACT_EMAIL } from "@/lib/site";
-import { PAGE_DATES } from "@/lib/page-dates";
 import { pageHead } from "@/lib/seo";
 
 // NOTE: This page states how the site works. It is not a substitute for a lawyer's review.
@@ -17,7 +16,7 @@ export const Route = createFileRoute("/disclaimer")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/disclaimer",
-      modified: PAGE_DATES["/disclaimer"],
+      modified: "2026-12-09",
       crumbs: [
         { name: "Home", path: "/" },
         { name: "Disclaimer", path: "/disclaimer" },

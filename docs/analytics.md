@@ -41,12 +41,12 @@ Step 2, so view, start and step2 all fire when the checker enters the
 viewport. Direct arrival fires view only until the first country pick or
 Step 2 answer, then start and step2. Pressing Check fires any missing
 stage before a validation error or result, so step2 can never appear
-without start. checker_result repeats only when the visitor
+without start. checker_result_shown repeats only when the visitor
 changes answers and checks again; re-checking unchanged answers does
 not re-fire it.
 - checker_validation_error {country, entry, first_error}: Check pressed
   with a required answer missing
-- checker_result {country, issue, eligible, flag, entry}: result
+- checker_result_shown {country, issue, eligible, flag, entry}: result
   displayed after Check (eligible = yes/no/unclear; flag = cancelled,
   bumped, under3h, delay_unsure or 3h_plus). Re-running after changing
   answers fires again, so results can exceed starts for one visitor.
@@ -90,13 +90,13 @@ assert this for direct, preloaded, board and shared arrivals,
 validation errors, result re-runs and board/search payloads.
 
 Funnel in GA4 Explore: checker_view, checker_start, checker_step2,
-checker_result, then claim_cta_click. Custom parameters (country,
+checker_result_shown, then claim_cta_click. Custom parameters (country,
 entry, issue, eligible, flag, source, destination, result, age_bucket,
 prefilled, placement, filter, state, result_kind, region, first_error)
 need custom dimensions registered in GA4 Admin before they appear in
 standard reports; they show in Realtime/DebugView immediately. In
 particular, flight_lookup result and age_bucket need GA4 custom
-dimensions registered for standard reports. Mark checker_result,
+dimensions registered for standard reports. Mark checker_result_shown,
 claim_cta_click and claim_pack_click as key events in GA4 Admin.
 Purchase remains Lovable checkout territory.
 
@@ -125,7 +125,7 @@ Labelled test procedure after Publish: one session only, open
 https://www.reviewthengo.com/?utm_source=test&utm_medium=internal&utm_campaign=tracking-test-dec28&ga_debug=1
 complete one checker funnel and click one Claim Pack link without
 purchasing, confirm in GA4 DebugView the order checker_view,
-checker_start, checker_step2, checker_result, claim_cta_click,
+checker_start, checker_step2, checker_result_shown, claim_cta_click,
 claim_pack_click, then exclude the test campaign from reports.
 Outbound clicks, scrolls, and file downloads are GA4 enhanced measurement;
 confirm they are on in GA4 Admin > Data streams. Purchase/Buy tracking is
@@ -138,7 +138,7 @@ lowercase with hyphens, one campaign per posting series.
 
 Search Console: no verification meta tag in code. Verify the domain
 property in Search Console (DNS or GA4 method), then submit
-https://www.reviewthengo.com/sitemap.xml (89 URLs on Jan 1, 2027, insurance excluded).
+https://www.reviewthengo.com/sitemap.xml (75 URLs, insurance excluded).
 robots.txt allows all crawlers and points at the sitemap.
 
 Dec 31, 2026 GA4 and email backend update:

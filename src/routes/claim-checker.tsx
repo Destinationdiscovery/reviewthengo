@@ -5,7 +5,6 @@ import {
   ComparisonTable,
   WorkedExamplesTable,
 } from "@/components/site/CheckerTables";
-import { PAGE_DATES } from "@/lib/page-dates";
 import { pageHead } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
 
@@ -19,7 +18,7 @@ export const Route = createFileRoute("/claim-checker")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/claim-checker",
-      modified: PAGE_DATES["/claim-checker"],
+      modified: "2026-12-25",
       css: toolsCss,
       application: true,
       faq: [

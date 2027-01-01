@@ -1,8 +1,6 @@
 import ClaimPackCTA from "@/components/site/ClaimPackCTA";
 import { trackClaimCta } from "@/lib/site";
 import { createFileRoute } from "@tanstack/react-router";
-import { formatRuleDate, RULE_DATES } from "@/lib/rule-dates";
-import { PAGE_DATES } from "@/lib/page-dates";
 import { pageHead } from "@/lib/seo";
 
 const TITLE =
@@ -16,7 +14,7 @@ export const Route = createFileRoute("/refund-vs-compensation")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/refund-vs-compensation",
-      modified: PAGE_DATES["/refund-vs-compensation"],
+      modified: "2026-12-18",
       crumbs: [
         { name: "Home", path: "/" },
         { name: "Refund vs compensation", path: "/refund-vs-compensation" },
@@ -111,7 +109,7 @@ function RefundVsCompensation() {
           </a>
         </div>
         <p className="hint">
-          Amounts checked {formatRuleDate(RULE_DATES.amounts)} at{" "}
+          Amounts checked Dec 10, 2026 at{" "}
           <a href="https://transport.ec.europa.eu/transport-themes/passenger-rights/air_en">
             the European Commission
           </a>

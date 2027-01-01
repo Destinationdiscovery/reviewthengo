@@ -6,7 +6,6 @@
 // the pack is the solid USD 29 button. No Premium tier. No payout is promised.
 import { CHECKOUT_PRICE_SPEC, isClaimPackCheckoutVisible } from "@/lib/stripe";
 import { trackClaimCta } from "@/lib/site";
-import RegionPhotoImg from "@/components/site/RegionPhotoImg";
 
 type Props = {
   variant?: "pair" | "pack" | "compact";
@@ -72,7 +71,7 @@ export default function ClaimPackCTA({
 
   const packCard = (
     <div className="tool claim-cta-card">
-      <RegionPhotoImg className="claim-cta-photo" region="uk" sizes="(max-width: 760px) 100vw, 560px" />
+      <img className="claim-cta-photo" src="/img/board/uk.jpg" alt="" loading="lazy" />
       <span className="chip ok">{checkoutVisible ? price : "Coming soon"}</span>
       <h3>{headline ?? "Denial and Escalation Pack"}</h3>
       <p>{packBody}</p>
@@ -91,7 +90,7 @@ export default function ClaimPackCTA({
   return (
     <div className="tools pair">
       <div className="tool claim-cta-card">
-        <RegionPhotoImg className="claim-cta-photo" region="canada" sizes="(max-width: 760px) 100vw, 560px" />
+        <img className="claim-cta-photo" src="/img/board/canada.jpg" alt="" loading="lazy" />
         <span className="chip ok">Free</span>
         <h3>The free guide: how to claim it yourself</h3>
         <p>

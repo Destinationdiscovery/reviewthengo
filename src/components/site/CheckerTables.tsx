@@ -4,7 +4,6 @@
 // the Dec 10, 2026 competitor research. No amounts are invented here.
 // No em dashes in any copy on this site.
 import type { ReactNode } from "react";
-import { formatRuleDate, RULE_DATES } from "@/lib/rule-dates";
 import { trackClaimCta } from "@/lib/site";
 
 function ScrollTable({ children }: { children: ReactNode }) {
@@ -164,7 +163,7 @@ export function AmountTable() {
         airline decides your claim.
       </p>
       <p className="note">
-        Amounts checked {formatRuleDate(RULE_DATES.amounts)} at:{" "}
+        Amounts checked Dec 10, 2026 at:{" "}
         <a href="https://protection-passager-passenger.otc-cta.gc.ca/en/refunds-and-compensation/flight-delays-cancellations-rebooking-refunds-compensation">
           Canadian Transportation Agency, APPR
         </a>
@@ -199,9 +198,7 @@ export function ComparisonTable() {
               <th scope="col">You would keep of EUR 250, if paid</th>
               <th scope="col">You would keep of EUR 400, if paid</th>
               <th scope="col">You would keep of EUR 600, if paid</th>
-              <th scope="col">
-                Fee source, checked {formatRuleDate(RULE_DATES.companyFees)}
-              </th>
+              <th scope="col">Fee source, checked Dec 10, 2026</th>
             </tr>
           </thead>
           <tbody>
@@ -291,7 +288,7 @@ export function ComparisonTable() {
         </table>
       </ScrollTable>
       <p className="note">
-        Fees checked {formatRuleDate(RULE_DATES.companyFees)}. Each fee link goes to the company&apos;s own
+        Fees checked Dec 10, 2026. Each fee link goes to the company&apos;s own
         price page, or to the comparison that quotes its fee.
       </p>
       <p className="note">

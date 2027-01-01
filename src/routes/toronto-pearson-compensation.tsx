@@ -1,7 +1,6 @@
 import ClaimPackCTA from "@/components/site/ClaimPackCTA";
 import { trackClaimCta } from "@/lib/site";
 import { createFileRoute } from "@tanstack/react-router";
-import { PAGE_DATES } from "@/lib/page-dates";
 import { pageHead } from "@/lib/seo";
 
 const TITLE = "Toronto Pearson Flight Compensation | ReviewThenGo";
@@ -36,7 +35,7 @@ export const Route = createFileRoute("/toronto-pearson-compensation")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/toronto-pearson-compensation",
-      modified: PAGE_DATES["/toronto-pearson-compensation"],
+      modified: "2026-12-12",
       crumbs: [
         { name: "Home", path: "/" },
         {

@@ -19,7 +19,6 @@ import {
 } from "@/lib/board";
 import { trackBoardFilterChange, trackHomepageCtaIfHome } from "@/lib/site";
 import FlightSearch from "@/components/site/FlightSearch";
-import RegionPhotoImg from "@/components/site/RegionPhotoImg";
 
 /* Daily cancelled and delayed flight tracking board.
    Archive model (no paid API): one JSON file per day in
@@ -43,10 +42,10 @@ import RegionPhotoImg from "@/components/site/RegionPhotoImg";
    region, airport) so totals never look like they disagree. */
 
 const REGIONS = [
-  { key: "Europe", label: "Europe", photo: "europe" as const, alt: "Amsterdam Schiphol airport" },
-  { key: "UK", label: "UK", photo: "uk" as const, alt: "London Heathrow airport" },
-  { key: "Canada", label: "Canada", photo: "canada" as const, alt: "Toronto Pearson airport" },
-  { key: "US", label: "USA", photo: "usa" as const, alt: "New York JFK airport" },
+  { key: "Europe", label: "Europe", img: "/img/board/europe.jpg", alt: "Amsterdam Schiphol airport" },
+  { key: "UK", label: "UK", img: "/img/board/uk.jpg", alt: "London Heathrow airport" },
+  { key: "Canada", label: "Canada", img: "/img/board/canada.jpg", alt: "Toronto Pearson airport" },
+  { key: "US", label: "USA", img: "/img/board/usa.jpg", alt: "New York JFK airport" },
 ];
 
 type StatusFilter = "delayed" | "cancelled" | "all" | "delayed3h";
@@ -224,7 +223,7 @@ export default function FlightBoard({
               if (trackBoardFilterChange(region, next, `region_${r.key}`, next ? "on" : "off")) setRegion(next);
             }}
           >
-            <RegionPhotoImg region={r.photo} alt={r.alt} sizes="(max-width: 640px) 25vw, 280px" />
+            <img src={r.img} alt={r.alt} />
             <div className="board-stat-shade" />
             <div className="board-stat-body">
               <strong>{r.label}{region === r.key ? " · showing" : ""}</strong>

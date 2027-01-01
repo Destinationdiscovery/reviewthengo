@@ -1,6 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { formatRuleDate, NEXT_FULL_REVIEW, RULE_DATES } from "@/lib/rule-dates";
-import { PAGE_DATES } from "@/lib/page-dates";
 import { pageHead } from "@/lib/seo";
 import { CONTACT_EMAIL } from "@/lib/site";
 import toolsCss from "../tools.css?url";
@@ -11,7 +9,7 @@ export const Route = createFileRoute("/method-and-not-eligible")({
       description:
         "How ReviewThenGo checks flight compensation rules, sources and dates, corrections, and when compensation does not apply.",
       path: "/method-and-not-eligible",
-      modified: PAGE_DATES["/method-and-not-eligible"],
+      modified: "2026-12-31",
       css: toolsCss,
       crumbs: [
         { name: "Home", path: "/" },
@@ -41,8 +39,8 @@ function Page() {
             does not mean it did not happen.
           </li>
           <li>
-            Rules checked {formatRuleDate(RULE_DATES.method)} for this page. Next
-            full review {NEXT_FULL_REVIEW}.
+            Rules checked Dec 31, 2026 for this page. Next full review first
+            week of Jan 2027.
           </li>
           <li>
             Corrections go to{" "}

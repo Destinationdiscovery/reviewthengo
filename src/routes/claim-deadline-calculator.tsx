@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import DeadlineCalculator from "@/components/site/DeadlineCalculator";
 import DenialHelp from "@/components/site/DenialHelp";
-import { PAGE_DATES } from "@/lib/page-dates";
 import { pageHead } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
 const FAQ = [
@@ -21,7 +20,7 @@ export const Route = createFileRoute("/claim-deadline-calculator")({
       description:
         "Canada claim by date 1 year after your flight, airline 30 day reply clock, plus Europe UK USA warnings. Free, no account.",
       path: "/claim-deadline-calculator",
-      modified: PAGE_DATES["/claim-deadline-calculator"],
+      modified: "2026-12-31",
       css: toolsCss,
       faq: FAQ,
       crumbs: [
