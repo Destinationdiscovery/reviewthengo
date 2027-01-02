@@ -1,4 +1,4 @@
-import { trackClaimCta } from "@/lib/site";
+import DeniedPackCTA from "@/components/site/DeniedPackCTA";
 
 export type AirlinePageConfig = {
   name: string; slug: string; eyebrow: string; h1: string; lede: string;
@@ -45,10 +45,7 @@ export default function AirlineCompensationPage({ c }: { c: AirlinePageConfig })
           <a className="btn solid" href={c.claimUrl} target="_blank" rel="noreferrer">File free on the official {c.name} claim page</a>
         </div>
         <p>{c.claimNote}</p>
-        <p>
-          If {c.name} denies your claim, ignores you for 30 days, or pays less than the full entitlement, our Denial and Escalation Pack is $29 per booking with escalation letters, evidence checklist, regulator pack and deadline sheet. No percentage, no payout promised.{" "}
-          <a href="/claim-pack#denial" onClick={() => trackClaimCta(c.slug, "claim-pack")}>Get help with a denied claim</a>.
-        </p>
+        <DeniedPackCTA airline={c.name} source={c.slug} />
       </div>
     </main>
   );

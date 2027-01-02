@@ -5,6 +5,7 @@ import MoneyTicker from "@/components/site/MoneyTicker";
 import NewsTicker from "@/components/site/NewsTicker";
 import FlightSearch from "@/components/site/FlightSearch";
 import AirlineGuidePicker from "@/components/site/AirlineGuidePicker";
+import DeniedPackCTA from "@/components/site/DeniedPackCTA";
 import { LATEST_DAY, formatBoardDate } from "@/lib/board";
 import { pageHead, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/seo";
 import toolsCss from "../tools.css?url";
@@ -99,6 +100,7 @@ function Home() {
         <div className="airport-hero-card">
           <FlightSearch label="✈  Flight search" compact />
           <AirlineGuidePicker source="home" />
+          <DeniedPackCTA source="home" />
         </div>
       </section>
     </main>

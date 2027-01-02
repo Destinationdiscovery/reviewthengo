@@ -1,4 +1,5 @@
 import { PAGE_DATES } from "@/lib/page-dates";
+import DeniedPackCTA from "@/components/site/DeniedPackCTA";
 import { RULES_LAST_CHECKED } from "@/lib/rule-dates";
 import { trackClaimCta } from "@/lib/site";
 import { createFileRoute } from "@tanstack/react-router";
@@ -92,10 +93,7 @@ function WestJetFlightCompensation() {
         <div className="btns">
           <a className="btn solid" href={WESTJET_CLAIMS_URL} target="_blank" rel="noreferrer">File free on the official WestJet claim page</a>
         </div>
-        <p>
-          If WestJet denies your claim, ignores you for 30 days, or pays less than the full entitlement, our Denial and Escalation Pack is $29 per booking with escalation letters, evidence checklist, regulator pack and deadline sheet. No percentage, no payout promised. 
-          <a href="/westjet-claim-denied">What to do if WestJet denied your claim</a> or <a href="/claim-pack#denial" onClick={() => trackClaimCta("westjet-compensation", "claim-pack")}>get help with a denied claim</a>.
-        </p>
+        <DeniedPackCTA airline="WestJet" source="westjet-flight-compensation" />
       </div>
     </main>
   );

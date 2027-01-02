@@ -9,6 +9,7 @@ export default function SiteFooter() {
         <div>
           <a className="mark" href="/">Review<span>Then</span>Go</a>
           <p>ReviewThenGo is a rules guide, not legal advice and not a claims company. We do not file, send or negotiate claims for you.</p>
+          <p><a className="btn" href="/claim-pack#denial">Denied? Buy the Claim Pack, $29</a></p>
         </div>
         <div>
           <h4>Airlines</h4>
