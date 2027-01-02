@@ -24,7 +24,6 @@ export default function AirlineCompensationPage({ c }: { c: AirlinePageConfig })
           <a className="btn solid" href={c.claimUrl} target="_blank" rel="noreferrer">Official {c.name} claim page</a>
           <a className="btn" href={`/free-guide#${primary}`}>Free guide steps</a>
         </div>
-        <p>Checking flight status today? See <a href="/flight-status">delayed and cancelled flights today</a>, then check if money may be owed for your flight.</p>
       </div>
       <div className="wrap">
         <h2 className="s">What {c.name} may have to pay.</h2>
@@ -78,7 +77,6 @@ export default function AirlineCompensationPage({ c }: { c: AirlinePageConfig })
           <a className="btn" href={`/claim-checker?country=${secondary}`}>Check a {regionName(secondary)} departure</a>
           <a className="btn" href={`/free-guide#${primary}`} onClick={() => trackClaimCta("AirlineCompensationPage", "free-guide")}>Read the free guide, {regionName(primary)}</a>
         </div>
-        <p>Cancelled outright? Start with <a href="/my-flight-was-cancelled">my flight was cancelled, what happens now</a>. Choosing between money back and fixed compensation? Read <a href="/refund-vs-compensation">refund vs compensation</a>.</p>
 
         <ClaimPackCTA variant="compact" source={c.slug} guideHref={`/free-guide#${primary}`} />
         <h2 className="s">Common questions.</h2>

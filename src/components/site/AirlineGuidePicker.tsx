@@ -66,10 +66,6 @@ export default function AirlineGuidePicker({ source }: { source: string }) {
           Show my free claim guide
         </a>
       </div>
-      <p className="hint">
-        Your airline page shows the amounts, deadline, free filing steps and
-        official airline claim link.
-      </p>
     </div>
   );
 }
