@@ -11,12 +11,12 @@
    "cancelled": 11
   },
   "Canada": {
-   "delayed": 10,
-   "cancelled": 7
+   "delayed": 40,
+   "cancelled": 10
   },
   "US": {
-   "delayed": 76,
-   "cancelled": 33
+   "delayed": 81,
+   "cancelled": 58
   }
  },
  "flights": [
@@ -991,6 +991,286 @@
    "source": "NonRev Travel News + Karryon"
   },
   {
+   "region": "Canada",
+   "flight": "AC7762",
+   "origin": "YOW",
+   "destination": "YUL",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia Ottawa-Montreal route page: AC7762 Jan 1 05:45 Cancelled; AirNavRadar AC7762 1 Jan cancelled 05:45-06:48 EST YOW-YUL. PAL-operated Air Canada Express service, deduped to AC7762"
+  },
+  {
+   "region": "Canada",
+   "flight": "PB831",
+   "origin": "YQB",
+   "destination": "YUL",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia Quebec-Montreal route page: PB831 Jan 1 scheduled 15:35 Cancelled YQB-YUL; AirNavRadar PVL831 Past 1 Jan PB831 Cancelled 15:35-16:30 EST Quebec YQB to Montreal YUL"
+  },
+  {
+   "region": "Canada",
+   "flight": "3H721",
+   "origin": "YQB",
+   "destination": "YUL",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Official Quebec City airport departures page: 3H721 January 1 Montreal Cancelled scheduled 18:35 Air Inuit; Airportia 3H721 Quebec YQB to Montreal YUL scheduled 18:35-19:25 pins destination YUL"
+  },
+  {
+   "region": "US",
+   "flight": "AA2753",
+   "origin": "CLT",
+   "destination": "FLL",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia CLT-FLL route AA2753 Jan 01 16:25 Cancelled; AirNavRadar AA2753 1 Jan Cancelled CLT-FLL; Track.fly AA2753 Jan 1 Cancelled"
+  },
+  {
+   "region": "US",
+   "flight": "AA455",
+   "origin": "DFW",
+   "destination": "LAS",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia DFW-LAS AA455 Jan 1 15:50-16:46 Cancelled (QR7560 codeshare page same operating flight); Track.fly AA455 checked Jan 2 02:13 CST most likely cancelled due DFW 15:50 Jan 1 never left"
+  },
+  {
+   "region": "US",
+   "flight": "UA90",
+   "origin": "EWR",
+   "destination": "TLV",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia UA90 EWR-TLV 1 January 2027 23:35 Cancelled; newyorkairports.net United EWR departures Jan 1 2027 23:35 UA90 TLV Canceled; AeroCorner UA90 cancelled Fri night Jan 1 through Jan 5"
+  },
+  {
+   "region": "US",
+   "flight": "AA2870",
+   "origin": "FLL",
+   "destination": "CLT",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia AA2870 FLL-CLT 1 January 2027 17:13 Cancelled; Track.fly AA2870 checked Jan 1 20:49 EST Cancelled 17:13 FLL-CLT did not fly FLL ground stop"
+  },
+  {
+   "region": "US",
+   "flight": "B61902",
+   "origin": "FLL",
+   "destination": "JFK",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "newyorkairports.net JetBlue JFK arrivals Jan 1 2027 B61902 from FLL Canceled sched arr 22:49; AirNavRadar B61902 1 Jan Cancelled 19:55 EST FLL to 22:49 EST JFK"
+  },
+  {
+   "region": "US",
+   "flight": "DL234",
+   "origin": "JFK",
+   "destination": "TLV",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "newyorkairports.net Delta JFK departures Jan 1 2027 23:55 DL234 TLV Canceled; Airportia DL234 1 January 2027 JFK-TLV 23:55 Cancelled; news DL234 cancelled Fri night Jan 1 Israeli airspace closure"
+  },
+  {
+   "region": "US",
+   "flight": "B61501",
+   "origin": "JFK",
+   "destination": "FLL",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "newyorkairports.net JetBlue JFK departures Jan 1 2027 17:45 B61501 FLL Canceled; Airportia B61501 JFK-FLL 17:45-20:59 Cancelled row"
+  },
+  {
+   "region": "US",
+   "flight": "AA2608",
+   "origin": "LGA",
+   "destination": "FLL",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "newyorkairports.net American LGA departures Jan 1 2027 17:59 AA2608 FLL Canceled; Track.fly AA2608 Jan 1 Cancelled LGA-FLL"
+  },
+  {
+   "region": "US",
+   "flight": "AA2660",
+   "origin": "ORD",
+   "destination": "FLL",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "chicagoairports.net American ORD departures Jan 1 2027 16:59 AA2660 FLL Canceled; Airportia ORD-FLL route AA2660 Jan 01 16:59 Cancelled"
+  },
+  {
+   "region": "US",
+   "flight": "AA6460",
+   "origin": "ORD",
+   "destination": "LNK",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Track.fly AA6460 checked Jan 2 02:46 CST Cancelled 22:05 Jan 1 ORD-LNK did not fly; willmyflightbedelayed AA6460 Fri 1 Jan cancelled ORD-LNK sched 22:05; SkyWest operated American Eagle"
+  },
+  {
+   "region": "US",
+   "flight": "OO5681",
+   "origin": "LAS",
+   "destination": "LAX",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia UA5681 Las Vegas to Los Angeles page cancelled 1 Jan 2027 18:39 PST departure (SkyWest operated); willmyflightbedelayed UA5681 table Fri 1 Jan cancelled"
+  },
+  {
+   "region": "US",
+   "flight": "WN236",
+   "origin": "LAS",
+   "destination": "OAK",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia WN236 page: the 1 January 2027 flight was cancelled, 19:30 LAS departure; sanfranciscoairports.net Southwest arrivals at OAK 2027-01-01 board WN236 from LAS Canceled"
+  },
+  {
+   "region": "US",
+   "flight": "QX2587",
+   "origin": "LAS",
+   "destination": "STS",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia AS2587 Las Vegas to Santa Rosa page cancelled 1 Jan 2027 18:24 PST (Horizon operated); track.fly Alaska Airlines page snapshot 1 Jan 2027 9:02 pm EST lists 6:24 pm AS2587 LAS to STS Cancelled"
+  },
+  {
+   "region": "US",
+   "flight": "QX2166",
+   "origin": "LAS",
+   "destination": "SAN",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "Airportia LAS-SAN route page recent flights AS2166/QX2166 1 Jan 19:07 PST Cancelled (Horizon operated); track.fly Alaska Airlines page snapshot 1 Jan 2027 9:02 pm EST lists 7:07 pm AS2166 LAS to SAN Cancelled"
+  },
+  {
+   "region": "US",
+   "flight": "OO5786",
+   "origin": "LAX",
+   "destination": "ASE",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "losangelesairports.net LAX departures complete recorded day 2027-01-01 OO5786 to ASE 16:25 PST Canceled; Airportia UA5786 Los Angeles to Aspen page cancelled 1 Jan 2027 (SkyWest operated)"
+  },
+  {
+   "region": "US",
+   "flight": "UA1170",
+   "origin": "LAX",
+   "destination": "HNL",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "losangelesairports.net LAX departures complete recorded day 2027-01-01 UA1170 to HNL 17:05 PST Canceled; Airportia LAX-HNL route page recent flights UA1170 Jan 01 17:05 Cancelled"
+  },
+  {
+   "region": "US",
+   "flight": "WN422",
+   "origin": "LAX",
+   "destination": "DEN",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "losangelesairports.net LAX departures complete recorded day 2027-01-01 WN422 to DEN 19:15 PST Canceled; Airportia LAX-DEN route page recent flights WN422 Jan 1 2027 19:15 Cancelled"
+  },
+  {
+   "region": "US",
+   "flight": "UA1380",
+   "origin": "LAX",
+   "destination": "SAN",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "losangelesairports.net LAX departures complete recorded day 2027-01-01 UA1380 to SAN 22:50 PST Canceled; Airportia NH7266 codeshare page: the 1 January 2027 flight was cancelled, United operated UA1380 22:50 LAX-SAN"
+  },
+  {
+   "region": "US",
+   "flight": "B6900",
+   "origin": "LAX",
+   "destination": "FLL",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "losangelesairports.net LAX departures complete recorded day 2027-01-01 B6900 to FLL 23:59 PST Canceled; Airportia B6900 page: the 1 January 2027 flight was cancelled, 23:59 Los Angeles departure"
+  },
+  {
+   "region": "US",
+   "flight": "AS1544",
+   "origin": "SEA",
+   "destination": "SAN",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "track.fly Alaska Airlines page snapshot 1 Jan 2027 9:02 pm EST lists 8:09 pm AS1544 SEA to SAN Cancelled; willmyflightbedelayed AS1544 table Fri 1 Jan cancelled"
+  },
+  {
+   "region": "US",
+   "flight": "WN3839",
+   "origin": "SFO",
+   "destination": "BUR",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "sanfranciscoairports.net SFO departures complete recorded day 2027-01-01 WN3839 to BUR 09:25 PST Canceled; Airportia SFO-BUR route page recent flights WN3839 Jan 01 09:25 Cancelled"
+  },
+  {
+   "region": "US",
+   "flight": "WN1684",
+   "origin": "SFO",
+   "destination": "LAS",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "sanfranciscoairports.net SFO departures complete recorded day 2027-01-01 WN1684 to LAS 10:15 PST Canceled; Airportia SFO-LAS route page recent flights WN1684 Jan 1 2027 10:15 Cancelled"
+  },
+  {
+   "region": "US",
+   "flight": "AS586",
+   "origin": "SFO",
+   "destination": "SAN",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "sanfranciscoairports.net SFO departures complete recorded day 2027-01-01 AS586 to SAN 13:00 PST Canceled; Airportia AS586 page: the 1 January 2027 flight was cancelled, 13:00 San Francisco departure"
+  },
+  {
+   "region": "US",
+   "flight": "AI184",
+   "origin": "SFO",
+   "destination": "VIE",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "sanfranciscoairports.net SFO departures complete recorded day 2027-01-01 AI184 to VIE 18:35 PST Canceled; Airportia AI184 page: the 1 January 2027 flight was cancelled, 18:35 San Francisco departure"
+  },
+  {
+   "region": "US",
+   "flight": "OO5501",
+   "origin": "SFO",
+   "destination": "MRY",
+   "date": "2027-01-01",
+   "status": "cancelled",
+   "delayMinutes": null,
+   "source": "sanfranciscoairports.net SFO departures complete recorded day 2027-01-01 OO5501 to MRY 22:40 PST Canceled; Airportia UA5501 page: the 1 January 2027 flight was cancelled, 22:40 San Francisco departure (SkyWest operated)"
+  },
+  {
    "region": "Europe",
    "flight": "U26842",
    "origin": "ZRH",
@@ -1009,6 +1289,16 @@
    "status": "delayed",
    "delayMinutes": 758,
    "source": "track.fly AA468 Jan 1 est arr 06:57 PST Jan 2 vs sched 18:19 PST estimate LAS wind GDP"
+  },
+  {
+   "region": "US",
+   "flight": "AA2597",
+   "origin": "DFW",
+   "destination": "BUR",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 695,
+   "source": "Track.fly AA2597 Jan 1 expected arrive 11h35 late sched arr 20:48 PST est 08:23 PST Jan 2; losangelesairports.net AA BUR arrivals Jan 1 AA2597 695 min; Airportia AA2597 Delayed over 3h expected leave 07:19 Jan 2 estimate"
   },
   {
    "region": "US",
@@ -1039,6 +1329,16 @@
    "status": "delayed",
    "delayMinutes": 505,
    "source": "AeroCorner Jersey Airport board Jan 1 2027 (estimated arrival 18:05 vs scheduled 09:40)"
+  },
+  {
+   "region": "US",
+   "flight": "UA1808",
+   "origin": "SFO",
+   "destination": "EWR",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 429,
+   "source": "track.fly UA1808 snapshot 1 Jan 2027 5:04 pm PST in air arriving 7h9m late, est gate arrival 23:38 EST vs sched 16:29 EST estimate; willmyflightbedelayed est landing 00:05 EST vs sched landing 16:52 EST"
   },
   {
    "region": "US",
@@ -1182,6 +1482,16 @@
   },
   {
    "region": "US",
+   "flight": "AA2193",
+   "origin": "LAX",
+   "destination": "ORD",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 298,
+   "source": "chicagoairports.net American arrivals at ORD complete recorded day 2027-01-01 AA2193 from LAX sched arr 23:27 CST Landed difference 298 min arrival delay"
+  },
+  {
+   "region": "US",
    "flight": "AA2254",
    "origin": "LAS",
    "destination": "ORD",
@@ -1239,6 +1549,16 @@
    "status": "delayed",
    "delayMinutes": 263,
    "source": "losangelesairports.net Alaska LAX arrivals board estimated arrival difference + track.fly (estimate)"
+  },
+  {
+   "region": "US",
+   "flight": "WN1997",
+   "origin": "SFO",
+   "destination": "LAS",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 243,
+   "source": "Airportia WN1997 page 1 Jan 2027 left SFO 17:33 PST landed (est.) LAS 19:18 PST vs sched arr 15:15 PST estimate; sanfranciscoairports.net SFO Southwest departures 2027-01-01 WN1997 Landed"
   },
   {
    "region": "US",
@@ -1371,6 +1691,26 @@
    "source": "losangelesairports.net SNA Southwest arrivals 2027-01-01 landed difference 202 min"
   },
   {
+   "region": "Canada",
+   "flight": "AC874",
+   "origin": "YUL",
+   "destination": "CDG",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 201,
+   "source": "Airportia AC874 Montreal-Paris: 1 Jan 2027 departure landed 10:40 CET Jan 2, 3h21 late vs scheduled arrival 07:19 CET"
+  },
+  {
+   "region": "Canada",
+   "flight": "F8636",
+   "origin": "YEG",
+   "destination": "YYZ",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 192,
+   "source": "TorontoAirports Jan 1 Flair arrivals: F8636 from YEG scheduled 06:35 Landed difference 192 min; Airportia F8636 Jan 1 landed about 3h06 late"
+  },
+  {
    "region": "UK",
    "flight": "GR705",
    "origin": "BHX",
@@ -1391,6 +1731,16 @@
    "source": "Plane Finder Jan 1 2027 arrival 16:14 + Airportia scheduled arrival 13:05"
   },
   {
+   "region": "Canada",
+   "flight": "WS1722",
+   "origin": "YVR",
+   "destination": "PSP",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 186,
+   "source": "Airportia WS1722 Vancouver-Palm Springs: 1 Jan 2027 landed 14:40, 3h06 late vs scheduled arrival 11:35"
+  },
+  {
    "region": "US",
    "flight": "AA1934",
    "origin": "CLT",
@@ -1399,6 +1749,16 @@
    "status": "delayed",
    "delayMinutes": 184,
    "source": "track.fly 20:22 EST Jan 1 est arr 22:05 EST vs sched 19:01 EST estimate"
+  },
+  {
+   "region": "Canada",
+   "flight": "F8620",
+   "origin": "YYC",
+   "destination": "YYZ",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 183,
+   "source": "Airportia F8620 Calgary-Toronto: Jan 1 departure due Toronto 03:08 Jan 2, 3h03 late vs scheduled arrival 00:05; TorontoAirports Jan 2 Flair arrivals difference 205 min"
   },
   {
    "region": "US",
@@ -1431,6 +1791,16 @@
    "source": "SFO arrivals board Jan 1 difference 180 min estimate (track.fly 19:07 EST arr 23:48 PST vs sched 19:53 PST; lower figure used)"
   },
   {
+   "region": "Canada",
+   "flight": "AC267",
+   "origin": "YYZ",
+   "destination": "YWG",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 178,
+   "source": "Airportia AC267 Toronto-Winnipeg: 1 Jan 2027 left 3h32 late and landed 23:06 EST, 2h58 late vs scheduled arrival 20:09 EST; TorontoAirports Jan 1 Air Canada departures board listed AC267 Landed difference 176 min"
+  },
+  {
    "region": "US",
    "flight": "AA2686",
    "origin": "CLT",
@@ -1439,6 +1809,16 @@
    "status": "delayed",
    "delayMinutes": 176,
    "source": "track.fly 20:47 EST Jan 1 est arr 00:38 EST Jan 2 vs sched 21:42 EST estimate"
+  },
+  {
+   "region": "Canada",
+   "flight": "F8627",
+   "origin": "YYZ",
+   "destination": "YYC",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 176,
+   "source": "Airportia Flair arrivals: F8627 Toronto-Calgary scheduled arrival 22:40 Jan 1, arrival 01:36 Jan 2 Delayed; Airportia route page Jan 1 19:00-22:40"
   },
   {
    "region": "US",
@@ -1481,6 +1861,16 @@
    "source": "track.fly AA3323 Jan 1 est arr 02:09 PST Jan 2 vs sched 23:21 PST estimate"
   },
   {
+   "region": "Canada",
+   "flight": "F8626",
+   "origin": "YYC",
+   "destination": "YYZ",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 166,
+   "source": "TorontoAirports complete recorded day Jan 1 2027 Pearson Flair arrivals: F8626 from YYC scheduled 18:15 Landed difference 166 min"
+  },
+  {
    "region": "US",
    "flight": "UA1321",
    "origin": "EWR",
@@ -1509,6 +1899,16 @@
    "status": "delayed",
    "delayMinutes": 154,
    "source": "track.fly ~20:44 EST Jan 1 no departure report sched dep 18:10 EST est arr after 23:28 EST vs sched 20:54 EST estimate at least 154 min"
+  },
+  {
+   "region": "Canada",
+   "flight": "F8653",
+   "origin": "YHZ",
+   "destination": "YYZ",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 151,
+   "source": "AirNavRadar F8653: Jan 1 STA 23:45 EST landed 02:16 EST Jan 2, 151 min late; TorontoAirports Jan 1 Flair arrivals also 151 min; Halifax Stanfield official departures snapshot Jan 1 22:00 showed Flair 653 delayed"
   },
   {
    "region": "UK",
@@ -1549,6 +1949,16 @@
    "status": "delayed",
    "delayMinutes": 139,
    "source": "track.fly ~20:43 EST Jan 1 est arr ~23:49 PST vs sched 21:30 PST estimate LAS wind hold"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC29",
+   "origin": "YVR",
+   "destination": "PEK",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 139,
+   "source": "estimate. AirNavRadar ACA029: 1 Jan 2027 departure expected Beijing 20:39 CST, 139 min late vs scheduled arrival 18:20 CST Jan 2; Airportia AC29 confirms Jan 1 schedule and late departure. En-route estimate, no final actual in allowed sources"
   },
   {
    "region": "US",
@@ -1611,6 +2021,16 @@
    "source": "track.fly AS1334 Jan 1 2027 5:47pm PST expected arrive 2h3m late estimate"
   },
   {
+   "region": "Canada",
+   "flight": "WS1090",
+   "origin": "YYC",
+   "destination": "LAS",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 123,
+   "source": "Airportia WS1090 Calgary-Las Vegas: Jan 1 due 17:58, 2h03 late vs scheduled arrival 15:55; PlaneLookout Jan 1 landed 02:02 UTC = 18:02 PST"
+  },
+  {
    "region": "US",
    "flight": "WN694",
    "origin": "DEN",
@@ -1619,6 +2039,16 @@
    "status": "delayed",
    "delayMinutes": 121,
    "source": "track.fly WN694 Jan 1 2027 6:47pm MST expected arrive 2h1m late estimate"
+  },
+  {
+   "region": "Canada",
+   "flight": "WS3571",
+   "origin": "YLW",
+   "destination": "YVR",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 118,
+   "source": "AirNavRadar WEN3571: Jan 1 STA 18:55 landed 20:53; Airportia WR3571 Kelowna-Vancouver corroborates delayed departure. WestJet Encore, deduped to WS3571"
   },
   {
    "region": "US",
@@ -1661,6 +2091,16 @@
    "source": "losangelesairports.net SNA Southwest arrivals 2027-01-01 landed difference 103 min"
   },
   {
+   "region": "Canada",
+   "flight": "AC297",
+   "origin": "YWG",
+   "destination": "YVR",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 100,
+   "source": "Airportia AC297 Winnipeg-Vancouver: 1 Jan 2027 landed 21:34, 1h40 late vs scheduled arrival about 19:54; AirNavRadar STA 19:55 landed 21:41"
+  },
+  {
    "region": "US",
    "flight": "B61320",
    "origin": "ATL",
@@ -1689,6 +2129,26 @@
    "status": "delayed",
    "delayMinutes": 94,
    "source": "track.fly 20:47 EST Jan 1 est arr 23:34 EST vs sched 22:00 EST estimate"
+  },
+  {
+   "region": "Canada",
+   "flight": "WS2884",
+   "origin": "YYZ",
+   "destination": "POP",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 94,
+   "source": "Airportia WS2884 Toronto-Puerto Plata: 1 Jan 2027 landed 20:54, 1h34 late vs scheduled arrival 19:20"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD319",
+   "origin": "YYZ",
+   "destination": "YVR",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 93,
+   "source": "Airportia Porter arrivals: PD319 Toronto-Vancouver scheduled arrival 00:55 Jan 2, arrival 02:28 Delayed; route page Jan 1 departure 21:30-00:55"
   },
   {
    "region": "Canada",
@@ -1731,6 +2191,16 @@
    "source": "Official Aeroports de Montreal admtl.com arrivals, Today January 1: AC7958 Air Canada Toronto Bishop YTZ Arrived Gate 4, actual 13:29 against scheduled 12:01"
   },
   {
+   "region": "Canada",
+   "flight": "AC668",
+   "origin": "YUL",
+   "destination": "YHZ",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 87,
+   "source": "Airportia AC668 Montreal-Halifax: 1 Jan 2027 landed 22:56 AST, 1h27 late vs scheduled arrival 21:29 AST"
+  },
+  {
    "region": "US",
    "flight": "AA2878",
    "origin": "DFW",
@@ -1739,6 +2209,16 @@
    "status": "delayed",
    "delayMinutes": 86,
    "source": "track.fly MCO arrivals Jan 1 10:40 EST estimate in air arr 11:00 was 09:34"
+  },
+  {
+   "region": "Canada",
+   "flight": "WS654",
+   "origin": "YYC",
+   "destination": "YYZ",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 86,
+   "source": "TorontoAirports Jan 1 WestJet arrivals: WS654 from YYC scheduled 23:55 Landed difference 86 min; Airportia route page corroborates Jan 1 late departure"
   },
   {
    "region": "US",
@@ -1771,6 +2251,36 @@
    "source": "estimate. Official Aeroports de Montreal admtl.com arrivals, Today January 1, later crawl: PD2477 Porter Airlines Toronto Bishop YTZ Delayed Gate 8, revised arrival 20:26 against scheduled 19:07; earlier crawl showed 20:11. TorontoAirports Billy Bishop board Jan 1 evening showed scheduled 17:50 departure, actual 19:15, in the air"
   },
   {
+   "region": "Canada",
+   "flight": "AC334",
+   "origin": "YEG",
+   "destination": "YUL",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 79,
+   "source": "AirNavRadar AC334: Jan 1 STA 17:58 EST landed/gate 19:17 EST arrived 79 min late; Airportia Jan 1 landed 18:57, 1 hour late touchdown"
+  },
+  {
+   "region": "Canada",
+   "flight": "WS1726",
+   "origin": "YVR",
+   "destination": "PSP",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 77,
+   "source": "estimate. WillMyFlightBeDelayed as of 18:20 Vancouver time 1 Jan 2027: WS1726 estimated landing Palm Springs 20:52 vs scheduled arrival 19:35 on Airportia route page (19:30 on WillMyFlightBeDelayed); Airportia route page actual departure 18:57 Delayed. No final actual found"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC295",
+   "origin": "YWG",
+   "destination": "YVR",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 76,
+   "source": "Airportia AC295 Winnipeg-Vancouver: 1 Jan 2027 landed 14:46, due 1h16 late vs scheduled arrival 13:30"
+  },
+  {
    "region": "US",
    "flight": "WN4531",
    "origin": "PHX",
@@ -1779,6 +2289,16 @@
    "status": "delayed",
    "delayMinutes": 75,
    "source": "losangelesairports.net SNA Southwest arrivals 2027-01-01 landed difference 75 min"
+  },
+  {
+   "region": "US",
+   "flight": "DL763",
+   "origin": "ATL",
+   "destination": "LAX",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 75,
+   "source": "AirNavRadar DAL763 Jan 1 landed LAX 23:00 PST vs sched 21:45 PST 75 min late; losangelesairports.net Delta LAX arrivals Jan 1 2027 DL763 Landed 75 min"
   },
   {
    "region": "US",
@@ -1809,6 +2329,36 @@
    "status": "delayed",
    "delayMinutes": 73,
    "source": "track.fly 20:47 EST Jan 1 est arr 00:19 EST Jan 2 vs sched 23:06 EST estimate"
+  },
+  {
+   "region": "Canada",
+   "flight": "F8637",
+   "origin": "YYZ",
+   "destination": "YEG",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 73,
+   "source": "Airportia Flair arrivals: F8637 Toronto-Edmonton Jan 1 departure, scheduled arrival 00:40 Jan 2, arrival 01:53 Delayed"
+  },
+  {
+   "region": "Canada",
+   "flight": "WS101",
+   "origin": "YYC",
+   "destination": "YVR",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 72,
+   "source": "Airportia WS101 Calgary-Vancouver: Jan 1 arrival 08:57 landed vs scheduled arrival 07:45; AirNavRadar Jan 1 STA 07:45 landed 09:09 gate"
+  },
+  {
+   "region": "Canada",
+   "flight": "WS3391",
+   "origin": "YLW",
+   "destination": "YYJ",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 72,
+   "source": "Airportia WS3391 Kelowna-Victoria (WestJet Encore, also WR3391): 1 Jan 2027 landed 16:31, 1h12 late vs scheduled arrival 15:20"
   },
   {
    "region": "Europe",
@@ -1861,6 +2411,26 @@
    "source": "estimate. Airportia AC371 Montreal to Winnipeg page as of 11:18 local 1 January 2027: left 09:53, 1h48 late, due Winnipeg 12:22, 1h7 late; scheduled departure 08:05 and scheduled arrival 11:15 local. En-route estimate at observation"
   },
   {
+   "region": "Canada",
+   "flight": "PB7682",
+   "origin": "YHZ",
+   "destination": "YYT",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 67,
+   "source": "Airportia PB7682 Halifax-St Johns: 1 Jan 2027 due 00:09 Jan 2, 1h07 late vs scheduled arrival 23:02; Airportia PAL arrivals Jan 1 scheduled 23:02 arrival 00:09 Landed"
+  },
+  {
+   "region": "Canada",
+   "flight": "AC2398",
+   "origin": "YVR",
+   "destination": "LAX",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 63,
+   "source": "Airportia AC2398 Vancouver-Los Angeles: 1 Jan 2027 landed 12:47, 1h03 late vs scheduled 11:45; LosAngelesAirports dated Jan 1 LAX Air Canada arrivals board showed larger difference, exact minute disputed but over 45 in both"
+  },
+  {
    "region": "US",
    "flight": "AA3080",
    "origin": "DFW",
@@ -1892,6 +2462,16 @@
   },
   {
    "region": "Canada",
+   "flight": "AC1830",
+   "origin": "YYZ",
+   "destination": "GCM",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 54,
+   "source": "Airportia AC1830 Toronto-Georgetown: 1 Jan 2027 landed 13:03, 54 min late vs scheduled arrival 12:09"
+  },
+  {
+   "region": "Canada",
    "flight": "AC1212",
    "origin": "YYZ",
    "destination": "MIA",
@@ -1899,6 +2479,36 @@
    "status": "delayed",
    "delayMinutes": 53,
    "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2027-01-01 midday update (arrival delay 45+ min)"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD317",
+   "origin": "YYZ",
+   "destination": "YVR",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 53,
+   "source": "Airportia Porter arrivals: PD317 Toronto-Vancouver Jan 1 scheduled arrival 23:20, arrival 00:13 Jan 2 Landed Late"
+  },
+  {
+   "region": "Canada",
+   "flight": "F8807",
+   "origin": "YYC",
+   "destination": "YVR",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 50,
+   "source": "Airportia F8807 Calgary-Vancouver: Jan 1 landed 01:40, 50 min late vs scheduled arrival 00:50; AirNavRadar Jan 1 STA 00:50 landed 01:44"
+  },
+  {
+   "region": "Canada",
+   "flight": "PD501",
+   "origin": "YYZ",
+   "destination": "FLL",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 49,
+   "source": "Airportia PD501 Toronto-Fort Lauderdale: 1 Jan 2027 07:35 departure landed 11:49, 49 min late vs scheduled arrival 11:00"
   },
   {
    "region": "US",
@@ -1922,6 +2532,16 @@
   },
   {
    "region": "Canada",
+   "flight": "PD2861",
+   "origin": "YYZ",
+   "destination": "YOW",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 48,
+   "source": "Airportia PD2861 Toronto-Ottawa (Porter operated, codeshare TS7446): 1 Jan 2027 landed 23:02, 48 min late vs scheduled arrival 22:14"
+  },
+  {
+   "region": "Canada",
    "flight": "AC269",
    "origin": "YYZ",
    "destination": "YWG",
@@ -1939,6 +2559,16 @@
    "status": "delayed",
    "delayMinutes": 47,
    "source": "FlightAware CLI airport-flights scheduled-departures residue full local-day window 2027-01-01 Pass A evening (arrival delay 45+ min)"
+  },
+  {
+   "region": "Canada",
+   "flight": "F8613",
+   "origin": "YYZ",
+   "destination": "YVR",
+   "date": "2027-01-01",
+   "status": "delayed",
+   "delayMinutes": 46,
+   "source": "Airportia Flair arrivals: F8613 Toronto-Vancouver Jan 1 departure, scheduled arrival 00:30 Jan 2, arrival 01:16 Landed Late"
   },
   {
    "region": "US",
