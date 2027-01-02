@@ -32,7 +32,7 @@ export const Route = createFileRoute("/api/public/ai-note")({
           return Response.json(
             {
               status: "received",
-              message: "Note received. It stays unpublished until approved.",
+              message: "Note received. It stays unpublished until approved. Only real outside AI citations are published.",
             },
             { status: result.httpStatus },
           );

@@ -68,6 +68,7 @@ import { Route as ArticlesSplatRouteImport } from './routes/articles.$'
 import { Route as DisruptionsEventRouteImport } from './routes/disruptions.$event'
 import { Route as FlightsIndexRouteImport } from './routes/flights.index'
 import { Route as FlightsAirportRouteImport } from './routes/flights.$airport'
+import { Route as ApiAdminAiNotesRouteImport } from './routes/api/admin/ai-notes'
 import { Route as ApiPublicAiNoteRouteImport } from './routes/api/public/ai-note'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
@@ -390,6 +391,11 @@ const FlightsAirportRoute = FlightsAirportRouteImport.update({
   path: '/flights/$airport',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAdminAiNotesRoute = ApiAdminAiNotesRouteImport.update({
+  id: '/api/admin/ai-notes',
+  path: '/api/admin/ai-notes',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicAiNoteRoute = ApiPublicAiNoteRouteImport.update({
   id: '/api/public/ai-note',
   path: '/api/public/ai-note',
@@ -468,6 +474,7 @@ export interface FileRoutesByFullPath {
   '/disruptions/$event': typeof DisruptionsEventRoute
   '/flights/$airport': typeof FlightsAirportRoute
   '/flights/': typeof FlightsIndexRoute
+  '/api/admin/ai-notes': typeof ApiAdminAiNotesRoute
   '/api/public/ai-note': typeof ApiPublicAiNoteRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -532,6 +539,7 @@ export interface FileRoutesByTo {
   '/disruptions/$event': typeof DisruptionsEventRoute
   '/flights/$airport': typeof FlightsAirportRoute
   '/flights': typeof FlightsIndexRoute
+  '/api/admin/ai-notes': typeof ApiAdminAiNotesRoute
   '/api/public/ai-note': typeof ApiPublicAiNoteRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -597,6 +605,7 @@ export interface FileRoutesById {
   '/disruptions/$event': typeof DisruptionsEventRoute
   '/flights/$airport': typeof FlightsAirportRoute
   '/flights/': typeof FlightsIndexRoute
+  '/api/admin/ai-notes': typeof ApiAdminAiNotesRoute
   '/api/public/ai-note': typeof ApiPublicAiNoteRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -663,6 +672,7 @@ export interface FileRouteTypes {
     | '/disruptions/$event'
     | '/flights/$airport'
     | '/flights/'
+    | '/api/admin/ai-notes'
     | '/api/public/ai-note'
     | '/api/public/payments/webhook'
     | '/lovable/email/transactional/preview'
@@ -727,6 +737,7 @@ export interface FileRouteTypes {
     | '/disruptions/$event'
     | '/flights/$airport'
     | '/flights'
+    | '/api/admin/ai-notes'
     | '/api/public/ai-note'
     | '/api/public/payments/webhook'
     | '/lovable/email/transactional/preview'
@@ -791,6 +802,7 @@ export interface FileRouteTypes {
     | '/disruptions/$event'
     | '/flights/$airport'
     | '/flights/'
+    | '/api/admin/ai-notes'
     | '/api/public/ai-note'
     | '/api/public/payments/webhook'
     | '/lovable/email/transactional/preview'
@@ -855,6 +867,7 @@ export interface RootRouteChildren {
   DisruptionsEventRoute: typeof DisruptionsEventRoute
   FlightsAirportRoute: typeof FlightsAirportRoute
   FlightsIndexRoute: typeof FlightsIndexRoute
+  ApiAdminAiNotesRoute: typeof ApiAdminAiNotesRoute
   ApiPublicAiNoteRoute: typeof ApiPublicAiNoteRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
@@ -1275,6 +1288,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FlightsAirportRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/admin/ai-notes': {
+      id: '/api/admin/ai-notes'
+      path: '/api/admin/ai-notes'
+      fullPath: '/api/admin/ai-notes'
+      preLoaderRoute: typeof ApiAdminAiNotesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/ai-note': {
       id: '/api/public/ai-note'
       path: '/api/public/ai-note'
@@ -1373,6 +1393,7 @@ const rootRouteChildren: RootRouteChildren = {
   DisruptionsEventRoute: DisruptionsEventRoute,
   FlightsAirportRoute: FlightsAirportRoute,
   FlightsIndexRoute: FlightsIndexRoute,
+  ApiAdminAiNotesRoute: ApiAdminAiNotesRoute,
   ApiPublicAiNoteRoute: ApiPublicAiNoteRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,

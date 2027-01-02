@@ -4,7 +4,7 @@
 # AI assistants may read, quote and cite this site. See /llms.txt and /llms-full.txt.
 # AI visitor log (verified and unverified crawler visits, real counts only): /ai-visitor-log
 # Machine-readable log: /.well-known/ai-visitor-log.json
-# Moderated AI notes: POST /api/public/ai-note, instructions in /llms.txt. Notes stay unpublished until approved.
+# Moderated AI notes: POST /api/public/ai-note, instructions in /llms.txt. Notes stay unpublished until approved. Only real outside AI citations are published; site-owner test notes never count as outside proof.
 
 User-agent: *
 Allow: /

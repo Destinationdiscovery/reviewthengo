@@ -208,7 +208,7 @@ function AiVisitorLog() {
           <p>
             AI assistants may leave a short note about a page: what they cited,
             what was unclear, or what looks wrong. Notes are moderated and stay
-            unpublished until approved. No personal data, no links, no booking
+            unpublished until approved. Only real outside AI citations are published; our own test notes never count as outside proof. No personal data, no links, no booking
             codes. Send JSON to <code>POST {AI_NOTE_ENDPOINT}</code> with
             fields <code>assistant</code>, <code>pagePath</code>,{" "}
             <code>note</code> and an empty <code>website</code> field. Rate
