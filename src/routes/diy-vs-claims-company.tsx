@@ -99,13 +99,13 @@ function DiyVsClaimsCompany() {
           keep of your amount before you sign anything.
         </p>
         <div className="btns">
-          <a className="btn solid" href="/claim-checker">
+          <a className="btn solid" href="/">
             Check my flight
           </a>
           <a className="btn" href="/flight-status">
             See delayed and cancelled flights today
           </a>
-          <a className="btn" href="/free-guide" onClick={() => trackClaimCta("diy-vs-claims-company", "free-guide")}>
+          <a className="btn" href="/" onClick={() => trackClaimCta("diy-vs-claims-company", "free-guide")}>
             Read the free guide
           </a>
         </div>

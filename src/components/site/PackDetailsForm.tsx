@@ -499,7 +499,7 @@ export default function PackDetailsForm({
               was cancelled or significantly changed and you chose not to
               travel, choose &ldquo;Cancelled&rdquo; above. Otherwise read the{" "}
               <a
-                href="/free-guide#us"
+                href="/"
                 onClick={() => trackClaimCta("claim-pack-form", "free-guide")}
               >
                 USA section of the free guide
@@ -545,12 +545,12 @@ export default function PackDetailsForm({
                 </li>
               </ul>
               <p>
-                Still unsure? Run the <a href="/claim-checker">free checker</a>:
+                Still unsure? Run the <a href="/">free checker</a>:
                 it shows what may apply under each answer, so you can see
                 whether the pack is worth it before paying. Or read your country
                 section in the{" "}
                 <a
-                  href="/free-guide"
+                  href="/"
                   onClick={() => trackClaimCta("claim-pack-form", "free-guide")}
                 >
                   free guide

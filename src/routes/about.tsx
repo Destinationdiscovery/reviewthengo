@@ -47,8 +47,8 @@ function About() {
             That is the first question, because it names the rule. Europe,
             the UK, Canada and the USA each set different amounts, deadlines
             and filing routes, and the USA has no fixed delay payment. The{" "}
-            <a href="/claim-checker">free checker</a> asks only the questions
-            for your rule, and the <a href="/free-guide">free guide</a> shows
+            <a href="/">free checker</a> asks only the questions
+            for your rule, and the <a href="/">free guide</a> shows
             where to file by country so you can claim it yourself and keep
             everything the airline pays. No payout is promised. The airline
             decides every claim.

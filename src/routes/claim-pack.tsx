@@ -63,7 +63,7 @@ function ClaimPackPage() {
               >
                 Build my Denial Pack: $29 per booking
               </a>
-              <a className="btn" href="/claim-checker">
+              <a className="btn" href="/">
                 Check my flight free first
               </a>
             </div>
@@ -111,7 +111,7 @@ function ClaimPackPage() {
               <p>
                 <a
                   className="btn"
-                  href="/free-guide"
+                  href="/"
                   onClick={() => trackClaimCta("claim-pack-page", "free-guide")}
                 >
                   Read the free guide
@@ -248,7 +248,7 @@ function ClaimPackPage() {
             <p>
               No. There is no fixed payment for a USA delay alone. Read the{" "}
               <a
-                href="/free-guide#us"
+                href="/"
                 onClick={() => trackClaimCta("claim-pack-page", "free-guide")}
               >
                 USA section of the free guide
@@ -299,7 +299,7 @@ function ClaimPackPage() {
             >
               Build my Denial Pack: $29 per booking
             </a>
-            <a className="btn" href="/claim-checker">
+            <a className="btn" href="/">
               Check my flight free first
             </a>
           </div>

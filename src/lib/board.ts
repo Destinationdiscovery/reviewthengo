@@ -294,5 +294,5 @@ export function checkerHrefForFlight(f: Flight): string {
     );
   }
   // Land on Step 2: Step 1 is already answered by the board row.
-  return `/claim-checker?${params.toString()}#checker-step-2`;
+  return airlinePageHrefForFlight(f.flight) ?? "/";
 }

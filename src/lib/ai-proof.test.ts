@@ -29,7 +29,7 @@ describe("ai proof layer: crawler classification", () => {
   });
 
   it("logs content pages only, never the log itself or assets", () => {
-    expect(isLoggablePath("/claim-checker")).toBe(true);
+    expect(isLoggablePath("/air-canada-compensation")).toBe(true);
     expect(isLoggablePath("/westjet-claim-denied")).toBe(true);
     expect(isLoggablePath("/llms.txt")).toBe(true);
     expect(isLoggablePath("/flights/toronto-pearson-yyz")).toBe(true);

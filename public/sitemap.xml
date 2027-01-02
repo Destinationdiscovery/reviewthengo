@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.reviewthengo.com/</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://www.reviewthengo.com/flight-status</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://www.reviewthengo.com/flights</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://www.reviewthengo.com/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://www.reviewthengo.com/flights/paris-charles-de-gaulle-cdg</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://www.reviewthengo.com/flights/amsterdam-schiphol-ams</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://www.reviewthengo.com/flights/adolfo-suarez-madrid-barajas-mad</loc><lastmod>2027-01-01</lastmod></url>
@@ -57,11 +55,11 @@
   <url><loc>https://www.reviewthengo.com/flights/san-francisco-sfo</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://www.reviewthengo.com/flights/newark-liberty-ewr</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://www.reviewthengo.com/flights/george-bush-intercontinental-iah</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://www.reviewthengo.com/claim-checker</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://www.reviewthengo.com/flight-status</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://www.reviewthengo.com/flights</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://www.reviewthengo.com/my-flight-was-cancelled</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://www.reviewthengo.com/do-i-get-money-back-delayed-flight</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://www.reviewthengo.com/disruption-watch</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://www.reviewthengo.com/free-guide</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://www.reviewthengo.com/refund-vs-compensation</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://www.reviewthengo.com/diy-vs-claims-company</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://www.reviewthengo.com/claim-pack</loc><lastmod>2026-12-31</lastmod></url>
@@ -71,16 +69,16 @@
   <url><loc>https://www.reviewthengo.com/canada-flight-delay-compensation</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://www.reviewthengo.com/air-canada-compensation</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://www.reviewthengo.com/westjet-flight-compensation</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://www.reviewthengo.com/porter-flight-compensation</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://www.reviewthengo.com/ryanair-flight-compensation</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://www.reviewthengo.com/easyjet-flight-compensation</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://www.reviewthengo.com/british-airways-flight-compensation</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://www.reviewthengo.com/lufthansa-flight-compensation</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://www.reviewthengo.com/air-france-flight-compensation</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://www.reviewthengo.com/klm-flight-compensation</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://www.reviewthengo.com/american-airlines-flight-compensation</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://www.reviewthengo.com/delta-flight-compensation</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://www.reviewthengo.com/united-flight-compensation</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://www.reviewthengo.com/porter-flight-compensation</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://www.reviewthengo.com/ryanair-flight-compensation</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://www.reviewthengo.com/easyjet-flight-compensation</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://www.reviewthengo.com/british-airways-flight-compensation</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://www.reviewthengo.com/lufthansa-flight-compensation</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://www.reviewthengo.com/air-france-flight-compensation</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://www.reviewthengo.com/klm-flight-compensation</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://www.reviewthengo.com/american-airlines-flight-compensation</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://www.reviewthengo.com/delta-flight-compensation</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://www.reviewthengo.com/united-flight-compensation</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://www.reviewthengo.com/christmas-flight-disruption</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://www.reviewthengo.com/airline-strike-flight-cancelled</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://www.reviewthengo.com/flight-delayed-3-hours</loc><lastmod>2026-12-22</lastmod></url>
@@ -94,5 +92,6 @@
   <url><loc>https://www.reviewthengo.com/bill-c-31-air-passenger-complaints</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://www.reviewthengo.com/flair-claim-denied</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://www.reviewthengo.com/air-transat-claim-denied</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://www.reviewthengo.com/claim-denied</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://www.reviewthengo.com/ai-visitor-log</loc><lastmod>2027-01-01</lastmod></url>
 </urlset>

@@ -74,7 +74,7 @@ function CancelledFlightNextSteps() {
         <div className="btns">
           <a
             className="btn solid"
-            href="/claim-checker?issue=cancel#checker-step-2"
+            href="/"
           >
             Check a cancelled flight
           </a>
@@ -210,11 +210,11 @@ function CancelledFlightNextSteps() {
         <div className="btns">
           <a
             className="btn solid"
-            href="/claim-checker?issue=cancel#checker-step-2"
+            href="/"
           >
             Check my cancelled flight
           </a>
-          <a className="btn" href="/free-guide" onClick={() => trackClaimCta("cancelled-flight-next-steps", "free-guide")}>
+          <a className="btn" href="/" onClick={() => trackClaimCta("cancelled-flight-next-steps", "free-guide")}>
             Read the free guide
           </a>
         </div>

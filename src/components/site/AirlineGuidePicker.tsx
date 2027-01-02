@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { trackClaimCta } from "@/lib/site";
 
 const GROUPS = [
@@ -34,7 +33,6 @@ const GROUPS = [
 ] as const;
 
 export default function AirlineGuidePicker({ source }: { source: string }) {
-  const [href, setHref] = useState("");
   return (
     <div className="airline-guide-picker">
       <label htmlFor={`airline-guide-${source}`}>
@@ -43,8 +41,8 @@ export default function AirlineGuidePicker({ source }: { source: string }) {
       <div className="btns">
         <select
           id={`airline-guide-${source}`}
-          value={href}
-          onChange={(event) => setHref(event.target.value)}
+          defaultValue=""
+          onChange={(event) => { const href = event.target.value; if (href) { trackClaimCta(source, "free-guide"); window.location.href = href; } }}
           style={{ minHeight: 44, maxWidth: "100%", padding: "0 12px" }}
         >
           <option value="">Choose your airline</option>
@@ -58,13 +56,6 @@ export default function AirlineGuidePicker({ source }: { source: string }) {
             </optgroup>
           ))}
         </select>
-        <a
-          className="btn solid"
-          href={href || "/free-guide"}
-          onClick={() => trackClaimCta(source, "free-guide")}
-        >
-          Show my free claim guide
-        </a>
       </div>
     </div>
   );

@@ -205,13 +205,13 @@ function AirlineStrikeFlightCancelled() {
         </ol>
 
         <div className="btns">
-          <a className="btn solid" href="/claim-checker?issue=cancel">
+          <a className="btn solid" href="/">
             Check a cancelled flight
           </a>
           <a className="btn" href="/flight-status">
             See delayed and cancelled flights today
           </a>
-          <a className="btn" href="/free-guide" onClick={() => trackClaimCta("airline-strike-flight-cancelled", "free-guide")}>
+          <a className="btn" href="/" onClick={() => trackClaimCta("airline-strike-flight-cancelled", "free-guide")}>
             Read the free guide
           </a>
         </div>

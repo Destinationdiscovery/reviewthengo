@@ -23,13 +23,13 @@ const CHECKOUT_ERROR_COPY: Record<string, string> = {
   pack_details_invalid:
     "Fill in the required flight details above first, so your pack can be written for your flight. Nothing was charged.",
   pack_not_eligible:
-    "Based on your answers, the checker does not show this flight as possibly eligible, so we have not started checkout. Nothing was charged. The free guide explains the rule.",
+    "Based on your answers, the checker does not show this flight as possibly eligible, so we have not started checkout. Nothing was charged. Your airline page explains the amounts.",
 };
 
 export const PRICING_TIERS = [
   {
     id: "free-guide",
-    name: "Free guide",
+    name: "Airline guides",
     price: "Free",
     tagline: "Do it yourself, step by step.",
     features: [
@@ -37,7 +37,7 @@ export const PRICING_TIERS = [
       "Amounts and deadlines by country",
       "Evidence to gather and where to file",
     ],
-    cta: "Read the free guide",
+    cta: "Choose your airline",
     href: "/free-guide",
     featured: false,
   },

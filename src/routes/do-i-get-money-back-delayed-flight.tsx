@@ -303,13 +303,13 @@ function MoneyBackDelayedFlight() {
         </p>
 
         <div className="btns">
-          <a className="btn solid" href="/claim-checker">
+          <a className="btn solid" href="/">
             Check my flight
           </a>
           <a className="btn" href="/flight-status">
             See delayed flights today
           </a>
-          <a className="btn" href="/free-guide" onClick={() => trackClaimCta("do-i-get-money-back-delayed-flight", "free-guide")}>
+          <a className="btn" href="/" onClick={() => trackClaimCta("do-i-get-money-back-delayed-flight", "free-guide")}>
             Read the free guide
           </a>
         </div>

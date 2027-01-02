@@ -40,8 +40,8 @@ export default function AirportPage({ airport }: { airport: LaunchAirport }) {
         : airport.region === "USA"
           ? "us"
           : "eu";
-  const checkerHref = `/claim-checker?country=${checkerCountry}#checker-step-2`;
-  const guideHref = `/free-guide#${checkerCountry}`;
+  const checkerHref = "/";
+  const guideHref = "/";
 
   useEffect(() => {
     let live = true;

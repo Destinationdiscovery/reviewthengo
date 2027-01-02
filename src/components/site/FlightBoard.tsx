@@ -88,7 +88,7 @@ export default function FlightBoard({
     fetch(`/data/board/${date}.json`).then((r) => {
       if (!r.ok) throw new Error("none");
       return r.json();
-    }).then(setDay).catch(() => { setDay(null); setError("No board for that date yet. Older flight? Use the compensation checker to see if you may be eligible for compensation."); });
+    }).then(setDay).catch(() => { setDay(null); setError("No board for that date yet. Older flight? Choose your airline on the home page."); });
   }, [date]);
 
   const latestDate = dates[dates.length - 1] ?? LATEST_DAY.date;
@@ -242,7 +242,7 @@ export default function FlightBoard({
       <BoardLegend />
 
       <BoardFlightList flights={flights} />
-      {flights.length === 0 && <p>No flights on the board for that region, airport and status filter in this range. <a href="/claim-checker" onClick={() => trackHomepageCtaIfHome("checker", "board-empty")}>Check your flight free</a> either way.</p>}
+      {flights.length === 0 && <p>No flights on the board for that region, airport and status filter in this range. <a href="/" onClick={() => trackHomepageCtaIfHome("checker", "board-empty")}>Choose your airline</a> either way.</p>}
       {flights.length > 5 && (
         <p className="board-note">Scroll inside the box to see all {flights.length} flights.</p>
       )}

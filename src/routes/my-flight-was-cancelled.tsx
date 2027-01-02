@@ -234,13 +234,13 @@ function MyFlightWasCancelled() {
         </p>
 
         <div className="btns">
-          <a className="btn solid" href="/claim-checker">
+          <a className="btn solid" href="/">
             Check my cancelled flight
           </a>
           <a className="btn" href="/flight-status">
             See cancelled flights today
           </a>
-          <a className="btn" href="/free-guide" onClick={() => trackClaimCta("my-flight-was-cancelled", "free-guide")}>
+          <a className="btn" href="/" onClick={() => trackClaimCta("my-flight-was-cancelled", "free-guide")}>
             Read the free guide
           </a>
         </div>

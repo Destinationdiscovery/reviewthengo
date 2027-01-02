@@ -140,7 +140,7 @@ function TorontoPearsonCompensation() {
           including on any rebooked flight. Delay is measured on arrival, not
           departure. Then check the flight, gather your evidence, and claim in
           writing before your deadline. The{" "}
-          <a href="/free-guide#model-letter">free guide model letter</a> shows
+          <a href="/">free guide model letter</a> shows
           you what to write.
         </p>
         <h2 className="s">
@@ -182,10 +182,10 @@ function TorontoPearsonCompensation() {
           </div>
         ))}
         <div className="btns">
-          <a className="btn solid" href="/claim-checker?country=ca">
+          <a className="btn solid" href="/">
             Check a Pearson flight
           </a>
-          <a className="btn" href="/free-guide#ca" onClick={() => trackClaimCta("toronto-pearson-compensation", "free-guide")}>
+          <a className="btn" href="/" onClick={() => trackClaimCta("toronto-pearson-compensation", "free-guide")}>
             Read the free guide, Canada
           </a>
         </div>

@@ -247,7 +247,7 @@ export function validateAiNote(input: unknown): { ok: true; value: AiNoteInput }
     return { ok: false, error: "Field assistant is required, 2 to 80 characters. Name the AI assistant or crawler." };
   }
   if (!pagePath.startsWith("/") || pagePath.length > 200 || /[\s?#]/.test(pagePath)) {
-    return { ok: false, error: "Field pagePath is required: a site path such as /claim-checker, with no query string." };
+    return { ok: false, error: "Field pagePath is required: a site path such as /air-canada-compensation, with no query string." };
   }
   if (note.length < 10 || note.length > 1000) {
     return { ok: false, error: "Field note is required, 10 to 1000 characters." };

@@ -88,7 +88,7 @@ function VideosPage() {
           <a className="btn solid" href="/flight-status">
             See delayed and cancelled flights today
           </a>
-          <a className="btn" href="/claim-checker">
+          <a className="btn" href="/">
             Check my flight, free
           </a>
         </div>
@@ -119,7 +119,7 @@ function VideosPage() {
         <p>
           This section grows as new explainers are made, one real question at a
           time. Until then, the{" "}
-          <a href="/free-guide">free guide</a> covers the claim steps in full.
+          <a href="/">free guide</a> covers the claim steps in full.
         </p>
 
         <ClaimPackCTA variant="pair" source="videos" />

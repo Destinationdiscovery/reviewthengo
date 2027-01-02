@@ -100,13 +100,13 @@ function RefundVsCompensation() {
           rebooking or voucher can end your refund right.
         </p>
         <div className="btns">
-          <a className="btn solid" href="/claim-checker">
+          <a className="btn solid" href="/">
             Check my flight
           </a>
           <a className="btn" href="/flight-status">
             See delayed and cancelled flights today
           </a>
-          <a className="btn" href="/free-guide" onClick={() => trackClaimCta("refund-vs-compensation", "free-guide")}>
+          <a className="btn" href="/" onClick={() => trackClaimCta("refund-vs-compensation", "free-guide")}>
             Read the free guide
           </a>
         </div>

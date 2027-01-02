@@ -62,7 +62,7 @@ export const Route = createFileRoute("/travel-insurance-not-working")({
   // DORMANT Dec 19 2026: travel insurance removed from site flow until
   // board/checker/Claim Pack proven. Content below kept for re-adding:
   // delete this beforeLoad, restore nav/footer/sitemap links.
-  beforeLoad: () => { throw redirect({ href: "/claim-checker", statusCode: 302 }); },
+  beforeLoad: () => { throw redirect({ href: "/", statusCode: 302 }); },
   head: () =>
     pageHead({
       title: TITLE,
@@ -262,7 +262,7 @@ function TravelInsuranceNotWorking() {
           pass while you chase the other.
         </p>
         <div className="btns">
-          <a className="btn solid" href="/claim-checker">
+          <a className="btn solid" href="/">
             Check my flight, free
           </a>
           <a className="btn" href="/travel-insurance-claim-denied">

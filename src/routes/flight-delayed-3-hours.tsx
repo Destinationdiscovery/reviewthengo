@@ -71,7 +71,7 @@ function FlightDelayed3Hours() {
         <div className="btns">
           <a
             className="btn solid"
-            href="/claim-checker?issue=delay&delay=3to6#checker-step-2"
+            href="/"
           >
             Check a 3 hour delay
           </a>
@@ -205,11 +205,11 @@ function FlightDelayed3Hours() {
         <div className="btns">
           <a
             className="btn solid"
-            href="/claim-checker?issue=delay#checker-step-2"
+            href="/"
           >
             Check my delayed flight
           </a>
-          <a className="btn" href="/free-guide" onClick={() => trackClaimCta("flight-delayed-3-hours", "free-guide")}>
+          <a className="btn" href="/" onClick={() => trackClaimCta("flight-delayed-3-hours", "free-guide")}>
             Read the free guide
           </a>
         </div>

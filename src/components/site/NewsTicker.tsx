@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { SITE_URL, trackHomepageCtaIfHome } from "@/lib/site";
+import { SITE_URL } from "@/lib/site";
 import initialTicker from "../../../public/data/news-ticker.json";
 
 export type NewsTickerItem = {
@@ -102,7 +102,6 @@ export default function NewsTicker({ variant = "card" }: { variant?: "card" | "b
           <> · <a href={related.href}>{related.label}</a></>
         </p>
       </article>
-      {variant === "bar" && <a className="news-ticker-cta" href="#checker" onClick={() => trackHomepageCtaIfHome("checker", "news-ticker")}>Check my flight free</a>}
       {items.length > 1 && (
         <div className="news-ticker-controls" aria-label="Ticker controls">
           <button type="button" aria-label="Previous update" onClick={() => setIndex((index - 1 + items.length) % items.length)}>‹</button>
@@ -124,7 +123,7 @@ export default function NewsTicker({ variant = "card" }: { variant?: "card" | "b
             );
           })}
         </ol>
-        <p>Flight news updated <time dateTime={updatedAt}>{observedLabel(updatedAt)}</time>. <a href="/flight-status">See today's delayed and cancelled flights</a> or <a href="/claim-checker">check a delayed or cancelled flight free</a>.</p>
+        <p>Flight news updated <time dateTime={updatedAt}>{observedLabel(updatedAt)}</time>. <a href="/flight-status">See today's delayed and cancelled flights</a>.</p>
       </details>
     </section>
   );

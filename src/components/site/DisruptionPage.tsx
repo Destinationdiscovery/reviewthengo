@@ -8,7 +8,7 @@ export default function DisruptionPage({ event }: { event: DisruptionEvent }) {
     <h2 className="s">Verified flights</h2>
     <p>{event.verifiedRows} verified delayed or cancelled rows from saved daily files, checked {event.verifiedDate}. Verified floor, not every flight. A missing flight does not mean it did not happen.</p>
     <h2 className="s">What rule may apply</h2><p>{event.ruleNote}</p>
-    <p><a className="btn solid" href="/claim-checker">Check my flight free</a> <a className="btn" href="/claim-deadline-calculator">Check deadline dates</a></p>
+    <p><a className="btn solid" href="/">Choose your airline</a> <a className="btn" href="/claim-deadline-calculator">Check deadline dates</a></p>
     <h2 className="s">Updates</h2>
     <ul>{event.updates.map((u) => <li key={u.date + u.note}><strong>{u.date}:</strong> {u.note}</li>)}</ul>
     <p className="hint">General information only, not legal advice. No payout promised. The airline decides your claim.</p>

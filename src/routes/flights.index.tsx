@@ -63,7 +63,7 @@ function FlightsIndexPage() {
         <p className="board-first-money">
           Delayed 3 hours or more, cancelled, or bumped? Up to EUR 600 in
           Europe, GBP 520 in the UK, CAD 1,000 in Canada, or USD 2,150 in the
-          USA if bumped, per passenger. <a href="/claim-checker">Check free</a>
+          USA if bumped, per passenger. <a href="/">Check free</a>
         </p>
         <p className="hint" aria-label="On this page">
           Airports by region:{" "}
@@ -102,7 +102,7 @@ function FlightsIndexPage() {
           {shownAirports.length === 0 && (
             <p>
               No airport matches “{filter}”. Your flight may still qualify.{" "}
-              <a href="/claim-checker">Check it free</a>.
+              <a href="/">Check it free</a>.
             </p>
           )}
         </div>
@@ -145,7 +145,7 @@ function FlightsIndexPage() {
             Looking for every airport at once, or a past date? Open the{" "}
             <a href="/flight-status">full daily delayed and cancelled board</a>.
             Your flight may still qualify even if it is not on the board.{" "}
-            <a href="/claim-checker">Check it free.</a> Free, about 2 minutes.
+            <a href="/">Check it free.</a> Free, about 2 minutes.
             No email, no account. No payout is promised. The airline decides
             your claim.
           </p>

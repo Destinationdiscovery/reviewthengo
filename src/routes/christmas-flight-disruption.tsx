@@ -70,7 +70,7 @@ function ChristmasFlightDisruption() {
         </p>
         <p><strong>Was your flight delayed or cancelled? Check if you are owed money for free.</strong> A family of 4 can mean EUR 2,400 in Europe, GBP 2,080 in the UK, or CAD 4,000 in Canada when conditions are met. A meal voucher or hotel is care, not compensation. No payout is promised, the airline decides.</p>
         <div className="btns">
-          <a className="btn solid" href="/claim-checker" onClick={() => trackSiteEvent("christmas_cta_click", { destination: "checker", placement: "hero" })}>
+          <a className="btn solid" href="/" onClick={() => trackSiteEvent("christmas_cta_click", { destination: "checker", placement: "hero" })}>
             Check my Christmas flight free
           </a>
           <a className="btn" href="/flight-status" onClick={() => trackSiteEvent("christmas_cta_click", { destination: "flight-status", placement: "hero" })}>
@@ -284,13 +284,13 @@ function ChristmasFlightDisruption() {
         </p>
 
         <div className="btns">
-          <a className="btn solid" href="/claim-checker" onClick={() => trackSiteEvent("christmas_cta_click", { destination: "checker", placement: "bottom" })}>
+          <a className="btn solid" href="/" onClick={() => trackSiteEvent("christmas_cta_click", { destination: "checker", placement: "bottom" })}>
             Check my flight
           </a>
           <a className="btn" href="/flight-status">
             See delayed and cancelled flights today
           </a>
-          <a className="btn" href="/free-guide" onClick={() => trackClaimCta("christmas-flight-disruption", "free-guide")}>
+          <a className="btn" href="/" onClick={() => trackClaimCta("christmas-flight-disruption", "free-guide")}>
             Read the free guide
           </a>
         </div>

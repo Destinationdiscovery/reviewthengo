@@ -352,7 +352,7 @@ export function WorkedExamplesTable() {
                 that may apply.
               </td>
               <td>
-                <a href="/claim-checker?country=eu&issue=delay&date=2026-11-15&delay=4to6&distance=long&size=unsure&notice=unsure&price=&rebook=&passengers=1">
+                <a href="/">
                   Run this check
                 </a>
               </td>
@@ -373,7 +373,7 @@ export function WorkedExamplesTable() {
                 writing.
               </td>
               <td>
-                <a href="/claim-checker?country=ca&issue=cancel&date=2026-11-12&delay=9plus&distance=medium&size=large&notice=under7&price=&rebook=&passengers=1">
+                <a href="/">
                   Run this check
                 </a>
               </td>
@@ -395,7 +395,7 @@ export function WorkedExamplesTable() {
                 delay alone has no fixed USA payment.
               </td>
               <td>
-                <a href="/claim-checker?country=us&issue=bumped&date=2026-11-18&delay=6to9&distance=short&size=unsure&notice=unsure&price=&rebook=&passengers=1">
+                <a href="/">
                   Run this check
                 </a>
               </td>
@@ -417,7 +417,7 @@ export function WorkedExamplesTable() {
                 with the airline well before either date.
               </td>
               <td>
-                <a href="/claim-checker?country=uk&issue=delay&date=2026-11-10&delay=6to9&distance=long&size=unsure&notice=unsure&price=&rebook=&passengers=1">
+                <a href="/">
                   Run this check
                 </a>
               </td>
@@ -438,7 +438,7 @@ export function WorkedExamplesTable() {
                 compensation does not.
               </td>
               <td>
-                <a href="/claim-checker?country=ca&issue=delay&date=2026-11-20&delay=under3&distance=short&size=large&notice=unsure&price=&rebook=&passengers=1">
+                <a href="/">
                   Run this check
                 </a>
               </td>

@@ -27,8 +27,8 @@ import { Route as CanadaFlightDelayCompensationRouteImport } from './routes/cana
 import { Route as CancelledFlightNextStepsRouteImport } from './routes/cancelled-flight-next-steps'
 import { Route as CheckoutSuccessRouteImport } from './routes/checkout-success'
 import { Route as ChristmasFlightDisruptionRouteImport } from './routes/christmas-flight-disruption'
-import { Route as ClaimCheckerRouteImport } from './routes/claim-checker'
 import { Route as ClaimDeadlineCalculatorRouteImport } from './routes/claim-deadline-calculator'
+import { Route as ClaimDeniedRouteImport } from './routes/claim-denied'
 import { Route as ClaimPackRouteImport } from './routes/claim-pack'
 import { Route as ConnectionCheckRouteImport } from './routes/connection-check'
 import { Route as DeltaFlightCompensationRouteImport } from './routes/delta-flight-compensation'
@@ -40,7 +40,6 @@ import { Route as EasyjetFlightCompensationRouteImport } from './routes/easyjet-
 import { Route as FlairClaimDeniedRouteImport } from './routes/flair-claim-denied'
 import { Route as FlightDelayed3HoursRouteImport } from './routes/flight-delayed-3-hours'
 import { Route as FlightStatusRouteImport } from './routes/flight-status'
-import { Route as FreeGuideRouteImport } from './routes/free-guide'
 import { Route as KlmFlightCompensationRouteImport } from './routes/klm-flight-compensation'
 import { Route as LufthansaFlightCompensationRouteImport } from './routes/lufthansa-flight-compensation'
 import { Route as MethodAndNotEligibleRouteImport } from './routes/method-and-not-eligible'
@@ -171,14 +170,14 @@ const ChristmasFlightDisruptionRoute =
     path: '/christmas-flight-disruption',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ClaimCheckerRoute = ClaimCheckerRouteImport.update({
-  id: '/claim-checker',
-  path: '/claim-checker',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ClaimDeadlineCalculatorRoute = ClaimDeadlineCalculatorRouteImport.update({
   id: '/claim-deadline-calculator',
   path: '/claim-deadline-calculator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClaimDeniedRoute = ClaimDeniedRouteImport.update({
+  id: '/claim-denied',
+  path: '/claim-denied',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ClaimPackRoute = ClaimPackRouteImport.update({
@@ -236,11 +235,6 @@ const FlightDelayed3HoursRoute = FlightDelayed3HoursRouteImport.update({
 const FlightStatusRoute = FlightStatusRouteImport.update({
   id: '/flight-status',
   path: '/flight-status',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FreeGuideRoute = FreeGuideRouteImport.update({
-  id: '/free-guide',
-  path: '/free-guide',
   getParentRoute: () => rootRouteImport,
 } as any)
 const KlmFlightCompensationRoute = KlmFlightCompensationRouteImport.update({
@@ -433,8 +427,8 @@ export interface FileRoutesByFullPath {
   '/cancelled-flight-next-steps': typeof CancelledFlightNextStepsRoute
   '/checkout-success': typeof CheckoutSuccessRoute
   '/christmas-flight-disruption': typeof ChristmasFlightDisruptionRoute
-  '/claim-checker': typeof ClaimCheckerRoute
   '/claim-deadline-calculator': typeof ClaimDeadlineCalculatorRoute
+  '/claim-denied': typeof ClaimDeniedRoute
   '/claim-pack': typeof ClaimPackRoute
   '/connection-check': typeof ConnectionCheckRoute
   '/delta-flight-compensation': typeof DeltaFlightCompensationRoute
@@ -446,7 +440,6 @@ export interface FileRoutesByFullPath {
   '/flair-claim-denied': typeof FlairClaimDeniedRoute
   '/flight-delayed-3-hours': typeof FlightDelayed3HoursRoute
   '/flight-status': typeof FlightStatusRoute
-  '/free-guide': typeof FreeGuideRoute
   '/klm-flight-compensation': typeof KlmFlightCompensationRoute
   '/lufthansa-flight-compensation': typeof LufthansaFlightCompensationRoute
   '/method-and-not-eligible': typeof MethodAndNotEligibleRoute
@@ -498,8 +491,8 @@ export interface FileRoutesByTo {
   '/cancelled-flight-next-steps': typeof CancelledFlightNextStepsRoute
   '/checkout-success': typeof CheckoutSuccessRoute
   '/christmas-flight-disruption': typeof ChristmasFlightDisruptionRoute
-  '/claim-checker': typeof ClaimCheckerRoute
   '/claim-deadline-calculator': typeof ClaimDeadlineCalculatorRoute
+  '/claim-denied': typeof ClaimDeniedRoute
   '/claim-pack': typeof ClaimPackRoute
   '/connection-check': typeof ConnectionCheckRoute
   '/delta-flight-compensation': typeof DeltaFlightCompensationRoute
@@ -511,7 +504,6 @@ export interface FileRoutesByTo {
   '/flair-claim-denied': typeof FlairClaimDeniedRoute
   '/flight-delayed-3-hours': typeof FlightDelayed3HoursRoute
   '/flight-status': typeof FlightStatusRoute
-  '/free-guide': typeof FreeGuideRoute
   '/klm-flight-compensation': typeof KlmFlightCompensationRoute
   '/lufthansa-flight-compensation': typeof LufthansaFlightCompensationRoute
   '/method-and-not-eligible': typeof MethodAndNotEligibleRoute
@@ -564,8 +556,8 @@ export interface FileRoutesById {
   '/cancelled-flight-next-steps': typeof CancelledFlightNextStepsRoute
   '/checkout-success': typeof CheckoutSuccessRoute
   '/christmas-flight-disruption': typeof ChristmasFlightDisruptionRoute
-  '/claim-checker': typeof ClaimCheckerRoute
   '/claim-deadline-calculator': typeof ClaimDeadlineCalculatorRoute
+  '/claim-denied': typeof ClaimDeniedRoute
   '/claim-pack': typeof ClaimPackRoute
   '/connection-check': typeof ConnectionCheckRoute
   '/delta-flight-compensation': typeof DeltaFlightCompensationRoute
@@ -577,7 +569,6 @@ export interface FileRoutesById {
   '/flair-claim-denied': typeof FlairClaimDeniedRoute
   '/flight-delayed-3-hours': typeof FlightDelayed3HoursRoute
   '/flight-status': typeof FlightStatusRoute
-  '/free-guide': typeof FreeGuideRoute
   '/klm-flight-compensation': typeof KlmFlightCompensationRoute
   '/lufthansa-flight-compensation': typeof LufthansaFlightCompensationRoute
   '/method-and-not-eligible': typeof MethodAndNotEligibleRoute
@@ -631,8 +622,8 @@ export interface FileRouteTypes {
     | '/cancelled-flight-next-steps'
     | '/checkout-success'
     | '/christmas-flight-disruption'
-    | '/claim-checker'
     | '/claim-deadline-calculator'
+    | '/claim-denied'
     | '/claim-pack'
     | '/connection-check'
     | '/delta-flight-compensation'
@@ -644,7 +635,6 @@ export interface FileRouteTypes {
     | '/flair-claim-denied'
     | '/flight-delayed-3-hours'
     | '/flight-status'
-    | '/free-guide'
     | '/klm-flight-compensation'
     | '/lufthansa-flight-compensation'
     | '/method-and-not-eligible'
@@ -696,8 +686,8 @@ export interface FileRouteTypes {
     | '/cancelled-flight-next-steps'
     | '/checkout-success'
     | '/christmas-flight-disruption'
-    | '/claim-checker'
     | '/claim-deadline-calculator'
+    | '/claim-denied'
     | '/claim-pack'
     | '/connection-check'
     | '/delta-flight-compensation'
@@ -709,7 +699,6 @@ export interface FileRouteTypes {
     | '/flair-claim-denied'
     | '/flight-delayed-3-hours'
     | '/flight-status'
-    | '/free-guide'
     | '/klm-flight-compensation'
     | '/lufthansa-flight-compensation'
     | '/method-and-not-eligible'
@@ -761,8 +750,8 @@ export interface FileRouteTypes {
     | '/cancelled-flight-next-steps'
     | '/checkout-success'
     | '/christmas-flight-disruption'
-    | '/claim-checker'
     | '/claim-deadline-calculator'
+    | '/claim-denied'
     | '/claim-pack'
     | '/connection-check'
     | '/delta-flight-compensation'
@@ -774,7 +763,6 @@ export interface FileRouteTypes {
     | '/flair-claim-denied'
     | '/flight-delayed-3-hours'
     | '/flight-status'
-    | '/free-guide'
     | '/klm-flight-compensation'
     | '/lufthansa-flight-compensation'
     | '/method-and-not-eligible'
@@ -827,8 +815,8 @@ export interface RootRouteChildren {
   CancelledFlightNextStepsRoute: typeof CancelledFlightNextStepsRoute
   CheckoutSuccessRoute: typeof CheckoutSuccessRoute
   ChristmasFlightDisruptionRoute: typeof ChristmasFlightDisruptionRoute
-  ClaimCheckerRoute: typeof ClaimCheckerRoute
   ClaimDeadlineCalculatorRoute: typeof ClaimDeadlineCalculatorRoute
+  ClaimDeniedRoute: typeof ClaimDeniedRoute
   ClaimPackRoute: typeof ClaimPackRoute
   ConnectionCheckRoute: typeof ConnectionCheckRoute
   DeltaFlightCompensationRoute: typeof DeltaFlightCompensationRoute
@@ -840,7 +828,6 @@ export interface RootRouteChildren {
   FlairClaimDeniedRoute: typeof FlairClaimDeniedRoute
   FlightDelayed3HoursRoute: typeof FlightDelayed3HoursRoute
   FlightStatusRoute: typeof FlightStatusRoute
-  FreeGuideRoute: typeof FreeGuideRoute
   KlmFlightCompensationRoute: typeof KlmFlightCompensationRoute
   LufthansaFlightCompensationRoute: typeof LufthansaFlightCompensationRoute
   MethodAndNotEligibleRoute: typeof MethodAndNotEligibleRoute
@@ -1001,18 +988,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ChristmasFlightDisruptionRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/claim-checker': {
-      id: '/claim-checker'
-      path: '/claim-checker'
-      fullPath: '/claim-checker'
-      preLoaderRoute: typeof ClaimCheckerRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/claim-deadline-calculator': {
       id: '/claim-deadline-calculator'
       path: '/claim-deadline-calculator'
       fullPath: '/claim-deadline-calculator'
       preLoaderRoute: typeof ClaimDeadlineCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/claim-denied': {
+      id: '/claim-denied'
+      path: '/claim-denied'
+      fullPath: '/claim-denied'
+      preLoaderRoute: typeof ClaimDeniedRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/claim-pack': {
@@ -1090,13 +1077,6 @@ declare module '@tanstack/react-router' {
       path: '/flight-status'
       fullPath: '/flight-status'
       preLoaderRoute: typeof FlightStatusRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/free-guide': {
-      id: '/free-guide'
-      path: '/free-guide'
-      fullPath: '/free-guide'
-      preLoaderRoute: typeof FreeGuideRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/klm-flight-compensation': {
@@ -1351,8 +1331,8 @@ const rootRouteChildren: RootRouteChildren = {
   CancelledFlightNextStepsRoute: CancelledFlightNextStepsRoute,
   CheckoutSuccessRoute: CheckoutSuccessRoute,
   ChristmasFlightDisruptionRoute: ChristmasFlightDisruptionRoute,
-  ClaimCheckerRoute: ClaimCheckerRoute,
   ClaimDeadlineCalculatorRoute: ClaimDeadlineCalculatorRoute,
+  ClaimDeniedRoute: ClaimDeniedRoute,
   ClaimPackRoute: ClaimPackRoute,
   ConnectionCheckRoute: ConnectionCheckRoute,
   DeltaFlightCompensationRoute: DeltaFlightCompensationRoute,
@@ -1364,7 +1344,6 @@ const rootRouteChildren: RootRouteChildren = {
   FlairClaimDeniedRoute: FlairClaimDeniedRoute,
   FlightDelayed3HoursRoute: FlightDelayed3HoursRoute,
   FlightStatusRoute: FlightStatusRoute,
-  FreeGuideRoute: FreeGuideRoute,
   KlmFlightCompensationRoute: KlmFlightCompensationRoute,
   LufthansaFlightCompensationRoute: LufthansaFlightCompensationRoute,
   MethodAndNotEligibleRoute: MethodAndNotEligibleRoute,

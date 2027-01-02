@@ -75,13 +75,13 @@ function CanadaFlightDelayCompensation() {
         <div className="btns">
           <a
             className="btn solid"
-            href="/claim-checker?country=ca&issue=delay#checker-step-2"
+            href="/"
           >
             Check a Canada delay
           </a>
           <a
             className="btn"
-            href="/claim-checker?country=ca&issue=cancel#checker-step-2"
+            href="/"
           >
             Check a cancelled flight
           </a>
@@ -198,11 +198,11 @@ function CanadaFlightDelayCompensation() {
         <div className="btns">
           <a
             className="btn solid"
-            href="/claim-checker?country=ca#checker-step-2"
+            href="/"
           >
             Check a Canada flight
           </a>
-          <a className="btn" href="/free-guide#ca" onClick={() => trackClaimCta("canada-flight-delay-compensation", "free-guide")}>
+          <a className="btn" href="/" onClick={() => trackClaimCta("canada-flight-delay-compensation", "free-guide")}>
             Read the free guide, Canada
           </a>
           <a className="btn" href="/airline-strike-flight-cancelled">

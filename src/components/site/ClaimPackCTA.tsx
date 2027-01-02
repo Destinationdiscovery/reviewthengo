@@ -25,7 +25,7 @@ type Props = {
 export default function ClaimPackCTA({
   variant = "pair",
   source,
-  guideHref = "/free-guide",
+  guideHref = "/",
   headline,
   body,
   checkoutVisible = isClaimPackCheckoutVisible(),
@@ -62,7 +62,7 @@ export default function ClaimPackCTA({
           </a>
           {showGuide ? (
             <a className="btn" href={guideHref} onClick={() => click("free-guide")}>
-              Read the free guide
+              Choose your airline
             </a>
           ) : null}
         </div>
@@ -93,7 +93,7 @@ export default function ClaimPackCTA({
       <div className="tool claim-cta-card">
         <img className="claim-cta-photo" src="/img/board/canada.jpg" srcSet={boardSrcSet("/img/board/canada.jpg")} sizes={BOARD_SIZES} width={960} height={640} alt="" loading="lazy" />
         <span className="chip ok">Free</span>
-        <h3>Free guide: file the first claim yourself</h3>
+        <h3>Choose your airline: file free yourself</h3>
         <p>
           Filing the first claim is free. Find your airline, read the steps,
           use the official airline claim link, and keep every dollar. Amounts,
@@ -104,7 +104,7 @@ export default function ClaimPackCTA({
           href={guideHref}
           onClick={() => click("free-guide")}
         >
-          Read the free guide
+          Choose your airline
         </a>
       </div>
       {packCard}

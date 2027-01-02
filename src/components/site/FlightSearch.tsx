@@ -26,7 +26,7 @@ type Result =
 
 export default function FlightSearch({
   label = "Search city, airport, or flight",
-  hint = "Airport results open that airport page. Flight results open the free checker for that flight.",
+  hint = "Airport results open that airport page. Flight results open that airline guide where available.",
   compact = false,
 }: {
   label?: string;
@@ -90,7 +90,7 @@ export default function FlightSearch({
               key: `f-${f.flight}-${f.origin}-${f.date}`,
               href: checkerHrefForFlight(f),
               title: `${f.flight}${airline ? ` · ${airline}` : ""}  ${from ? `${from.city} (${f.origin})` : f.origin} to ${to ? `${to.city} (${f.destination})` : f.destination}`,
-              sub: "I was on this flight, check free",
+              sub: "I was on this flight, open airline guide",
               badge: badgeClass(f),
               badgeText: fmtDelay(f.delayMinutes),
             };
@@ -125,7 +125,7 @@ export default function FlightSearch({
       </label>
       {!compact && <p className="board-note flight-search-hint" style={{ marginTop: 0 }}>
         {hint} Older flight? Use the{" "}
-        <a href="/claim-checker">compensation checker</a> to see if you may
+        <a href="/">airline guide</a> to see if you may
         be eligible for compensation.
       </p>}
       <div className="flight-search-bar">
@@ -180,7 +180,7 @@ export default function FlightSearch({
           {results.length === 0 ? (
             <li className="flight-search-empty">
               No airport or flight matches “{query}” on the board yet. Your
-              flight may still qualify. <a href="/claim-checker" onClick={() => trackHomepageCtaIfHome("checker", "search-empty")}>Check it free</a>.
+              flight may still qualify. <a href="/" onClick={() => trackHomepageCtaIfHome("checker", "search-empty")}>Choose your airline</a>.
             </li>
           ) : (
             results.map((r, i) => (

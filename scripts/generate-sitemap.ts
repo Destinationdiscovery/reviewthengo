@@ -31,7 +31,7 @@ try {
   for (const p of PAGES) {
     if (p.path === "/flight-status" || p.path === "/flights") p.lastmod = lastmod;
   }
-  const at = PAGES.findIndex((p) => p.path === "/claim-checker");
+  const at = PAGES.findIndex((p) => p.path === "/flight-status");
   PAGES.splice(at < 0 ? PAGES.length : at, 0, ...airportPages);
   console.log(`sitemap: ${airportPages.length} airport pages included`);
 } catch (error) {

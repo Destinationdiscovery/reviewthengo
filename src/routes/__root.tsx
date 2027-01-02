@@ -204,7 +204,7 @@ function NotFound() {
       <p>This page does not exist. Find your flight instead:</p>
       <p className="btns">
         <a className="btn solid" href="/flight-status">Search flights</a>{" "}
-        <a className="btn" href="/claim-checker">Check free</a>{" "}
+        <a className="btn" href="/">Check free</a>{" "}
         <a className="btn" href="/flights">Airports</a>
       </p>
     </main>

@@ -63,7 +63,7 @@ export const Route = createFileRoute("/missed-flight-travel-insurance")({
   // DORMANT Dec 19 2026: travel insurance removed from site flow until
   // board/checker/Claim Pack proven. Content below kept for re-adding:
   // delete this beforeLoad, restore nav/footer/sitemap links.
-  beforeLoad: () => { throw redirect({ href: "/claim-checker", statusCode: 302 }); },
+  beforeLoad: () => { throw redirect({ href: "/", statusCode: 302 }); },
   head: () =>
     pageHead({
       title: TITLE,
@@ -108,7 +108,7 @@ function Page() {
           know what the airline will do and what your policy allows.
         </p>
         <div className="btns">
-          <a className="btn solid" href="/claim-checker">
+          <a className="btn solid" href="/">
             Check my flight, free
           </a>
           <a className="btn" href="/my-flight-was-cancelled">
@@ -188,7 +188,7 @@ function Page() {
         <h2 className="s">If either claim is refused or goes quiet.</h2>
         <p>
           Airline refusal: use the escalation steps in the{" "}
-          <a href="/free-guide">free guide</a> for your country. Insurance
+          <a href="/">free guide</a> for your country. Insurance
           refusal:{" "}
           <a href="/travel-insurance-claim-denied">
             what to do if your travel insurance claim is denied

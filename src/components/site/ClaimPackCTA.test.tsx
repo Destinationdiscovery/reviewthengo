@@ -3,9 +3,9 @@ import { render, screen } from "@testing-library/react";
 import ClaimPackCTA from "./ClaimPackCTA";
 
 describe("Claim Pack CTA", () => {
-  it("closed: free guide solid, pack coming soon, no buy", () => {
+  it("closed: airline guide solid, pack coming soon, no buy", () => {
     render(<ClaimPackCTA source="test" checkoutVisible={false} />);
-    expect(screen.getByText("Read the free guide")).toBeTruthy();
+    expect(screen.getByText("Choose your airline")).toBeTruthy();
     expect(screen.getByText("See what is coming")).toBeTruthy();
     expect(screen.getByText(/final delivery test/)).toBeTruthy();
     expect(screen.queryByText(/Get the Claim Pack/)).toBeNull();

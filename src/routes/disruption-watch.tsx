@@ -81,7 +81,7 @@ function DisruptionWatch() {
           more, cancelled, or denied boarding last Christmas and never claimed,
           check your deadline now, before it passes. A late claim can be refused
           for lateness alone.{" "}
-          <a href="/claim-checker">Check your last-Christmas flight</a>
+          <a href="/">Check your last-Christmas flight</a>
           , or read the{" "}
           <a href="/christmas-flight-disruption">
             Christmas flight disruption page
@@ -105,7 +105,7 @@ function DisruptionWatch() {
           Affected passengers are being contacted and moved to adjacent
           departures where possible. If your KLM flight was cancelled, check it
           under EU261.{" "}
-          <a href="/claim-checker?country=eu">Check a Europe flight</a>.
+          <a href="/">Check a Europe flight</a>.
         </p>
         <h3>Paris airports strike notice, Dec 17 to 20</h3>
         <p>
@@ -113,7 +113,7 @@ function DisruptionWatch() {
           and Orly from Dec 17 to 20, 2026, at the start of the Christmas
           holidays. If your flight through Paris is cancelled or delayed 3 hours
           or more, check it under EU261.{" "}
-          <a href="/claim-checker?country=eu">Check a Europe flight</a>.
+          <a href="/">Check a Europe flight</a>.
         </p>
         <h3>Barcelona airport security strike, Dec 4 to Jan 7</h3>
         <p>
@@ -121,14 +121,14 @@ function DisruptionWatch() {
           2026, until Jan 7, 2027, with 90 percent minimum service. Expect long
           queues and possible delays. If your flight from Barcelona is delayed 3
           hours or more at arrival, check it under EU261.{" "}
-          <a href="/claim-checker?country=eu">Check a Europe flight</a>.
+          <a href="/">Check a Europe flight</a>.
         </p>
         <h3>Air France and Transavia strike notice, Dec 17 to 26</h3>
         <p>
           Air France and Transavia pilots and cabin crew have filed a strike
           notice for Dec 17 to 26, 2026. Flights at risk have not been named. If
           your flight is cancelled or delayed, check it under EU261.{" "}
-          <a href="/claim-checker?country=eu">Check a Europe flight</a>.
+          <a href="/">Check a Europe flight</a>.
         </p>
 
         <h3>Porter Airlines: tentative agreement reached</h3>
@@ -148,7 +148,7 @@ function DisruptionWatch() {
             Porter flight compensation page
           </a>{" "}
           for what applies, or{" "}
-          <a href="/claim-checker?country=ca">check a Canada flight</a>.
+          <a href="/">check a Canada flight</a>.
         </p>
 
         <h2 className="s">Just passed, dated items.</h2>
@@ -161,7 +161,7 @@ function DisruptionWatch() {
           item, and we have not re-verified the outcome for this page. If your
           US flight was cancelled or significantly changed and you chose not to
           travel, you may be eligible for a refund under the US DOT rule.{" "}
-          <a href="/claim-checker?country=us">Check a USA flight</a>.
+          <a href="/">Check a USA flight</a>.
         </p>
         <p>
           Strong winds disrupted Toronto Pearson on Dec 6 to 7, 2026. NavCanada
@@ -172,7 +172,7 @@ function DisruptionWatch() {
           6 and 7 can still be checked. Weather is normally outside the
           airline&apos;s control, so cash compensation may not apply, though
           rebooking, care, or a refund may.{" "}
-          <a href="/claim-checker?country=ca&date=2026-12-06">
+          <a href="/">
             Check a Dec 6 flight
           </a>
           .
@@ -189,13 +189,13 @@ function DisruptionWatch() {
           send the claim yourself.
         </p>
         <div className="btns">
-          <a className="btn solid" href="/claim-checker">
+          <a className="btn solid" href="/">
             Check my flight
           </a>
           <a className="btn" href="/flight-status">
             See delayed and cancelled flights today
           </a>
-          <a className="btn" href="/free-guide" onClick={() => trackClaimCta("disruption-watch", "free-guide")}>
+          <a className="btn" href="/" onClick={() => trackClaimCta("disruption-watch", "free-guide")}>
             Read the free guide
           </a>
         </div>

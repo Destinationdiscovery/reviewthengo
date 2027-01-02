@@ -7,14 +7,14 @@
 # redirects are also handled inside the Worker in src/server.ts, so the
 # 301 holds even if this file is not picked up by the deploy.
 
-/flight-claims /claim-checker 301
-/flight-claims/ /claim-checker 301
-/flight-cancelled /claim-checker 301
-/flight-cancelled/ /claim-checker 301
-/checker /claim-checker 301
-/checker/ /claim-checker 301
-/check /claim-checker 301
-/check/ /claim-checker 301
+/flight-claims / 301
+/flight-claims/ / 301
+/flight-cancelled / 301
+/flight-cancelled/ / 301
+/checker / 301
+/checker/ / 301
+/check / 301
+/check/ / 301
 
 # Old-style home addresses that crawlers and ad tools still probe.
 /index.html / 301
@@ -28,9 +28,14 @@
 /articles/flight-delayed-food-hotel-costs/ /refund-vs-compensation 301
 /articles/extraordinary-circumstances-explained /method-and-not-eligible 301
 /articles/extraordinary-circumstances-explained/ /method-and-not-eligible 301
-/articles/eu261-uk261-appr-which-rules-apply /free-guide 301
-/articles/eu261-uk261-appr-which-rules-apply/ /free-guide 301
-/articles/denied-boarding-compensation-by-region /free-guide 301
-/articles/denied-boarding-compensation-by-region/ /free-guide 301
+/articles/eu261-uk261-appr-which-rules-apply / 301
+/articles/eu261-uk261-appr-which-rules-apply/ / 301
+/articles/denied-boarding-compensation-by-region / 301
+/articles/denied-boarding-compensation-by-region/ / 301
 /corrections /about 301
 /corrections/ /about 301
+
+/free-guide / 301
+/free-guide/ / 301
+/claim-checker / 301
+/claim-checker/ / 301
